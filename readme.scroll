@@ -577,9 +577,11 @@ css
  .rep-meta select,.rep-state-select{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:0;border-bottom:1px dotted var(--muted);padding:0 2px 1px;outline:none;cursor:pointer}
  .rep-state-select{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted)}
  .rep-sec{margin-top:14px}
- .rep-sec h2{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.01em;margin:0 0 4px;color:var(--ink)}
+ .rep-sec h2{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.01em;margin:0 8px 4px 0;color:var(--ink);vertical-align:baseline}
  .rep-dim{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
- .rep-kpis{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--muted)}
+ .rep-kpis{display:inline;font-size:12px;color:var(--muted)}
+ .rep-kpis span{display:inline-block;margin-right:10px;white-space:nowrap}
+ .rep-sec.rep-tax .rep-kpis{display:block;margin-top:2px}
  .rep-kpis b{font-family:var(--mono);font-weight:700;color:var(--ink)}
  .rep-line{font-size:12px;line-height:1.45;color:var(--muted);margin:3px 0 0}
  .rep-rows{display:grid;gap:1px;font-size:12px;margin-top:4px}
@@ -4083,7 +4085,8 @@ script
   const REPORT_FED_BRACKETS = [[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]];
   const REPORT_STATE_RATE = 0.05, REPORT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   let reportYear = new Date().getFullYear();
-  const repUSD = n => formatMoney(n, "USD");
+  const repWhole = (n, cur) => formatMoney(Math.round(Number(n) || 0), cur || "USD").replace(/\.\d+/, "");
+  const repUSD = n => repWhole(n, "USD");
   const repPct = v => (Number(v) || 0).toFixed(2) + "%";
   const repStateCode = () => String((state.settings && state.settings.state) || "HI").toUpperCase();
   const repStateName = code => { const hit = US_STATES.find(x => x[0] === String(code || "").toUpperCase()); return hit ? hit[1] : ""; };
@@ -4112,7 +4115,7 @@ script
    return round2(total);
   }
   const repMonthGrid = (values, signed) => '<div class="rep-months">' + REPORT_MONTHS.map((m, i) => { const v = values[i], txt = signed ? (v < 0 ? "−" : "+") + repUSD(Math.abs(v)) : repUSD(v); return '<span><i>' + m + '</i><b>' + esc(txt) + '</b></span>'; }).join("") + "</div>";
-  const repRows = rows => rows.length ? '<div class="rep-rows">' + rows.map(([k, v, cur]) => '<span><em>' + esc(k) + '</em><b>' + esc(formatMoney(v, cur || "USD")) + '</b></span>').join("") + "</div>" : "";
+  const repRows = rows => rows.length ? '<div class="rep-rows">' + rows.map(([k, v, cur]) => '<span><em>' + esc(k) + '</em><b>' + esc(repWhole(v, cur)) + '</b></span>').join("") + "</div>" : "";
   function reportBodyHtml() {
    const years = repYears();
    if (!years.includes(reportYear)) reportYear = years[0];
@@ -4157,7 +4160,7 @@ script
    const cashSec = '<section class="rep-sec"><h2>Net</h2>' +
     '<div class="rep-kpis"><span>Total <b>' + esc((round2(incomeTotal - spendingTotal) < 0 ? "−" : "+") + repUSD(Math.abs(round2(incomeTotal - spendingTotal)))) + "</b></span></div>" +
     repMonthGrid(netMonths, true) + "</section>";
-   const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim"><select class="rep-state-select" id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></span></h2>" +
+   const taxSec = '<section class="rep-sec rep-tax"><h2>Tax estimate <span class="rep-dim"><select class="rep-state-select" id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></span></h2>" +
     '<div class="rep-kpis"><span>Income <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Federal <b>" + esc(repUSD(fedTax)) + "</b></span><span>State <b>" + esc(repUSD(stateTax)) + "</b></span></div></section>";
    return meta + balance + incomeSec + spendSec + cashSec + taxSec;
   }
