@@ -19,6 +19,7 @@ importer.scroll
 // as a downloaded slips.scroll), then any slips in the URL. It is inlined below at build time.
 // Note: changing that file changes what existing share links point to.
 inlineText demoSlipsFile.scroll
+inlineText geo.scroll
 
 css
  @font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url("patrick-hand.woff2") format("woff2")}
@@ -95,6 +96,9 @@ css
  .range-pills{display:inline-flex;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px}
  .range-pills button{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--muted);padding:2px 9px;border-radius:999px;transition:background .12s,color .12s}
  .range-pills button.on{background:var(--ink);color:#fff}
+ .cal-view-pills{gap:2px}
+ .cal-view-pills button{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;min-width:22px}
+ .cal-view-pills button svg{width:13px;height:13px;display:block}
  #modal-new-slip .range-pills{display:flex;flex-wrap:wrap;width:max-content;max-width:100%} [data-slip-field][hidden],.amount-max[hidden],#slip-other-row[hidden]{display:none} #slip-other-row{margin-top:4px}
  .cal-scene{perspective:900px;perspective-origin:50% 30%;overflow:visible;padding:4px 6px 10px}
  .cal-board{position:relative;transform-style:preserve-3d;transform:rotateX(24deg);background:linear-gradient(160deg,rgba(255,255,255,.46),rgba(225,240,238,.22) 55%,rgba(205,228,224,.30));border:1.5px solid rgba(120,170,160,.45);border-bottom:5px solid rgba(94,150,138,.5);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(255,255,255,.35),0 22px 34px -18px rgba(19,50,44,.42),0 6px 12px -8px rgba(19,50,44,.25);padding:6px 8px 8px;overflow:visible;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
@@ -386,6 +390,35 @@ css
  .cal-year .cal-stack{left:50%;margin-left:-4px;height:10px}
  .cal-year .paper{height:9px}
  }
+ /* ===== paper world map board ===== */
+ .map-board{padding:10px 12px 13px}
+ .map-scroll{overflow-x:auto;overflow-y:hidden;border-radius:2px;scrollbar-width:thin}
+ .map-paper{position:relative;width:100%;min-width:720px;aspect-ratio:360/145;overflow:hidden;border-radius:2px;border:1px solid rgba(118,88,46,.48);background:radial-gradient(ellipse at 18% 10%,rgba(255,255,255,.55),rgba(255,255,255,0) 54%),radial-gradient(ellipse at 84% 90%,rgba(128,94,42,.16),rgba(128,94,42,0) 58%),repeating-linear-gradient(97deg,rgba(110,86,48,.025) 0 1px,transparent 1px 4px),linear-gradient(155deg,#f6eed9 0%,#eee1c4 56%,#e3d2ad 100%);box-shadow:0 2px 1px rgba(48,28,10,.34),0 8px 14px -6px rgba(48,28,10,.46),inset 0 0 34px rgba(156,120,62,.18)}
+ .map-paper::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 49.8%,rgba(101,74,35,.16) 49.94%,rgba(255,252,236,.42) 50.08%,transparent 50.22%),linear-gradient(0deg,transparent 0 49.8%,rgba(101,74,35,.14) 49.94%,rgba(255,252,236,.38) 50.08%,transparent 50.22%)}
+ .world-map{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+ .world-map .map-graticule path{fill:none;stroke:rgba(119,93,55,.16);stroke-width:.45;vector-effect:non-scaling-stroke}
+ .world-map .map-graticule path.map-equator{stroke:rgba(119,93,55,.27);stroke-width:.6}
+ .world-map .map-land{fill:#d7c69a;stroke:#9b8054;stroke-width:.55;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+ .world-map .map-borders{fill:none;stroke:rgba(113,86,48,.42);stroke-width:.35;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+ .map-marker-layer{position:absolute;inset:0;z-index:2}
+ .map-empty{position:absolute;inset:0;z-index:3;display:grid;place-items:center;font:600 12px var(--sans);color:rgba(72,50,22,.65);pointer-events:none}
+ .map-marker{position:absolute;width:0;height:0;z-index:3}
+ .map-marker:hover,.map-marker:focus-within{z-index:80}
+ .map-anchor{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#9b4a26;box-shadow:0 0 0 1.2px rgba(255,248,226,.92),0 1px 1.5px rgba(40,24,10,.5);pointer-events:none}
+ .map-stack{position:absolute;left:0;bottom:2px;width:26px;height:30px;margin-left:-13px;transform-style:preserve-3d;transition:transform 220ms cubic-bezier(0.22, 1, 0.36, 1)}
+ .map-stack .paper{left:0;bottom:0;width:24px;height:28px;border-radius:2px 2px 3px 3px;z-index:calc(var(--i) + 1);transform:translate3d(calc(var(--i) * 0.7px),calc(var(--i) * -1.7px),0) rotate(var(--r));box-shadow:0 1px 0 rgba(0,0,0,.16),0 2px 4px rgba(40,30,15,.25)}
+ .map-stack .paper-ink{padding:1px 1px 0}
+ .map-stack .paper-amt{font-size:8.5px;white-space:nowrap;line-height:1}
+ .map-stack .paper-who{display:none}
+ .map-stack .amt-full{display:none}
+ .map-stack .amt-short{display:inline}
+ .map-stack .paper::after{display:none}
+ .map-marker:hover .map-stack,.map-marker:focus-within .map-stack{transform:translateY(-3px) scale(1.55)}
+ .map-marker:hover .paper,.map-marker:focus-within .paper{transform:translate3d(calc(var(--i) * 2.2px),calc(var(--i) * -5.2px - 2px),0) rotate(var(--r))}
+ .map-count{position:absolute;left:8px;bottom:25px;min-width:12px;height:12px;padding:0 2px;border-radius:999px;background:#fffaf0;border:1px solid rgba(112,80,40,.38);box-shadow:0 1px 2px rgba(40,24,10,.26);font:700 7.5px/10px var(--mono);color:#4b3420;text-align:center;white-space:nowrap;pointer-events:none}
+ .map-place-label{position:absolute;left:50%;top:6px;transform:translate(-50%,0);opacity:0;pointer-events:none;white-space:nowrap;z-index:6;font:600 9.5px/1.1 var(--sans);color:#3b2a18;background:rgba(255,250,236,.96);border:1px solid rgba(112,80,40,.36);border-radius:4px;padding:2px 5px;box-shadow:0 2px 5px rgba(40,24,10,.25);transition:opacity .14s,transform .14s}
+ .map-marker:hover .map-place-label,.map-marker:focus-within .map-place-label{opacity:1;transform:translate(-50%,3px)}
+ @media(max-width:640px){.map-board{padding:8px 9px 11px}.map-paper{min-width:720px}}
  /* ===== portrait receipt slip viewer ===== */
  #modal-detail.slip-mode .modal-card{width:min(470px,100%)}
  .hw-viewer{justify-content:center}
@@ -1352,6 +1385,7 @@ script
    file: '<path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',
    pencil: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/>',
    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/>',
    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
    report: '<path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5" rx=".6"/><rect x="12" y="9" width="3" height="8" rx=".6"/><rect x="17" y="6" width="3" height="11" rx=".6"/>',
    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.5-2.3 2-2.3 3.2"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/>',
@@ -2165,7 +2199,7 @@ script
   let calPapers = [];
   const CAL_RANGES = ["1mo", "3mo", "12mo"];
   const _nowInit = new Date();
-  let calRange = "1mo", calYear = _nowInit.getFullYear(), calMonth = _nowInit.getMonth(), calZoomAnim = "", calSlideDir = 0, calQuery = "";
+  let calRange = "1mo", calBoardMode = "calendar", calYear = _nowInit.getFullYear(), calMonth = _nowInit.getMonth(), calZoomAnim = "", calSlideDir = 0, calQuery = "";
   const calFilter = { in: true, out: true, neu: true };
   const calFilterNames = { in: "Inslips", out: "Outslips", neu: "Neutral slips" };
   const calFilterLabel = cat => (calFilter[cat] ? "Hide " : "Show ") + calFilterNames[cat];
@@ -2211,8 +2245,15 @@ script
    const prevIdx = CAL_RANGES.indexOf(calRange), nextIdx = CAL_RANGES.indexOf(next);
    calRange = next;
    clampCal();
-   calZoomAnim = nextIdx > prevIdx ? "zoom-out" : "zoom-in";
+   calZoomAnim = calBoardMode === "map" ? "" : (nextIdx > prevIdx ? "zoom-out" : "zoom-in");
    calSlideDir = 0;
+   renderChart();
+  }
+  function setCalBoardMode(next) {
+   if ((next !== "calendar" && next !== "map") || calBoardMode === next) return;
+   calBoardMode = next;
+   calZoomAnim = "";
+   calSlideDir = next === "map" ? 1 : -1;
    renderChart();
   }
   function cycleCalRange() {
@@ -2250,6 +2291,7 @@ script
    const q = String(addr || "").trim();
    if (!q) return;
    closeAndClear();
+   calBoardMode = "calendar";
    calQuery = q;
    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
    const hits = state.slips.filter(t => { const m = txMeta(t); return calFilter[slipCategory(m.sign)] && slipMatchesQuery(t, m, tokens); });
@@ -2286,9 +2328,11 @@ script
    let bar = $("#cal-bar-slot", wrap), scene = $("#cal-scene-slot", wrap);
    if (!bar || !scene) {
     const pills = CAL_RANGES.map(r => '<button type="button" class="' + (calRange === r ? "on" : "") + '" data-action="cal-range" data-range="' + r + '" aria-pressed="' + (calRange === r) + '">' + r + "</button>").join("");
+    const viewBtn = (mode, icon, label) => '<button type="button" class="' + (calBoardMode === mode ? "on" : "") + '" data-action="cal-board-mode" data-mode="' + mode + '" aria-pressed="' + (calBoardMode === mode) + '" title="' + label + '" aria-label="' + label + '">' + svgIcon(icon) + "</button>";
+    const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + "</div>";
     const fltBtn = (cat, cls) => { const label = calFilterLabel(cat); return '<button type="button" class="cal-flt ' + cls + (calFilter[cat] ? " on" : " off") + '" data-action="cal-filter" data-filter="' + cat + '" aria-pressed="' + calFilter[cat] + '" title="' + label + '" aria-label="' + label + '"><span class="flt-slip"></span></button>'; };
     const searchHtml = '<div class="cal-search-wrap"><svg class="cal-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="cal-search" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search slips" value="' + esc(calQuery) + '"><button type="button" id="cal-search-clear" class="cal-search-clear' + (calQuery ? " show" : "") + '" data-action="cal-search-clear" aria-label="Clear search" title="Clear">×</button></div>';
-    wrap.innerHTML = '<div id="cal-bar-slot"><div class="cal-bar"><div class="cal-bar-right">' + searchHtml + '<div class="cal-filters" role="group" aria-label="Filter slips">' + fltBtn("in", "flt-in") + fltBtn("out", "flt-out") + fltBtn("neu", "flt-neu") + '</div><div class="range-pills" role="group" aria-label="Calendar range">' + pills + '</div></div></div></div><div id="cal-scene-slot"></div>';
+    wrap.innerHTML = '<div id="cal-bar-slot"><div class="cal-bar"><div class="cal-bar-right">' + searchHtml + '<div class="cal-filters" role="group" aria-label="Filter slips">' + fltBtn("in", "flt-in") + fltBtn("out", "flt-out") + fltBtn("neu", "flt-neu") + '</div><div class="range-pills" role="group" aria-label="Calendar range">' + pills + '</div>' + boardToggle + '</div></div></div><div id="cal-scene-slot"></div>';
     const inp = $("#cal-search", wrap);
     if (inp) inp.addEventListener("input", () => setCalQuery(inp.value));
     bar = $("#cal-bar-slot", wrap);
@@ -2298,6 +2342,7 @@ script
   }
   function updateCalBar(wrap) {
    $$('[data-action="cal-range"]', wrap).forEach(b => { const on = b.getAttribute("data-range") === calRange; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+   $$('[data-action="cal-board-mode"]', wrap).forEach(b => { const on = b.getAttribute("data-mode") === calBoardMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
    $$('[data-action="cal-filter"]', wrap).forEach(b => { const cat = b.getAttribute("data-filter"), on = !!calFilter[cat], label = calFilterLabel(cat); b.classList.toggle("on", on); b.classList.toggle("off", !on); b.setAttribute("aria-pressed", String(on)); b.setAttribute("title", label); b.setAttribute("aria-label", label); });
    const clr = $("#cal-search-clear", wrap);
    if (clr) clr.classList.toggle("show", calQuery.length > 0);
@@ -2461,11 +2506,135 @@ script
    todayPegKey = null;
    rerenderPeg(true);
   });
+  // ===== paper world map board: offline geography from geo.scroll, slips stacked by place =====
+  let geoCache = null;
+  const normGeoKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  function loadGeo() {
+   if (geoCache) return geoCache;
+   const out = { land: "", borders: "", places: [], fallback: null };
+   const el = $("#geo");
+   let cur = null;
+   const flush = () => {
+    if (!cur) return;
+    if (Number.isFinite(cur.lat) && Number.isFinite(cur.lon)) {
+     cur.keys = cur.keys.filter(Boolean);
+     const own = normGeoKey(cur.name);
+     if (own && !cur.keys.includes(own)) cur.keys.unshift(own);
+     if (cur.keys.length) out.places.push(cur);
+    }
+    cur = null;
+   };
+   String((el && el.textContent) || "").split(/\r?\n/).forEach(raw => {
+    const line = raw.trim();
+    if (!line || line.startsWith("//")) return;
+    const sp = line.indexOf(" ");
+    const key = sp < 0 ? line : line.slice(0, sp);
+    const val = sp < 0 ? "" : line.slice(sp + 1).trim();
+    if (key === "landPath") out.land = val;
+    else if (key === "borderPath") out.borders = val;
+    else if (key === "place") { flush(); cur = { name: val, lat: NaN, lon: NaN, keys: [] }; }
+    else if (cur && key === "lat") cur.lat = Number(val);
+    else if (cur && key === "lon") cur.lon = Number(val);
+    else if (cur && key === "keys") cur.keys = val.split(",").map(normGeoKey).filter(Boolean);
+   });
+   flush();
+   out.fallback = out.places.find(p => p.name === "Honolulu") || out.places[0] || { name: "Unknown", lat: 0, lon: 0, keys: [] };
+   geoCache = out;
+   return out;
+  }
+  function findSlipPlace(t, geo) {
+   const hay = " " + normGeoKey([t.to, t.note, t.from, t.account, t.kind].join(" ")) + " ";
+   let best = null, bestScore = -1;
+   geo.places.forEach(p => {
+    p.keys.forEach(k => {
+     if (!k) return;
+     const idx = hay.indexOf(" " + k + " ");
+     if (idx < 0) return;
+     const score = k.length * 10000 + idx;
+     if (score > bestScore) { bestScore = score; best = p; }
+    });
+   });
+   return best || geo.fallback;
+  }
+  function mapMarkerLayout(groups, mapW) {
+   const mapH = mapW * 145 / 360;
+   const gapX = 26 / mapW * 100, gapY = 32 / mapH * 100;
+   const padX = 2.2, padTop = Math.min(22, 42 / mapH * 100 + 1), padBottom = 8;
+   const offsets = [];
+   for (let dx = -7; dx <= 7; dx++) for (let dy = -9; dy <= 9; dy++) if (dx || dy) offsets.push({ dx, dy, d: dx * dx + dy * dy + Math.abs(dx) * .15 });
+   offsets.sort((a, b) => a.d - b.d);
+   const markers = groups.map(g => {
+    const tx = (g.place.lon + 180) / 360 * 100;
+    const ty = ((92 - g.place.lat) - 12) / 145 * 100;
+    return { place: g.place, items: g.items, tx, ty, x: tx, y: ty };
+   }).sort((a, b) => b.items.length - a.items.length || a.place.name.localeCompare(b.place.name));
+   const placed = [];
+   const occupied = (x, y) => placed.some(o => Math.abs(o.x - x) < gapX * .96 && Math.abs(o.y - y) < gapY * .96);
+   const fits = (x, y) => {
+    if (x < padX || x > 100 - padX || y < padTop || y > 100 - padBottom) return false;
+    return !occupied(x, y);
+   };
+   markers.forEach(m => {
+    const baseX = Math.max(padX, Math.min(100 - padX, m.tx));
+    const baseY = Math.max(padTop, Math.min(100 - padBottom, m.ty));
+    let chosen = null;
+    if (!occupied(baseX, baseY)) chosen = { x: baseX, y: baseY };
+    if (!chosen) {
+     for (const o of offsets) {
+      const x = baseX + o.dx * gapX, y = baseY + o.dy * gapY;
+      if (fits(x, y)) { chosen = { x, y }; break; }
+     }
+    }
+    if (!chosen) chosen = { x: baseX, y: baseY };
+    m.x = chosen.x; m.y = chosen.y;
+    placed.push(m);
+   });
+   return markers;
+  }
+  function renderMapChart(wrap, scene) {
+   const geo = loadGeo();
+   const tokens = calQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+   const win = calVisibleWindow(), winStart = win[0], winEnd = win[1];
+   const groups = new Map();
+   state.slips.forEach((t, idx) => {
+    if (t.ts < winStart.getTime() || t.ts > winEnd.getTime()) return;
+    const m = txMeta(t), amt = Math.abs(Number(t.amount) || 0), cat = slipCategory(m.sign);
+    if (!calFilter[cat] || !slipMatchesQuery(t, m, tokens)) return;
+    const place = findSlipPlace(t, geo);
+    const key = place.name;
+    if (!groups.has(key)) groups.set(key, { place, items: [] });
+    groups.get(key).items.push({ t, idx, sign: m.sign, amt, desc: m.desc });
+   });
+   const list = Array.from(groups.values());
+   list.forEach(g => g.items.sort((a, b) => (a.t.ts - b.t.ts) || (a.idx - b.idx)));
+   const mapW = Math.max(720, (wrap.clientWidth || scene.clientWidth || 1000) - 34);
+   const markers = mapMarkerLayout(list, mapW);
+   calPapers = [];
+   const markerHtml = markers.map(({ place, items, x, y }) => {
+    const shown = items.slice(-5).sort((a, b) => stackRank(a) - stackRank(b));
+    const papers = shown.map((e, i) => {
+     const pi = calPapers.push(e) - 1, rot = ((hashStr(e.t.id + "|" + e.idx) % 61) / 10 - 3).toFixed(1);
+     const shade = txShade(e.sign, e.amt), top = i === shown.length - 1;
+     const label = place.name + " · " + paperAmtText(e, false) + " · " + paperWho(e.t);
+     return '<button type="button" class="paper' + (top ? " paper-top" : "") + (e.sign === 0 ? " neutral" : "") + (e.sign !== 0 && shadeIdx(e.amt) === 3 ? " dark-paper" : "") + (e.t.kind === "bill" || e.t.kind === "income" ? " expected" : "") + '" data-paper="' + pi + '" style="--i:' + i + ";--n:" + shown.length + ";--r:" + rot + "deg" + (shade ? ";background:" + shade : "") + '" aria-label="' + esc(label) + '">' + paperInkHtml(e) + "</button>";
+    }).join("");
+    const placeLabel = place.name + " · " + items.length + " slip" + (items.length === 1 ? "" : "s");
+    return '<div class="map-marker" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" data-place="' + esc(place.name) + '" title="' + esc(placeLabel) + '"><div class="map-stack">' + papers + '</div><span class="map-count">' + items.length + '</span><span class="map-place-label">' + esc(placeLabel) + '</span><span class="map-anchor" aria-hidden="true"></span></div>';
+   }).join("");
+   let graticule = "";
+   for (let lon = -150; lon <= 150; lon += 30) { const x = lon + 180; graticule += '<path d="M' + x + ' 12V157"/>'; }
+   for (let lat = -40; lat <= 80; lat += 20) { const y = 92 - lat; graticule += '<path d="M0 ' + y + 'H360"' + (lat === 0 ? ' class="map-equator"' : "") + "/>"; }
+   const mapSvg = '<svg class="world-map" viewBox="0 12 360 145" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="map-graticule">' + graticule + '</g><path class="map-land" d="' + geo.land + '" fill-rule="evenodd"/><path class="map-borders" d="' + geo.borders + '"/></svg>';
+   const total = list.reduce((n, g) => n + g.items.length, 0);
+   updateCalBar(wrap);
+   mountCalScene(scene, '<div class="cal-scene map-scene" data-view="map"><div class="cal-board map-board"><div class="map-scroll"><div class="map-paper">' + mapSvg + '<div class="map-marker-layer">' + markerHtml + "</div>" + (total ? "" : '<div class="map-empty">No slips to plot</div>') + "</div></div></div></div>");
+  }
   function renderChart() {
    const wrap = $("#chart-wrap");
    if (!wrap) return;
    clampCal();
    const { scene } = ensureCalShell(wrap);
+   if (calBoardMode === "map") return renderMapChart(wrap, scene);
    if (calRange === "3mo") return renderQuarterChart(wrap, scene);
    if (calRange === "12mo") return renderYearChart(wrap, scene);
    const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -4471,6 +4640,7 @@ script
     if (action === "settle-slip") { e.preventDefault(); return tickSettle(el); }
     if (action === "slip-prev") { e.preventDefault(); return stepSlip(-1); }
     if (action === "slip-next") { e.preventDefault(); return stepSlip(1); }
+    if (action === "cal-board-mode") { e.preventDefault(); return setCalBoardMode(el.getAttribute("data-mode")); }
     if (action === "cal-range") { e.preventDefault(); return setCalRange(el.getAttribute("data-range")); }
     if (action === "cal-filter") { e.preventDefault(); return toggleCalFilter(el.getAttribute("data-filter")); }
     if (action === "new-slip") { e.preventDefault(); const ad = enc(el.getAttribute("data-account") || ""); return goHash("#new-slip?from=" + ad + "&account=" + ad); }
