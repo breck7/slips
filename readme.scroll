@@ -3613,7 +3613,7 @@ script
      const amtTxt = (rel > 0 ? "+" : rel < 0 ? "−" : "") + formatMoney(amt, cur);
      return '<span class="acct-tx-amt' + sign + '">' + esc(amtTxt) + '</span><span class="acct-tx-what">' + esc(m.desc || t.note || t.kind || "Transaction") + '</span><span class="acct-tx-when">' + esc(agoLong(t.ts)) + "</span>";
     }).join("") + "</div></div>" : "";
-   const actionsHtml = '<div class="detail-actions"><button type="button" class="btn small" data-action="new-slip" data-account="' + esc(addr) + '" title="New slip" aria-label="New slip">' + svgIcon("plus") + '</button><button type="button" class="btn ghost small" data-action="view-account-slips" data-account="' + esc(addr) + '" title="See slips" aria-label="See slips"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg></button><button type="button" class="btn ghost small" data-action="view-account-file" data-account="' + esc(addr) + '" title="See file" aria-label="See file">' + svgIcon("file") + '</button><button type="button" class="btn ghost small" data-action="edit-account" data-account="' + esc(addr) + '" title="Edit account" aria-label="Edit account">' + svgIcon("pencil") + '</button><button type="button" class="btn ghost small" data-action="close-account" data-account="' + esc(addr) + '" title="Close account" aria-label="Close account">' + svgIcon("trash") + '</button></div>';
+   const actionsHtml = '<div class="detail-actions"><button type="button" class="btn ghost small" data-action="new-slip" data-account="' + esc(addr) + '" title="New slip" aria-label="New slip">' + svgIcon("plus") + '</button><button type="button" class="btn ghost small" data-action="view-account-slips" data-account="' + esc(addr) + '" title="See slips" aria-label="See slips"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg></button><button type="button" class="btn ghost small" data-action="view-account-file" data-account="' + esc(addr) + '" title="See file" aria-label="See file">' + svgIcon("file") + '</button><button type="button" class="btn ghost small" data-action="edit-account" data-account="' + esc(addr) + '" title="Edit account" aria-label="Edit account">' + svgIcon("pencil") + '</button><button type="button" class="btn ghost small" data-action="close-account" data-account="' + esc(addr) + '" title="Close account" aria-label="Close account">' + svgIcon("trash") + '</button></div>';
    $("#detail-body").innerHTML = heroHtml + tagsHtml + recentHtml + assetsHtml + actionsHtml +
     '<div class="slide-close" id="slide-close" data-account="' + esc(addr) + '" hidden><span class="slide-fill"></span><span class="slide-label">Slide to confirm</span><span class="slide-thumb">→</span></div>';
    const reopen = view && view.path === "account";
@@ -3811,7 +3811,6 @@ script
   const setHistoryEditable = on => { try { if (on) localStorage.setItem(EDIT_KEY,"1"); else localStorage.removeItem(EDIT_KEY); } catch (e) {} };
   let historyNewestFirst = true;
   let historyQuery = "";
-  let historyAccount = "";
   let historyFocus = -1;
   let historyTimer = null;
   function showHistoryError(msg) {
@@ -4037,24 +4036,74 @@ script
    dropBusy = true;
    setTimeout(runDropQueue, 0);
   }
+  const HISTORY_FILTER_KEYS = new Set(["account", "kind", "command", "amount", "year", "month"]);
+  function parseHistoryQuery(raw) {
+   const str = String(raw || "").trim();
+   const out = { active: !!str, free: [], filters: [] };
+   if (!str) return out;
+   const tokens = str.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
+   tokens.forEach(tok => {
+    const unquoted = tok.replace(/^"|"$/g, "");
+    const m = unquoted.match(/^([A-Za-z][A-Za-z0-9_-]*):(.*)$/);
+    if (m && HISTORY_FILTER_KEYS.has(m[1].toLowerCase()) && m[2] !== "") out.filters.push({ key: m[1].toLowerCase(), val: m[2] });
+    else out.free.push(unquoted.toLowerCase());
+   });
+   return out;
+  }
+  function historyAccountMatch(t, ref) {
+   const val = String(ref || "").trim();
+   if (!val) return false;
+   const target = getAccount(val);
+   const refs = [t.account, t.from, t.to];
+   if (t.command === "createAccount" || t.command === "updateAccount" || t.command === "closeAccount") refs.push(t.id);
+   return refs.some(r => {
+    if (typeof r !== "string" || !r.trim()) return false;
+    if (target) return findAccountIn(state.accounts, r) === target || r.trim().toLowerCase() === val.toLowerCase() || r.trim().toLowerCase() === target.id.toLowerCase();
+    return r.trim().toLowerCase() === val.toLowerCase();
+   });
+  }
+  function historyFilterMatch(t, f) {
+   if (f.key === "account") return historyAccountMatch(t, f.val);
+   if (f.key === "kind" || f.key === "command") {
+    const v = f.val.toLowerCase();
+    const aliases = { send: "pay", payment: "pay", bill: "billDue", income: "incomeExpected", deposit: "deposit", receive: "receive", transfer: "transfer", request: "request", borrow: "borrow", lend: "lend" };
+    return String(t.command || "").toLowerCase() === (aliases[v] || v);
+   }
+   if (f.key === "amount") {
+    const m = String(f.val).match(/^(>=|<=|>|<|=)?\$?([0-9]+(?:\.[0-9]+)?)$/);
+    if (!m) return false;
+    const amt = Number(t.amount || 0), val = Number(m[2]), op = m[1] || "=";
+    if (!Number.isFinite(amt) || !Number.isFinite(val)) return false;
+    return op === ">" ? amt > val : op === ">=" ? amt >= val : op === "<" ? amt < val : op === "<=" ? amt <= val : amt === val;
+   }
+   if (f.key === "year" || f.key === "month") {
+    const ts = slipTs(t); if (!ts) return false;
+    const d = new Date(ts);
+    if (f.key === "year") return d.getFullYear() === Number(f.val);
+    const m = String(f.val).match(/^(\d{4})-(\d{1,2})$/);
+    return !!m && d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1;
+   }
+   return false;
+  }
+  function historyMatchesQuery(t, q) {
+   if (!q.active) return true;
+   if (q.free.length) {
+    const text = serializeTx(t).toLowerCase();
+    if (!q.free.every(term => text.includes(term))) return false;
+   }
+   return q.filters.every(f => historyFilterMatch(t, f));
+  }
   function historyLogParts(editable) {
    const allLog = fullLog();
-   const target = historyAccount ? getAccount(historyAccount) : null;
-   const accountLog = target ? allLog.filter(t => {
-    const refs = [t.account, t.from, t.to];
-    if (t.command === "createAccount" || t.command === "updateAccount") refs.push(t.id);
-    return refs.some(ref => typeof ref === "string" && ref.trim() && findAccountIn(state.accounts, ref) === target);
-   }) : allLog;
-   const displayLog = historyNewestFirst ? accountLog.slice().reverse() : accountLog;
-   const terms = historyQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
-   const shown = terms.length ? displayLog.filter(t => { const text = serializeTx(t).toLowerCase(); return terms.every(term => text.includes(term)); }) : displayLog;
+   const displayLog = historyNewestFirst ? allLog.slice().reverse() : allLog;
+   const q = parseHistoryQuery(historyQuery);
+   const shown = q.active ? displayLog.filter(t => historyMatchesQuery(t, q)) : displayLog;
    const box = "height:50vh;max-height:50vh;overflow:auto;font-size:12px;line-height:1.45;white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:11px;margin:12px 0;width:100%;box-sizing:border-box;font-family:var(--mono)";
-   const filtered = terms.length || target;
-   const count = (filtered ? shown.length + " of " + allLog.length : allLog.length) + " slip" + (allLog.length === 1 ? "" : "s");
+   const count = (q.active ? shown.length + " of " + allLog.length : allLog.length) + " slip" + (allLog.length === 1 ? "" : "s");
    let html;
-   if (editable && !terms.length && !target) html = '<textarea id="history-text" spellcheck="false" style="' + box + ';border:1px solid var(--line-2);resize:none">' + esc(logToText(displayLog)) + "</textarea>";
-   else if (!shown.length) html = '<pre style="' + box + '">No slips match.</pre>' + (editable && !target ? '<p class="muted" style="font-size:12px;margin:-6px 0 0">Clear the search to edit slips.</p>' : "");
-   else html = '<pre style="' + box + '">' + esc(logToText(shown)) + "</pre>" + (editable && !target ? '<p class="muted" style="font-size:12px;margin:-6px 0 0">Clear the search to edit slips.</p>' : "");
+   if (editable && !q.active) html = '<textarea id="history-text" spellcheck="false" style="' + box + ';border:1px solid var(--line-2);resize:none">' + esc(logToText(displayLog)) + "</textarea>";
+   else if (!shown.length) html = '<pre style="' + box + '">No slips match.</pre>' + (editable ? '<p class="muted" style="font-size:12px;margin:-6px 0 0">Clear the search to edit slips.</p>' : "");
+   else html = '<pre style="' + box + '">' + esc(logToText(shown)) + "</pre>" + (editable ? '<p class="muted" style="font-size:12px;margin:-6px 0 0">Clear the search to edit slips.</p>' : "");
    return { html, count };
   }
   function scrollToHistoryFocus() {
@@ -4078,16 +4127,14 @@ script
    if (ta) { try { ta.focus(); ta.setSelectionRange(range[0], range[1]); } catch (e) {} }
   }
   function fillHistoryBody() {
-   const accountFilter = historyAccount ? getAccount(historyAccount) : null;
-   const editable = isHistoryEditable() && !accountFilter;
+   const editable = isHistoryEditable();
    const part = historyLogParts(editable);
    $("#detail-title").innerHTML = '<span>Slips file</span>' +
-    (accountFilter ? "" : '<label class="history-lock" title="Lock / unlock editing" aria-label="Lock or unlock editing"><input type="checkbox" id="history-editable"' + (editable ? " checked" : "") + '><span class="lock-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.7"/></svg></span></label>') +
+    '<label class="history-lock" title="Lock / unlock editing" aria-label="Lock or unlock editing"><input type="checkbox" id="history-editable"' + (editable ? " checked" : "") + '><span class="lock-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.7"/></svg></span></label>' +
     '<button type="button" class="history-icon-btn" data-action="download-log" title="Download slips.scroll" aria-label="Download slips.scroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M5 19h14"/></svg></button>' +
     '<button type="button" class="btn ghost small history-order-btn" id="history-order">' + (historyNewestFirst ? "Newest up top ↕" : "Oldest up top ↕") + "</button>";
    $("#detail-body").innerHTML =
-    '<div class="history-search-wrap"><svg class="history-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="history-search" class="history-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" value="' + esc(historyQuery) + '"><span id="history-count" class="history-count">' + esc(part.count) + "</span></div>" +
-    (accountFilter ? '<div class="muted" style="font-size:12.5px;margin:8px 0 0">Showing slips involving <b>' + esc(accountFilter.id) + '</b> <button type="button" class="btn ghost small" data-action="history-clear-account">Show all</button></div>' : "") +
+    '<div class="history-search-wrap"><svg class="history-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="history-search" class="history-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search slips" value="' + esc(historyQuery) + '"><span id="history-count" class="history-count">' + esc(part.count) + "</span></div>" +
     '<p id="history-error" style="display:none;color:var(--danger);font-size:13px;margin:8px 0 0"></p>' +
     '<div id="history-log">' + part.html + "</div>";
    const bindTextarea = () => {
@@ -4127,7 +4174,6 @@ script
   function openHistory(keepFocus) {
    if (!keepFocus) historyFocus = -1;
    historyQuery = "";
-   historyAccount = "";
    $("#detail-title").textContent = "Slips file";
    fillHistoryBody();
    openModal("detail", null, { path: "history", arg: "", key: "history" });
@@ -4136,8 +4182,7 @@ script
    const acc = getAccount(addr);
    if (!acc) return;
    historyFocus = -1;
-   historyQuery = "";
-   historyAccount = acc.id;
+   historyQuery = "account:" + accountAddr(acc);
    $("#detail-title").textContent = "Slips file";
    fillHistoryBody();
    openModal("detail", null, { path: "history", arg: "", key: "history" });
@@ -4651,7 +4696,6 @@ script
     if (action === "set-icon") { e.preventDefault(); const ad = el.getAttribute("data-account"), ic = el.getAttribute("data-icon"); closeIconPicker(); append({ command: "updateAccount", account: ad, icon: ic }); openAccountDetail(ad); return; }
     if (action === "account-edit-save") { e.preventDefault(); return saveAccountEdit(el.getAttribute("data-account")); }
     if (action === "account-edit-cancel") { e.preventDefault(); return openAccountDetail(el.getAttribute("data-account")); }
-    if (action === "history-clear-account") { e.preventDefault(); historyAccount = ""; historyQuery = ""; fillHistoryBody(); return; }
     if (action === "cal-search-clear") { e.preventDefault(); const si = $("#cal-search"); if (si) { si.value = ""; si.focus(); } setCalQuery(""); return; }
     if (action === "sort-done") { e.preventDefault(); return setSortMode(false); }
     if (action === "create-file") { e.preventDefault(); return createNewFile(); }
