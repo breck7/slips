@@ -99,7 +99,7 @@ css
  .cal-view-pills{gap:2px}
  .cal-view-pills button{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;min-width:22px}
  .cal-view-pills button svg{width:13px;height:13px;display:block}
- #modal-new-slip .range-pills{display:flex;flex-wrap:wrap;width:max-content;max-width:100%} [data-slip-field][hidden],.amount-max[hidden],#slip-other-row[hidden]{display:none} #slip-other-row{margin-top:4px}
+ #modal-new-slip .range-pills{display:flex;flex-wrap:wrap;width:max-content;max-width:100%} [data-slip-field][hidden],.amount-max[hidden]{display:none}
  .cal-scene{perspective:900px;perspective-origin:50% 30%;overflow:visible;padding:4px 6px 10px}
  .cal-board{position:relative;transform-style:preserve-3d;transform:rotateX(24deg);background:linear-gradient(160deg,rgba(255,255,255,.46),rgba(225,240,238,.22) 55%,rgba(205,228,224,.30));border:1.5px solid rgba(120,170,160,.45);border-bottom:5px solid rgba(94,150,138,.5);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(255,255,255,.35),0 22px 34px -18px rgba(19,50,44,.42),0 6px 12px -8px rgba(19,50,44,.25);padding:6px 8px 8px;overflow:visible;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
  .cal-board::before{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 42%,rgba(255,255,255,.22) 62%,rgba(255,255,255,0) 78%)}
@@ -1063,21 +1063,6 @@ div
      button Lend
       type button
       data-slip-command lend
-     button Other
-      type button
-      id slip-other-btn
-      data-slip-other other
-    div
-     addClass range-pills
-     id slip-other-row
-     role group
-     aria-label More slip types
-     button Add asset
-      type button
-      data-slip-command addAsset
-     button Remove asset
-      type button
-      data-slip-command removeAsset
     div
      addClass field
      data-slip-field amount
@@ -1113,28 +1098,6 @@ div
       for slip-account
      select
       id slip-account
-    div
-     addClass field
-     data-slip-field asset
-     label Asset ID
-      for slip-asset
-     input
-      id slip-asset
-      type text
-      autocomplete off
-      spellcheck false
-      placeholder e.g. house.wahiawa
-    div
-     addClass field
-     data-slip-field value
-     label Value
-      for slip-asset-value
-     input
-      id slip-asset-value
-      type number
-      min 0
-      step 0.01
-      placeholder 0.00
     div
      addClass field
      data-slip-field to
@@ -1446,7 +1409,7 @@ script
   // ===== The history file: a ScrollSet of slips =====
   // One concept per slip, concepts separated by blank lines,
   // each line is "key value". All app state is derived by replaying it.
-  const NARRATIVE_ADMIN_COMMANDS = new Set(["createFile","setName","setState","createAccount","changeAccountOrder","updateAccount","closeAccount","addLink","removeLink","addAsset","removeAsset","addTag","removeTag"]);
+  const NARRATIVE_ADMIN_COMMANDS = new Set(["createFile","setName","setState","createAccount","changeAccountOrder","updateAccount","closeAccount","addLink","removeLink","addTag","removeTag"]);
   const NARRATIVE_SELF = new Set(["i","me","self","you"]);
   const narrativeAmountValue = v => {
    const s = String(v == null ? "" : v).trim();
@@ -1513,8 +1476,6 @@ script
     else if (cmdKey === "changeAccountOrder") out.order = arg;
     else if (cmdKey === "closeAccount") out.account = arg;
     else if (cmdKey === "addTag" || cmdKey === "removeTag") { const p = parts(); out.account = p[0] || fields.account || ""; out.tag = p.slice(1).join(" ") || fields.tag || ""; }
-    else if (cmdKey === "addAsset") { const p = parts(); out.account = p[0] || fields.account || ""; out.id = p[1] || fields.id || ""; out.value = p.slice(2).join(" ") || fields.value || ""; }
-    else if (cmdKey === "removeAsset") { const p = parts(); out.account = p[0] || fields.account || ""; out.id = p[1] || fields.id || ""; }
     else if (cmdKey === "addLink" || cmdKey === "removeLink") { const p = parts(); out.from = p[0] || fields.from || ""; out.to = p[1] || fields.to || ""; }
     Object.keys(fields).forEach(k => { if (k !== cmdKey && !baseSkip.has(k) && !(k in out)) out[k] = fields[k]; });
     if (time) out.time = time;
@@ -1534,9 +1495,7 @@ script
    } else if (verb === "destroyed") {
     out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
    } else if (verb === "removed") {
-    if (fields.account != null && fields.from == null) { out.command = "removeAsset"; out.account = fields.account; out.id = cp; }
-    else { out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; }
-    consume.add("from"); consume.add("to"); consume.add("account");
+    out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
    } else if (verb === "lent") {
     if (NARRATIVE_SELF.has(cp.toLowerCase())) { out.command = "borrow"; out.from = actor; if (fields.to != null) out.to = fields.to; out.amount = amount; out.note = note; }
     else { out.command = "lend"; out.to = cp; out.amount = amount; out.note = note; }
@@ -1681,8 +1640,6 @@ script
    else if (c === "changeAccountOrder") lines.push("changeAccountOrder " + (t.order || ""));
    else if (c === "closeAccount") lines.push("closeAccount " + (t.account || ""));
    else if (c === "addTag" || c === "removeTag") lines.push(c + " " + (t.account || "") + " " + (t.tag || ""));
-   else if (c === "addAsset") lines.push(c + " " + (t.account || "") + " " + (t.id || "") + " " + txValue(t.value == null ? "" : t.value));
-   else if (c === "removeAsset") lines.push(c + " " + (t.account || "") + " " + (t.id || ""));
    else if (c === "addLink" || c === "removeLink") lines.push(c + " " + (t.from || "") + " " + (t.to || ""));
    return lines;
   }
@@ -1731,7 +1688,6 @@ script
    if (c === "request") return linesFor(t.from || t.name || "requester", "requested", t.to || "me", [noteLine(), ...extras(new Set(["from","to","name"]))]);
    if (c === "approveRequest") return linesFor("i", "approved", t.request || "request", [t.account ? "account " + narrativeRef(t.account) : "", t.from ? "from " + narrativeRef(t.from) : "", ...extras(new Set(["request","account","from"]))]);
    if (c === "declineRequest") return linesFor("i", "declined", t.request || "request", [...extras(new Set(["request"]))]);
-   if (c === "removeAsset") return linesFor("i", "removed", t.id || "asset", [t.account ? "account " + narrativeRef(t.account) : "", ...extras(new Set(["account","id"]))]);
    return "command " + c + "\n" + Object.keys(t).filter(k => k !== "command" && t[k] !== undefined && t[k] !== null).map(k => k === "time" ? "date " + txValue(t[k]) : narrativeFieldLine(k, txValue(t[k]))).join("\n");
   }
   const logToText = txs => txs.map(serializeTx).join("\n\n") + "\n";
@@ -1760,8 +1716,6 @@ script
   };
   const requestWeReceive = (r, s) => requestPartyIsSelf(r.from, s) && !requestPartyIsSelf(r.to, s);
   const accountAddr = a => String(a && a.id || "");
-  const assetsTotal = a => round2(((a && a.assets) || []).reduce((sum, x) => sum + (Number(x.value) || 0), 0));
-  const accountTotal = a => round2((Number(a && a.balance) || 0) + assetsTotal(a));
   const sameNetwork = (a, b) => { if (!a || !b || a === b) return false; const ka = networkKeyOf(a), kb = networkKeyOf(b); return !!ka && ka === kb; };
   const linkMatch = (l, a, b) => { const al = a.toLowerCase(), bl = b.toLowerCase(), lf = l.from.toLowerCase(), lt = l.to.toLowerCase(); return (lf === al && lt === bl) || (lf === bl && lt === al); };
   function findAccountIn(list, ref, h) {
@@ -1828,7 +1782,7 @@ script
      const currency = t.currency || "USD", id = String(t.id || "");
      const addr = id.toLowerCase();
      if (ID_RE.test(id) && !s.accounts.some(x => x.id.toLowerCase() === addr)) {
-      s.accounts.push({ id, currency, number: t.number != null ? String(t.number).trim() : "", icon: t.icon != null ? String(t.icon).trim() : "", url: t.url != null ? String(t.url).trim() : "", balance: 0, assets: [], tags: smartTagsForId(id), createdAt: ts });
+      s.accounts.push({ id, currency, number: t.number != null ? String(t.number).trim() : "", icon: t.icon != null ? String(t.icon).trim() : "", url: t.url != null ? String(t.url).trim() : "", balance: 0, tags: smartTagsForId(id), createdAt: ts });
       const rank = x => { const i = s.accountOrder.indexOf(x); return i < 0 ? Infinity : i; };
       const others = s.accounts.slice(0, -1).map((x, i) => ({ k: accountAddr(x, s.owner).toLowerCase(), i, r: rank(accountAddr(x, s.owner).toLowerCase()) })).sort((x, y) => x.r === y.r ? x.i - y.i : x.r - y.r).map(x => x.k);
       s.accountOrder = others.filter(k => k !== addr).concat([addr]);
@@ -1857,11 +1811,9 @@ script
      }
      if (t.tags != null) a.tags = parseTagList(t.tags);
     } }
-    else if (t.command === "closeAccount") { if (a && a.balance <= 0.01 && assetsTotal(a) <= 0.01) { const ad = accountAddr(a, s.owner).toLowerCase(); s.accounts.splice(s.accounts.indexOf(a), 1); s.accountOrder = s.accountOrder.filter(x => x !== ad); s.links = s.links.filter(l => l.from.toLowerCase() !== ad && l.to.toLowerCase() !== ad); } }
+    else if (t.command === "closeAccount") { if (a && a.balance <= 0.01) { const ad = accountAddr(a, s.owner).toLowerCase(); s.accounts.splice(s.accounts.indexOf(a), 1); s.accountOrder = s.accountOrder.filter(x => x !== ad); s.links = s.links.filter(l => l.from.toLowerCase() !== ad && l.to.toLowerCase() !== ad); } }
     else if (t.command === "addLink") { const fa = findAccountIn(s.accounts, t.from, s.owner), fb = findAccountIn(s.accounts, t.to, s.owner); const ca = fa ? accountAddr(fa, s.owner) : String(t.from || "").trim(), cb = fb ? accountAddr(fb, s.owner) : String(t.to || "").trim(); if (ADDR_RE.test(ca) && ADDR_RE.test(cb) && ca.toLowerCase() !== cb.toLowerCase() && !s.links.some(l => linkMatch(l, ca, cb))) s.links.push({ from: ca, to: cb }); }
     else if (t.command === "removeLink") { const fa = findAccountIn(s.accounts, t.from, s.owner), fb = findAccountIn(s.accounts, t.to, s.owner); const ca = fa ? accountAddr(fa, s.owner) : String(t.from || "").trim(), cb = fb ? accountAddr(fb, s.owner) : String(t.to || "").trim(); s.links = s.links.filter(l => !linkMatch(l, ca, cb)); }
-    else if (t.command === "addAsset") { if (a) { const aid = String(t.id || "").trim(), aval = round2(t.value); if (aid && !/\s/.test(aid) && aval >= 0) { const ex = a.assets.find(x => x.id.toLowerCase() === aid.toLowerCase()); if (ex) { ex.id = aid; ex.value = aval; } else a.assets.push({ id: aid, value: aval }); } } }
-    else if (t.command === "removeAsset") { if (a) { const aid = String(t.id || "").trim().toLowerCase(); const idx = a.assets.findIndex(x => x.id.toLowerCase() === aid); if (idx >= 0) a.assets.splice(idx, 1); } }
     else if (t.command === "addTag") { if (a) { const tag = String(t.tag || "").trim(); if (tag && !a.tags.some(x => x.toLowerCase() === tag.toLowerCase())) a.tags.push(tag); } }
     else if (t.command === "removeTag") { if (a) { const tag = String(t.tag || "").trim().toLowerCase(); a.tags = a.tags.filter(x => x.toLowerCase() !== tag); } }
     else if (t.command === "receive") { const ra = a || (t.to ? findAccountIn(s.accounts, t.to, s.owner) : null); if (ra && amt > 0) { ra.balance = round2(ra.balance + amt); log({ kind: "deposit", amount: amt, to: accountAddr(ra, s.owner), note: t.note || ("Received · " + accountAddr(ra, s.owner)) }); } }
@@ -2124,7 +2076,7 @@ script
     return '<a class="picto-box" href="#account/' + addr + '" title="' + esc(tip) + '" data-icon="' + ico + '" draggable="false" data-drag-kind="account" data-drag-id="' + esc(addr) + '" data-drag-label="' + esc(a.id) + '">' +
      '<span class="picto-ico">' + svgIcon(ico) + '</span>' +
      '<span class="picto-id">' + esc(a.id) + '</span>' +
-     '<span class="picto-bal-row"><span class="picto-bal">' + esc(envelopeMoney(accountTotal(a), a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
+     '<span class="picto-bal-row"><span class="picto-bal">' + esc(envelopeMoney(a.balance, a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
      "</a>";
    });
    boxes.push('<a class="picto-box picto-add" href="#new-account" title="Create account (a)" aria-label="Create account"><span class="picto-ico">' + svgIcon("plus") + '</span></a>');
@@ -3128,26 +3080,20 @@ script
    return accs.map(a => '<option value="' + esc(accountAddr(a)) + '"' + (getAccount(selected) === a ? " selected" : "") + ">" + esc(accountAddr(a)) + " · " + formatMoney(a.balance, a.currency) + "</option>").join("");
   }
   const setVal = (id, v) => { const el = document.getElementById(id); if (el && v != null && v !== "") el.value = v; };
-  const NEW_SLIP_COMMANDS = ["pay", "deposit", "transfer", "request", "borrow", "lend", "addAsset", "removeAsset"];
-  const OTHER_SLIP_COMMANDS = ["addAsset", "removeAsset"];
+  const NEW_SLIP_COMMANDS = ["pay", "deposit", "transfer", "request", "borrow", "lend"];
   const NEW_SLIP_FIELDS = {
    pay: ["amount", "from", "to", "note"],
    transfer: ["amount", "from", "to", "note"],
    lend: ["amount", "account", "note"],
    borrow: ["amount", "account", "note"],
    deposit: ["amount", "account", "note"],
-   request: ["amount", "party", "to", "note"],
-   addAsset: ["account", "asset", "value"],
-   removeAsset: ["account", "asset"]
+   request: ["amount", "party", "to", "note"]
   };
-  const NEW_SLIP_LABELS = { pay: "Pay", transfer: "Transfer", lend: "Lend", borrow: "Borrow", deposit: "Deposit", request: "Request", addAsset: "Add asset", removeAsset: "Remove asset" };
+  const NEW_SLIP_LABELS = { pay: "Pay", transfer: "Transfer", lend: "Lend", borrow: "Borrow", deposit: "Deposit", request: "Request" };
   function syncNewSlipFields(cmd) {
    if (!NEW_SLIP_FIELDS[cmd]) cmd = "pay";
    const cmdInput = $("#slip-command"); if (cmdInput) cmdInput.value = cmd;
-   const isOther = OTHER_SLIP_COMMANDS.includes(cmd);
    $$("#modal-new-slip [data-slip-command]").forEach(b => b.classList.toggle("on", b.getAttribute("data-slip-command") === cmd));
-   const otherBtn = $("#slip-other-btn"); if (otherBtn) otherBtn.classList.toggle("on", isOther);
-   const otherRow = $("#slip-other-row"); if (otherRow) otherRow.hidden = !isOther;
    const allowed = NEW_SLIP_FIELDS[cmd];
    $$("#modal-new-slip [data-slip-field]").forEach(el => { el.hidden = !allowed.includes(el.getAttribute("data-slip-field")); });
    const max = $("#slip-max-btn"); if (max) max.hidden = !(cmd === "pay" || cmd === "transfer");
@@ -3196,7 +3142,6 @@ script
     $("#slip-from").innerHTML = accountOptions(opts.from || (my[0] && accountAddr(my[0])), my);
     $("#slip-account").innerHTML = accountOptions(opts.account || opts.from || (my[0] && accountAddr(my[0])), my);
     setVal("slip-to", opts.to); setVal("slip-party", opts.party);
-    setVal("slip-asset", opts.asset); setVal("slip-asset-value", opts.value);
     setVal("slip-amount", opts.amount); setVal("slip-note", opts.note);
     syncNewSlipFields(cmd);
     updateNewSlipRoute();
@@ -3447,7 +3392,7 @@ script
   // Param names per view. Values equal to the view's defaults are left out of the URL.
   const FIELDS = {
    "name": { name: "name-input" },
-   "new-slip": { command: "slip-command", amount: "slip-amount", from: "slip-from", account: "slip-account", asset: "slip-asset", value: "slip-asset-value", to: "slip-to", party: "slip-party", note: "slip-note" },
+   "new-slip": { command: "slip-command", amount: "slip-amount", from: "slip-from", account: "slip-account", to: "slip-to", party: "slip-party", note: "slip-note" },
   };
   let view = null, viewDefaults = {};
   const snapshot = key => { const out = {}, f = FIELDS[key] || {}; Object.keys(f).forEach(k => { out[k] = val(f[k]); }); return out; };
@@ -3578,7 +3523,6 @@ script
    const a = getAccount(id);
    if (!a) return;
    const addr = accountAddr(a), ico = accountIcon(a);
-   const aTot = assetsTotal(a), tot = accountTotal(a);
    const tags = a.tags || [];
    const tagsHtml = tags.length ? '<span class="tag-list">' + tags.map(tg => '<span class="tag-pill">' + esc(tg) + '</span>').join("") + '</span>' : '';
    $("#detail-title").innerHTML =
@@ -3587,14 +3531,8 @@ script
    const cur = a.currency || "USD";
    const last4 = String(a.number || "").replace(/\D/g, "").slice(-4);
    const heroBits = [];
-   if (aTot > 0) heroBits.push("Cash " + formatMoney(a.balance, cur) + " · Assets " + formatMoney(aTot, cur));
    if (last4) heroBits.push("•• " + esc(last4));
-   const heroHtml = '<div class="detail-hero"><div class="detail-big">' + formatMoney(tot, cur) + '</div>' + (heroBits.length ? '<div class="muted">' + heroBits.join(" · ") + "</div>" : "") + '</div>';
-   const hasAssetTag = (a.tags || []).some(t => t.toLowerCase() === "physicalassetaccount");
-   const assetsHtml = hasAssetTag && a.assets && a.assets.length ? '<div class="detail-sec"><div class="detail-sec-head"><span class="k">Assets</span></div>' +
-    '<div class="detail-list">' + a.assets.map(as =>
-     '<div class="detail-item"><span class="di-name">' + esc(as.id) + '</span><span class="di-meta">' + esc(formatMoney(as.value, a.currency)) + '</span></div>'
-    ).join("") + '</div></div>' : "";
+   const heroHtml = '<div class="detail-hero"><div class="detail-big">' + formatMoney(a.balance, cur) + '</div>' + (heroBits.length ? '<div class="muted">' + heroBits.join(" · ") + "</div>" : "") + '</div>';
    const acctKey = addr.toLowerCase(), nowMs = Date.now();
    const recent = state.slips.filter(t => {
     const from = String(t.from || "").toLowerCase(), to = String(t.to || "").toLowerCase();
@@ -3614,7 +3552,7 @@ script
      return '<span class="acct-tx-amt' + sign + '">' + esc(amtTxt) + '</span><span class="acct-tx-what">' + esc(m.desc || t.note || t.kind || "Transaction") + '</span><span class="acct-tx-when">' + esc(agoLong(t.ts)) + "</span>";
     }).join("") + "</div></div>" : "";
    const actionsHtml = '<div class="detail-actions"><button type="button" class="btn ghost small" data-action="new-slip" data-account="' + esc(addr) + '" title="New slip" aria-label="New slip">' + svgIcon("plus") + '</button><button type="button" class="btn ghost small" data-action="view-account-slips" data-account="' + esc(addr) + '" title="See slips" aria-label="See slips"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg></button><button type="button" class="btn ghost small" data-action="view-account-file" data-account="' + esc(addr) + '" title="See file" aria-label="See file">' + svgIcon("file") + '</button><button type="button" class="btn ghost small" data-action="edit-account" data-account="' + esc(addr) + '" title="Edit account" aria-label="Edit account">' + svgIcon("pencil") + '</button><button type="button" class="btn ghost small" data-action="close-account" data-account="' + esc(addr) + '" title="Close account" aria-label="Close account">' + svgIcon("trash") + '</button></div>';
-   $("#detail-body").innerHTML = heroHtml + tagsHtml + recentHtml + assetsHtml + actionsHtml +
+   $("#detail-body").innerHTML = heroHtml + tagsHtml + recentHtml + actionsHtml +
     '<div class="slide-close" id="slide-close" data-account="' + esc(addr) + '" hidden><span class="slide-fill"></span><span class="slide-label">Slide to confirm</span><span class="slide-thumb">→</span></div>';
    const reopen = view && view.path === "account";
    openModal("detail", null, { path: "account", arg: addr, key: "account" });
@@ -3688,20 +3626,6 @@ script
    if (name === "new-slip") {
     const cmd = val("slip-command") || "pay";
     const amount = round2(parseFloat(val("slip-amount"))), note = val("slip-note").trim();
-    if (cmd === "addAsset") {
-     const acc = getAccount(val("slip-account"));
-     const assetId = val("slip-asset").trim(), rawVal = val("slip-asset-value").trim(), value = round2(parseFloat(rawVal));
-     if (!acc || !assetId || /\s/.test(assetId) || rawVal === "" || !(value >= 0)) return;
-     append({ command: "addAsset", account: accountAddr(acc), id: assetId, value });
-     return closeAndClear();
-    }
-    if (cmd === "removeAsset") {
-     const acc = getAccount(val("slip-account"));
-     const assetId = val("slip-asset").trim();
-     if (!acc || !assetId) return;
-     append({ command: "removeAsset", account: accountAddr(acc), id: assetId });
-     return closeAndClear();
-    }
     if (!(amount > 0)) return;
     if (cmd === "pay" || cmd === "transfer") {
      const from = getAccount(val("slip-from"));
@@ -3759,8 +3683,7 @@ script
    const a = getAccount(id);
    if (!a) return;
    if (a.balance > 0.01) return;
-   if (assetsTotal(a) > 0.01) return;
-   append({ command: "closeAccount", account: accountAddr(a) });
+    append({ command: "closeAccount", account: accountAddr(a) });
    closeAndClear();
   }
   function approveRequest(id) {
@@ -3840,7 +3763,7 @@ script
     return msg;
    }
   }
-  const VALID_COMMANDS = new Set(["createFile", "setName", "setState", "createAccount", "changeAccountOrder", "updateAccount", "closeAccount", "addLink", "removeLink", "addAsset", "removeAsset", "addTag", "removeTag", "deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive", "approveRequest", "declineRequest"]);
+  const VALID_COMMANDS = new Set(["createFile", "setName", "setState", "createAccount", "changeAccountOrder", "updateAccount", "closeAccount", "addLink", "removeLink", "addTag", "removeTag", "deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive", "approveRequest", "declineRequest"]);
   const AMOUNT_COMMANDS = new Set(["deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive"]);
   const BINARY_EXT_RE = /\.(mp4|mov|m4v|mkv|avi|webm|wmv|flv|mp3|wav|m4a|flac|ogg|png|jpe?g|gif|webp|heic|svg|bmp|ico|pdf|zip|gz|tar|dmg|pkg|exe|app|docx?|xlsx?|pptx?)$/i;
   const MAX_TX_FILE_BYTES = 5 * 1024 * 1024;
@@ -3945,7 +3868,7 @@ script
    const fid = cleanOwner(cf ? cf.id : ((state && state.owner) || "breckyunits")).toLowerCase();
    const synth = [];
    const refsOf = t => {
-    if (/^(deposit|receive|incomeExpected|borrow|lend|addAsset|removeAsset|addTag|removeTag|updateAccount|closeAccount)$/.test(t.command)) return [t.account];
+    if (/^(deposit|receive|incomeExpected|borrow|lend|addTag|removeTag|updateAccount|closeAccount)$/.test(t.command)) return [t.account];
     if (/^(pay|billDue|approveRequest)$/.test(t.command)) return [t.from];
     if (/^(transfer|addLink|removeLink)$/.test(t.command)) return [t.from, t.to];
     return [];
@@ -4268,7 +4191,7 @@ script
    rows.forEach(r => r.capitalShare = total > 0 ? r.capitalTotal / total * 100 : 0);
    return rows;
   }
-  const netWorth = () => round2(state.accounts.reduce((s, a) => s + (isFiat(a.currency) ? accountTotal(a) : 0), 0));
+  const netWorth = () => round2(state.accounts.reduce((s, a) => s + (isFiat(a.currency) ? (Number(a.balance) || 0) : 0), 0));
   function openRank() {
    const nw = netWorth();
    const cur = nw < 0 ? WEALTH_LEVELS[0] : WEALTH_LEVELS.filter(l => l.threshold >= 0 && nw >= l.threshold).pop();
@@ -4347,10 +4270,10 @@ script
    const endTs = (() => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); })();
    const snap = replay(fullLog().filter(t => { const ts = parseTime(t.time, 0); return !ts || ts <= endTs; }));
    const own = snap.accounts, fiat = own.filter(a => isFiat(a.currency));
-   const assets = round2(fiat.reduce((s, a) => s + Math.max(0, accountTotal(a)), 0));
-   const debts = round2(fiat.reduce((s, a) => s + Math.max(0, -accountTotal(a)), 0));
+   const assets = round2(fiat.reduce((s, a) => s + Math.max(0, Number(a.balance) || 0), 0));
+   const debts = round2(fiat.reduce((s, a) => s + Math.max(0, -(Number(a.balance) || 0)), 0));
    const netWorth = round2(assets - debts);
-   const balanceRows = own.slice().sort((a, b) => Math.abs(accountTotal(b)) - Math.abs(accountTotal(a))).map(a => [a.id + (a.currency && a.currency !== "USD" ? " (" + a.currency + ")" : ""), accountTotal(a), a.currency]);
+   const balanceRows = own.slice().sort((a, b) => Math.abs(Number(b.balance) || 0) - Math.abs(Number(a.balance) || 0)).map(a => [a.id + (a.currency && a.currency !== "USD" ? " (" + a.currency + ")" : ""), Number(a.balance) || 0, a.currency]);
    const factor = repFactor(year);
    const stdDeduction = round2(15000 * factor), fedTaxable = Math.max(0, round2(incomeTotal - stdDeduction)), stateTaxable = Math.max(0, incomeTotal);
    const stateRate = REPORT_NO_INCOME_TAX.has(stateCode) ? 0 : REPORT_STATE_RATE;
@@ -4524,8 +4447,6 @@ script
     else if (cmd === "borrow") o.from = val("slip-account");
     else if (cmd === "lend") o.to = val("slip-account");
     else if (cmd === "request") { o.from = val("slip-party").trim(); o.to = val("slip-to").trim(); }
-    else if (cmd === "addAsset") { o.account = val("slip-account"); o.id = val("slip-asset").trim(); o.value = val("slip-asset-value").trim(); }
-    else if (cmd === "removeAsset") { o.account = val("slip-account"); o.id = val("slip-asset").trim(); }
     return [o];
    }
    return [];
@@ -4555,8 +4476,6 @@ script
      else if (cmd === "borrow") setSlipSelect("slip-account", first.from || first.account || "");
      else if (cmd === "lend") setSlipSelect("slip-account", first.to || first.account || "");
      else if (cmd === "request") { setSlipSelect("slip-party", first.from || first.name || ""); setSlipSelect("slip-to", first.to || ""); }
-     else if (cmd === "addAsset") { setSlipSelect("slip-account", first.account || ""); setVal("slip-asset", first.id || ""); setVal("slip-asset-value", first.value != null ? first.value : ""); }
-     else if (cmd === "removeAsset") { setSlipSelect("slip-account", first.account || ""); setVal("slip-asset", first.id || ""); }
     }
     syncNewSlipFields(val("slip-command") || "pay");
     updateNewSlipRoute();
@@ -4621,7 +4540,6 @@ script
     case "closeAccount": { const a = acc(before, t.account); return !!a && !acc(after, accountAddr(a, after.owner)); }
     case "addLink": return after.links.length === before.links.length + 1;
     case "removeLink": return after.links.length === before.links.length - 1;
-    case "addAsset": case "removeAsset": return !!acc(before, t.account);
     case "addTag": { const a = acc(before, t.account), b = acc(after, t.account); return !!a && !!b && b.tags.length === a.tags.length + 1; }
     case "removeTag": { const a = acc(before, t.account), b = acc(after, t.account); return !!a && !!b && b.tags.length === a.tags.length - 1; }
     case "deposit": { const a = acc(before, t.account); return !!a && amt > 0 && Math.abs(acc(after, t.account).balance - a.balance - amt) < 0.005; }
@@ -4756,7 +4674,7 @@ script
     const addr = t.getAttribute("data-drag-id"), a = getAccount(addr);
     const addrs = a ? new Set([accountAddr(a), ...(a.aliases || [])].map(x => x.toLowerCase())) : null;
     const hasTx = a && state.slips.some(tx => [tx.from, tx.to, tx.account].some(v => v && addrs.has(String(v).toLowerCase())));
-    if (a && Math.abs(a.balance) < 1e-9 && !(a.assets && a.assets.length) && !hasTx) {
+    if (a && Math.abs(a.balance) < 1e-9 && !hasTx) {
      e.preventDefault();
      const boxes = $$('a[data-drag-kind="account"]'), idx = boxes.indexOf(t);
      closeAccount(addr);
@@ -4912,7 +4830,7 @@ script
   });
   ["input", "change"].forEach(t => document.addEventListener(t, e => { if (view && e.target.closest && e.target.closest(".modal.open")) syncUrl(); }));
   ["slip-from", "slip-to"].forEach(id => { const el = document.getElementById(id); if (el) { el.addEventListener("input", updateNewSlipRoute); el.addEventListener("change", updateNewSlipRoute); } });
-  document.addEventListener("click", e => { const o = e.target.closest && e.target.closest("[data-slip-other]"); if (o) { e.preventDefault(); syncNewSlipFields(OTHER_SLIP_COMMANDS[0]); updateNewSlipRoute(); if (view && view.key === "new-slip") syncUrl(); return; } const b = e.target.closest && e.target.closest("[data-slip-command]"); if (!b) return; e.preventDefault(); syncNewSlipFields(b.getAttribute("data-slip-command")); updateNewSlipRoute(); if (view && view.key === "new-slip") syncUrl(); });
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-slip-command]"); if (!b) return; e.preventDefault(); syncNewSlipFields(b.getAttribute("data-slip-command")); updateNewSlipRoute(); if (view && view.key === "new-slip") syncUrl(); });
   // ===== CSV / TSV / JSON importer (source: importer.scroll) =====
   const importer = createMoneyImporter({
    $, $$, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, serializeTx, openModal, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText, handleDroppedFiles,
@@ -4983,7 +4901,6 @@ script
 // ===== Skills =====
 // Links: accounts on the same network are linked automatically; use addLink / removeLink to connect across networks.
 // Multi-hop routing: dragging between indirectly linked accounts proposes the shortest series of transfers/sends.
-// Assets: addAsset / removeAsset transactions manage an account's assets (id + value, e.g. domain names); own account assets count toward totals and net worth.
-// Tags: addTag / removeTag attach custom tags to accounts; special tags like physicalAssetAccount are display hints.
+// Tags: addTag / removeTag attach custom tags to accounts.
 // Requests: a company or person asks you for money and nothing is paid until you click Approve.
 // Debt & lending: borrow lowers an own account (a debt); lend raises an own account (money owed to you). Balance Sheet counts negative own accounts as debts.

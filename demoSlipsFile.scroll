@@ -80,22 +80,17 @@ i
 updated
 slips
 .
-on 1/1/26 5:16am Hawaii
-addTag john.home physicalAssetAccount
-
-i
-updated
-slips
-.
 on 1/1/26 5:17am Hawaii
 addTag john.fhb.business business
 
-i
-updated
-slips
+Wahiawa house
+paid
+me
+$785000.00
 .
 on 1/1/26 5:18am Hawaii
-addAsset john.home wahiawa.house 785000.00
+to home
+for Opening balance
 
 i
 updated
