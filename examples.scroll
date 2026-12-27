@@ -1,618 +1,913 @@
-command createFile
-id breck
-date 1/1/26 8:00am Hawaii
+buildConcepts examples.json examples.csv examples.tsv
+slips.parsers
 
-command setName
-name Breck Yunits
-date 1/1/26 11:00am Hawaii
+i
+paid
+bizia
+$10
+.
+on 2026-12-27
+from i.cash
+for coffee
+receipt 23123
 
-command setState
-state HI
-date 1/1/26 2:00pm Hawaii
+tom
+lent
+me
+100
+.
+on 10/26/24
+via paypal
+for loan
+transactionId 6PJ493067M886882M
 
-command createAccount
-id navyfed.checking
+i
+gave
+redcross
+1000
+.
+on 11/20/2024
+from paypal
+for donation
+
+i
+paid
+bizia
+10
+.
+12/2/26
+for coffee
+id 23123
+
+paul
+paid
+knowbooks.paypal
+20
+.
+on 12/12/212
+for sales knowbook
+
+cindy
+paid
+me
+100
+.
+for door
+
+i
+updated
+slips
+.
+on 1/1/26 8:00am Hawaii
+createFile breck
+
+i
+updated
+slips
+.
+on 1/1/26 11:00am Hawaii
+setName Breck Yunits
+
+i
+updated
+slips
+.
+on 1/1/26 2:00pm Hawaii
+setState HI
+
+i
+updated
+slips
+.
+on 1/1/26 5:00pm Hawaii
+createAccount navyfed.checking
 currency USD
 number 1234567890
-date 1/1/26 5:00pm Hawaii
 
-command createAccount
-id navyfed.savings
+i
+updated
+slips
+.
+on 1/1/26 8:00pm Hawaii
+createAccount navyfed.savings
 currency USD
 number 9876543210
-date 1/1/26 8:00pm Hawaii
 
-command createAccount
-id cash
+i
+updated
+slips
+.
+on 1/1/26 11:00pm Hawaii
+createAccount cash
 currency USD
-date 1/1/26 11:00pm Hawaii
 
-command createAccount
-id credit.visa
+i
+updated
+slips
+.
+on 1/2/26 2:00am Hawaii
+createAccount credit.visa
 currency USD
 number 4111111111111111
-date 1/2/26 2:00am Hawaii
 
-command createAccount
-id vanguard.brokerage
+i
+updated
+slips
+.
+on 1/2/26 5:00am Hawaii
+createAccount vanguard.brokerage
 currency USD
-date 1/2/26 5:00am Hawaii
 
-command createAccount
-id coinbase.bitcoin
+i
+updated
+slips
+.
+on 1/2/26 8:00am Hawaii
+createAccount coinbase.bitcoin
 currency BTC
-date 1/2/26 8:00am Hawaii
 
-command createAccount
-id home
+i
+updated
+slips
+.
+on 1/2/26 11:00am Hawaii
+createAccount home
 currency USD
-date 1/2/26 11:00am Hawaii
 
-command createAccount
-id car
+i
+updated
+slips
+.
+on 1/2/26 2:00pm Hawaii
+createAccount car
 currency USD
-date 1/2/26 2:00pm Hawaii
 
-command createAccount
-id vanguard.ira
+i
+updated
+slips
+.
+on 1/2/26 5:00pm Hawaii
+createAccount vanguard.ira
 currency USD
-date 1/2/26 5:00pm Hawaii
 
-command createAccount
-id hsa
+i
+updated
+slips
+.
+on 1/2/26 8:00pm Hawaii
+createAccount hsa
 currency USD
-date 1/2/26 8:00pm Hawaii
 
-command addTag
-account home
-tag physicalAssetAccount
-date 1/2/26 11:00pm Hawaii
+i
+updated
+slips
+.
+on 1/2/26 11:00pm Hawaii
+addTag home physicalAssetAccount
 
-command addAsset
-account home
-id house.wahiawa
-value 650000.00
-date 1/3/26 2:00am Hawaii
+i
+updated
+slips
+.
+on 1/3/26 2:00am Hawaii
+addAsset home house.wahiawa 650000.00
 
-command addTag
-account car
-tag physicalAssetAccount
-date 1/3/26 5:00am Hawaii
+i
+updated
+slips
+.
+on 1/3/26 5:00am Hawaii
+addTag car physicalAssetAccount
 
-command addAsset
-account car
-id toyota.tacoma
-value 28000.00
-date 1/3/26 8:00am Hawaii
+i
+updated
+slips
+.
+on 1/3/26 8:00am Hawaii
+addAsset car toyota.tacoma 28000.00
 
-command addTag
-account credit.visa
-tag credit
-date 1/3/26 11:00am Hawaii
+i
+updated
+slips
+.
+on 1/3/26 11:00am Hawaii
+addTag credit.visa credit
 
-command addTag
-account navyfed.savings
-tag emergencyFund
-date 1/3/26 2:00pm Hawaii
+i
+updated
+slips
+.
+on 1/3/26 2:00pm Hawaii
+addTag navyfed.savings emergencyFund
 
-command addLink
-from navyfed.checking
-to navyfed.savings
-date 1/3/26 5:00pm Hawaii
+i
+updated
+slips
+.
+on 1/3/26 5:00pm Hawaii
+addLink navyfed.checking navyfed.savings
 
-command addLink
-from navyfed.checking
-to cash
-date 1/3/26 8:00pm Hawaii
+i
+updated
+slips
+.
+on 1/3/26 8:00pm Hawaii
+addLink navyfed.checking cash
 
-command addLink
-from navyfed.checking
-to credit.visa
-date 1/3/26 11:00pm Hawaii
+i
+updated
+slips
+.
+on 1/3/26 11:00pm Hawaii
+addLink navyfed.checking credit.visa
 
-command addLink
-from navyfed.savings
-to vanguard.brokerage
-date 1/4/26 2:00am Hawaii
+i
+updated
+slips
+.
+on 1/4/26 2:00am Hawaii
+addLink navyfed.savings vanguard.brokerage
 
-command addLink
-from navyfed.savings
-to vanguard.ira
-date 1/4/26 5:00am Hawaii
+i
+updated
+slips
+.
+on 1/4/26 5:00am Hawaii
+addLink navyfed.savings vanguard.ira
 
-command addLink
-from navyfed.checking
-to hsa
-date 1/4/26 8:00am Hawaii
+i
+updated
+slips
+.
+on 1/4/26 8:00am Hawaii
+addLink navyfed.checking hsa
 
-command updateAccount
-account navyfed.checking
+i
+updated
+slips
+.
+on 1/4/26 11:00am Hawaii
+updateAccount navyfed.checking
 number 1234567890
-date 1/4/26 11:00am Hawaii
 
-command updateAccount
-account navyfed.savings
+i
+updated
+slips
+.
+on 1/4/26 2:00pm Hawaii
+updateAccount navyfed.savings
 number 9876543210
-date 1/4/26 2:00pm Hawaii
 
-command changeAccountOrder
-order home,car,navyfed.checking,navyfed.savings,cash,credit.visa,vanguard.brokerage,coinbase.bitcoin,vanguard.ira,hsa
-date 1/4/26 5:00pm Hawaii
+i
+updated
+slips
+.
+on 1/4/26 5:00pm Hawaii
+changeAccountOrder home,car,navyfed.checking,navyfed.savings,cash,credit.visa,vanguard.brokerage,coinbase.bitcoin,vanguard.ira,hsa
 
-command createAccount
-id giftcard
+i
+updated
+slips
+.
+on 1/4/26 8:00pm Hawaii
+createAccount giftcard
 currency USD
-date 1/4/26 8:00pm Hawaii
 
-command deposit
-amount 25.00
-account giftcard
-note Gift card balance
-date 1/4/26 11:00pm Hawaii
+Gift card
+paid
+me
+25.00
+.
+on 1/4/26 11:00pm Hawaii
+to giftcard
+for Gift card balance
 
-command transfer
-amount 25.00
+i
+transferred
+25.00
+.
+on 1/5/26 2:00am Hawaii
 from giftcard
 to cash
-note Redeem gift card
-date 1/5/26 2:00am Hawaii
+for Redeem gift card
 
-command closeAccount
-account giftcard
-date 1/5/26 5:00am Hawaii
+i
+updated
+slips
+.
+on 1/5/26 5:00am Hawaii
+closeAccount giftcard
 
-command createAccount
-id steph
+i
+updated
+slips
+.
+on 1/5/26 8:00am Hawaii
+createAccount steph
 currency USD
-date 1/5/26 8:00am Hawaii
 
-command lend
-amount 50.00
-to steph
-note Loan for concert ticket
-date 1/5/26 11:00am Hawaii
+i
+lent
+steph
+50.00
+.
+on 1/5/26 11:00am Hawaii
+for Loan for concert ticket
 
-command transfer
-amount 50.00
+i
+transferred
+50.00
+.
+on 1/5/26 2:00pm Hawaii
 from steph
 to navyfed.checking
-note Repaid concert loan
-date 1/5/26 2:00pm Hawaii
+for Repaid concert loan
 
-command deposit
-amount 9000.00
-account navyfed.checking
-note Paycheck · Acme Corp
-date 1/5/26 5:00pm Hawaii
+Acme Corp
+paid
+me
+9000.00
+.
+on 1/5/26 5:00pm Hawaii
+to navyfed.checking
+for Paycheck · Acme Corp
 
-command deposit
-amount 9000.00
-account navyfed.checking
-note Paycheck · Acme Corp
-date 1/5/26 8:00pm Hawaii
+Acme Corp
+paid
+me
+9000.00
+.
+on 1/5/26 8:00pm Hawaii
+to navyfed.checking
+for Paycheck · Acme Corp
 
-command receive
-amount 250.00
-account navyfed.checking
-note Reimbursement · conference travel
-date 1/5/26 11:00pm Hawaii
+conference travel
+paid
+me
+250.00
+.
+on 1/5/26 11:00pm Hawaii
+to navyfed.checking
+for Reimbursement · conference travel
 
-command deposit
-amount 12.40
-account navyfed.savings
-note Interest payment
-date 1/6/26 2:00am Hawaii
+Interest
+paid
+me
+12.40
+.
+on 1/6/26 2:00am Hawaii
+to navyfed.savings
+for Interest payment
 
-command deposit
-amount 150.00
-account vanguard.brokerage
-note Dividend · VTI
-date 1/6/26 5:00am Hawaii
+VTI
+paid
+me
+150.00
+.
+on 1/6/26 5:00am Hawaii
+to vanguard.brokerage
+for Dividend · VTI
 
-command deposit
-amount 0.015
-account coinbase.bitcoin
-note Transfer in · Coinbase
-date 1/6/26 8:00am Hawaii
+Coinbase
+paid
+me
+0.015
+.
+on 1/6/26 8:00am Hawaii
+to coinbase.bitcoin
+for Transfer in · Coinbase
 
-command deposit
-amount 200.00
-account cash
-note Cash from ATM
-date 1/6/26 11:00am Hawaii
-
-command incomeExpected
-amount 9000.00
-account navyfed.checking
-note Next paycheck
-date 1/6/26 2:00pm Hawaii
-
-command incomeExpected
-amount 1250.00
-account navyfed.checking
-note Freelance invoice #1042
-date 1/6/26 5:00pm Hawaii
-
-command incomeExpected
-amount 85.00
-account vanguard.brokerage
-note Quarterly dividend
-date 1/6/26 8:00pm Hawaii
-
-command billDue
-amount 2450.00
+i
+withdrew
+cash
+$200
+.
+on 1/6/26 11:00am Hawaii
 from navyfed.checking
-to landlord
-note Monthly rent
-date 1/6/26 11:00pm Hawaii
+for Cash from ATM
 
-command billDue
-amount 142.18
+i
+destroyed
+cash
+$200
+.
+on 1/6/26 11:00am Hawaii
+from cash
+
+i
+expect
+Next paycheck
+9000.00
+.
+on 1/6/26 2:00pm Hawaii
+to navyfed.checking
+for Next paycheck
+
+i
+expect
+Freelance invoice #1042
+1250.00
+.
+on 1/6/26 5:00pm Hawaii
+to navyfed.checking
+for Freelance invoice #1042
+
+i
+expect
+Quarterly dividend
+85.00
+.
+on 1/6/26 8:00pm Hawaii
+to vanguard.brokerage
+for Quarterly dividend
+
+i
+owe
+landlord
+2450.00
+.
+on 1/6/26 11:00pm Hawaii
 from navyfed.checking
-to hawaiianelectric
-note Electric bill
-date 1/7/26 2:00am Hawaii
+for Monthly rent
 
-command billDue
-amount 79.99
+i
+owe
+hawaiianelectric
+142.18
+.
+on 1/7/26 2:00am Hawaii
 from navyfed.checking
-to hawaiiantelecom
-note Internet
-date 1/7/26 5:00am Hawaii
+for Electric bill
 
-command billDue
-amount 85.00
+i
+owe
+hawaiiantelecom
+79.99
+.
+on 1/7/26 5:00am Hawaii
 from navyfed.checking
-to tmobile
-note Phone plan
-date 1/7/26 8:00am Hawaii
+for Internet
 
-command transfer
-amount 1800.00
+i
+owe
+tmobile
+85.00
+.
+on 1/7/26 8:00am Hawaii
+from navyfed.checking
+for Phone plan
+
+i
+transferred
+1800.00
+.
+on 1/7/26 11:00am Hawaii
 from navyfed.checking
 to navyfed.savings
-note Automatic savings
-date 1/7/26 11:00am Hawaii
+for Automatic savings
 
-command transfer
-amount 100.00
+i
+transferred
+100.00
+.
+on 1/7/26 2:00pm Hawaii
 from navyfed.checking
 to cash
-note Cash withdrawal
-date 1/7/26 2:00pm Hawaii
+for Cash withdrawal
 
-command borrow
-amount 115.40
+i
+paid
+costco
+115.40
+.
 from credit.visa
-to costco
-note Groceries on card
-date 1/7/26 5:00pm Hawaii
+on 1/7/26 5:00pm Hawaii
+for Groceries on card
 
-command borrow
-amount 48.20
+i
+paid
+shell
+48.20
+.
 from credit.visa
-to shell
-note Gas on card
-date 1/7/26 8:00pm Hawaii
+on 1/7/26 8:00pm Hawaii
+for Gas on card
 
-command borrow
-amount 32.10
+i
+paid
+netflix
+32.10
+.
 from credit.visa
-to netflix
-note Streaming on card
-date 1/7/26 11:00pm Hawaii
+on 1/7/26 11:00pm Hawaii
+for Streaming on card
 
-command transfer
-amount 150.00
+i
+transferred
+150.00
+.
+on 1/8/26 2:00am Hawaii
 from navyfed.checking
 to credit.visa
-note Credit card payment
-date 1/8/26 2:00am Hawaii
+for Credit card payment
 
-command transfer
-amount 1000.00
+i
+transferred
+1000.00
+.
+on 1/8/26 5:00am Hawaii
 from navyfed.savings
 to vanguard.brokerage
-note Monthly investment
-date 1/8/26 5:00am Hawaii
+for Monthly investment
 
-command transfer
-amount 200.00
+i
+transferred
+200.00
+.
+on 1/8/26 8:00am Hawaii
 from navyfed.checking
 to hsa
-note HSA contribution
-date 1/8/26 8:00am Hawaii
+for HSA contribution
 
-command transfer
-amount 400.00
+i
+transferred
+400.00
+.
+on 1/8/26 11:00am Hawaii
 from navyfed.checking
 to vanguard.ira
-note IRA contribution
-date 1/8/26 11:00am Hawaii
+for IRA contribution
 
-command transfer
-amount 750.00
+i
+transferred
+750.00
+.
+on 1/8/26 2:00pm Hawaii
 from navyfed.savings
 to navyfed.checking
-note Emergency car repair
-date 1/8/26 2:00pm Hawaii
+for Emergency car repair
 
-command pay
-amount 2450.00
+i
+paid
+landlord
+2450.00
+.
+on 1/8/26 5:00pm Hawaii
 from navyfed.checking
-to landlord
-note Rent · November
-date 1/8/26 5:00pm Hawaii
+for Rent · November
 
-command pay
-amount 142.18
+i
+paid
+hawaiianelectric
+142.18
+.
+on 1/8/26 8:00pm Hawaii
 from navyfed.checking
-to hawaiianelectric
-note Electric bill
-date 1/8/26 8:00pm Hawaii
+for Electric bill
 
-command pay
-amount 79.99
+i
+paid
+hawaiiantelecom
+79.99
+.
+on 1/8/26 11:00pm Hawaii
 from navyfed.checking
-to hawaiiantelecom
-note Internet
-date 1/8/26 11:00pm Hawaii
+for Internet
 
-command pay
-amount 85.00
+i
+paid
+tmobile
+85.00
+.
+on 1/9/26 2:00am Hawaii
 from navyfed.checking
-to tmobile
-note Phone plan
-date 1/9/26 2:00am Hawaii
+for Phone plan
 
-command pay
-amount 214.37
+i
+paid
+costco
+214.37
+.
+on 1/9/26 5:00am Hawaii
 from navyfed.checking
-to costco
-note Groceries
-date 1/9/26 5:00am Hawaii
+for Groceries
 
-command pay
-amount 86.12
+i
+paid
+foodland
+86.12
+.
+on 1/9/26 8:00am Hawaii
 from navyfed.checking
-to foodland
-note Groceries
-date 1/9/26 8:00am Hawaii
+for Groceries
 
-command pay
-amount 54.90
+i
+paid
+safeway
+54.90
+.
+on 1/9/26 11:00am Hawaii
 from navyfed.checking
-to safeway
-note Groceries
-date 1/9/26 11:00am Hawaii
+for Groceries
 
-command pay
-amount 28.75
+i
+paid
+dominos
+28.75
+.
+on 1/9/26 2:00pm Hawaii
 from navyfed.checking
-to dominos
-note Pizza night
-date 1/9/26 2:00pm Hawaii
+for Pizza night
 
-command pay
-amount 6.45
+i
+paid
+starbucks
+6.45
+.
+on 1/9/26 5:00pm Hawaii
 from navyfed.checking
-to starbucks
-note Coffee
-date 1/9/26 5:00pm Hawaii
+for Coffee
 
-command pay
-amount 52.30
+i
+paid
+shell
+52.30
+.
+on 1/9/26 8:00pm Hawaii
 from navyfed.checking
-to shell
-note Gas
-date 1/9/26 8:00pm Hawaii
+for Gas
 
-command pay
-amount 18.60
+i
+paid
+uber
+18.60
+.
+on 1/9/26 11:00pm Hawaii
 from navyfed.checking
-to uber
-note Ride to airport
-date 1/9/26 11:00pm Hawaii
+for Ride to airport
 
-command pay
-amount 76.44
+i
+paid
+target
+76.44
+.
+on 1/10/26 2:00am Hawaii
 from navyfed.checking
-to target
-note Household supplies
-date 1/10/26 2:00am Hawaii
+for Household supplies
 
-command pay
-amount 43.21
+i
+paid
+amazon
+43.21
+.
+on 1/10/26 5:00am Hawaii
 from navyfed.checking
-to amazon
-note Books and office supplies
-date 1/10/26 5:00am Hawaii
+for Books and office supplies
 
-command pay
-amount 22.15
+i
+paid
+walgreens
+22.15
+.
+on 1/10/26 8:00am Hawaii
 from navyfed.checking
-to walgreens
-note Pharmacy
-date 1/10/26 8:00am Hawaii
+for Pharmacy
 
-command pay
-amount 150.00
+i
+paid
+dentist
+150.00
+.
+on 1/10/26 11:00am Hawaii
 from navyfed.checking
-to dentist
-note Dental cleaning
-date 1/10/26 11:00am Hawaii
+for Dental cleaning
 
-command pay
-amount 35.00
+i
+paid
+kaiser
+35.00
+.
+on 1/10/26 2:00pm Hawaii
 from navyfed.checking
-to kaiser
-note Office copay
-date 1/10/26 2:00pm Hawaii
+for Office copay
 
-command pay
-amount 25.00
+i
+paid
+redcross
+25.00
+.
+on 1/10/26 5:00pm Hawaii
 from navyfed.checking
-to redcross
-note Donation
-date 1/10/26 5:00pm Hawaii
+for Donation
 
-command pay
-amount 35.00
+i
+paid
+steph.venmo
+35.00
+.
+on 1/10/26 8:00pm Hawaii
 from navyfed.checking
-to steph.venmo
-note Lunch split
-date 1/10/26 8:00pm Hawaii
+for Lunch split
 
-command pay
-amount 120.00
+i
+paid
+school
+120.00
+.
+on 1/10/26 11:00pm Hawaii
 from navyfed.checking
-to school
-note Field trip
-date 1/10/26 11:00pm Hawaii
+for Field trip
 
-command pay
-amount 450.00
+i
+paid
+university
+450.00
+.
+on 1/11/26 2:00am Hawaii
 from navyfed.checking
-to university
-note Tuition payment
-date 1/11/26 2:00am Hawaii
+for Tuition payment
 
-command pay
-amount 112.40
+i
+paid
+statefarm
+112.40
+.
+on 1/11/26 5:00am Hawaii
 from navyfed.checking
-to statefarm
-note Auto insurance
-date 1/11/26 5:00am Hawaii
+for Auto insurance
 
-command pay
-amount 240.00
+i
+paid
+airbnb
+240.00
+.
+on 1/11/26 8:00am Hawaii
 from navyfed.checking
-to airbnb
-note Weekend stay
-date 1/11/26 8:00am Hawaii
+for Weekend stay
 
-command pay
-amount 320.00
+i
+paid
+delta
+320.00
+.
+on 1/11/26 11:00am Hawaii
 from navyfed.checking
-to delta
-note Flight to Maui
-date 1/11/26 11:00am Hawaii
+for Flight to Maui
 
-command pay
-amount 180.00
+i
+paid
+hilton
+180.00
+.
+on 1/11/26 2:00pm Hawaii
 from navyfed.checking
-to hilton
-note Conference hotel
-date 1/11/26 2:00pm Hawaii
+for Conference hotel
 
-command pay
-amount 500.00
+i
+paid
+irs
+500.00
+.
+on 1/11/26 5:00pm Hawaii
 from navyfed.checking
-to irs
-note Estimated federal tax
-date 1/11/26 5:00pm Hawaii
+for Estimated federal tax
 
-command pay
-amount 120.00
+i
+paid
+hawaiitax
+120.00
+.
+on 1/11/26 8:00pm Hawaii
 from navyfed.checking
-to hawaiitax
-note State income tax
-date 1/11/26 8:00pm Hawaii
+for State income tax
 
-command pay
-amount 64.20
+i
+paid
+citymill
+64.20
+.
+on 1/11/26 11:00pm Hawaii
 from navyfed.checking
-to citymill
-note Home repair supplies
-date 1/11/26 11:00pm Hawaii
+for Home repair supplies
 
-command pay
-amount 89.99
+i
+paid
+rockler
+89.99
+.
+on 1/12/26 2:00am Hawaii
 from navyfed.checking
-to rockler
-note Woodworking tools
-date 1/12/26 2:00am Hawaii
+for Woodworking tools
 
-command pay
-amount 42.30
+i
+paid
+petsmart
+42.30
+.
+on 1/12/26 5:00am Hawaii
 from navyfed.checking
-to petsmart
-note Dog food
-date 1/12/26 5:00am Hawaii
+for Dog food
 
-command pay
-amount 67.89
+i
+paid
+chewy
+67.89
+.
+on 1/12/26 8:00am Hawaii
 from navyfed.checking
-to chewy
-note Pet supplies
-date 1/12/26 8:00am Hawaii
+for Pet supplies
 
-command pay
-amount 11.99
+i
+paid
+spotify
+11.99
+.
+on 1/12/26 11:00am Hawaii
 from navyfed.checking
-to spotify
-note Music subscription
-date 1/12/26 11:00am Hawaii
+for Music subscription
 
-command pay
-amount 4.00
+i
+paid
+github
+4.00
+.
+on 1/12/26 2:00pm Hawaii
 from navyfed.checking
-to github
-note Developer plan
-date 1/12/26 2:00pm Hawaii
+for Developer plan
 
-command pay
-amount 20.00
+i
+paid
+openai
+20.00
+.
+on 1/12/26 5:00pm Hawaii
 from navyfed.checking
-to openai
-note AI subscription
-date 1/12/26 5:00pm Hawaii
+for AI subscription
 
-command pay
-amount 4.00
+i
+paid
+nytimes
+4.00
+.
+on 1/12/26 8:00pm Hawaii
 from navyfed.checking
-to nytimes
-note News subscription
-date 1/12/26 8:00pm Hawaii
+for News subscription
 
-command pay
-amount 800.00
+i
+paid
+contractor
+800.00
+.
+on 1/12/26 11:00pm Hawaii
 from navyfed.savings
-to contractor
-note Bathroom repair
-date 1/12/26 11:00pm Hawaii
+for Bathroom repair
 
-command pay
-amount 32.00
+i
+paid
+farmersmarket
+32.00
+.
+on 1/13/26 2:00am Hawaii
 from cash
-to farmersmarket
-note Produce
-date 1/13/26 2:00am Hawaii
+for Produce
 
-command request
-amount 65.00
-from breck
-to steph.venmo
-note Dinner reimbursement
-date 1/13/26 5:00am Hawaii
+breck
+requested
+steph.venmo
+65.00
+.
+on 1/13/26 5:00am Hawaii
+for Dinner reimbursement
 
-command declineRequest
+i
+declined
+r1
+0
+.
+on 1/13/26 8:00am Hawaii
 request r1
-date 1/13/26 8:00am Hawaii
 
-command request
-amount 120.00
-from breck
-to acme
-note Travel reimbursement
-date 1/13/26 11:00am Hawaii
+breck
+requested
+acme
+120.00
+.
+on 1/13/26 11:00am Hawaii
+for Travel reimbursement
 
-command approveRequest
+i
+approved
+r2
+0
+.
+on 1/13/26 2:00pm Hawaii
 account navyfed.checking
 request r2
-date 1/13/26 2:00pm Hawaii
 
-command removeAsset
+i
+removed
+toyota.tacoma
+0
+.
+on 1/13/26 5:00pm Hawaii
 account car
-id toyota.tacoma
-date 1/13/26 5:00pm Hawaii

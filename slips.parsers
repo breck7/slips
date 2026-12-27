@@ -1,89 +1,36 @@
-// Parsers for the slips in demoSlipsFile.scroll.
-// Each slip is a ScrollSet concept that starts with a "command" line.
-// The lines print nothing on the page. inlineText inlines demoSlipsFile.scroll into index.html.
-abstractTxMeasureParser
+// Slips: a microlanguage for accounting and bookkeeping.
+// Narrative slips are positional: actor, verb, counterparty, amount, "."
+// then date (raw or "on <date>") and unlimited key/value fields.
+
+actorParser
  extends abstractStringMeasureParser
- javascript
-  buildHtml() { return "" }
-txCommandParser
- cue command
- extends abstractTxMeasureParser
- description Slip command: createFile, setName, createAccount, changeAccountOrder, updateAccount, closeAccount, addLink, removeLink, addAsset, removeAsset, addTag, removeTag, deposit, transfer, pay, borrow, lend, billDue, incomeExpected, request, receive, approveRequest, declineRequest
+ int position 1
  float sortIndex 1
- boolean isMeasureRequired true
- boolean isConceptDelimiter true
-txDateParser
- cue date
- extends abstractTxMeasureParser
+ string positionalSeparator .
+
+verbParser
+ extends abstractStringMeasureParser
+ int position 2
  float sortIndex 2
-txTimeParser
- cue time
- extends abstractTxMeasureParser
- float sortIndex 2
-txNameParser
- cue name
- extends abstractTxMeasureParser
- float sortIndex 2
-txStateParser
- cue state
- extends abstractTxMeasureParser
- float sortIndex 2
-txCurrencyParser
- cue currency
- extends abstractTxMeasureParser
- float sortIndex 2
-txHandleParser
- cue handle
- extends abstractTxMeasureParser
- float sortIndex 2
-txIdParser
- cue id
- extends abstractTxMeasureParser
- float sortIndex 2
-txIconParser
- cue icon
- extends abstractTxMeasureParser
- float sortIndex 2
-txUrlParser
- cue url
- extends abstractTxMeasureParser
- float sortIndex 2
-txValueParser
- cue value
- extends abstractTxMeasureParser
- float sortIndex 2
-txNumberParser
- cue number
- extends abstractTxMeasureParser
- float sortIndex 2
-txAccountParser
- cue account
- extends abstractTxMeasureParser
- float sortIndex 2
-txAmountParser
- cue amount
- extends abstractTxMeasureParser
- float sortIndex 2
-txNoteParser
- cue note
- extends abstractTxMeasureParser
- float sortIndex 2
-txFromParser
- cue from
- extends abstractTxMeasureParser
- float sortIndex 2
-txToParser
- cue to
- extends abstractTxMeasureParser
- float sortIndex 2
-txTagParser
- cue tag
- extends abstractTxMeasureParser
- float sortIndex 2
-txOrderParser
- cue order
- extends abstractTxMeasureParser
- float sortIndex 2
+
+counterpartyParser
+ extends abstractStringMeasureParser
+ int position 3
+ float sortIndex 3
+
+amountParser
+ extends abstractStringMeasureParser
+ int position 4
+ float sortIndex 4
+ boolean isPositionalNumber true
+
+dateParser
+ cue on
+ string measureName date
+ extends abstractStringMeasureParser
+ boolean isPositionalDefault true
+ float sortIndex 5
+
 inlineTextParser
  cue inlineText
  description Inline a text file as <script type="text/plain" id="<basename>"> so the page can read it offline.

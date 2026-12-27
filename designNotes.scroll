@@ -113,7 +113,133 @@ Slips supports any type of financial transaction you can imagine using slips.
 See examples.scroll for 100 slip examples that represent the most common types of financial transactions.
 
 
+...
 
+Okay Slips is going to use what we call:
+
+Narrative Accounting or Narrative bookkeeping
+
+Its a new invention of ours that lets you write everything as individual slips/blocks, in a narrative looking format, that compiles to double entry (even triple entry) and REA formats.
+
+We may need to add 1 or 2 features to /Users/breck/scrollsdk and/or /Users/breck/scroll, im not sure if theres a good way to support this as is.
+But here's what we want to support.
+
+May need better features to support "positional" scrollset:
+
+Instead of this:
+
+command borrow
+amount 100
+from tom
+date 10/26/24
+note loan paypal 6PJ493067M886882M
+
+We want to write things like this:
+
+
+[actor]
+[verb]
+[counterparty]
+[amount]
+.
+[date either raw, or as indicated by "on [date]" ]
+[unlimited additional key/value fields, multiline strings okay using standard scroll indentation]
+
+This way it becomes as simple and minimal and fun as possible to add all your transactions.
+
+
+I think perhaps the way to implement this is to first change our examples to match the new format.
+Then make improvements to scroll/scrollsets if necessary to make this as easy as possiblle.
+
+It should still behave as a scrollset and be able to build json, csv, et cetera.
+
+These transactions answer:
+who
+what
+where
+when
+how
+how much
+why
+
+
+
+
+Examples:
+
+i
+paid
+bizia
+$10
+.
+on 2026-12-27
+from i.cash
+for coffee
+receipt 23123
+
+
+tom
+lent
+me
+100
+.
+on 10/26/24
+via paypal
+for loan
+transactionId 6PJ493067M886882M
+
+
+i
+gave
+redcross
+1000
+.
+on 11/20/2024
+from paypal
+for donation
+
+
+i
+paid
+bizia
+10
+.
+12/2/26
+for coffee
+id 23123
+
+paul
+paid
+knowbooks.paypal
+20
+.
+on 12/12/212
+for sales knowbook
+
+cindy
+paid
+me
+100
+.
+for door
+
+
+
+.......
+
+Design requirements:
+- Entire history in a single plain text easy to read slips file.
+- Mistakes are no big deal because everything backed by git.
+- Should be fun to write by hand.
+- No compromises in terms of features -- support all advanced analytics
+- 100% Isomorphic to a physical 4D system with no exceptions.
+- Save ink and effort with limited above the dot
+- Most important things in order above the dot
+- Anything someone wants below the dot
+- any order
+- Great robust support for a wide range of date functions
+- Enter them in any order.
+- Can always come back later and clean things up
 
 
 

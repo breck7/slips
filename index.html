@@ -8276,3217 +8276,4244 @@ function createMoneyImporter(app) {
   }
  return { impHandleFile, impLooksTabular, impLoadText, impCommit };
 }</script>
-<script type="text/plain" id="demoSlipsFile">command createFile
-date 1/1/26 5:00am Hawaii
-id john
+<script type="text/plain" id="demoSlipsFile">i
+updated
+slips
+.
+on 1/1/26 5:00am Hawaii
+createFile john
 
-command setName
-date 1/1/26 5:02am Hawaii
-name John
+i
+updated
+slips
+.
+on 1/1/26 5:02am Hawaii
+setName John
 
-command createAccount
-date 1/1/26 5:05am Hawaii
-id bankofhawaii.checking
+i
+updated
+slips
+.
+on 1/1/26 5:05am Hawaii
+createAccount bankofhawaii.checking
 currency USD
 
-command createAccount
-date 1/1/26 5:06am Hawaii
-id bankofhawaii.savings
+i
+updated
+slips
+.
+on 1/1/26 5:06am Hawaii
+createAccount bankofhawaii.savings
 currency USD
 
-command createAccount
-date 1/1/26 5:07am Hawaii
-id fhb.business
+i
+updated
+slips
+.
+on 1/1/26 5:07am Hawaii
+createAccount fhb.business
 currency USD
 
-command createAccount
-date 1/1/26 5:08am Hawaii
-id xmoney
+i
+updated
+slips
+.
+on 1/1/26 5:08am Hawaii
+createAccount xmoney
 currency USD
 
-command createAccount
-date 1/1/26 5:09am Hawaii
-id cash
+i
+updated
+slips
+.
+on 1/1/26 5:09am Hawaii
+createAccount cash
 currency USD
 
-command createAccount
-date 1/1/26 5:10am Hawaii
-id home
+i
+updated
+slips
+.
+on 1/1/26 5:10am Hawaii
+createAccount home
 currency USD
 
-command createAccount
-date 1/1/26 5:15am Hawaii
-id stephanie
+i
+updated
+slips
+.
+on 1/1/26 5:15am Hawaii
+createAccount stephanie
 currency USD
 
-command borrow
-amount 13.00
-from john.stephanie
-date 1/1/26 5:16am Hawaii
-note Owed to Stephanie
-
-command addTag
-account john.home
-date 1/1/26 5:16am Hawaii
-tag physicalAssetAccount
-
-command addTag
-account john.fhb.business
-date 1/1/26 5:17am Hawaii
-tag business
-
-command addAsset
-account john.home
-date 1/1/26 5:18am Hawaii
-id wahiawa.house
-value 785000.00
-
-command addLink
-from john.fhb.business
-to john.bankofhawaii.checking
-date 1/1/26 5:20am Hawaii
-
-command addLink
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 1/1/26 5:21am Hawaii
-
-command addLink
-from john.bankofhawaii.checking
-to john.xmoney
-date 1/1/26 5:22am Hawaii
-
-command addLink
-from john.bankofhawaii.checking
-to john.cash
-date 1/1/26 5:23am Hawaii
-
-command deposit
-amount 9500.00
-account john.bankofhawaii.checking
-date 1/1/26 5:30am Hawaii
-note Opening balance
-
-command deposit
-amount 18500.00
-account john.bankofhawaii.savings
-date 1/1/26 5:31am Hawaii
-note Opening balance
-
-command deposit
-amount 22000.00
-account john.fhb.business
-date 1/1/26 5:32am Hawaii
-note Opening balance · johns jigs
-
-command deposit
-amount 150.00
-account john.xmoney
-date 1/1/26 5:33am Hawaii
-note Opening balance
-
-command deposit
-amount 220.00
-account john.cash
-date 1/1/26 5:34am Hawaii
-note Cash on hand
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 1/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 1/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 100.00
-account john.xmoney
-date 1/2/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 27.57
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 1/2/26 6:12pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command deposit
-amount 5000.00
-account john.fhb.business
-date 1/3/26 10:15am Hawaii
-note Deposit · 5 Koa doors · Nakamura ohana, Kailua front entry
-
-command pay
-amount 294.32
-from john.bankofhawaii.checking
-to costco.waipio
-date 1/3/26 10:30am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command pay
-amount 2500.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 1/5/26 9:40am Hawaii
-note Koa slabs for 5 doors · Kailua job
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 1/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to hulagirl.ukulele
-date 1/6/26 4:10pm Hawaii
-note Ukulele lessons · 7-year-old
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 1/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 262.70
-from john.fhb.business
-to rockler.hardware
-date 1/9/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Koa doors
-
-command pay
-amount 39.72
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 1/9/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command pay
-amount 35.00
-from john.bankofhawaii.checking
-to doug.cashapp
-date 1/10/26 12:40pm Hawaii
-note Lunch split · Ono Steaks & Shrimp
-
-command pay
-amount 70.51
-from john.bankofhawaii.checking
-to costco.gas
-date 1/10/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 58.82
-from john.bankofhawaii.checking
-to longsdrugs.wahiawa
-date 1/11/26 11:00am Hawaii
-note Longs Drugs · pharmacy & household
-
-command pay
-amount 265.25
-from john.fhb.business
-to hawaiianelectric.business
-date 1/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command transfer
-amount 120.00
-from john.bankofhawaii.checking
-to john.cash
-date 1/13/26 12:00pm Hawaii
-note ATM withdrawal
-
-command pay
-amount 225.49
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 1/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 59.99
-from john.fhb.business
-to adobe.creativecloud
-date 1/15/26 12:45pm Hawaii
-note Design software
-
-command deposit
-amount 100.00
-account john.xmoney
-date 1/16/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 29.25
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 1/16/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 108.61
-from john.fhb.business
-to sawdustsupply.honolulu
-date 1/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 331.56
-from john.bankofhawaii.checking
-to costco.waipio
-date 1/17/26 10:30am Hawaii
-note Costco run · groceries & household
-
-command pay
-amount 87.25
-from john.bankofhawaii.checking
-to hbws.water
-date 1/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 612.50
-from john.fhb.business
-to islandinsurance.business
-date 1/19/26 9:15am Hawaii
-note Business & shop insurance · quarterly
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 1/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 447.64
-from john.fhb.business
-to hawaiitax.get
-date 1/20/26 4:00pm Hawaii
-note Hawaii GET · December sales
-
-command pay
-amount 102.97
-from john.bankofhawaii.checking
-to target.kapolei
-date 1/22/26 1:25pm Hawaii
-note Target · birthday gift & snacks
-
-command deposit
-amount 5000.00
-account john.fhb.business
-date 1/22/26 3:30pm Hawaii
-note Final payment · 5 Koa doors · Nakamura ohana, Kailua front entry
-
-command pay
-amount 35.70
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 1/23/26 6:42pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command deposit
-amount 60.00
-account john.bankofhawaii.checking
-date 1/24/26 7:15pm Hawaii
-note Max paid back · koa offcut split
-
-command pay
-amount 48.00
-from john.bankofhawaii.checking
-to honolulubarber.shop
-date 1/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 1/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 1/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command deposit
-amount 100.00
-account john.xmoney
-date 1/30/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 38.22
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 1/30/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 357.77
-from john.bankofhawaii.checking
-to costco.waipio
-date 1/31/26 10:15am Hawaii
-note Costco run · groceries & household
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 2/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 2/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 6000.00
-account john.fhb.business
-date 2/3/26 10:15am Hawaii
-note Deposit · 6 Monkeypod doors · Tamashiro residence, Kahala
-
-command pay
-amount 3240.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 2/5/26 9:40am Hawaii
-note Monkeypod slabs for 6 doors · Kahala job
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 2/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to wahiawapool.swim
-date 2/6/26 4:10pm Hawaii
-note Swim lessons · 5-year-old
-
-command pay
-amount 28.32
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 2/6/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Hawaiian pizza
-
-command pay
-amount 42.00
-from john.bankofhawaii.checking
-to ethan.venmo
-date 2/7/26 12:40pm Hawaii
-note Poke bowl split · Haleiwa
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 2/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 163.70
-from john.fhb.business
-to rockler.hardware
-date 2/9/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Monkeypod doors
-
-command pay
-amount 95.00
-from john.bankofhawaii.checking
-to mililani.soccer
-date 2/11/26 11:00am Hawaii
-note Soccer league · kids
-
-command pay
-amount 319.04
-from john.fhb.business
-to hawaiihardwoods.sales
-date 2/11/26 11:20am Hawaii
-note Extra monkeypod for frames & jambs
-
-command pay
-amount 83.87
-from john.bankofhawaii.checking
-to costco.gas
-date 2/11/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 282.78
-from john.fhb.business
-to hawaiianelectric.business
-date 2/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command deposit
-amount 100.00
-account john.xmoney
-date 2/13/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 28.90
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 2/13/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 219.18
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 2/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 269.55
-from john.bankofhawaii.checking
-to costco.waipio
-date 2/14/26 10:30am Hawaii
-note Costco · bulk snacks, fruit & paper goods
-
-command pay
-amount 29.00
-from john.fhb.business
-to shopsoftware.billing
-date 2/15/26 12:45pm Hawaii
-note Shop bookkeeping software
-
-command pay
-amount 29.16
-from john.cash
-to farmersmarket.wahiawa
-date 2/15/26 2:00pm Hawaii
-note Wahiawa farmers market · fruit & veggies
-
-command pay
-amount 50.64
-from john.fhb.business
-to sawdustsupply.honolulu
-date 2/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command deposit
-amount 1450.00
-account john.fhb.business
-date 2/17/26 1:10pm Hawaii
-note Custom koa cabinet doors · Kailua
-
-command pay
-amount 71.39
-from john.bankofhawaii.checking
-to hbws.water
-date 2/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 1684.20
-from john.bankofhawaii.checking
-to honoluluproperty.tax
-date 2/20/26 9:00am Hawaii
-note Property tax · 1st installment
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 2/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 471.20
-from john.fhb.business
-to hawaiitax.get
-date 2/20/26 4:00pm Hawaii
-note Hawaii GET · January sales
-
-command pay
-amount 32.57
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 2/20/26 6:05pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command pay
-amount 25.00
-from john.bankofhawaii.checking
-to max.venmo
-date 2/21/26 12:40pm Hawaii
-note Borrowed clamps · paid for replacement pads
-
-command pay
-amount 89.02
-from john.bankofhawaii.checking
-to target.kapolei
-date 2/22/26 1:25pm Hawaii
-note Target · birthday gift & snacks
-
-command deposit
-amount 6000.00
-account john.fhb.business
-date 2/23/26 3:30pm Hawaii
-note Final payment · 6 Monkeypod doors · Tamashiro residence, Kahala
-
-command pay
-amount 36.00
-from john.bankofhawaii.checking
-to supercuts.mililani
-date 2/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command deposit
-amount 100.00
-account john.xmoney
-date 2/27/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 2/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 2/27/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command pay
-amount 35.66
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 2/27/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 192.22
-from john.bankofhawaii.checking
-to costco.waipio
-date 2/28/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 3/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 3/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 4000.00
-account john.fhb.business
-date 3/4/26 10:15am Hawaii
-note Deposit · 4 Mahogany doors · Kekoa Builders, Hawaii Kai remodel
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 3/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 2000.00
-from john.fhb.business
-to citymill.lumber
-date 3/6/26 9:40am Hawaii
-note Mahogany lumber for 4 doors · Hawaii Kai job
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to hulagirl.ukulele
-date 3/6/26 4:10pm Hawaii
-note Ukulele lessons · 7-year-old
-
-command pay
-amount 37.07
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 3/6/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 112.40
-from john.bankofhawaii.checking
-to partycity.pearlridge
-date 3/7/26 12:30pm Hawaii
-note Birthday party supplies · 5-year-old turns 6
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 3/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 38.50
-from john.bankofhawaii.checking
-to leonardsbakery.order
-date 3/8/26 12:30pm Hawaii
-note Birthday cake · Leonard's Bakery
-
-command pay
-amount 78.46
-from john.bankofhawaii.checking
-to costco.gas
-date 3/9/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 230.60
-from john.fhb.business
-to rockler.hardware
-date 3/10/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Mahogany doors
-
-command pay
-amount 95.00
-from john.bankofhawaii.checking
-to mililani.soccer
-date 3/11/26 11:00am Hawaii
-note Soccer league · kids
-
-command pay
-amount 296.57
-from john.fhb.business
-to hawaiianelectric.business
-date 3/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command deposit
-amount 100.00
-account john.xmoney
-date 3/13/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command transfer
-amount 120.00
-from john.bankofhawaii.checking
-to john.cash
-date 3/13/26 12:00pm Hawaii
-note ATM withdrawal
-
-command pay
-amount 32.87
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 3/13/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Hawaiian pizza
-
-command pay
-amount 230.75
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 3/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 196.84
-from john.bankofhawaii.checking
-to costco.waipio
-date 3/14/26 10:45am Hawaii
-note Costco · bulk snacks, fruit & paper goods
-
-command deposit
-amount 150.00
-account john.bankofhawaii.checking
-date 3/14/26 7:15pm Hawaii
-note Doug · lumber run split
-
-command pay
-amount 59.99
-from john.fhb.business
-to adobe.creativecloud
-date 3/15/26 12:45pm Hawaii
-note Design software
-
-command pay
-amount 186.42
-from john.bankofhawaii.checking
-to homedepot.iwilei
-date 3/16/26 11:15am Hawaii
-note Home Depot · fence repair lumber
-
-command pay
-amount 92.42
-from john.fhb.business
-to sawdustsupply.honolulu
-date 3/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 102.65
-from john.bankofhawaii.checking
-to hbws.water
-date 3/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 3/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 633.76
-from john.fhb.business
-to hawaiitax.get
-date 3/20/26 4:00pm Hawaii
-note Hawaii GET · February sales
-
-command pay
-amount 32.72
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 3/20/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 111.68
-from john.bankofhawaii.checking
-to target.kapolei
-date 3/22/26 1:25pm Hawaii
-note Target · kids clothes & school supplies
-
-command deposit
-amount 4000.00
-account john.fhb.business
-date 3/23/26 3:30pm Hawaii
-note Final payment · 4 Mahogany doors · Kekoa Builders, Hawaii Kai remodel
-
-command pay
-amount 48.00
-from john.bankofhawaii.checking
-to honolulubarber.shop
-date 3/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command deposit
-amount 100.00
-account john.xmoney
-date 3/27/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 3/27/26 9:00am Hawaii
-note Monthly savings
-
-command pay
-amount 34.98
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 3/27/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 335.53
-from john.bankofhawaii.checking
-to costco.waipio
-date 3/28/26 10:30am Hawaii
-note Costco Waipio · family groceries
-
-command pay
-amount 150.00
-from john.bankofhawaii.checking
-to doug.cashapp
-date 3/28/26 12:40pm Hawaii
-note Doug · paid for door haul help
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 3/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command transfer
-amount 600.00
-from john.xmoney
-to john.bankofhawaii.checking
-date 3/30/26 8:00pm Hawaii
-note Move X payouts to checking
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 4/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 4/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command pay
-amount 34.86
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 4/3/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command deposit
-amount 8000.00
-account john.fhb.business
-date 4/5/26 10:15am Hawaii
-note Deposit · 8 Teak doors · Maui contractor via Oahu shop, Wailea villas
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 4/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to wahiawapool.swim
-date 4/6/26 4:10pm Hawaii
-note Swim lessons · 5-year-old
-
-command pay
-amount 3360.00
-from john.fhb.business
-to honsador.lumber
-date 4/7/26 9:40am Hawaii
-note Teak lumber for 8 doors · Wailea job
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 4/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command deposit
-amount 100.00
-account john.xmoney
-date 4/10/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 64.16
-from john.bankofhawaii.checking
-to costco.gas
-date 4/10/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 39.14
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 4/10/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command pay
-amount 338.78
-from john.bankofhawaii.checking
-to costco.waipio
-date 4/11/26 10:45am Hawaii
-note Costco run · groceries & household
-
-command pay
-amount 95.00
-from john.bankofhawaii.checking
-to mililani.soccer
-date 4/11/26 11:00am Hawaii
-note Soccer league · kids
-
-command pay
-amount 55.00
-from john.bankofhawaii.checking
-to ethan.venmo
-date 4/11/26 12:40pm Hawaii
-note Surf wax & leash split
-
-command pay
-amount 286.72
-from john.fhb.business
-to rockler.hardware
-date 4/11/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Teak doors
-
-command pay
-amount 218.26
-from john.fhb.business
-to hawaiianelectric.business
-date 4/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 452.40
-from john.fhb.business
-to hawaiihardwoods.sales
-date 4/13/26 11:20am Hawaii
-note Extra teak for frames & jambs
-
-command pay
-amount 244.54
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 4/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 1420.00
-from john.bankofhawaii.checking
-to islandinsurance.home
-date 4/15/26 10:30am Hawaii
-note Homeowner's insurance · annual
-
-command pay
-amount 29.00
-from john.fhb.business
-to shopsoftware.billing
-date 4/15/26 12:45pm Hawaii
-note Shop bookkeeping software
-
-command pay
-amount 49.10
-from john.cash
-to farmersmarket.wahiawa
-date 4/15/26 2:00pm Hawaii
-note Wahiawa farmers market · fruit & veggies
-
-command pay
-amount 113.53
-from john.fhb.business
-to sawdustsupply.honolulu
-date 4/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 40.76
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 4/17/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command pay
-amount 89.28
-from john.bankofhawaii.checking
-to hbws.water
-date 4/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 612.50
-from john.fhb.business
-to islandinsurance.business
-date 4/19/26 9:15am Hawaii
-note Business & shop insurance · quarterly
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 4/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 376.96
-from john.fhb.business
-to hawaiitax.get
-date 4/20/26 4:00pm Hawaii
-note Hawaii GET · March sales
-
-command pay
-amount 56.41
-from john.bankofhawaii.checking
-to target.kapolei
-date 4/22/26 1:25pm Hawaii
-note Target · household & keiki stuff
-
-command deposit
-amount 100.00
-account john.xmoney
-date 4/24/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 31.69
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 4/24/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 312.56
-from john.bankofhawaii.checking
-to costco.waipio
-date 4/25/26 10:45am Hawaii
-note Costco Waipio · family groceries
-
-command deposit
-amount 8000.00
-account john.fhb.business
-date 4/25/26 3:30pm Hawaii
-note Final payment · 8 Teak doors · Maui contractor via Oahu shop, Wailea villas
-
-command deposit
-amount 48.00
-account john.bankofhawaii.checking
-date 4/25/26 7:15pm Hawaii
-note Max · lunch split payback
-
-command pay
-amount 36.00
-from john.bankofhawaii.checking
-to supercuts.mililani
-date 4/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 4/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 4/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 5/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 5/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command pay
-amount 29.41
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 5/1/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command deposit
-amount 7000.00
-account john.fhb.business
-date 5/5/26 10:15am Hawaii
-note Deposit · 7 Koa doors · Rodrigues ohana, Manoa valley
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 5/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to hulagirl.ukulele
-date 5/6/26 4:10pm Hawaii
-note Ukulele lessons · 7-year-old
-
-command pay
-amount 3080.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 5/7/26 9:40am Hawaii
-note Koa slabs for 7 doors · Manoa job
-
-command deposit
-amount 100.00
-account john.xmoney
-date 5/8/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 5/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 40.48
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 5/8/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command pay
-amount 334.08
-from john.bankofhawaii.checking
-to costco.waipio
-date 5/9/26 10:15am Hawaii
-note Costco · bulk snacks, fruit & paper goods
-
-command pay
-amount 86.25
-from john.bankofhawaii.checking
-to foodland.mililani
-date 5/9/26 12:30pm Hawaii
-note Mother's Day brunch groceries
-
-command pay
-amount 58.00
-from john.bankofhawaii.checking
-to longsdrugs.wahiawa
-date 5/11/26 11:00am Hawaii
-note Longs Drugs · pharmacy & household
-
-command pay
-amount 260.18
-from john.fhb.business
-to rockler.hardware
-date 5/11/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Koa doors
-
-command pay
-amount 78.88
-from john.bankofhawaii.checking
-to costco.gas
-date 5/11/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 325.98
-from john.fhb.business
-to hawaiianelectric.business
-date 5/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 325.44
-from john.fhb.business
-to hawaiihardwoods.sales
-date 5/13/26 11:20am Hawaii
-note Extra koa for frames & jambs
-
-command transfer
-amount 120.00
-from john.bankofhawaii.checking
-to john.cash
-date 5/13/26 12:00pm Hawaii
-note ATM withdrawal
-
-command pay
-amount 267.91
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 5/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 59.99
-from john.fhb.business
-to adobe.creativecloud
-date 5/15/26 12:45pm Hawaii
-note Design software
-
-command pay
-amount 40.95
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 5/15/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 30.00
-from john.bankofhawaii.checking
-to max.venmo
-date 5/16/26 12:40pm Hawaii
-note Shave ice & plate lunch · North Shore
-
-command pay
-amount 52.21
-from john.fhb.business
-to sawdustsupply.honolulu
-date 5/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command deposit
-amount 680.00
-account john.fhb.business
-date 5/17/26 1:10pm Hawaii
-note Door repair & refinish · Aiea
-
-command pay
-amount 102.70
-from john.bankofhawaii.checking
-to hbws.water
-date 5/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 5/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 753.92
-from john.fhb.business
-to hawaiitax.get
-date 5/20/26 4:00pm Hawaii
-note Hawaii GET · April sales
-
-command deposit
-amount 100.00
-account john.xmoney
-date 5/22/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 85.79
-from john.bankofhawaii.checking
-to target.kapolei
-date 5/22/26 1:25pm Hawaii
-note Target · kids clothes & school supplies
-
-command pay
-amount 37.85
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 5/22/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 200.92
-from john.bankofhawaii.checking
-to costco.waipio
-date 5/23/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command deposit
-amount 7000.00
-account john.fhb.business
-date 5/25/26 3:30pm Hawaii
-note Final payment · 7 Koa doors · Rodrigues ohana, Manoa valley
-
-command pay
-amount 48.00
-from john.bankofhawaii.checking
-to honolulubarber.shop
-date 5/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 5/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 5/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command pay
-amount 31.52
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 5/29/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to doug.cashapp
-date 5/30/26 12:40pm Hawaii
-note Backyard BBQ chip-in · ribs & charcoal
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 6/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 6/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 5000.00
-account john.fhb.business
-date 6/3/26 10:15am Hawaii
-note Deposit · 5 Cedar doors · Higa residence, Kaimuki
-
-command deposit
-amount 100.00
-account john.xmoney
-date 6/5/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 2500.00
-from john.fhb.business
-to citymill.lumber
-date 6/5/26 9:40am Hawaii
-note Cedar lumber for 5 doors · Kaimuki job
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 6/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 39.87
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 6/5/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 297.84
-from john.bankofhawaii.checking
-to costco.waipio
-date 6/6/26 10:30am Hawaii
-note Costco · bulk snacks, fruit & paper goods
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to wahiawapool.swim
-date 6/6/26 4:10pm Hawaii
-note Swim lessons · 5-year-old
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 6/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 213.25
-from john.fhb.business
-to rockler.hardware
-date 6/9/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Cedar doors
-
-command pay
-amount 66.71
-from john.bankofhawaii.checking
-to costco.gas
-date 6/9/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 62.20
-from john.bankofhawaii.checking
-to longsdrugs.wahiawa
-date 6/11/26 11:00am Hawaii
-note Longs Drugs · pharmacy & household
-
-command pay
-amount 283.14
-from john.fhb.business
-to hawaiianelectric.business
-date 6/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 41.51
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 6/12/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command deposit
-amount 120.00
-account john.bankofhawaii.checking
-date 6/13/26 7:15pm Hawaii
-note Ethan bought John's router table
-
-command pay
-amount 292.84
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 6/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 29.00
-from john.fhb.business
-to shopsoftware.billing
-date 6/15/26 12:45pm Hawaii
-note Shop bookkeeping software
-
-command pay
-amount 30.39
-from john.cash
-to farmersmarket.wahiawa
-date 6/15/26 2:00pm Hawaii
-note Wahiawa farmers market · fruit & veggies
-
-command pay
-amount 74.18
-from john.bankofhawaii.checking
-to citymill.honolulu
-date 6/16/26 11:15am Hawaii
-note City Mill · irrigation parts
-
-command pay
-amount 129.08
-from john.fhb.business
-to sawdustsupply.honolulu
-date 6/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 99.14
-from john.bankofhawaii.checking
-to hbws.water
-date 6/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command deposit
-amount 100.00
-account john.xmoney
-date 6/19/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 29.40
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 6/19/26 6:35pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 6/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 201.12
-from john.bankofhawaii.checking
-to costco.waipio
-date 6/20/26 10:30am Hawaii
-note Costco Waipio · family groceries
-
-command pay
-amount 691.72
-from john.fhb.business
-to hawaiitax.get
-date 6/20/26 4:00pm Hawaii
-note Hawaii GET · May sales
-
-command pay
-amount 72.90
-from john.bankofhawaii.checking
-to foodland.wahiawa
-date 6/21/26 12:30pm Hawaii
-note Father's Day BBQ supplies
-
-command pay
-amount 57.13
-from john.bankofhawaii.checking
-to target.kapolei
-date 6/22/26 1:25pm Hawaii
-note Target · kids clothes & school supplies
-
-command deposit
-amount 5000.00
-account john.fhb.business
-date 6/23/26 3:30pm Hawaii
-note Final payment · 5 Cedar doors · Higa residence, Kaimuki
-
-command pay
-amount 36.00
-from john.bankofhawaii.checking
-to supercuts.mililani
-date 6/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command pay
-amount 35.03
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 6/26/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Hawaiian pizza
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 6/27/26 9:00am Hawaii
-note Monthly savings
-
-command pay
-amount 40.00
-from john.bankofhawaii.checking
-to ethan.venmo
-date 6/27/26 12:40pm Hawaii
-note Fishing gear split · tackle
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 6/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command transfer
-amount 600.00
-from john.xmoney
-to john.bankofhawaii.checking
-date 6/29/26 8:00pm Hawaii
-note Move X payouts to checking
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 7/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 7/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 100.00
-account john.xmoney
-date 7/3/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 30.16
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 7/3/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 236.44
-from john.bankofhawaii.checking
-to costco.waipio
-date 7/4/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command deposit
-amount 6000.00
-account john.fhb.business
-date 7/5/26 10:15am Hawaii
-note Deposit · 6 Ohia doors · Big Island ohana, ohia plank doors
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 7/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to hulagirl.ukulele
-date 7/6/26 4:10pm Hawaii
-note Ukulele lessons · 7-year-old
-
-command pay
-amount 3000.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 7/7/26 9:40am Hawaii
-note Ohia planks for 6 doors · Volcano job
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 7/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 84.01
-from john.bankofhawaii.checking
-to costco.gas
-date 7/10/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 38.16
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 7/10/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 38.41
-from john.bankofhawaii.checking
-to longsdrugs.wahiawa
-date 7/11/26 11:00am Hawaii
-note Longs Drugs · pharmacy & household
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to max.venmo
-date 7/11/26 12:40pm Hawaii
-note Max helped deliver monkeypod doors
-
-command pay
-amount 243.62
-from john.fhb.business
-to rockler.hardware
-date 7/11/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Ohia doors
-
-command pay
-amount 303.44
-from john.fhb.business
-to hawaiianelectric.business
-date 7/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 555.77
-from john.fhb.business
-to hawaiihardwoods.sales
-date 7/13/26 11:20am Hawaii
-note Extra ohia for frames & jambs
-
-command transfer
-amount 120.00
-from john.bankofhawaii.checking
-to john.cash
-date 7/13/26 12:00pm Hawaii
-note ATM withdrawal
-
-command pay
-amount 297.08
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 7/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 59.99
-from john.fhb.business
-to adobe.creativecloud
-date 7/15/26 12:45pm Hawaii
-note Design software
-
-command deposit
-amount 100.00
-account john.xmoney
-date 7/17/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 60.86
-from john.fhb.business
-to sawdustsupply.honolulu
-date 7/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command deposit
-amount 920.00
-account john.fhb.business
-date 7/17/26 1:10pm Hawaii
-note Monkeypod coffee table · Etsy order
-
-command pay
-amount 27.80
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 7/17/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Hawaiian pizza
-
-command pay
-amount 71.79
-from john.bankofhawaii.checking
-to hbws.water
-date 7/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 233.21
-from john.bankofhawaii.checking
-to costco.waipio
-date 7/18/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command pay
-amount 612.50
-from john.fhb.business
-to islandinsurance.business
-date 7/19/26 9:15am Hawaii
-note Business & shop insurance · quarterly
-
-command pay
-amount 214.00
-from john.bankofhawaii.checking
-to wetnwild.hawaii
-date 7/19/26 12:30pm Hawaii
-note Birthday party · 7-year-old turns 8 · Wet'n'Wild tickets
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 7/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 471.20
-from john.fhb.business
-to hawaiitax.get
-date 7/20/26 4:00pm Hawaii
-note Hawaii GET · June sales
-
-command pay
-amount 97.35
-from john.bankofhawaii.checking
-to target.kapolei
-date 7/22/26 1:25pm Hawaii
-note Target · household & keiki stuff
-
-command deposit
-amount 6000.00
-account john.fhb.business
-date 7/22/26 3:30pm Hawaii
-note Final payment · 6 Ohia doors · Big Island ohana, ohia plank doors
-
-command pay
-amount 37.70
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 7/24/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Cheese & pepperoni
-
-command deposit
-amount 45.00
-account john.bankofhawaii.checking
-date 7/25/26 7:15pm Hawaii
-note Doug · poke split payback
-
-command pay
-amount 48.00
-from john.bankofhawaii.checking
-to honolulubarber.shop
-date 7/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 7/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 7/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command deposit
-amount 100.00
-account john.xmoney
-date 7/31/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 35.64
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 7/31/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 8/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 8/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command pay
-amount 216.17
-from john.bankofhawaii.checking
-to costco.waipio
-date 8/1/26 10:30am Hawaii
-note Costco Waipio · family groceries
-
-command pay
-amount 143.82
-from john.bankofhawaii.checking
-to target.kapolei
-date 8/2/26 12:30pm Hawaii
-note Back to school supplies · kids
-
-command deposit
-amount 4000.00
-account john.fhb.business
-date 8/5/26 10:15am Hawaii
-note Deposit · 4 Monkeypod doors · Chun residence, Lanikai
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 8/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to wahiawapool.swim
-date 8/6/26 4:10pm Hawaii
-note Swim lessons · 5-year-old
-
-command pay
-amount 2160.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 8/7/26 9:40am Hawaii
-note Monkeypod slabs for 4 doors · Lanikai job
-
-command pay
-amount 36.21
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 8/7/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 8/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 38.00
-from john.bankofhawaii.checking
-to doug.cashapp
-date 8/8/26 12:40pm Hawaii
-note Lunch split · Rainbow Drive-In
-
-command pay
-amount 95.00
-from john.bankofhawaii.checking
-to mililani.soccer
-date 8/11/26 11:00am Hawaii
-note Soccer league · kids
-
-command pay
-amount 195.74
-from john.fhb.business
-to rockler.hardware
-date 8/11/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Monkeypod doors
-
-command pay
-amount 76.02
-from john.bankofhawaii.checking
-to costco.gas
-date 8/11/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 303.50
-from john.fhb.business
-to hawaiianelectric.business
-date 8/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command deposit
-amount 100.00
-account john.xmoney
-date 8/14/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 321.46
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 8/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 34.07
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 8/14/26 6:12pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command pay
-amount 206.62
-from john.bankofhawaii.checking
-to costco.waipio
-date 8/15/26 10:45am Hawaii
-note Costco Waipio · family groceries
-
-command pay
-amount 29.00
-from john.fhb.business
-to shopsoftware.billing
-date 8/15/26 12:45pm Hawaii
-note Shop bookkeeping software
-
-command pay
-amount 26.28
-from john.cash
-to farmersmarket.wahiawa
-date 8/15/26 2:00pm Hawaii
-note Wahiawa farmers market · fruit & veggies
-
-command pay
-amount 243.67
-from john.bankofhawaii.checking
-to homedepot.iwilei
-date 8/16/26 11:15am Hawaii
-note Home Depot · ceiling fan & paint
-
-command pay
-amount 74.55
-from john.fhb.business
-to sawdustsupply.honolulu
-date 8/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 101.27
-from john.bankofhawaii.checking
-to hbws.water
-date 8/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 1684.20
-from john.bankofhawaii.checking
-to honoluluproperty.tax
-date 8/20/26 9:00am Hawaii
-note Property tax · 2nd installment
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 8/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 608.79
-from john.fhb.business
-to hawaiitax.get
-date 8/20/26 4:00pm Hawaii
-note Hawaii GET · July sales
-
-command pay
-amount 39.96
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 8/21/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Cheese & pepperoni
-
-command pay
-amount 50.00
-from john.bankofhawaii.checking
-to ethan.venmo
-date 8/22/26 12:40pm Hawaii
-note Borrowed track saw · lent Ethan cash for blades
-
-command pay
-amount 62.76
-from john.bankofhawaii.checking
-to target.kapolei
-date 8/22/26 1:25pm Hawaii
-note Target · household & keiki stuff
-
-command deposit
-amount 4000.00
-account john.fhb.business
-date 8/23/26 3:30pm Hawaii
-note Final payment · 4 Monkeypod doors · Chun residence, Lanikai
-
-command pay
-amount 36.00
-from john.bankofhawaii.checking
-to supercuts.mililani
-date 8/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 8/27/26 9:00am Hawaii
-note Monthly savings
-
-command deposit
-amount 100.00
-account john.xmoney
-date 8/28/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 8/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command pay
-amount 28.30
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 8/28/26 6:42pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command pay
-amount 331.66
-from john.bankofhawaii.checking
-to costco.waipio
-date 8/29/26 10:30am Hawaii
-note Costco run · groceries & household
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 9/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 9/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 7000.00
-account john.fhb.business
-date 9/3/26 10:15am Hawaii
-note Deposit · 7 Mahogany doors · West Oahu Homes, Kapolei build
-
-command pay
-amount 30.24
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 9/4/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 3360.00
-from john.fhb.business
-to citymill.lumber
-date 9/5/26 9:40am Hawaii
-note Mahogany lumber for 7 doors · Kapolei job
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 9/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command deposit
-amount 75.00
-account john.bankofhawaii.checking
-date 9/5/26 7:15pm Hawaii
-note Max · BBQ chip-in share
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to hulagirl.ukulele
-date 9/6/26 4:10pm Hawaii
-note Ukulele lessons · 7-year-old
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 9/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 284.21
-from john.fhb.business
-to rockler.hardware
-date 9/9/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Mahogany doors
-
-command pay
-amount 84.11
-from john.bankofhawaii.checking
-to costco.gas
-date 9/9/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command deposit
-amount 100.00
-account john.xmoney
-date 9/11/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 95.00
-from john.bankofhawaii.checking
-to mililani.soccer
-date 9/11/26 11:00am Hawaii
-note Soccer league · kids
-
-command pay
-amount 409.44
-from john.fhb.business
-to hawaiihardwoods.sales
-date 9/11/26 11:20am Hawaii
-note Extra mahogany for frames & jambs
-
-command pay
-amount 29.92
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 9/11/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 299.72
-from john.fhb.business
-to hawaiianelectric.business
-date 9/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 360.47
-from john.bankofhawaii.checking
-to costco.waipio
-date 9/12/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command transfer
-amount 120.00
-from john.bankofhawaii.checking
-to john.cash
-date 9/13/26 12:00pm Hawaii
-note ATM withdrawal
-
-command pay
-amount 307.46
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 9/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 59.99
-from john.fhb.business
-to adobe.creativecloud
-date 9/15/26 12:45pm Hawaii
-note Design software
-
-command deposit
-amount 1100.00
-account john.fhb.business
-date 9/15/26 1:10pm Hawaii
-note Cedar gate · Pearl City
-
-command pay
-amount 147.81
-from john.fhb.business
-to sawdustsupply.honolulu
-date 9/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 100.06
-from john.bankofhawaii.checking
-to hbws.water
-date 9/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 32.18
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 9/18/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 45.00
-from john.bankofhawaii.checking
-to max.venmo
-date 9/19/26 12:40pm Hawaii
-note Poke & rice · Tamura's
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 9/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 376.96
-from john.fhb.business
-to hawaiitax.get
-date 9/20/26 4:00pm Hawaii
-note Hawaii GET · August sales
-
-command pay
-amount 64.94
-from john.bankofhawaii.checking
-to target.kapolei
-date 9/22/26 1:25pm Hawaii
-note Target · kids clothes & school supplies
-
-command deposit
-amount 7000.00
-account john.fhb.business
-date 9/23/26 3:30pm Hawaii
-note Final payment · 7 Mahogany doors · West Oahu Homes, Kapolei build
-
-command deposit
-amount 100.00
-account john.xmoney
-date 9/25/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 33.33
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 9/25/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 48.00
-from john.bankofhawaii.checking
-to honolulubarber.shop
-date 9/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command pay
-amount 310.23
-from john.bankofhawaii.checking
-to costco.waipio
-date 9/26/26 10:45am Hawaii
-note Costco run · groceries & household
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 9/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 9/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command transfer
-amount 600.00
-from john.xmoney
-to john.bankofhawaii.checking
-date 9/30/26 8:00pm Hawaii
-note Move X payouts to checking
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 10/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 10/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command pay
-amount 39.28
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 10/2/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command pay
-amount 90.00
-from john.bankofhawaii.checking
-to doug.cashapp
-date 10/3/26 12:40pm Hawaii
-note Doug · helped haul koa slabs
-
-command deposit
-amount 8000.00
-account john.fhb.business
-date 10/5/26 10:15am Hawaii
-note Deposit · 8 Koa doors · Aoki ohana, Nuuanu hale
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 10/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to wahiawapool.swim
-date 10/6/26 4:10pm Hawaii
-note Swim lessons · 5-year-old
-
-command pay
-amount 4000.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 10/7/26 9:40am Hawaii
-note Koa slabs for 8 doors · Nuuanu job
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 10/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command deposit
-amount 100.00
-account john.xmoney
-date 10/9/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 34.36
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 10/9/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 228.77
-from john.bankofhawaii.checking
-to costco.waipio
-date 10/10/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command pay
-amount 71.53
-from john.bankofhawaii.checking
-to costco.gas
-date 10/10/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 95.00
-from john.bankofhawaii.checking
-to mililani.soccer
-date 10/11/26 11:00am Hawaii
-note Soccer league · kids
-
-command pay
-amount 318.54
-from john.fhb.business
-to rockler.hardware
-date 10/11/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Koa doors
-
-command pay
-amount 239.00
-from john.fhb.business
-to hawaiianelectric.business
-date 10/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 350.55
-from john.fhb.business
-to hawaiihardwoods.sales
-date 10/13/26 11:20am Hawaii
-note Extra koa for frames & jambs
-
-command pay
-amount 288.34
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 10/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 29.00
-from john.fhb.business
-to shopsoftware.billing
-date 10/15/26 12:45pm Hawaii
-note Shop bookkeeping software
-
-command pay
-amount 42.73
-from john.cash
-to farmersmarket.wahiawa
-date 10/15/26 2:00pm Hawaii
-note Wahiawa farmers market · fruit & veggies
-
-command pay
-amount 129.55
-from john.bankofhawaii.checking
-to homedepot.iwilei
-date 10/16/26 11:15am Hawaii
-note Home Depot · gutter guards
-
-command pay
-amount 32.43
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 10/16/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Veggie & ham
-
-command pay
-amount 51.26
-from john.fhb.business
-to sawdustsupply.honolulu
-date 10/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command deposit
-amount 36.00
-account john.bankofhawaii.checking
-date 10/17/26 7:15pm Hawaii
-note Ethan · shave ice run payback
-
-command pay
-amount 68.88
-from john.bankofhawaii.checking
-to hbws.water
-date 10/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 612.50
-from john.fhb.business
-to islandinsurance.business
-date 10/19/26 9:15am Hawaii
-note Business & shop insurance · quarterly
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 10/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 711.51
-from john.fhb.business
-to hawaiitax.get
-date 10/20/26 4:00pm Hawaii
-note Hawaii GET · September sales
-
-command pay
-amount 107.52
-from john.bankofhawaii.checking
-to target.kapolei
-date 10/22/26 1:25pm Hawaii
-note Target · birthday gift & snacks
-
-command deposit
-amount 8000.00
-account john.fhb.business
-date 10/22/26 3:30pm Hawaii
-note Final payment · 8 Koa doors · Aoki ohana, Nuuanu hale
-
-command deposit
-amount 100.00
-account john.xmoney
-date 10/23/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 31.22
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 10/23/26 6:42pm Hawaii
-note Friday pizza night · Domino's · Cheese & pepperoni
-
-command pay
-amount 309.29
-from john.bankofhawaii.checking
-to costco.waipio
-date 10/24/26 10:45am Hawaii
-note Costco · groceries, milk & keiki snacks
-
-command pay
-amount 36.00
-from john.bankofhawaii.checking
-to supercuts.mililani
-date 10/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 10/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 10/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command pay
-amount 38.99
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 10/30/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Cheese & pepperoni
-
-command pay
-amount 67.44
-from john.bankofhawaii.checking
-to target.kapolei
-date 10/31/26 12:30pm Hawaii
-note Halloween costumes & candy
-
-command pay
-amount 28.00
-from john.bankofhawaii.checking
-to ethan.venmo
-date 10/31/26 12:40pm Hawaii
-note Halloween candy run split
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 11/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 11/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 5000.00
-account john.fhb.business
-date 11/4/26 10:15am Hawaii
-note Deposit · 5 Teak doors · Silva residence, Kaneohe
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 11/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command deposit
-amount 100.00
-account john.xmoney
-date 11/6/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 2600.00
-from john.fhb.business
-to honsador.lumber
-date 11/6/26 9:40am Hawaii
-note Teak lumber for 5 doors · Kaneohe job
-
-command pay
-amount 80.00
-from john.bankofhawaii.checking
-to hulagirl.ukulele
-date 11/6/26 4:10pm Hawaii
-note Ukulele lessons · 7-year-old
-
-command pay
-amount 36.14
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 11/6/26 6:42pm Hawaii
-note Friday pizza night · Domino's · 2 large + bread bites
-
-command pay
-amount 308.49
-from john.bankofhawaii.checking
-to costco.waipio
-date 11/7/26 10:45am Hawaii
-note Costco · bulk snacks, fruit & paper goods
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 11/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 291.23
-from john.fhb.business
-to rockler.hardware
-date 11/10/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Teak doors
-
-command pay
-amount 51.36
-from john.bankofhawaii.checking
-to longsdrugs.wahiawa
-date 11/11/26 11:00am Hawaii
-note Longs Drugs · pharmacy & household
-
-command pay
-amount 77.57
-from john.bankofhawaii.checking
-to costco.gas
-date 11/11/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 272.19
-from john.fhb.business
-to hawaiianelectric.business
-date 11/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command transfer
-amount 120.00
-from john.bankofhawaii.checking
-to john.cash
-date 11/13/26 12:00pm Hawaii
-note ATM withdrawal
-
-command pay
-amount 36.42
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 11/13/26 6:05pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 269.90
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 11/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 60.00
-from john.bankofhawaii.checking
-to max.venmo
-date 11/14/26 12:40pm Hawaii
-note Max · split cost of planer rental
-
-command pay
-amount 59.99
-from john.fhb.business
-to adobe.creativecloud
-date 11/15/26 12:45pm Hawaii
-note Design software
-
-command deposit
-amount 540.00
-account john.fhb.business
-date 11/15/26 1:10pm Hawaii
-note Ohia serving boards · craft fair
-
-command pay
-amount 80.75
-from john.fhb.business
-to sawdustsupply.honolulu
-date 11/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command pay
-amount 103.39
-from john.bankofhawaii.checking
-to hbws.water
-date 11/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command deposit
-amount 100.00
-account john.xmoney
-date 11/20/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 11/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 753.92
-from john.fhb.business
-to hawaiitax.get
-date 11/20/26 4:00pm Hawaii
-note Hawaii GET · October sales
-
-command pay
-amount 40.63
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 11/20/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 340.02
-from john.bankofhawaii.checking
-to costco.waipio
-date 11/21/26 10:15am Hawaii
-note Costco Waipio · family groceries
-
-command pay
-amount 47.70
-from john.bankofhawaii.checking
-to target.kapolei
-date 11/22/26 1:25pm Hawaii
-note Target · birthday gift & snacks
-
-command deposit
-amount 5000.00
-account john.fhb.business
-date 11/24/26 3:30pm Hawaii
-note Final payment · 5 Teak doors · Silva residence, Kaneohe
-
-command pay
-amount 48.00
-from john.bankofhawaii.checking
-to honolulubarber.shop
-date 11/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command pay
-amount 186.33
-from john.bankofhawaii.checking
-to costco.waipio
-date 11/26/26 12:30pm Hawaii
-note Thanksgiving groceries
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 11/27/26 9:00am Hawaii
-note Monthly savings
-
-command pay
-amount 34.16
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 11/27/26 6:20pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 11/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command deposit
-amount 50.00
-account john.bankofhawaii.checking
-date 11/28/26 7:15pm Hawaii
-note Doug · Thanksgiving BBQ chip-in
-
-command pay
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 12/1/26 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command pay
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 12/1/26 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command deposit
-amount 100.00
-account john.xmoney
-date 12/4/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command deposit
-amount 6000.00
-account john.fhb.business
-date 12/4/26 10:15am Hawaii
-note Deposit · 6 Monkeypod doors · North Shore Builders, Haleiwa
-
-command pay
-amount 34.48
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 12/4/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Pepperoni & pineapple
-
-command pay
-amount 314.63
-from john.bankofhawaii.checking
-to costco.waipio
-date 12/5/26 10:45am Hawaii
-note Costco run · groceries & household
-
-command pay
-amount 44.00
-from john.bankofhawaii.checking
-to doug.cashapp
-date 12/5/26 12:40pm Hawaii
-note Lunch split · Ted's Bakery
-
-command pay
-amount 126.00
-from john.bankofhawaii.checking
-to wahiawaelem.lunch
-date 12/5/26 3:00pm Hawaii
-note School lunch account · kids
-
-command pay
-amount 2640.00
-from john.fhb.business
-to hawaiihardwoods.sales
-date 12/6/26 9:40am Hawaii
-note Monkeypod slabs for 6 doors · Haleiwa job
-
-command pay
-amount 65.00
-from john.bankofhawaii.checking
-to wahiawapool.swim
-date 12/6/26 4:10pm Hawaii
-note Swim lessons · 5-year-old
-
-command pay
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 12/8/26 7:45am Hawaii
-note T-Mobile family plan
-
-command pay
-amount 62.06
-from john.bankofhawaii.checking
-to costco.gas
-date 12/9/26 4:20pm Hawaii
-note Costco gas · truck fill-up
-
-command pay
-amount 254.17
-from john.fhb.business
-to rockler.hardware
-date 12/10/26 2:05pm Hawaii
-note Hinges, pivots & pulls · Monkeypod doors
-
-command pay
-amount 33.52
-from john.bankofhawaii.checking
-to longsdrugs.wahiawa
-date 12/11/26 11:00am Hawaii
-note Longs Drugs · pharmacy & household
-
-command pay
-amount 34.11
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 12/11/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Meat lovers
-
-command pay
-amount 257.88
-from john.fhb.business
-to hawaiianelectric.business
-date 12/12/26 8:10am Hawaii
-note Shop electric · Hawaiian Electric
-
-command pay
-amount 398.56
-from john.fhb.business
-to hawaiihardwoods.sales
-date 12/12/26 11:20am Hawaii
-note Extra monkeypod for frames & jambs
-
-command pay
-amount 85.00
-from john.bankofhawaii.checking
-to kunia.treelot
-date 12/12/26 12:30pm Hawaii
-note Christmas tree · local lot
-
-command pay
-amount 237.11
-from john.bankofhawaii.checking
-to hawaiianelectric.billing
-date 12/14/26 8:30am Hawaii
-note Hawaiian Electric · home
-
-command pay
-amount 29.00
-from john.fhb.business
-to shopsoftware.billing
-date 12/15/26 12:45pm Hawaii
-note Shop bookkeeping software
-
-command pay
-amount 53.18
-from john.cash
-to farmersmarket.wahiawa
-date 12/15/26 2:00pm Hawaii
-note Wahiawa farmers market · fruit & veggies
-
-command pay
-amount 58.30
-from john.bankofhawaii.checking
-to citymill.honolulu
-date 12/16/26 11:15am Hawaii
-note City Mill · holiday lights & outdoor bulbs
-
-command pay
-amount 150.22
-from john.fhb.business
-to sawdustsupply.honolulu
-date 12/17/26 10:00am Hawaii
-note Saw blades, sandpaper & shop supplies
-
-command deposit
-amount 100.00
-account john.xmoney
-date 12/18/26 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command pay
-amount 97.62
-from john.bankofhawaii.checking
-to hbws.water
-date 12/18/26 8:35am Hawaii
-note Board of Water Supply
-
-command pay
-amount 39.62
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 12/18/26 6:12pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command pay
-amount 227.60
-from john.bankofhawaii.checking
-to costco.waipio
-date 12/19/26 10:45am Hawaii
-note Costco run · groceries & household
-
-command pay
-amount 238.16
-from john.bankofhawaii.checking
-to target.kapolei
-date 12/19/26 12:30pm Hawaii
-note Christmas gifts · kids
-
-command pay
-amount 84.99
-from john.bankofhawaii.checking
-to spectrum.internet
-date 12/20/26 9:05am Hawaii
-note Spectrum internet
-
-command pay
-amount 496.64
-from john.fhb.business
-to hawaiitax.get
-date 12/20/26 4:00pm Hawaii
-note Hawaii GET · November sales
-
-command billDue
-amount 53.81
-from john.bankofhawaii.checking
-to target.kapolei
-date 12/22/26 1:25pm Hawaii
-note Target · kids clothes & school supplies
-
-command request
-amount 48.75
-name Rockler
-date 12/23/26 9:00am Hawaii
-note Router bit set order
-
-command billDue
-amount 164.20
-from john.bankofhawaii.checking
-to costco.waipio
-date 12/24/26 12:30pm Hawaii
-note Christmas Eve dinner groceries
-
-command incomeExpected
-amount 6000.00
-account john.fhb.business
-date 12/24/26 3:30pm Hawaii
-note Final payment · 6 Monkeypod doors · North Shore Builders, Haleiwa
-
-command billDue
-amount 32.67
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 12/25/26 6:35pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command billDue
-amount 36.00
-from john.bankofhawaii.checking
-to supercuts.mililani
-date 12/26/26 10:40am Hawaii
-note Haircuts · John & the kids
-
-command billDue
-amount 35.00
-from john.bankofhawaii.checking
-to ethan.venmo
-date 12/26/26 12:40pm Hawaii
-note Boxing Day poke split
-
-command transfer
-amount 500.00
-from john.bankofhawaii.checking
-to john.bankofhawaii.savings
-date 12/27/26 9:00am Hawaii
-note Monthly savings
-
-command transfer
-amount 6000.00
-from john.fhb.business
-to john.bankofhawaii.checking
-date 12/28/26 5:00pm Hawaii
-note Owner draw · johns jigs
-
-command transfer
-amount 600.00
-from john.xmoney
-to john.bankofhawaii.checking
-date 12/30/26 8:00pm Hawaii
-note Move X payouts to checking
-
-command billDue
-amount 3185.42
-from john.bankofhawaii.checking
-to bankofhawaii.mortgage
-date 1/1/27 6:00am Hawaii
-note Mortgage · Wahiawa house
-
-command incomeExpected
-amount 100.00
-account john.xmoney
-date 1/1/27 6:05am Hawaii
-note X creator payout · woodworking videos
-
-command billDue
-amount 1450.00
-from john.fhb.business
-to kakaako.shoprent
-date 1/1/27 7:30am Hawaii
-note Woodshop rent · Kakaako
-
-command billDue
-amount 34.25
-from john.bankofhawaii.checking
-to dominos.wahiawa
-date 1/1/27 6:15pm Hawaii
-note Friday pizza night · Domino's · Family pizza night
-
-command incomeExpected
-amount 5000.00
-account john.fhb.business
-date 1/4/27 10:00am Hawaii
-note Deposit · 5 Koa doors · Kailua Custom Homes
-
-command billDue
-amount 172.38
-from john.bankofhawaii.checking
-to tmobile.familyplan
-date 1/8/27 7:45am Hawaii
-note T-Mobile family plan
-
-command incomeExpected
-amount 100.00
-account john.xmoney
-date 1/15/27 6:05am Hawaii
-note X creator payout · woodworking videos
+stephanie
+lent
+me
+$13.00
+.
+on 1/1/26 5:16am Hawaii
+for Owed to Stephanie
+
+i
+updated
+slips
+.
+on 1/1/26 5:16am Hawaii
+addTag john.home physicalAssetAccount
+
+i
+updated
+slips
+.
+on 1/1/26 5:17am Hawaii
+addTag john.fhb.business business
+
+i
+updated
+slips
+.
+on 1/1/26 5:18am Hawaii
+addAsset john.home wahiawa.house 785000.00
+
+i
+updated
+slips
+.
+on 1/1/26 5:20am Hawaii
+addLink john.fhb.business john.bankofhawaii.checking
+
+i
+updated
+slips
+.
+on 1/1/26 5:21am Hawaii
+addLink john.bankofhawaii.checking john.bankofhawaii.savings
+
+i
+updated
+slips
+.
+on 1/1/26 5:22am Hawaii
+addLink john.bankofhawaii.checking john.xmoney
+
+i
+updated
+slips
+.
+on 1/1/26 5:23am Hawaii
+addLink john.bankofhawaii.checking john.cash
+
+Opening balance
+paid
+me
+$9500.00
+.
+on 1/1/26 5:30am Hawaii
+to bankofhawaii.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$18500.00
+.
+on 1/1/26 5:31am Hawaii
+to bankofhawaii.savings
+for Opening balance
+
+johns jigs
+paid
+me
+$22000.00
+.
+on 1/1/26 5:32am Hawaii
+to fhb.business
+for Opening balance · johns jigs
+
+Opening balance
+paid
+me
+$150.00
+.
+on 1/1/26 5:33am Hawaii
+to xmoney
+for Opening balance
+
+Cash on hand
+paid
+me
+$220.00
+.
+on 1/1/26 5:34am Hawaii
+to cash
+for Cash on hand
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 1/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 1/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 1/2/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$27.57
+.
+on 1/2/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+Nakamura ohana
+paid
+me
+$5000.00
+.
+on 1/3/26 10:15am Hawaii
+to fhb.business
+for Deposit · 5 Koa doors · Nakamura ohana, Kailua front entry
+
+i
+paid
+costco.waipio
+$294.32
+.
+on 1/3/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+i
+paid
+hawaiihardwoods.sales
+$2500.00
+.
+on 1/5/26 9:40am Hawaii
+from fhb.business
+for Koa slabs for 5 doors · Kailua job
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 1/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+hulagirl.ukulele
+$80.00
+.
+on 1/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Ukulele lessons · 7-year-old
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 1/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+rockler.hardware
+$262.70
+.
+on 1/9/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Koa doors
+
+i
+paid
+dominos.wahiawa
+$39.72
+.
+on 1/9/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+i
+paid
+doug.cashapp
+$35.00
+.
+on 1/10/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Lunch split · Ono Steaks & Shrimp
+
+i
+paid
+costco.gas
+$70.51
+.
+on 1/10/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+longsdrugs.wahiawa
+$58.82
+.
+on 1/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Longs Drugs · pharmacy & household
+
+i
+paid
+hawaiianelectric.business
+$265.25
+.
+on 1/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+transferred
+$120.00
+.
+on 1/13/26 12:00pm Hawaii
+from bankofhawaii.checking
+to cash
+for ATM withdrawal
+
+i
+paid
+hawaiianelectric.billing
+$225.49
+.
+on 1/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+adobe.creativecloud
+$59.99
+.
+on 1/15/26 12:45pm Hawaii
+from fhb.business
+for Design software
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 1/16/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$29.25
+.
+on 1/16/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+sawdustsupply.honolulu
+$108.61
+.
+on 1/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+costco.waipio
+$331.56
+.
+on 1/17/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+paid
+hbws.water
+$87.25
+.
+on 1/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+islandinsurance.business
+$612.50
+.
+on 1/19/26 9:15am Hawaii
+from fhb.business
+for Business & shop insurance · quarterly
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 1/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$447.64
+.
+on 1/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · December sales
+
+i
+paid
+target.kapolei
+$102.97
+.
+on 1/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · birthday gift & snacks
+
+Nakamura ohana
+paid
+me
+$5000.00
+.
+on 1/22/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 5 Koa doors · Nakamura ohana, Kailua front entry
+
+i
+paid
+dominos.wahiawa
+$35.70
+.
+on 1/23/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+koa offcut split
+paid
+me
+$60.00
+.
+on 1/24/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Max paid back · koa offcut split
+
+i
+paid
+honolulubarber.shop
+$48.00
+.
+on 1/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+transferred
+$500.00
+.
+on 1/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 1/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 1/30/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$38.22
+.
+on 1/30/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+costco.waipio
+$357.77
+.
+on 1/31/26 10:15am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 2/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 2/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+Tamashiro residence
+paid
+me
+$6000.00
+.
+on 2/3/26 10:15am Hawaii
+to fhb.business
+for Deposit · 6 Monkeypod doors · Tamashiro residence, Kahala
+
+i
+paid
+hawaiihardwoods.sales
+$3240.00
+.
+on 2/5/26 9:40am Hawaii
+from fhb.business
+for Monkeypod slabs for 6 doors · Kahala job
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 2/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+wahiawapool.swim
+$65.00
+.
+on 2/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Swim lessons · 5-year-old
+
+i
+paid
+dominos.wahiawa
+$28.32
+.
+on 2/6/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Hawaiian pizza
+
+i
+paid
+ethan.venmo
+$42.00
+.
+on 2/7/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Poke bowl split · Haleiwa
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 2/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+rockler.hardware
+$163.70
+.
+on 2/9/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Monkeypod doors
+
+i
+paid
+mililani.soccer
+$95.00
+.
+on 2/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Soccer league · kids
+
+i
+paid
+hawaiihardwoods.sales
+$319.04
+.
+on 2/11/26 11:20am Hawaii
+from fhb.business
+for Extra monkeypod for frames & jambs
+
+i
+paid
+costco.gas
+$83.87
+.
+on 2/11/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+hawaiianelectric.business
+$282.78
+.
+on 2/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 2/13/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$28.90
+.
+on 2/13/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+hawaiianelectric.billing
+$219.18
+.
+on 2/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+costco.waipio
+$269.55
+.
+on 2/14/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco · bulk snacks, fruit & paper goods
+
+i
+paid
+shopsoftware.billing
+$29.00
+.
+on 2/15/26 12:45pm Hawaii
+from fhb.business
+for Shop bookkeeping software
+
+i
+paid
+farmersmarket.wahiawa
+$29.16
+.
+on 2/15/26 2:00pm Hawaii
+from cash
+for Wahiawa farmers market · fruit & veggies
+
+i
+paid
+sawdustsupply.honolulu
+$50.64
+.
+on 2/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+Kailua
+paid
+me
+$1450.00
+.
+on 2/17/26 1:10pm Hawaii
+to fhb.business
+for Custom koa cabinet doors · Kailua
+
+i
+paid
+hbws.water
+$71.39
+.
+on 2/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+honoluluproperty.tax
+$1684.20
+.
+on 2/20/26 9:00am Hawaii
+from bankofhawaii.checking
+for Property tax · 1st installment
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 2/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$471.20
+.
+on 2/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · January sales
+
+i
+paid
+dominos.wahiawa
+$32.57
+.
+on 2/20/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+i
+paid
+max.venmo
+$25.00
+.
+on 2/21/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Borrowed clamps · paid for replacement pads
+
+i
+paid
+target.kapolei
+$89.02
+.
+on 2/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · birthday gift & snacks
+
+Tamashiro residence
+paid
+me
+$6000.00
+.
+on 2/23/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 6 Monkeypod doors · Tamashiro residence, Kahala
+
+i
+paid
+supercuts.mililani
+$36.00
+.
+on 2/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 2/27/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+transferred
+$500.00
+.
+on 2/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 2/27/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+paid
+dominos.wahiawa
+$35.66
+.
+on 2/27/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+costco.waipio
+$192.22
+.
+on 2/28/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 3/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 3/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+Kekoa Builders
+paid
+me
+$4000.00
+.
+on 3/4/26 10:15am Hawaii
+to fhb.business
+for Deposit · 4 Mahogany doors · Kekoa Builders, Hawaii Kai remodel
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 3/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+citymill.lumber
+$2000.00
+.
+on 3/6/26 9:40am Hawaii
+from fhb.business
+for Mahogany lumber for 4 doors · Hawaii Kai job
+
+i
+paid
+hulagirl.ukulele
+$80.00
+.
+on 3/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Ukulele lessons · 7-year-old
+
+i
+paid
+dominos.wahiawa
+$37.07
+.
+on 3/6/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+partycity.pearlridge
+$112.40
+.
+on 3/7/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Birthday party supplies · 5-year-old turns 6
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 3/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+leonardsbakery.order
+$38.50
+.
+on 3/8/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Birthday cake · Leonard's Bakery
+
+i
+paid
+costco.gas
+$78.46
+.
+on 3/9/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+rockler.hardware
+$230.60
+.
+on 3/10/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Mahogany doors
+
+i
+paid
+mililani.soccer
+$95.00
+.
+on 3/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Soccer league · kids
+
+i
+paid
+hawaiianelectric.business
+$296.57
+.
+on 3/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 3/13/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+transferred
+$120.00
+.
+on 3/13/26 12:00pm Hawaii
+from bankofhawaii.checking
+to cash
+for ATM withdrawal
+
+i
+paid
+dominos.wahiawa
+$32.87
+.
+on 3/13/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Hawaiian pizza
+
+i
+paid
+hawaiianelectric.billing
+$230.75
+.
+on 3/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+costco.waipio
+$196.84
+.
+on 3/14/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · bulk snacks, fruit & paper goods
+
+lumber run split
+paid
+me
+$150.00
+.
+on 3/14/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Doug · lumber run split
+
+i
+paid
+adobe.creativecloud
+$59.99
+.
+on 3/15/26 12:45pm Hawaii
+from fhb.business
+for Design software
+
+i
+paid
+homedepot.iwilei
+$186.42
+.
+on 3/16/26 11:15am Hawaii
+from bankofhawaii.checking
+for Home Depot · fence repair lumber
+
+i
+paid
+sawdustsupply.honolulu
+$92.42
+.
+on 3/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+hbws.water
+$102.65
+.
+on 3/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 3/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$633.76
+.
+on 3/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · February sales
+
+i
+paid
+dominos.wahiawa
+$32.72
+.
+on 3/20/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+target.kapolei
+$111.68
+.
+on 3/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · kids clothes & school supplies
+
+Kekoa Builders
+paid
+me
+$4000.00
+.
+on 3/23/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 4 Mahogany doors · Kekoa Builders, Hawaii Kai remodel
+
+i
+paid
+honolulubarber.shop
+$48.00
+.
+on 3/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 3/27/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+transferred
+$500.00
+.
+on 3/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+paid
+dominos.wahiawa
+$34.98
+.
+on 3/27/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+costco.waipio
+$335.53
+.
+on 3/28/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco Waipio · family groceries
+
+i
+paid
+doug.cashapp
+$150.00
+.
+on 3/28/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Doug · paid for door haul help
+
+i
+transferred
+$6000.00
+.
+on 3/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+transferred
+$600.00
+.
+on 3/30/26 8:00pm Hawaii
+from xmoney
+to bankofhawaii.checking
+for Move X payouts to checking
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 4/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 4/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+i
+paid
+dominos.wahiawa
+$34.86
+.
+on 4/3/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+Maui contractor via Oahu shop
+paid
+me
+$8000.00
+.
+on 4/5/26 10:15am Hawaii
+to fhb.business
+for Deposit · 8 Teak doors · Maui contractor via Oahu shop, Wailea villas
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 4/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+wahiawapool.swim
+$65.00
+.
+on 4/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Swim lessons · 5-year-old
+
+i
+paid
+honsador.lumber
+$3360.00
+.
+on 4/7/26 9:40am Hawaii
+from fhb.business
+for Teak lumber for 8 doors · Wailea job
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 4/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 4/10/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+costco.gas
+$64.16
+.
+on 4/10/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+dominos.wahiawa
+$39.14
+.
+on 4/10/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+i
+paid
+costco.waipio
+$338.78
+.
+on 4/11/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+paid
+mililani.soccer
+$95.00
+.
+on 4/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Soccer league · kids
+
+i
+paid
+ethan.venmo
+$55.00
+.
+on 4/11/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Surf wax & leash split
+
+i
+paid
+rockler.hardware
+$286.72
+.
+on 4/11/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Teak doors
+
+i
+paid
+hawaiianelectric.business
+$218.26
+.
+on 4/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+hawaiihardwoods.sales
+$452.40
+.
+on 4/13/26 11:20am Hawaii
+from fhb.business
+for Extra teak for frames & jambs
+
+i
+paid
+hawaiianelectric.billing
+$244.54
+.
+on 4/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+islandinsurance.home
+$1420.00
+.
+on 4/15/26 10:30am Hawaii
+from bankofhawaii.checking
+for Homeowner's insurance · annual
+
+i
+paid
+shopsoftware.billing
+$29.00
+.
+on 4/15/26 12:45pm Hawaii
+from fhb.business
+for Shop bookkeeping software
+
+i
+paid
+farmersmarket.wahiawa
+$49.10
+.
+on 4/15/26 2:00pm Hawaii
+from cash
+for Wahiawa farmers market · fruit & veggies
+
+i
+paid
+sawdustsupply.honolulu
+$113.53
+.
+on 4/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+dominos.wahiawa
+$40.76
+.
+on 4/17/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+i
+paid
+hbws.water
+$89.28
+.
+on 4/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+islandinsurance.business
+$612.50
+.
+on 4/19/26 9:15am Hawaii
+from fhb.business
+for Business & shop insurance · quarterly
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 4/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$376.96
+.
+on 4/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · March sales
+
+i
+paid
+target.kapolei
+$56.41
+.
+on 4/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · household & keiki stuff
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 4/24/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$31.69
+.
+on 4/24/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+costco.waipio
+$312.56
+.
+on 4/25/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco Waipio · family groceries
+
+Maui contractor via Oahu shop
+paid
+me
+$8000.00
+.
+on 4/25/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 8 Teak doors · Maui contractor via Oahu shop, Wailea villas
+
+lunch split payback
+paid
+me
+$48.00
+.
+on 4/25/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Max · lunch split payback
+
+i
+paid
+supercuts.mililani
+$36.00
+.
+on 4/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+transferred
+$500.00
+.
+on 4/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 4/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 5/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 5/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+i
+paid
+dominos.wahiawa
+$29.41
+.
+on 5/1/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+Rodrigues ohana
+paid
+me
+$7000.00
+.
+on 5/5/26 10:15am Hawaii
+to fhb.business
+for Deposit · 7 Koa doors · Rodrigues ohana, Manoa valley
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 5/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+hulagirl.ukulele
+$80.00
+.
+on 5/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Ukulele lessons · 7-year-old
+
+i
+paid
+hawaiihardwoods.sales
+$3080.00
+.
+on 5/7/26 9:40am Hawaii
+from fhb.business
+for Koa slabs for 7 doors · Manoa job
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 5/8/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 5/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+dominos.wahiawa
+$40.48
+.
+on 5/8/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+i
+paid
+costco.waipio
+$334.08
+.
+on 5/9/26 10:15am Hawaii
+from bankofhawaii.checking
+for Costco · bulk snacks, fruit & paper goods
+
+i
+paid
+foodland.mililani
+$86.25
+.
+on 5/9/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Mother's Day brunch groceries
+
+i
+paid
+longsdrugs.wahiawa
+$58.00
+.
+on 5/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Longs Drugs · pharmacy & household
+
+i
+paid
+rockler.hardware
+$260.18
+.
+on 5/11/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Koa doors
+
+i
+paid
+costco.gas
+$78.88
+.
+on 5/11/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+hawaiianelectric.business
+$325.98
+.
+on 5/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+hawaiihardwoods.sales
+$325.44
+.
+on 5/13/26 11:20am Hawaii
+from fhb.business
+for Extra koa for frames & jambs
+
+i
+transferred
+$120.00
+.
+on 5/13/26 12:00pm Hawaii
+from bankofhawaii.checking
+to cash
+for ATM withdrawal
+
+i
+paid
+hawaiianelectric.billing
+$267.91
+.
+on 5/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+adobe.creativecloud
+$59.99
+.
+on 5/15/26 12:45pm Hawaii
+from fhb.business
+for Design software
+
+i
+paid
+dominos.wahiawa
+$40.95
+.
+on 5/15/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+max.venmo
+$30.00
+.
+on 5/16/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Shave ice & plate lunch · North Shore
+
+i
+paid
+sawdustsupply.honolulu
+$52.21
+.
+on 5/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+Aiea
+paid
+me
+$680.00
+.
+on 5/17/26 1:10pm Hawaii
+to fhb.business
+for Door repair & refinish · Aiea
+
+i
+paid
+hbws.water
+$102.70
+.
+on 5/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 5/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$753.92
+.
+on 5/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · April sales
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 5/22/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+target.kapolei
+$85.79
+.
+on 5/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · kids clothes & school supplies
+
+i
+paid
+dominos.wahiawa
+$37.85
+.
+on 5/22/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+costco.waipio
+$200.92
+.
+on 5/23/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+Rodrigues ohana
+paid
+me
+$7000.00
+.
+on 5/25/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 7 Koa doors · Rodrigues ohana, Manoa valley
+
+i
+paid
+honolulubarber.shop
+$48.00
+.
+on 5/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+transferred
+$500.00
+.
+on 5/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 5/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+paid
+dominos.wahiawa
+$31.52
+.
+on 5/29/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+doug.cashapp
+$65.00
+.
+on 5/30/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Backyard BBQ chip-in · ribs & charcoal
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 6/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 6/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+Higa residence
+paid
+me
+$5000.00
+.
+on 6/3/26 10:15am Hawaii
+to fhb.business
+for Deposit · 5 Cedar doors · Higa residence, Kaimuki
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 6/5/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+citymill.lumber
+$2500.00
+.
+on 6/5/26 9:40am Hawaii
+from fhb.business
+for Cedar lumber for 5 doors · Kaimuki job
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 6/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+dominos.wahiawa
+$39.87
+.
+on 6/5/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+costco.waipio
+$297.84
+.
+on 6/6/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco · bulk snacks, fruit & paper goods
+
+i
+paid
+wahiawapool.swim
+$65.00
+.
+on 6/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Swim lessons · 5-year-old
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 6/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+rockler.hardware
+$213.25
+.
+on 6/9/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Cedar doors
+
+i
+paid
+costco.gas
+$66.71
+.
+on 6/9/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+longsdrugs.wahiawa
+$62.20
+.
+on 6/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Longs Drugs · pharmacy & household
+
+i
+paid
+hawaiianelectric.business
+$283.14
+.
+on 6/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+dominos.wahiawa
+$41.51
+.
+on 6/12/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+Ethan bought John's router table
+paid
+me
+$120.00
+.
+on 6/13/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Ethan bought John's router table
+
+i
+paid
+hawaiianelectric.billing
+$292.84
+.
+on 6/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+shopsoftware.billing
+$29.00
+.
+on 6/15/26 12:45pm Hawaii
+from fhb.business
+for Shop bookkeeping software
+
+i
+paid
+farmersmarket.wahiawa
+$30.39
+.
+on 6/15/26 2:00pm Hawaii
+from cash
+for Wahiawa farmers market · fruit & veggies
+
+i
+paid
+citymill.honolulu
+$74.18
+.
+on 6/16/26 11:15am Hawaii
+from bankofhawaii.checking
+for City Mill · irrigation parts
+
+i
+paid
+sawdustsupply.honolulu
+$129.08
+.
+on 6/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+hbws.water
+$99.14
+.
+on 6/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 6/19/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$29.40
+.
+on 6/19/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 6/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+costco.waipio
+$201.12
+.
+on 6/20/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco Waipio · family groceries
+
+i
+paid
+hawaiitax.get
+$691.72
+.
+on 6/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · May sales
+
+i
+paid
+foodland.wahiawa
+$72.90
+.
+on 6/21/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Father's Day BBQ supplies
+
+i
+paid
+target.kapolei
+$57.13
+.
+on 6/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · kids clothes & school supplies
+
+Higa residence
+paid
+me
+$5000.00
+.
+on 6/23/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 5 Cedar doors · Higa residence, Kaimuki
+
+i
+paid
+supercuts.mililani
+$36.00
+.
+on 6/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+paid
+dominos.wahiawa
+$35.03
+.
+on 6/26/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Hawaiian pizza
+
+i
+transferred
+$500.00
+.
+on 6/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+paid
+ethan.venmo
+$40.00
+.
+on 6/27/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Fishing gear split · tackle
+
+i
+transferred
+$6000.00
+.
+on 6/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+transferred
+$600.00
+.
+on 6/29/26 8:00pm Hawaii
+from xmoney
+to bankofhawaii.checking
+for Move X payouts to checking
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 7/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 7/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 7/3/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$30.16
+.
+on 7/3/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+costco.waipio
+$236.44
+.
+on 7/4/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+Big Island ohana
+paid
+me
+$6000.00
+.
+on 7/5/26 10:15am Hawaii
+to fhb.business
+for Deposit · 6 Ohia doors · Big Island ohana, ohia plank doors
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 7/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+hulagirl.ukulele
+$80.00
+.
+on 7/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Ukulele lessons · 7-year-old
+
+i
+paid
+hawaiihardwoods.sales
+$3000.00
+.
+on 7/7/26 9:40am Hawaii
+from fhb.business
+for Ohia planks for 6 doors · Volcano job
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 7/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+costco.gas
+$84.01
+.
+on 7/10/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+dominos.wahiawa
+$38.16
+.
+on 7/10/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+longsdrugs.wahiawa
+$38.41
+.
+on 7/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Longs Drugs · pharmacy & household
+
+i
+paid
+max.venmo
+$80.00
+.
+on 7/11/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Max helped deliver monkeypod doors
+
+i
+paid
+rockler.hardware
+$243.62
+.
+on 7/11/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Ohia doors
+
+i
+paid
+hawaiianelectric.business
+$303.44
+.
+on 7/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+hawaiihardwoods.sales
+$555.77
+.
+on 7/13/26 11:20am Hawaii
+from fhb.business
+for Extra ohia for frames & jambs
+
+i
+transferred
+$120.00
+.
+on 7/13/26 12:00pm Hawaii
+from bankofhawaii.checking
+to cash
+for ATM withdrawal
+
+i
+paid
+hawaiianelectric.billing
+$297.08
+.
+on 7/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+adobe.creativecloud
+$59.99
+.
+on 7/15/26 12:45pm Hawaii
+from fhb.business
+for Design software
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 7/17/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+sawdustsupply.honolulu
+$60.86
+.
+on 7/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+Etsy order
+paid
+me
+$920.00
+.
+on 7/17/26 1:10pm Hawaii
+to fhb.business
+for Monkeypod coffee table · Etsy order
+
+i
+paid
+dominos.wahiawa
+$27.80
+.
+on 7/17/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Hawaiian pizza
+
+i
+paid
+hbws.water
+$71.79
+.
+on 7/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+costco.waipio
+$233.21
+.
+on 7/18/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+i
+paid
+islandinsurance.business
+$612.50
+.
+on 7/19/26 9:15am Hawaii
+from fhb.business
+for Business & shop insurance · quarterly
+
+i
+paid
+wetnwild.hawaii
+$214.00
+.
+on 7/19/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Birthday party · 7-year-old turns 8 · Wet'n'Wild tickets
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 7/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$471.20
+.
+on 7/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · June sales
+
+i
+paid
+target.kapolei
+$97.35
+.
+on 7/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · household & keiki stuff
+
+Big Island ohana
+paid
+me
+$6000.00
+.
+on 7/22/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 6 Ohia doors · Big Island ohana, ohia plank doors
+
+i
+paid
+dominos.wahiawa
+$37.70
+.
+on 7/24/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Cheese & pepperoni
+
+poke split payback
+paid
+me
+$45.00
+.
+on 7/25/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Doug · poke split payback
+
+i
+paid
+honolulubarber.shop
+$48.00
+.
+on 7/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+transferred
+$500.00
+.
+on 7/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 7/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 7/31/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$35.64
+.
+on 7/31/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 8/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 8/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+i
+paid
+costco.waipio
+$216.17
+.
+on 8/1/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco Waipio · family groceries
+
+i
+paid
+target.kapolei
+$143.82
+.
+on 8/2/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Back to school supplies · kids
+
+Chun residence
+paid
+me
+$4000.00
+.
+on 8/5/26 10:15am Hawaii
+to fhb.business
+for Deposit · 4 Monkeypod doors · Chun residence, Lanikai
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 8/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+wahiawapool.swim
+$65.00
+.
+on 8/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Swim lessons · 5-year-old
+
+i
+paid
+hawaiihardwoods.sales
+$2160.00
+.
+on 8/7/26 9:40am Hawaii
+from fhb.business
+for Monkeypod slabs for 4 doors · Lanikai job
+
+i
+paid
+dominos.wahiawa
+$36.21
+.
+on 8/7/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 8/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+doug.cashapp
+$38.00
+.
+on 8/8/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Lunch split · Rainbow Drive-In
+
+i
+paid
+mililani.soccer
+$95.00
+.
+on 8/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Soccer league · kids
+
+i
+paid
+rockler.hardware
+$195.74
+.
+on 8/11/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Monkeypod doors
+
+i
+paid
+costco.gas
+$76.02
+.
+on 8/11/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+hawaiianelectric.business
+$303.50
+.
+on 8/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 8/14/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+hawaiianelectric.billing
+$321.46
+.
+on 8/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+dominos.wahiawa
+$34.07
+.
+on 8/14/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+i
+paid
+costco.waipio
+$206.62
+.
+on 8/15/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco Waipio · family groceries
+
+i
+paid
+shopsoftware.billing
+$29.00
+.
+on 8/15/26 12:45pm Hawaii
+from fhb.business
+for Shop bookkeeping software
+
+i
+paid
+farmersmarket.wahiawa
+$26.28
+.
+on 8/15/26 2:00pm Hawaii
+from cash
+for Wahiawa farmers market · fruit & veggies
+
+i
+paid
+homedepot.iwilei
+$243.67
+.
+on 8/16/26 11:15am Hawaii
+from bankofhawaii.checking
+for Home Depot · ceiling fan & paint
+
+i
+paid
+sawdustsupply.honolulu
+$74.55
+.
+on 8/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+hbws.water
+$101.27
+.
+on 8/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+honoluluproperty.tax
+$1684.20
+.
+on 8/20/26 9:00am Hawaii
+from bankofhawaii.checking
+for Property tax · 2nd installment
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 8/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$608.79
+.
+on 8/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · July sales
+
+i
+paid
+dominos.wahiawa
+$39.96
+.
+on 8/21/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Cheese & pepperoni
+
+i
+paid
+ethan.venmo
+$50.00
+.
+on 8/22/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Borrowed track saw · lent Ethan cash for blades
+
+i
+paid
+target.kapolei
+$62.76
+.
+on 8/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · household & keiki stuff
+
+Chun residence
+paid
+me
+$4000.00
+.
+on 8/23/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 4 Monkeypod doors · Chun residence, Lanikai
+
+i
+paid
+supercuts.mililani
+$36.00
+.
+on 8/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+transferred
+$500.00
+.
+on 8/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 8/28/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+transferred
+$6000.00
+.
+on 8/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+paid
+dominos.wahiawa
+$28.30
+.
+on 8/28/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+i
+paid
+costco.waipio
+$331.66
+.
+on 8/29/26 10:30am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 9/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 9/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+West Oahu Homes
+paid
+me
+$7000.00
+.
+on 9/3/26 10:15am Hawaii
+to fhb.business
+for Deposit · 7 Mahogany doors · West Oahu Homes, Kapolei build
+
+i
+paid
+dominos.wahiawa
+$30.24
+.
+on 9/4/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+citymill.lumber
+$3360.00
+.
+on 9/5/26 9:40am Hawaii
+from fhb.business
+for Mahogany lumber for 7 doors · Kapolei job
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 9/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+BBQ chip-in share
+paid
+me
+$75.00
+.
+on 9/5/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Max · BBQ chip-in share
+
+i
+paid
+hulagirl.ukulele
+$80.00
+.
+on 9/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Ukulele lessons · 7-year-old
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 9/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+rockler.hardware
+$284.21
+.
+on 9/9/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Mahogany doors
+
+i
+paid
+costco.gas
+$84.11
+.
+on 9/9/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 9/11/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+mililani.soccer
+$95.00
+.
+on 9/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Soccer league · kids
+
+i
+paid
+hawaiihardwoods.sales
+$409.44
+.
+on 9/11/26 11:20am Hawaii
+from fhb.business
+for Extra mahogany for frames & jambs
+
+i
+paid
+dominos.wahiawa
+$29.92
+.
+on 9/11/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+hawaiianelectric.business
+$299.72
+.
+on 9/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+costco.waipio
+$360.47
+.
+on 9/12/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+i
+transferred
+$120.00
+.
+on 9/13/26 12:00pm Hawaii
+from bankofhawaii.checking
+to cash
+for ATM withdrawal
+
+i
+paid
+hawaiianelectric.billing
+$307.46
+.
+on 9/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+adobe.creativecloud
+$59.99
+.
+on 9/15/26 12:45pm Hawaii
+from fhb.business
+for Design software
+
+Pearl City
+paid
+me
+$1100.00
+.
+on 9/15/26 1:10pm Hawaii
+to fhb.business
+for Cedar gate · Pearl City
+
+i
+paid
+sawdustsupply.honolulu
+$147.81
+.
+on 9/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+hbws.water
+$100.06
+.
+on 9/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+dominos.wahiawa
+$32.18
+.
+on 9/18/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+max.venmo
+$45.00
+.
+on 9/19/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Poke & rice · Tamura's
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 9/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$376.96
+.
+on 9/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · August sales
+
+i
+paid
+target.kapolei
+$64.94
+.
+on 9/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · kids clothes & school supplies
+
+West Oahu Homes
+paid
+me
+$7000.00
+.
+on 9/23/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 7 Mahogany doors · West Oahu Homes, Kapolei build
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 9/25/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$33.33
+.
+on 9/25/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+honolulubarber.shop
+$48.00
+.
+on 9/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+paid
+costco.waipio
+$310.23
+.
+on 9/26/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+transferred
+$500.00
+.
+on 9/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 9/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+transferred
+$600.00
+.
+on 9/30/26 8:00pm Hawaii
+from xmoney
+to bankofhawaii.checking
+for Move X payouts to checking
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 10/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 10/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+i
+paid
+dominos.wahiawa
+$39.28
+.
+on 10/2/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+i
+paid
+doug.cashapp
+$90.00
+.
+on 10/3/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Doug · helped haul koa slabs
+
+Aoki ohana
+paid
+me
+$8000.00
+.
+on 10/5/26 10:15am Hawaii
+to fhb.business
+for Deposit · 8 Koa doors · Aoki ohana, Nuuanu hale
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 10/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+wahiawapool.swim
+$65.00
+.
+on 10/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Swim lessons · 5-year-old
+
+i
+paid
+hawaiihardwoods.sales
+$4000.00
+.
+on 10/7/26 9:40am Hawaii
+from fhb.business
+for Koa slabs for 8 doors · Nuuanu job
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 10/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 10/9/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$34.36
+.
+on 10/9/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+costco.waipio
+$228.77
+.
+on 10/10/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+i
+paid
+costco.gas
+$71.53
+.
+on 10/10/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+mililani.soccer
+$95.00
+.
+on 10/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Soccer league · kids
+
+i
+paid
+rockler.hardware
+$318.54
+.
+on 10/11/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Koa doors
+
+i
+paid
+hawaiianelectric.business
+$239.00
+.
+on 10/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+hawaiihardwoods.sales
+$350.55
+.
+on 10/13/26 11:20am Hawaii
+from fhb.business
+for Extra koa for frames & jambs
+
+i
+paid
+hawaiianelectric.billing
+$288.34
+.
+on 10/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+shopsoftware.billing
+$29.00
+.
+on 10/15/26 12:45pm Hawaii
+from fhb.business
+for Shop bookkeeping software
+
+i
+paid
+farmersmarket.wahiawa
+$42.73
+.
+on 10/15/26 2:00pm Hawaii
+from cash
+for Wahiawa farmers market · fruit & veggies
+
+i
+paid
+homedepot.iwilei
+$129.55
+.
+on 10/16/26 11:15am Hawaii
+from bankofhawaii.checking
+for Home Depot · gutter guards
+
+i
+paid
+dominos.wahiawa
+$32.43
+.
+on 10/16/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Veggie & ham
+
+i
+paid
+sawdustsupply.honolulu
+$51.26
+.
+on 10/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+shave ice run payback
+paid
+me
+$36.00
+.
+on 10/17/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Ethan · shave ice run payback
+
+i
+paid
+hbws.water
+$68.88
+.
+on 10/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+islandinsurance.business
+$612.50
+.
+on 10/19/26 9:15am Hawaii
+from fhb.business
+for Business & shop insurance · quarterly
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 10/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$711.51
+.
+on 10/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · September sales
+
+i
+paid
+target.kapolei
+$107.52
+.
+on 10/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · birthday gift & snacks
+
+Aoki ohana
+paid
+me
+$8000.00
+.
+on 10/22/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 8 Koa doors · Aoki ohana, Nuuanu hale
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 10/23/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+dominos.wahiawa
+$31.22
+.
+on 10/23/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Cheese & pepperoni
+
+i
+paid
+costco.waipio
+$309.29
+.
+on 10/24/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · groceries, milk & keiki snacks
+
+i
+paid
+supercuts.mililani
+$36.00
+.
+on 10/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+transferred
+$500.00
+.
+on 10/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 10/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+paid
+dominos.wahiawa
+$38.99
+.
+on 10/30/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Cheese & pepperoni
+
+i
+paid
+target.kapolei
+$67.44
+.
+on 10/31/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Halloween costumes & candy
+
+i
+paid
+ethan.venmo
+$28.00
+.
+on 10/31/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Halloween candy run split
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 11/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 11/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+Silva residence
+paid
+me
+$5000.00
+.
+on 11/4/26 10:15am Hawaii
+to fhb.business
+for Deposit · 5 Teak doors · Silva residence, Kaneohe
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 11/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 11/6/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+honsador.lumber
+$2600.00
+.
+on 11/6/26 9:40am Hawaii
+from fhb.business
+for Teak lumber for 5 doors · Kaneohe job
+
+i
+paid
+hulagirl.ukulele
+$80.00
+.
+on 11/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Ukulele lessons · 7-year-old
+
+i
+paid
+dominos.wahiawa
+$36.14
+.
+on 11/6/26 6:42pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · 2 large + bread bites
+
+i
+paid
+costco.waipio
+$308.49
+.
+on 11/7/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco · bulk snacks, fruit & paper goods
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 11/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+rockler.hardware
+$291.23
+.
+on 11/10/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Teak doors
+
+i
+paid
+longsdrugs.wahiawa
+$51.36
+.
+on 11/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Longs Drugs · pharmacy & household
+
+i
+paid
+costco.gas
+$77.57
+.
+on 11/11/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+hawaiianelectric.business
+$272.19
+.
+on 11/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+transferred
+$120.00
+.
+on 11/13/26 12:00pm Hawaii
+from bankofhawaii.checking
+to cash
+for ATM withdrawal
+
+i
+paid
+dominos.wahiawa
+$36.42
+.
+on 11/13/26 6:05pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+hawaiianelectric.billing
+$269.90
+.
+on 11/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+max.venmo
+$60.00
+.
+on 11/14/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Max · split cost of planer rental
+
+i
+paid
+adobe.creativecloud
+$59.99
+.
+on 11/15/26 12:45pm Hawaii
+from fhb.business
+for Design software
+
+craft fair
+paid
+me
+$540.00
+.
+on 11/15/26 1:10pm Hawaii
+to fhb.business
+for Ohia serving boards · craft fair
+
+i
+paid
+sawdustsupply.honolulu
+$80.75
+.
+on 11/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+i
+paid
+hbws.water
+$103.39
+.
+on 11/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 11/20/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 11/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$753.92
+.
+on 11/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · October sales
+
+i
+paid
+dominos.wahiawa
+$40.63
+.
+on 11/20/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+costco.waipio
+$340.02
+.
+on 11/21/26 10:15am Hawaii
+from bankofhawaii.checking
+for Costco Waipio · family groceries
+
+i
+paid
+target.kapolei
+$47.70
+.
+on 11/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · birthday gift & snacks
+
+Silva residence
+paid
+me
+$5000.00
+.
+on 11/24/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 5 Teak doors · Silva residence, Kaneohe
+
+i
+paid
+honolulubarber.shop
+$48.00
+.
+on 11/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+paid
+costco.waipio
+$186.33
+.
+on 11/26/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Thanksgiving groceries
+
+i
+transferred
+$500.00
+.
+on 11/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+paid
+dominos.wahiawa
+$34.16
+.
+on 11/27/26 6:20pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+transferred
+$6000.00
+.
+on 11/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+Thanksgiving BBQ chip-in
+paid
+me
+$50.00
+.
+on 11/28/26 7:15pm Hawaii
+to bankofhawaii.checking
+for Doug · Thanksgiving BBQ chip-in
+
+i
+paid
+bankofhawaii.mortgage
+$3185.42
+.
+on 12/1/26 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+paid
+kakaako.shoprent
+$1450.00
+.
+on 12/1/26 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 12/4/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+North Shore Builders
+paid
+me
+$6000.00
+.
+on 12/4/26 10:15am Hawaii
+to fhb.business
+for Deposit · 6 Monkeypod doors · North Shore Builders, Haleiwa
+
+i
+paid
+dominos.wahiawa
+$34.48
+.
+on 12/4/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Pepperoni & pineapple
+
+i
+paid
+costco.waipio
+$314.63
+.
+on 12/5/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+paid
+doug.cashapp
+$44.00
+.
+on 12/5/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Lunch split · Ted's Bakery
+
+i
+paid
+wahiawaelem.lunch
+$126.00
+.
+on 12/5/26 3:00pm Hawaii
+from bankofhawaii.checking
+for School lunch account · kids
+
+i
+paid
+hawaiihardwoods.sales
+$2640.00
+.
+on 12/6/26 9:40am Hawaii
+from fhb.business
+for Monkeypod slabs for 6 doors · Haleiwa job
+
+i
+paid
+wahiawapool.swim
+$65.00
+.
+on 12/6/26 4:10pm Hawaii
+from bankofhawaii.checking
+for Swim lessons · 5-year-old
+
+i
+paid
+tmobile.familyplan
+$172.38
+.
+on 12/8/26 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+paid
+costco.gas
+$62.06
+.
+on 12/9/26 4:20pm Hawaii
+from bankofhawaii.checking
+for Costco gas · truck fill-up
+
+i
+paid
+rockler.hardware
+$254.17
+.
+on 12/10/26 2:05pm Hawaii
+from fhb.business
+for Hinges, pivots & pulls · Monkeypod doors
+
+i
+paid
+longsdrugs.wahiawa
+$33.52
+.
+on 12/11/26 11:00am Hawaii
+from bankofhawaii.checking
+for Longs Drugs · pharmacy & household
+
+i
+paid
+dominos.wahiawa
+$34.11
+.
+on 12/11/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Meat lovers
+
+i
+paid
+hawaiianelectric.business
+$257.88
+.
+on 12/12/26 8:10am Hawaii
+from fhb.business
+for Shop electric · Hawaiian Electric
+
+i
+paid
+hawaiihardwoods.sales
+$398.56
+.
+on 12/12/26 11:20am Hawaii
+from fhb.business
+for Extra monkeypod for frames & jambs
+
+i
+paid
+kunia.treelot
+$85.00
+.
+on 12/12/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Christmas tree · local lot
+
+i
+paid
+hawaiianelectric.billing
+$237.11
+.
+on 12/14/26 8:30am Hawaii
+from bankofhawaii.checking
+for Hawaiian Electric · home
+
+i
+paid
+shopsoftware.billing
+$29.00
+.
+on 12/15/26 12:45pm Hawaii
+from fhb.business
+for Shop bookkeeping software
+
+i
+paid
+farmersmarket.wahiawa
+$53.18
+.
+on 12/15/26 2:00pm Hawaii
+from cash
+for Wahiawa farmers market · fruit & veggies
+
+i
+paid
+citymill.honolulu
+$58.30
+.
+on 12/16/26 11:15am Hawaii
+from bankofhawaii.checking
+for City Mill · holiday lights & outdoor bulbs
+
+i
+paid
+sawdustsupply.honolulu
+$150.22
+.
+on 12/17/26 10:00am Hawaii
+from fhb.business
+for Saw blades, sandpaper & shop supplies
+
+woodworking videos
+paid
+me
+$100.00
+.
+on 12/18/26 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+paid
+hbws.water
+$97.62
+.
+on 12/18/26 8:35am Hawaii
+from bankofhawaii.checking
+for Board of Water Supply
+
+i
+paid
+dominos.wahiawa
+$39.62
+.
+on 12/18/26 6:12pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+paid
+costco.waipio
+$227.60
+.
+on 12/19/26 10:45am Hawaii
+from bankofhawaii.checking
+for Costco run · groceries & household
+
+i
+paid
+target.kapolei
+$238.16
+.
+on 12/19/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Christmas gifts · kids
+
+i
+paid
+spectrum.internet
+$84.99
+.
+on 12/20/26 9:05am Hawaii
+from bankofhawaii.checking
+for Spectrum internet
+
+i
+paid
+hawaiitax.get
+$496.64
+.
+on 12/20/26 4:00pm Hawaii
+from fhb.business
+for Hawaii GET · November sales
+
+i
+owe
+target.kapolei
+$53.81
+.
+on 12/22/26 1:25pm Hawaii
+from bankofhawaii.checking
+for Target · kids clothes & school supplies
+
+Rockler
+requested
+me
+$48.75
+.
+on 12/23/26 9:00am Hawaii
+for Router bit set order
+
+i
+owe
+costco.waipio
+$164.20
+.
+on 12/24/26 12:30pm Hawaii
+from bankofhawaii.checking
+for Christmas Eve dinner groceries
+
+i
+expect
+North Shore Builders
+$6000.00
+.
+on 12/24/26 3:30pm Hawaii
+to fhb.business
+for Final payment · 6 Monkeypod doors · North Shore Builders, Haleiwa
+
+i
+owe
+dominos.wahiawa
+$32.67
+.
+on 12/25/26 6:35pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+owe
+supercuts.mililani
+$36.00
+.
+on 12/26/26 10:40am Hawaii
+from bankofhawaii.checking
+for Haircuts · John & the kids
+
+i
+owe
+ethan.venmo
+$35.00
+.
+on 12/26/26 12:40pm Hawaii
+from bankofhawaii.checking
+for Boxing Day poke split
+
+i
+transferred
+$500.00
+.
+on 12/27/26 9:00am Hawaii
+from bankofhawaii.checking
+to bankofhawaii.savings
+for Monthly savings
+
+i
+transferred
+$6000.00
+.
+on 12/28/26 5:00pm Hawaii
+from fhb.business
+to bankofhawaii.checking
+for Owner draw · johns jigs
+
+i
+transferred
+$600.00
+.
+on 12/30/26 8:00pm Hawaii
+from xmoney
+to bankofhawaii.checking
+for Move X payouts to checking
+
+i
+owe
+bankofhawaii.mortgage
+$3185.42
+.
+on 1/1/27 6:00am Hawaii
+from bankofhawaii.checking
+for Mortgage · Wahiawa house
+
+i
+expect
+woodworking videos
+$100.00
+.
+on 1/1/27 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
+
+i
+owe
+kakaako.shoprent
+$1450.00
+.
+on 1/1/27 7:30am Hawaii
+from fhb.business
+for Woodshop rent · Kakaako
+
+i
+owe
+dominos.wahiawa
+$34.25
+.
+on 1/1/27 6:15pm Hawaii
+from bankofhawaii.checking
+for Friday pizza night · Domino's · Family pizza night
+
+i
+expect
+Kailua Custom Homes
+$5000.00
+.
+on 1/4/27 10:00am Hawaii
+to fhb.business
+for Deposit · 5 Koa doors · Kailua Custom Homes
+
+i
+owe
+tmobile.familyplan
+$172.38
+.
+on 1/8/27 7:45am Hawaii
+from bankofhawaii.checking
+for T-Mobile family plan
+
+i
+expect
+woodworking videos
+$100.00
+.
+on 1/15/27 6:05am Hawaii
+to xmoney
+for X creator payout · woodworking videos
 </script>
 <style>@font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url("patrick-hand.woff2") format("woff2")}
 /* ===== tokens ===== */
@@ -12398,12 +13425,12 @@ html[data-theme="glass"] #modal-detail.import-mode .imp-seg button.on{background
 button:not(:disabled):active,a.btn:active,.ico-btn:active,.icon-btn:active,.rank-btn:active,.sec-pill:active,.picto-mini:active,.brand:active,.help-row:active,.icon-opt:active,.acct-home-btn:active,.slide-thumb:active,.today-peg[role="button"]:active,.hw-row[role="button"]:active{scale:.97}
 a.picto-box:active,.picto-box:active{scale:.985}
 button.paper:active{scale:.96}</style>
-<header id="particle53" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
+<header id="particle44" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
 <div id="particle2" class="top-actions"><div id="sec-strip" class="sec-strip"></div>
 <button class="btn small sort-done" id="sort-done" data-action="sort-done" class="btn small sort-done">Done</button>
 <a id="btn-history" href="#history" title="Slips file (f)" aria-label="Slips file" aria-label="Links" class="ico-btn"></a>
 <a id="btn-help" href="#shortcuts" title="Commands (?)" aria-label="Commands" class="ico-btn"></a></div></div></header>
-<main id="particle55" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
+<main id="particle46" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
 <section id="sec-chart" class="chart-card"><div id="chart-wrap" ></div></section></main>
 <div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New transaction</h3>
 <form id="particle2" data-form="new-slip" ><div id="particle1" class="modal-body"><input id="slip-command" type="hidden" value="pay"  />
@@ -12614,9 +13641,131 @@ button.paper:active{scale:.96}</style>
  // ===== The history file: a ScrollSet of slips =====
  // One concept per slip, concepts separated by blank lines,
  // each line is "key value". All app state is derived by replaying it.
+ const NARRATIVE_ADMIN_COMMANDS = new Set(["createFile","setName","setState","createAccount","changeAccountOrder","updateAccount","closeAccount","addLink","removeLink","addAsset","removeAsset","addTag","removeTag"]);
+ const NARRATIVE_SELF = new Set(["i","me","self","you"]);
+ const narrativeAmountValue = v => {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return "";
+  const m = s.replace(/[,$\s]/g, "").match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : s;
+ };
+ function parseNarrativeFields(lines) {
+  const fields = {};
+  let sawField = false, i = 0;
+  while (i < lines.length) {
+   const raw = lines[i].replace(/\s+$/, "");
+   if (!raw.trim() || raw.trim().startsWith("//")) { i++; continue; }
+   const indent = (raw.match(/^ */) || [""])[0].length;
+   if (indent > 0) { i++; continue; }
+   const trimmed = raw.trim();
+   if (!sawField && !/^[A-Za-z_]/.test(trimmed)) { fields.on = trimmed; sawField = true; i++; continue; }
+   const m = trimmed.match(/^(\S+)(?:[ \t]+([\s\S]*))?$/);
+   const key = m[1]; let val = m[2] || "";
+   i++;
+   const cont = [];
+   while (i < lines.length && lines[i].trim() && ((lines[i].match(/^ */) || [""])[0].length > 0)) { cont.push(lines[i].replace(/\s+$/, "")); i++; }
+   if (cont.length) {
+    const minIndent = Math.min(...cont.map(l => (l.match(/^ */) || [""])[0].length));
+    const joined = cont.map(l => l.slice(minIndent)).join("\n");
+    val = val ? val + "\n" + joined : joined;
+   }
+   fields[key] = val;
+   sawField = true;
+  }
+  return fields;
+ }
+ function parseNarrativeBlock(block) {
+  const lines = String(block || "").replace(/\r/g, "").split("\n");
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  const sepIdx = lines.findIndex(l => !/^[ \t]/.test(l) && l.trim() === ".");
+  if (sepIdx < 0) return null;
+  const header = lines.slice(0, sepIdx).map(l => l.trim()).filter(l => l && !l.startsWith("//"));
+  if (!header.length) return null;
+  const actor = header[0] || "", verb = (header[1] || "").toLowerCase();
+  let cp = "", amountRaw = "";
+  if (header.length >= 4) { cp = header[2] || ""; amountRaw = header[3] || ""; }
+  else if (header.length === 3) {
+   const third = header[2] || "";
+   if (/^[-+]?\$?\d/.test(third.trim())) amountRaw = third; else cp = third;
+  }
+  const fields = parseNarrativeFields(lines.slice(sepIdx + 1));
+  const amount = narrativeAmountValue(amountRaw);
+  const time = fields.on || fields.date || fields.time || "";
+  const note = fields.for != null ? fields.for : (fields.note != null ? fields.note : "");
+  const baseSkip = new Set(["on", "date", "time", "for", "note"]);
+  if ((verb === "updated" || verb === "update") && cp.toLowerCase() === "slips") {
+   const cmdKey = Object.keys(fields).find(k => NARRATIVE_ADMIN_COMMANDS.has(k));
+   if (!cmdKey) return null;
+   const arg = String(fields[cmdKey] || "").trim(), parts = () => arg.split(/\s+/).filter(Boolean);
+   const out = { command: cmdKey };
+   const copy = keys => keys.forEach(k => { if (Object.prototype.hasOwnProperty.call(fields, k)) out[k] = fields[k]; });
+   if (cmdKey === "createFile") out.id = arg;
+   else if (cmdKey === "setName") out.name = arg;
+   else if (cmdKey === "setState") out.state = arg;
+   else if (cmdKey === "createAccount") { out.id = arg; copy(["currency", "number", "icon", "url", "tags"]); }
+   else if (cmdKey === "updateAccount") { out.account = arg; copy(["id", "currency", "number", "icon", "url", "tags"]); }
+   else if (cmdKey === "changeAccountOrder") out.order = arg;
+   else if (cmdKey === "closeAccount") out.account = arg;
+   else if (cmdKey === "addTag" || cmdKey === "removeTag") { const p = parts(); out.account = p[0] || fields.account || ""; out.tag = p.slice(1).join(" ") || fields.tag || ""; }
+   else if (cmdKey === "addAsset") { const p = parts(); out.account = p[0] || fields.account || ""; out.id = p[1] || fields.id || ""; out.value = p.slice(2).join(" ") || fields.value || ""; }
+   else if (cmdKey === "removeAsset") { const p = parts(); out.account = p[0] || fields.account || ""; out.id = p[1] || fields.id || ""; }
+   else if (cmdKey === "addLink" || cmdKey === "removeLink") { const p = parts(); out.from = p[0] || fields.from || ""; out.to = p[1] || fields.to || ""; }
+   Object.keys(fields).forEach(k => { if (k !== cmdKey && !baseSkip.has(k) && !(k in out)) out[k] = fields[k]; });
+   if (time) out.time = time;
+   return out;
+  }
+  const out = {}, consume = new Set(baseSkip);
+  const fget = (...keys) => { for (const k of keys) if (fields[k] != null) return fields[k]; return ""; };
+  const fromField = fget("from", "account"), toField = fget("to");
+  if (verb === "paid" || verb === "gave") {
+   if (NARRATIVE_SELF.has(cp.toLowerCase())) { out.command = "deposit"; out.account = toField || fget("account"); out.amount = amount; out.note = note; }
+   else { out.command = "pay"; out.from = fromField; out.to = cp; out.amount = amount; out.note = note; }
+   consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "transferred") {
+   out.command = "transfer"; out.from = fromField; out.to = fields.to != null ? fields.to : cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "withdrew") {
+   out.command = "transfer"; out.from = fromField; out.to = fields.to != null ? fields.to : cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "destroyed") {
+   out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "removed") {
+   if (fields.account != null && fields.from == null) { out.command = "removeAsset"; out.account = fields.account; out.id = cp; }
+   else { out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; }
+   consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "lent") {
+   if (NARRATIVE_SELF.has(cp.toLowerCase())) { out.command = "borrow"; out.from = actor; if (fields.to != null) out.to = fields.to; out.amount = amount; out.note = note; }
+   else { out.command = "lend"; out.to = cp; out.amount = amount; out.note = note; }
+   consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "borrowed") {
+   out.command = "borrow"; out.from = fromField || cp; if (fields.to != null) out.to = fields.to; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "owe" || verb === "owes" || verb === "owed") {
+   out.command = "billDue"; out.from = fromField; out.to = cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "expect" || verb === "expects" || verb === "expected") {
+   out.command = "incomeExpected"; out.account = toField || fget("account"); out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else if (verb === "requested" || verb === "request") {
+   out.command = "request"; out.from = actor; out.to = cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("name");
+  } else if (verb === "approved" || verb === "approve") {
+   out.command = "approveRequest"; out.request = fields.request || cp; if (fields.account != null) out.account = fields.account; if (fields.from != null) out.from = fields.from; consume.add("request"); consume.add("account"); consume.add("from");
+  } else if (verb === "declined" || verb === "decline") {
+   out.command = "declineRequest"; out.request = fields.request || cp; consume.add("request");
+  } else if (verb === "received") {
+   out.command = "deposit"; out.account = toField || fget("account"); out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+  } else {
+   out.command = verb; out.amount = amount; out.note = note; out.from = fromField; out.to = cp; consume.add("from"); consume.add("to"); consume.add("account");
+  }
+  Object.keys(fields).forEach(k => { if (!consume.has(k) && !(k in out)) out[k] = fields[k]; });
+  if (time) out.time = time;
+  return out;
+ }
  function parseBlock(block) {
+  const raw = String(block || "").replace(/\r/g, "");
+  const lines = raw.split("\n");
+  if (lines.some(l => !/^[ \t]/.test(l) && l.trim() === ".")) {
+   const narrated = parseNarrativeBlock(raw);
+   if (narrated) return narrated;
+  }
   const o = {};
-  String(block).split("\n").forEach(line => {
+  lines.forEach(line => {
    line = line.replace(/\s+$/, "");
    if (!line) return;
    const i = line.indexOf(" ");
@@ -12695,8 +13844,91 @@ button.paper:active{scale:.96}</style>
  const slipFieldName = k => k === "time" ? "date" : k;
  // requests can name their counterparty with "name"; show it where "from" goes.
  const slipOrderKeys = t => t.command === "request" && t.name && !t.from && !t.to ? SLIP_FIELD_ORDER.map(k => k === "from" ? "name" : k) : SLIP_FIELD_ORDER;
- const serializeTx = t => { const O = slipOrderKeys(t), keepEmpty = k => t.command === "updateAccount" && (k === "number" || k === "icon" || k === "url" || k === "tags"); return O.concat(Object.keys(t).filter(k => !SLIP_FIELD_ORDER.includes(k) && k !== "date" && !O.includes(k))).filter((k, i, arr) => arr.indexOf(k) === i && t[k] !== undefined && t[k] !== null && (t[k] !== "" || keepEmpty(k))).map(k => slipFieldName(k) + " " + txValue(t[k]).replace(/[\r\n]+/g, " ")).join("\n"); };
  const txValue = v => typeof v === "number" ? v.toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 20 }) : String(v);
+ function narrativeFieldLine(k, v) {
+  const s = String(v == null ? "" : v);
+  if (!s.includes("\n")) return k + (s ? " " + s : "");
+  const parts = s.split(/\r?\n/);
+  return k + (parts[0] ? " " + parts[0] : "") + "\n" + parts.slice(1).map(l => " " + l).join("\n");
+ }
+ function narrativeAmountText(t) {
+  if (t.amount === undefined || t.amount === null || t.amount === "") return "";
+  let cur = "USD";
+  try { if (state && state.accounts) { const acc = findAccountIn(state.accounts, t.from || t.account || t.to || "", state.owner); if (acc && acc.currency) cur = acc.currency; } } catch (e) {}
+  const s = txValue(t.amount);
+  return isFiat(cur) ? "$" + s : s + (cur ? " " + cur : "");
+ }
+ function narrativeRef(ref) { try { if (state && state.accounts) { const acc = findAccountIn(state.accounts, ref, state.owner); if (acc) return acc.id; } } catch (e) {} return String(ref || ""); }
+ function narrativeDepositSource(t) {
+  const note = String(t.note || "").trim();
+  const parts = note.split(" · ").map(x => x.trim()).filter(Boolean);
+  let src = parts.length ? parts[parts.length - 1] : "";
+  if (src.includes(",")) src = src.split(",")[0].trim();
+  return src || "external";
+ }
+ function narrativeMetaLines(t) {
+  const c = t.command, lines = [];
+  if (c === "createFile") lines.push("createFile " + (t.id || ""));
+  else if (c === "setName") lines.push("setName " + (t.name || ""));
+  else if (c === "setState") lines.push("setState " + (t.state || ""));
+  else if (c === "createAccount") { lines.push("createAccount " + (t.id || "")); ["currency","number","icon","url","tags"].forEach(k => { if (t[k] !== undefined && t[k] !== null && String(t[k]) !== "") lines.push(narrativeFieldLine(k, txValue(t[k]))); }); }
+  else if (c === "updateAccount") { lines.push("updateAccount " + (t.account || "")); ["id","currency","number","icon","url","tags"].forEach(k => { if (t[k] !== undefined && t[k] !== null) lines.push(narrativeFieldLine(k, txValue(t[k]))); }); }
+  else if (c === "changeAccountOrder") lines.push("changeAccountOrder " + (t.order || ""));
+  else if (c === "closeAccount") lines.push("closeAccount " + (t.account || ""));
+  else if (c === "addTag" || c === "removeTag") lines.push(c + " " + (t.account || "") + " " + (t.tag || ""));
+  else if (c === "addAsset") lines.push(c + " " + (t.account || "") + " " + (t.id || "") + " " + txValue(t.value == null ? "" : t.value));
+  else if (c === "removeAsset") lines.push(c + " " + (t.account || "") + " " + (t.id || ""));
+  else if (c === "addLink" || c === "removeLink") lines.push(c + " " + (t.from || "") + " " + (t.to || ""));
+  return lines;
+ }
+ function serializeTx(t) {
+  if (NARRATIVE_ADMIN_COMMANDS.has(t.command)) {
+   const body = ["i", "updated", "slips", "."];
+   if (t.time) body.push("on " + String(t.time));
+   body.push(...narrativeMetaLines(t));
+   return body.join("\n");
+  }
+  const amount = narrativeAmountText(t);
+  const linesFor = (actor, verb, cp, fields) => {
+   const body = [actor, verb, cp];
+   if (amount !== "") body.push(amount);
+   body.push(".");
+   if (t.time) body.push("on " + String(t.time));
+   fields.filter(Boolean).forEach(f => body.push(f));
+   return body.join("\n");
+  };
+  const extras = skip => Object.keys(t).filter(k => !skip.has(k) && !["command","amount","time","date","note"].includes(k) && t[k] !== undefined && t[k] !== null && String(t[k]) !== "").map(k => narrativeFieldLine(k, txValue(t[k])));
+  const noteLine = () => t.note ? narrativeFieldLine("for", txValue(t.note)) : "";
+  const c = t.command;
+  if (c === "pay") return linesFor("i", "paid", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+  if (c === "deposit" || c === "receive") return linesFor(narrativeDepositSource(t), "paid", "me", [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
+  if (c === "transfer") {
+   if (String(t.to || "").trim()) {
+    const body = ["i", "transferred"];
+    if (amount !== "") body.push(amount);
+    body.push(".");
+    if (t.time) body.push("on " + String(t.time));
+    if (t.from) body.push("from " + narrativeRef(t.from));
+    if (t.to) body.push("to " + narrativeRef(t.to));
+    const nl = noteLine(); if (nl) body.push(nl);
+    body.push(...extras(new Set(["from","to"])));
+    return body.join("\n");
+   }
+   return linesFor("i", "removed", narrativeRef(t.from) || "funds", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+  }
+  if (c === "borrow") {
+   if (String(t.to || "").trim()) return linesFor("i", "borrowed", t.to, [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+   return linesFor(narrativeRef(t.from) || "i", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
+  }
+  if (c === "lend") return linesFor("i", "lent", narrativeRef(t.to || t.name || t.account || "external"), [noteLine(), ...extras(new Set(["from","to","name","account"]))]);
+  if (c === "billDue") return linesFor("i", "owe", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+  if (c === "incomeExpected") return linesFor("i", "expect", narrativeDepositSource(t), [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
+  if (c === "request") return linesFor(t.from || t.name || "requester", "requested", t.to || "me", [noteLine(), ...extras(new Set(["from","to","name"]))]);
+  if (c === "approveRequest") return linesFor("i", "approved", t.request || "request", [t.account ? "account " + narrativeRef(t.account) : "", t.from ? "from " + narrativeRef(t.from) : "", ...extras(new Set(["request","account","from"]))]);
+  if (c === "declineRequest") return linesFor("i", "declined", t.request || "request", [...extras(new Set(["request"]))]);
+  if (c === "removeAsset") return linesFor("i", "removed", t.id || "asset", [t.account ? "account " + narrativeRef(t.account) : "", ...extras(new Set(["account","id"]))]);
+  return "command " + c + "\n" + Object.keys(t).filter(k => k !== "command" && t[k] !== undefined && t[k] !== null).map(k => k === "time" ? "date " + txValue(t[k]) : narrativeFieldLine(k, txValue(t[k]))).join("\n");
+ }
  const logToText = txs => txs.map(serializeTx).join("\n\n") + "\n";
  function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

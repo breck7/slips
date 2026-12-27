@@ -1399,9 +1399,131 @@ script
   // ===== The history file: a ScrollSet of slips =====
   // One concept per slip, concepts separated by blank lines,
   // each line is "key value". All app state is derived by replaying it.
+  const NARRATIVE_ADMIN_COMMANDS = new Set(["createFile","setName","setState","createAccount","changeAccountOrder","updateAccount","closeAccount","addLink","removeLink","addAsset","removeAsset","addTag","removeTag"]);
+  const NARRATIVE_SELF = new Set(["i","me","self","you"]);
+  const narrativeAmountValue = v => {
+   const s = String(v == null ? "" : v).trim();
+   if (!s) return "";
+   const m = s.replace(/[,$\s]/g, "").match(/-?\d+(?:\.\d+)?/);
+   return m ? Number(m[0]) : s;
+  };
+  function parseNarrativeFields(lines) {
+   const fields = {};
+   let sawField = false, i = 0;
+   while (i < lines.length) {
+    const raw = lines[i].replace(/\s+$/, "");
+    if (!raw.trim() || raw.trim().startsWith("//")) { i++; continue; }
+    const indent = (raw.match(/^ */) || [""])[0].length;
+    if (indent > 0) { i++; continue; }
+    const trimmed = raw.trim();
+    if (!sawField && !/^[A-Za-z_]/.test(trimmed)) { fields.on = trimmed; sawField = true; i++; continue; }
+    const m = trimmed.match(/^(\S+)(?:[ \t]+([\s\S]*))?$/);
+    const key = m[1]; let val = m[2] || "";
+    i++;
+    const cont = [];
+    while (i < lines.length && lines[i].trim() && ((lines[i].match(/^ */) || [""])[0].length > 0)) { cont.push(lines[i].replace(/\s+$/, "")); i++; }
+    if (cont.length) {
+     const minIndent = Math.min(...cont.map(l => (l.match(/^ */) || [""])[0].length));
+     const joined = cont.map(l => l.slice(minIndent)).join("\n");
+     val = val ? val + "\n" + joined : joined;
+    }
+    fields[key] = val;
+    sawField = true;
+   }
+   return fields;
+  }
+  function parseNarrativeBlock(block) {
+   const lines = String(block || "").replace(/\r/g, "").split("\n");
+   while (lines.length && !lines[0].trim()) lines.shift();
+   while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+   const sepIdx = lines.findIndex(l => !/^[ \t]/.test(l) && l.trim() === ".");
+   if (sepIdx < 0) return null;
+   const header = lines.slice(0, sepIdx).map(l => l.trim()).filter(l => l && !l.startsWith("//"));
+   if (!header.length) return null;
+   const actor = header[0] || "", verb = (header[1] || "").toLowerCase();
+   let cp = "", amountRaw = "";
+   if (header.length >= 4) { cp = header[2] || ""; amountRaw = header[3] || ""; }
+   else if (header.length === 3) {
+    const third = header[2] || "";
+    if (/^[-+]?\$?\d/.test(third.trim())) amountRaw = third; else cp = third;
+   }
+   const fields = parseNarrativeFields(lines.slice(sepIdx + 1));
+   const amount = narrativeAmountValue(amountRaw);
+   const time = fields.on || fields.date || fields.time || "";
+   const note = fields.for != null ? fields.for : (fields.note != null ? fields.note : "");
+   const baseSkip = new Set(["on", "date", "time", "for", "note"]);
+   if ((verb === "updated" || verb === "update") && cp.toLowerCase() === "slips") {
+    const cmdKey = Object.keys(fields).find(k => NARRATIVE_ADMIN_COMMANDS.has(k));
+    if (!cmdKey) return null;
+    const arg = String(fields[cmdKey] || "").trim(), parts = () => arg.split(/\s+/).filter(Boolean);
+    const out = { command: cmdKey };
+    const copy = keys => keys.forEach(k => { if (Object.prototype.hasOwnProperty.call(fields, k)) out[k] = fields[k]; });
+    if (cmdKey === "createFile") out.id = arg;
+    else if (cmdKey === "setName") out.name = arg;
+    else if (cmdKey === "setState") out.state = arg;
+    else if (cmdKey === "createAccount") { out.id = arg; copy(["currency", "number", "icon", "url", "tags"]); }
+    else if (cmdKey === "updateAccount") { out.account = arg; copy(["id", "currency", "number", "icon", "url", "tags"]); }
+    else if (cmdKey === "changeAccountOrder") out.order = arg;
+    else if (cmdKey === "closeAccount") out.account = arg;
+    else if (cmdKey === "addTag" || cmdKey === "removeTag") { const p = parts(); out.account = p[0] || fields.account || ""; out.tag = p.slice(1).join(" ") || fields.tag || ""; }
+    else if (cmdKey === "addAsset") { const p = parts(); out.account = p[0] || fields.account || ""; out.id = p[1] || fields.id || ""; out.value = p.slice(2).join(" ") || fields.value || ""; }
+    else if (cmdKey === "removeAsset") { const p = parts(); out.account = p[0] || fields.account || ""; out.id = p[1] || fields.id || ""; }
+    else if (cmdKey === "addLink" || cmdKey === "removeLink") { const p = parts(); out.from = p[0] || fields.from || ""; out.to = p[1] || fields.to || ""; }
+    Object.keys(fields).forEach(k => { if (k !== cmdKey && !baseSkip.has(k) && !(k in out)) out[k] = fields[k]; });
+    if (time) out.time = time;
+    return out;
+   }
+   const out = {}, consume = new Set(baseSkip);
+   const fget = (...keys) => { for (const k of keys) if (fields[k] != null) return fields[k]; return ""; };
+   const fromField = fget("from", "account"), toField = fget("to");
+   if (verb === "paid" || verb === "gave") {
+    if (NARRATIVE_SELF.has(cp.toLowerCase())) { out.command = "deposit"; out.account = toField || fget("account"); out.amount = amount; out.note = note; }
+    else { out.command = "pay"; out.from = fromField; out.to = cp; out.amount = amount; out.note = note; }
+    consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "transferred") {
+    out.command = "transfer"; out.from = fromField; out.to = fields.to != null ? fields.to : cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "withdrew") {
+    out.command = "transfer"; out.from = fromField; out.to = fields.to != null ? fields.to : cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "destroyed") {
+    out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "removed") {
+    if (fields.account != null && fields.from == null) { out.command = "removeAsset"; out.account = fields.account; out.id = cp; }
+    else { out.command = "transfer"; out.from = fromField || cp; out.to = ""; out.amount = amount; out.note = note; }
+    consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "lent") {
+    if (NARRATIVE_SELF.has(cp.toLowerCase())) { out.command = "borrow"; out.from = actor; if (fields.to != null) out.to = fields.to; out.amount = amount; out.note = note; }
+    else { out.command = "lend"; out.to = cp; out.amount = amount; out.note = note; }
+    consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "borrowed") {
+    out.command = "borrow"; out.from = fromField || cp; if (fields.to != null) out.to = fields.to; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "owe" || verb === "owes" || verb === "owed") {
+    out.command = "billDue"; out.from = fromField; out.to = cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "expect" || verb === "expects" || verb === "expected") {
+    out.command = "incomeExpected"; out.account = toField || fget("account"); out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else if (verb === "requested" || verb === "request") {
+    out.command = "request"; out.from = actor; out.to = cp; out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("name");
+   } else if (verb === "approved" || verb === "approve") {
+    out.command = "approveRequest"; out.request = fields.request || cp; if (fields.account != null) out.account = fields.account; if (fields.from != null) out.from = fields.from; consume.add("request"); consume.add("account"); consume.add("from");
+   } else if (verb === "declined" || verb === "decline") {
+    out.command = "declineRequest"; out.request = fields.request || cp; consume.add("request");
+   } else if (verb === "received") {
+    out.command = "deposit"; out.account = toField || fget("account"); out.amount = amount; out.note = note; consume.add("from"); consume.add("to"); consume.add("account");
+   } else {
+    out.command = verb; out.amount = amount; out.note = note; out.from = fromField; out.to = cp; consume.add("from"); consume.add("to"); consume.add("account");
+   }
+   Object.keys(fields).forEach(k => { if (!consume.has(k) && !(k in out)) out[k] = fields[k]; });
+   if (time) out.time = time;
+   return out;
+  }
   function parseBlock(block) {
+   const raw = String(block || "").replace(/\r/g, "");
+   const lines = raw.split("\n");
+   if (lines.some(l => !/^[ \t]/.test(l) && l.trim() === ".")) {
+    const narrated = parseNarrativeBlock(raw);
+    if (narrated) return narrated;
+   }
    const o = {};
-   String(block).split("\n").forEach(line => {
+   lines.forEach(line => {
     line = line.replace(/\s+$/, "");
     if (!line) return;
     const i = line.indexOf(" ");
@@ -1480,8 +1602,91 @@ script
   const slipFieldName = k => k === "time" ? "date" : k;
   // requests can name their counterparty with "name"; show it where "from" goes.
   const slipOrderKeys = t => t.command === "request" && t.name && !t.from && !t.to ? SLIP_FIELD_ORDER.map(k => k === "from" ? "name" : k) : SLIP_FIELD_ORDER;
-  const serializeTx = t => { const O = slipOrderKeys(t), keepEmpty = k => t.command === "updateAccount" && (k === "number" || k === "icon" || k === "url" || k === "tags"); return O.concat(Object.keys(t).filter(k => !SLIP_FIELD_ORDER.includes(k) && k !== "date" && !O.includes(k))).filter((k, i, arr) => arr.indexOf(k) === i && t[k] !== undefined && t[k] !== null && (t[k] !== "" || keepEmpty(k))).map(k => slipFieldName(k) + " " + txValue(t[k]).replace(/[\r\n]+/g, " ")).join("\n"); };
   const txValue = v => typeof v === "number" ? v.toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 20 }) : String(v);
+  function narrativeFieldLine(k, v) {
+   const s = String(v == null ? "" : v);
+   if (!s.includes("\n")) return k + (s ? " " + s : "");
+   const parts = s.split(/\r?\n/);
+   return k + (parts[0] ? " " + parts[0] : "") + "\n" + parts.slice(1).map(l => " " + l).join("\n");
+  }
+  function narrativeAmountText(t) {
+   if (t.amount === undefined || t.amount === null || t.amount === "") return "";
+   let cur = "USD";
+   try { if (state && state.accounts) { const acc = findAccountIn(state.accounts, t.from || t.account || t.to || "", state.owner); if (acc && acc.currency) cur = acc.currency; } } catch (e) {}
+   const s = txValue(t.amount);
+   return isFiat(cur) ? "$" + s : s + (cur ? " " + cur : "");
+  }
+  function narrativeRef(ref) { try { if (state && state.accounts) { const acc = findAccountIn(state.accounts, ref, state.owner); if (acc) return acc.id; } } catch (e) {} return String(ref || ""); }
+  function narrativeDepositSource(t) {
+   const note = String(t.note || "").trim();
+   const parts = note.split(" · ").map(x => x.trim()).filter(Boolean);
+   let src = parts.length ? parts[parts.length - 1] : "";
+   if (src.includes(",")) src = src.split(",")[0].trim();
+   return src || "external";
+  }
+  function narrativeMetaLines(t) {
+   const c = t.command, lines = [];
+   if (c === "createFile") lines.push("createFile " + (t.id || ""));
+   else if (c === "setName") lines.push("setName " + (t.name || ""));
+   else if (c === "setState") lines.push("setState " + (t.state || ""));
+   else if (c === "createAccount") { lines.push("createAccount " + (t.id || "")); ["currency","number","icon","url","tags"].forEach(k => { if (t[k] !== undefined && t[k] !== null && String(t[k]) !== "") lines.push(narrativeFieldLine(k, txValue(t[k]))); }); }
+   else if (c === "updateAccount") { lines.push("updateAccount " + (t.account || "")); ["id","currency","number","icon","url","tags"].forEach(k => { if (t[k] !== undefined && t[k] !== null) lines.push(narrativeFieldLine(k, txValue(t[k]))); }); }
+   else if (c === "changeAccountOrder") lines.push("changeAccountOrder " + (t.order || ""));
+   else if (c === "closeAccount") lines.push("closeAccount " + (t.account || ""));
+   else if (c === "addTag" || c === "removeTag") lines.push(c + " " + (t.account || "") + " " + (t.tag || ""));
+   else if (c === "addAsset") lines.push(c + " " + (t.account || "") + " " + (t.id || "") + " " + txValue(t.value == null ? "" : t.value));
+   else if (c === "removeAsset") lines.push(c + " " + (t.account || "") + " " + (t.id || ""));
+   else if (c === "addLink" || c === "removeLink") lines.push(c + " " + (t.from || "") + " " + (t.to || ""));
+   return lines;
+  }
+  function serializeTx(t) {
+   if (NARRATIVE_ADMIN_COMMANDS.has(t.command)) {
+    const body = ["i", "updated", "slips", "."];
+    if (t.time) body.push("on " + String(t.time));
+    body.push(...narrativeMetaLines(t));
+    return body.join("\n");
+   }
+   const amount = narrativeAmountText(t);
+   const linesFor = (actor, verb, cp, fields) => {
+    const body = [actor, verb, cp];
+    if (amount !== "") body.push(amount);
+    body.push(".");
+    if (t.time) body.push("on " + String(t.time));
+    fields.filter(Boolean).forEach(f => body.push(f));
+    return body.join("\n");
+   };
+   const extras = skip => Object.keys(t).filter(k => !skip.has(k) && !["command","amount","time","date","note"].includes(k) && t[k] !== undefined && t[k] !== null && String(t[k]) !== "").map(k => narrativeFieldLine(k, txValue(t[k])));
+   const noteLine = () => t.note ? narrativeFieldLine("for", txValue(t.note)) : "";
+   const c = t.command;
+   if (c === "pay") return linesFor("i", "paid", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+   if (c === "deposit" || c === "receive") return linesFor(narrativeDepositSource(t), "paid", "me", [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
+   if (c === "transfer") {
+    if (String(t.to || "").trim()) {
+     const body = ["i", "transferred"];
+     if (amount !== "") body.push(amount);
+     body.push(".");
+     if (t.time) body.push("on " + String(t.time));
+     if (t.from) body.push("from " + narrativeRef(t.from));
+     if (t.to) body.push("to " + narrativeRef(t.to));
+     const nl = noteLine(); if (nl) body.push(nl);
+     body.push(...extras(new Set(["from","to"])));
+     return body.join("\n");
+    }
+    return linesFor("i", "removed", narrativeRef(t.from) || "funds", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+   }
+   if (c === "borrow") {
+    if (String(t.to || "").trim()) return linesFor("i", "borrowed", t.to, [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+    return linesFor(narrativeRef(t.from) || "i", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
+   }
+   if (c === "lend") return linesFor("i", "lent", narrativeRef(t.to || t.name || t.account || "external"), [noteLine(), ...extras(new Set(["from","to","name","account"]))]);
+   if (c === "billDue") return linesFor("i", "owe", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+   if (c === "incomeExpected") return linesFor("i", "expect", narrativeDepositSource(t), [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
+   if (c === "request") return linesFor(t.from || t.name || "requester", "requested", t.to || "me", [noteLine(), ...extras(new Set(["from","to","name"]))]);
+   if (c === "approveRequest") return linesFor("i", "approved", t.request || "request", [t.account ? "account " + narrativeRef(t.account) : "", t.from ? "from " + narrativeRef(t.from) : "", ...extras(new Set(["request","account","from"]))]);
+   if (c === "declineRequest") return linesFor("i", "declined", t.request || "request", [...extras(new Set(["request"]))]);
+   if (c === "removeAsset") return linesFor("i", "removed", t.id || "asset", [t.account ? "account " + narrativeRef(t.account) : "", ...extras(new Set(["account","id"]))]);
+   return "command " + c + "\n" + Object.keys(t).filter(k => k !== "command" && t[k] !== undefined && t[k] !== null).map(k => k === "time" ? "date " + txValue(t[k]) : narrativeFieldLine(k, txValue(t[k]))).join("\n");
+  }
   const logToText = txs => txs.map(serializeTx).join("\n\n") + "\n";
   function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
