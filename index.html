@@ -13086,7 +13086,8 @@ button.slip-file-btn:active{scale:.88}
 .rep-months b{font-weight:600;white-space:nowrap}
 @media(max-width:480px){.rep-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ===== form / raw toggle ===== */
-.raw-toggle{display:flex;justify-content:flex-end;gap:4px;padding:10px 18px 0}
+.modal-title .raw-toggle{margin-left:auto;flex:none}
+.raw-toggle{display:flex;justify-content:flex-end;gap:4px;padding:0}
 .raw-toggle button{width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;box-shadow:none;color:var(--muted);display:grid;place-items:center}
 .raw-toggle button svg{width:17px;height:17px;display:block}
 .raw-toggle button:hover{background:var(--surface-2);color:var(--ink)}
@@ -13436,7 +13437,7 @@ button.paper:active{scale:.96}</style>
 <a id="btn-help" href="#shortcuts" title="Commands (?)" aria-label="Commands" class="ico-btn"></a></div></div></header>
 <main id="particle46" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
 <section id="sec-chart" class="chart-card"><div id="chart-wrap" ></div></section></main>
-<div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New transaction</h3>
+<div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New slip</h3>
 <form id="particle2" data-form="new-slip" ><div id="particle1" class="modal-body"><input id="slip-command" type="hidden" value="pay"  />
 <div id="particle2" role="group" aria-label="Slip type" class="range-pills"><button id="particle3" type="button" data-slip-command="pay" class="on" class="on">Pay</button>
 <button id="particle4" type="button" data-slip-command="deposit" >Deposit</button>
@@ -15676,7 +15677,7 @@ button.paper:active{scale:.96}</style>
     const amtTxt = (rel > 0 ? "+" : rel < 0 ? "−" : "") + formatMoney(amt, cur);
     return '<span class="acct-tx-amt' + sign + '">' + esc(amtTxt) + '</span><span class="acct-tx-what">' + esc(m.desc || t.note || t.kind || "Transaction") + '</span><span class="acct-tx-when">' + esc(agoLong(t.ts)) + "</span>";
    }).join("") + "</div></div>" : "";
-  const actionsHtml = '<div class="detail-actions"><button type="button" class="btn small" data-action="new-slip" data-account="' + esc(addr) + '" title="New transaction" aria-label="New transaction">' + svgIcon("plus") + '</button><button type="button" class="btn ghost small" data-action="view-account-slips" data-account="' + esc(addr) + '" title="See slips" aria-label="See slips"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg></button><button type="button" class="btn ghost small" data-action="view-account-file" data-account="' + esc(addr) + '" title="See file" aria-label="See file">' + svgIcon("file") + '</button><button type="button" class="btn ghost small" data-action="edit-account" data-account="' + esc(addr) + '" title="Edit account" aria-label="Edit account">' + svgIcon("pencil") + '</button><button type="button" class="btn ghost small" data-action="close-account" data-account="' + esc(addr) + '" title="Close account" aria-label="Close account">' + svgIcon("trash") + '</button></div>';
+  const actionsHtml = '<div class="detail-actions"><button type="button" class="btn small" data-action="new-slip" data-account="' + esc(addr) + '" title="New slip" aria-label="New slip">' + svgIcon("plus") + '</button><button type="button" class="btn ghost small" data-action="view-account-slips" data-account="' + esc(addr) + '" title="See slips" aria-label="See slips"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg></button><button type="button" class="btn ghost small" data-action="view-account-file" data-account="' + esc(addr) + '" title="See file" aria-label="See file">' + svgIcon("file") + '</button><button type="button" class="btn ghost small" data-action="edit-account" data-account="' + esc(addr) + '" title="Edit account" aria-label="Edit account">' + svgIcon("pencil") + '</button><button type="button" class="btn ghost small" data-action="close-account" data-account="' + esc(addr) + '" title="Close account" aria-label="Close account">' + svgIcon("trash") + '</button></div>';
   $("#detail-body").innerHTML = heroHtml + tagsHtml + recentHtml + assetsHtml + actionsHtml +
    '<div class="slide-close" id="slide-close" data-account="' + esc(addr) + '" hidden><span class="slide-fill"></span><span class="slide-label">Slide to confirm</span><span class="slide-thumb">→</span></div>';
   const reopen = view && view.path === "account";
@@ -16216,7 +16217,7 @@ button.paper:active{scale:.96}</style>
  }
  const SHORTCUTS = [
   { key: "a", label: "Create account", hash: "#new-account" },
-  { key: "n", label: "New transaction", hash: "#new-slip" },
+  { key: "n", label: "New slip", hash: "#new-slip" },
   { key: "r", label: "Summary", hash: "#reports" },
   { label: "Requests", hash: "#requests" },
   { label: "Edit name", hash: "#name" },
@@ -16519,6 +16520,10 @@ button.paper:active{scale:.96}</style>
   closeModals();
  }
  // ===== Form / Raw toggle: every slip form can flip to the raw slip block(s) it will append =====
+ const RAW_FORM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="6" rx="1.8"/><path d="M6.6 7.5c.9-.8 1.7.8 2.6 0s1.7.8 2.6 0"/><rect x="3.5" y="13.5" width="17" height="6" rx="1.8"/><path d="M6.6 16.5c.9-.8 1.7.8 2.6 0s1.7.8 2.6 0"/></svg>';
+ const RAW_PREF_KEY = "slips.rawMode";
+ const isRawPreferred = () => { try { return localStorage.getItem(RAW_PREF_KEY) === "1"; } catch (e) { return false; } };
+ const setRawPreferred = on => { try { if (on) localStorage.setItem(RAW_PREF_KEY, "1"); else localStorage.removeItem(RAW_PREF_KEY); } catch (e) {} };
  const RF = {
   "name": { setName: { name: "name-input" } },
   "new-slip": {}
@@ -16583,7 +16588,13 @@ button.paper:active{scale:.96}</style>
   form.noValidate = raw;
   form._raw.fields.hidden = raw;
   form._raw.editor.hidden = !raw;
-  $$("[data-raw]", form._raw.bar).forEach(b => b.classList.toggle("on", (b.dataset.raw === "1") === raw));
+  const btn = form._raw.bar.querySelector("button");
+  if (btn) {
+   btn.innerHTML = raw ? RAW_FORM_ICON : svgIcon("file");
+   btn.title = raw ? "Switch to form view" : "Switch to text editor";
+   btn.setAttribute("aria-label", btn.title);
+   btn.setAttribute("aria-pressed", raw ? "true" : "false");
+  }
   $(".raw-err", form).textContent = "";
  }
  function initRawForm(form) {
@@ -16592,24 +16603,30 @@ button.paper:active{scale:.96}</style>
    const fields = document.createElement("div"), bar = document.createElement("div"), editor = document.createElement("div");
    fields.className = "raw-fields";
    bar.className = "raw-toggle";
-   bar.innerHTML = '<button type="button" data-raw="0" title="Form" aria-label="Form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="4.8" rx="1.5"/><path d="M6.4 5.9c.8-.7 1.5.7 2.3 0s1.5.7 2.3 0"/><rect x="3.5" y="9.6" width="17" height="4.8" rx="1.5"/><path d="M6.4 12c.8-.7 1.5.7 2.3 0s1.5.7 2.3 0"/><rect x="3.5" y="15.7" width="17" height="4.8" rx="1.5"/><path d="M6.4 18.1c.8-.7 1.5.7 2.3 0s1.5.7 2.3 0"/></svg></button><button type="button" data-raw="1" title="Raw" aria-label="Raw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></button>';
+   bar.innerHTML = '<button type="button" title="Raw" aria-label="Switch to raw"></button>';
    editor.className = "raw-editor";
    editor.innerHTML = '<textarea class="raw-tx" spellcheck="false" aria-label="Raw slip"></textarea><p class="raw-err"></p>';
    Array.from(form.children).filter(c => !c.classList.contains("modal-actions")).forEach(c => fields.appendChild(c));
-   form.prepend(bar, fields, editor);
+   const titleEl = form.closest(".modal-card") && form.closest(".modal-card").querySelector(".modal-title");
+   if (titleEl) titleEl.appendChild(bar); else form.prepend(bar);
+   form.prepend(fields, editor);
    form._raw = { fields, bar, editor };
    bar.addEventListener("click", e => {
-    const b = e.target.closest("[data-raw]");
-    if (!b) return;
-    const raw = b.dataset.raw === "1";
-    if (raw === (form.dataset.rawMode === "1")) return;
+    if (!e.target.closest("button")) return;
+    const raw = form.dataset.rawMode !== "1";
     if (raw) $(".raw-tx", form).value = logToText(rawTxsFromForm(form).map(t => Object.assign({ time: formatHumanTime(nowSec()) }, t))).trim();
     else rawTxsToForm(form, parseLog($(".raw-tx", form).value));
+    setRawPreferred(raw);
     setRawMode(form, raw);
     (raw ? $(".raw-tx", form) : $("input:not([type=hidden]), select", fields) || form).focus();
    });
   }
-  setRawMode(form, false);
+  const wantRaw = isRawPreferred();
+  if (wantRaw) {
+   const ta = $(".raw-tx", form);
+   if (ta) ta.value = logToText(rawTxsFromForm(form).map(t => Object.assign({ time: formatHumanTime(nowSec()) }, t))).trim();
+  }
+  setRawMode(form, wantRaw);
  }
  function rawApplied(before, after, t) {
   const grew = k => after[k].length === before[k].length + 1;
