@@ -2713,7 +2713,7 @@ script
   }
   function renderGreeting() {
    const name = (state.holder || "").trim();
-   document.title = !name ? "Slips" : (/^slips\b/i.test(name) ? name : "Slips of " + name);
+   document.title = !name ? "Slips" : (/^slips\b/i.test(name) ? name : name + "'s Slips");
   }
   function renderTopIcons() {
    const fh = $("#btn-history"), hh = $("#btn-help");
