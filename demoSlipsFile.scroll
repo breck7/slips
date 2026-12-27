@@ -18,7 +18,6 @@ slips
 .
 on 1/1/26 5:05am Hawaii
 createAccount bankofhawaii.checking
-currency USD
 
 i
 updated
@@ -26,7 +25,6 @@ slips
 .
 on 1/1/26 5:06am Hawaii
 createAccount bankofhawaii.savings
-currency USD
 
 i
 updated
@@ -34,7 +32,6 @@ slips
 .
 on 1/1/26 5:07am Hawaii
 createAccount fhb.business
-currency USD
 
 i
 updated
@@ -42,7 +39,6 @@ slips
 .
 on 1/1/26 5:08am Hawaii
 createAccount xmoney
-currency USD
 
 i
 updated
@@ -50,7 +46,6 @@ slips
 .
 on 1/1/26 5:09am Hawaii
 createAccount cash
-currency USD
 
 i
 updated
@@ -58,7 +53,6 @@ slips
 .
 on 1/1/26 5:10am Hawaii
 createAccount home
-currency USD
 
 i
 updated
@@ -66,7 +60,6 @@ slips
 .
 on 1/1/26 5:15am Hawaii
 createAccount stephanie
-currency USD
 
 stephanie
 lent
@@ -83,14 +76,12 @@ slips
 on 1/1/26 5:17am Hawaii
 addTag john.fhb.business business
 
-Wahiawa house
-paid
-me
-$785000.00
+i
+appraised
+home
+$785000
 .
 on 1/1/26 5:18am Hawaii
-to home
-for Opening balance
 
 i
 updated
