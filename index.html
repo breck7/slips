@@ -13430,8 +13430,9 @@ html[data-theme="glass"] #modal-detail.import-mode .imp-seg button.on{background
 button:not(:disabled):active,a.btn:active,.ico-btn:active,.icon-btn:active,.rank-btn:active,.sec-pill:active,.picto-mini:active,.brand:active,.help-row:active,.icon-opt:active,.acct-home-btn:active,.slide-thumb:active,.today-peg[role="button"]:active,.hw-row[role="button"]:active{scale:.97}
 a.picto-box:active,.picto-box:active{scale:.985}
 button.paper:active{scale:.96}</style>
-<header id="particle44" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
-<div id="particle2" class="top-actions"><div id="sec-strip" class="sec-strip"></div>
+<header id="particle44" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="btn-new-slip" href="#new-slip" title="New slip (n)" aria-label="New slip" ></a>
+<a id="particle2" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
+<div id="particle3" class="top-actions"><div id="sec-strip" class="sec-strip"></div>
 <button class="btn small sort-done" id="sort-done" data-action="sort-done" class="btn small sort-done">Done</button>
 <a id="btn-history" href="#history" title="Slips file (f)" aria-label="Slips file" aria-label="Links" class="ico-btn"></a>
 <a id="btn-help" href="#shortcuts" title="Commands (?)" aria-label="Commands" class="ico-btn"></a></div></div></header>
@@ -15181,7 +15182,8 @@ button.paper:active{scale:.96}</style>
   document.title = !name ? "Slips" : (/^slips\b/i.test(name) ? name : name + "'s Slips");
  }
  function renderTopIcons() {
-  const fh = $("#btn-history"), hh = $("#btn-help");
+  const ph = $("#btn-new-slip"), fh = $("#btn-history"), hh = $("#btn-help");
+  if (ph && !ph.innerHTML) ph.innerHTML = svgIcon("plus");
   if (fh && !fh.innerHTML) fh.innerHTML = svgIcon("file");
   if (hh && !hh.innerHTML) hh.innerHTML = svgIcon("help");
  }
@@ -16381,20 +16383,19 @@ button.paper:active{scale:.96}</style>
   const meta = '<div class="rep-meta"><label>Year <select id="report-year-inline">' + years.map(y => '<option value="' + y + '"' + (y === year ? " selected" : "") + ">" + y + "</option>").join("") +
    "</select></label></div>";
   const balance = '<section class="rep-sec"><h2>Balance sheet <span class="rep-dim">as of ' + esc(asOf) + "</span></h2>" +
-   '<div class="rep-kpis"><span>Net worth <b>' + esc(repUSD(netWorth)) + "</b></span><span>Assets <b>" + esc(repUSD(assets)) + "</b></span><span>Debts <b>" + esc(repUSD(debts)) + "</b></span></div>" +
+   '<div class="rep-kpis"><span>Assets <b>' + esc(repUSD(assets)) + "</b></span><span>Debts <b>" + esc(repUSD(debts)) + "</b></span><span>Net <b>" + esc(repUSD(netWorth)) + "</b></span></div>" +
    (balanceRows.length ? repRows(balanceRows) : '<p class="rep-line">No accounts.</p>') + "</section>";
-  const incomeSec = '<section class="rep-sec"><h2>Income <span class="rep-dim">' + year + "</span></h2>" +
-   '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Deposits <b>" + income.length + "</b></span><span>Avg / active mo <b>" + esc(repUSD(avgActive(income))) + "</b></span><span>Sources <b>" + sourcesCount + "</b></span></div>" +
+  const incomeSec = '<section class="rep-sec"><h2>Incoming <span class="rep-dim">' + year + "</span></h2>" +
+   '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Avg <b>" + esc(repUSD(avgActive(income))) + "</b></span><span>Slips <b>" + income.length + "</b></span></div>" +
    repMonthGrid(incMonths) + repRows(topSources) + "</section>";
-  const spendSec = '<section class="rep-sec"><h2>Spending <span class="rep-dim">' + year + "</span></h2>" +
-   '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(spendingTotal)) + "</b></span><span>Payments <b>" + spending.length + "</b></span><span>Avg / active mo <b>" + esc(repUSD(avgActive(spending))) + "</b></span></div>" +
+  const spendSec = '<section class="rep-sec"><h2>Outgoing <span class="rep-dim">' + year + "</span></h2>" +
+   '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(spendingTotal)) + "</b></span><span>Avg <b>" + esc(repUSD(avgActive(spending))) + "</b></span><span>Slips <b>" + spending.length + "</b></span></div>" +
    repMonthGrid(spMonths) + repRows(topPayees) + "</section>";
   const cashSec = '<section class="rep-sec"><h2>Cash flow <span class="rep-dim">' + year + " · net by month</span></h2>" +
-   '<div class="rep-kpis"><span>Income <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Spending <b>" + esc(repUSD(spendingTotal)) + "</b></span><span>Net <b>" + esc(repUSD(round2(incomeTotal - spendingTotal))) + "</b></span><span>Transfers <b>" + esc(repUSD(transferTotal)) + "</b></span></div>" +
+   '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(round2(incomeTotal - spendingTotal))) + "</b></span></div>" +
    repMonthGrid(netMonths) + "</section>";
   const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim">' + esc(year) + ' · <select class="rep-state-select" id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></span></h2>" +
-   '<div class="rep-kpis"><span>Gross <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Federal <b>" + esc(repUSD(fedTax)) + "</b></span><span>State <b>" + esc(repUSD(stateTax)) + "</b></span><span>Still due <b>" + esc(repUSD(totalDue)) + "</b></span></div>" +
-   '<p class="rep-line">Federal: taxable ' + esc(repUSD(fedTaxable)) + " · paid " + esc(repUSD(fedPaid)) + " · due " + esc(repUSD(fedDue)) + " · " + esc(repUSD(round2(fedDue / 4))) + "/qtr<br>State (" + esc(repPct(stateRate * 100)) + "): taxable " + esc(repUSD(stateTaxable)) + " · paid " + esc(repUSD(statePaid)) + " · due " + esc(repUSD(stateDue)) + " · " + esc(repUSD(round2(stateDue / 4))) + "/qtr<br>Standard deduction " + esc(repUSD(stdDeduction)) + " · Quarterly " + esc(repUSD(quarterly)) + " · Q1 Apr 15, Q2 Jun 15, Q3 Sep 15, Q4 Jan 15<br>Activity: " + yearSlips.length + " slips · " + esc(repUSD(spendingTotal)) + " out · " + esc(repUSD(transferTotal)) + " transfers</p></section>";
+   '<div class="rep-kpis"><span>Income <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Federal <b>" + esc(repUSD(fedTax)) + "</b></span><span>State <b>" + esc(repUSD(stateTax)) + "</b></span></div></section>";
   return meta + balance + incomeSec + spendSec + cashSec + taxSec;
  }
  function fillReportBody() {
