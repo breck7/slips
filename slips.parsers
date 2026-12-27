@@ -1,5 +1,5 @@
 // Slips: a microlanguage for accounting and bookkeeping.
-// Narrative slips are positional: actor, verb, counterparty, amount, "."
+// Narrative slips are positional: actor, verb, receiver, amount, "."
 // then date (raw or "on <date>") and unlimited key/value fields.
 
 actorParser
@@ -13,7 +13,7 @@ verbParser
  int position 2
  float sortIndex 2
 
-counterpartyParser
+receiverParser
  extends abstractStringMeasureParser
  int position 3
  float sortIndex 3

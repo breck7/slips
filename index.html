@@ -13764,7 +13764,7 @@ main.stage{flex:1;min-height:0;display:grid;grid-template-rows:auto auto;align-c
 .cal-view-pills{gap:2px}
 .cal-view-pills button{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;min-width:22px}
 .cal-view-pills button svg{width:13px;height:13px;display:block}
-#modal-new-slip .range-pills{display:flex;flex-wrap:wrap;width:max-content;max-width:100%} [data-slip-field][hidden],.amount-max[hidden]{display:none}
+[data-slip-field][hidden]{display:none}
 .cal-scene{perspective:900px;perspective-origin:50% 30%;overflow:visible;padding:4px 6px 10px}
 .cal-board{position:relative;transform-style:preserve-3d;transform:rotateX(24deg);background:linear-gradient(160deg,rgba(255,255,255,.46),rgba(225,240,238,.22) 55%,rgba(205,228,224,.30));border:1.5px solid rgba(120,170,160,.45);border-bottom:5px solid rgba(94,150,138,.5);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(255,255,255,.35),0 22px 34px -18px rgba(19,50,44,.42),0 6px 12px -8px rgba(19,50,44,.25);padding:6px 8px 8px;overflow:visible;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .cal-board::before{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 42%,rgba(255,255,255,.22) 62%,rgba(255,255,255,0) 78%)}
@@ -14237,9 +14237,21 @@ button.slip-file-btn:active{scale:.88}
 .field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .field input,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);transition:border-color .15s,box-shadow .15s}
 .field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.amount-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.amount-max{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent-dark);padding:0 2px;line-height:1}
-.amount-max:hover{color:var(--accent);text-decoration:underline}
+#modal-new-slip .modal-card{width:min(520px,100%)}
+#modal-new-slip .modal-body{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:14px 20px 8px;font-size:17px;line-height:1.35}
+#modal-new-slip .modal-body .field{display:flex;align-items:center;width:100%;min-width:0;gap:0}
+#modal-new-slip .modal-body .field[hidden]{display:none}
+#modal-new-slip .field input,#modal-new-slip .field select{width:100%;min-width:0;padding:3px 1px;border:0;border-radius:0;background:transparent;box-shadow:none;font:inherit;color:var(--ink);height:auto}
+#modal-new-slip .field input:focus,#modal-new-slip .field select:focus{outline:none;border:0;background:transparent;box-shadow:none}
+#modal-new-slip .field input::placeholder{color:var(--muted);opacity:.6}
+#modal-new-slip .slip-verbs{display:flex;flex-wrap:wrap;align-items:center;gap:1px 4px}
+#modal-new-slip .slip-verbs button{font:inherit;color:var(--muted);padding:3px 2px;border-radius:4px;transition:color .12s}
+#modal-new-slip .slip-verbs button:hover{color:var(--ink)}
+#modal-new-slip .slip-verbs button.on{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+#modal-new-slip .slip-dot{display:block;font-weight:700;line-height:1;color:var(--ink);padding:3px 1px;user-select:none;pointer-events:none}
+#slip-submit{width:38px;height:38px;padding:0;flex:none}
+#slip-submit svg{width:18px;height:18px;display:block}
+#modal-new-slip form[data-raw-mode="1"] .modal-actions{padding-top:16px}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 16px}
 .modal-actions.inline{padding:0;justify-content:flex-start}
 .about-wrap{display:grid;gap:14px}
@@ -14653,28 +14665,20 @@ button.paper:active{scale:.96}</style>
 <section id="sec-chart" class="chart-card"><div id="chart-wrap" ></div></section></main>
 <div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New slip</h3>
 <form id="particle2" data-form="new-slip" ><div id="particle1" class="modal-body"><input id="slip-command" type="hidden" value="pay"  />
-<div id="particle2" role="group" aria-label="Slip type" class="range-pills"><button id="particle3" type="button" data-slip-command="pay" class="on" class="on">Pay</button>
-<button id="particle4" type="button" data-slip-command="deposit" >Deposit</button>
-<button id="particle5" type="button" data-slip-command="transfer" >Transfer</button>
-<button id="particle6" type="button" data-slip-command="request" >Request</button>
-<button id="particle7" type="button" data-slip-command="borrow" >Borrow</button>
-<button id="particle8" type="button" data-slip-command="lend" >Lend</button></div>
-<div id="particle3" data-slip-field="amount" class="field"><div id="particle2" class="amount-label"><label id="particle1" for="slip-amount" >Amount</label>
-<button id="slip-max-btn" class="amount-max" type="button" data-action="amount-max" data-amount="slip-amount" aria-label="Fill maximum amount" class="amount-max">Max</button></div>
-<input id="slip-amount" type="number" min="0" step="0.00000001" placeholder="0.00"  /></div>
-<div id="particle4" data-slip-field="from" class="field"><label id="particle2" for="slip-from" >From</label>
-<select id="slip-from" ></select></div>
-<div id="particle5" data-slip-field="account" class="field"><label id="slip-account-label" for="slip-account" >Account</label>
-<select id="slip-account" ></select></div>
-<div id="particle6" data-slip-field="to" class="field"><label id="particle2" for="slip-to" >To</label>
-<input id="slip-to" type="text" autocomplete="off" spellcheck="false" placeholder="account or address"  /></div>
-<div id="particle7" data-slip-field="party" class="field"><label id="slip-party-label" for="slip-party" >From</label>
-<input id="slip-party" type="text" autocomplete="off" spellcheck="false" placeholder="account or address"  /></div>
+<div id="particle2" data-slip-field="actor" class="field"><input id="slip-actor" type="text" value="i" autocomplete="off" spellcheck="false" placeholder="Who" aria-label="Who"  /></div>
+<div id="particle3" data-slip-field="verb" class="field"><div id="particle2" role="group" aria-label="Verb" class="slip-verbs"><button id="particle3" type="button" data-slip-command="pay" class="on" class="on">paid</button>
+<button id="particle4" type="button" data-slip-command="deposit" >deposited</button>
+<button id="particle5" type="button" data-slip-command="transfer" >transferred</button>
+<button id="particle6" type="button" data-slip-command="request" >requested</button>
+<button id="particle7" type="button" data-slip-command="borrow" >borrowed</button>
+<button id="particle8" type="button" data-slip-command="lend" >lent</button></div></div>
+<div id="particle4" data-slip-field="receiver" class="field"><input id="slip-receiver" type="text" autocomplete="off" spellcheck="false" placeholder="Who" aria-label="Who"  /></div>
+<div id="particle5" data-slip-field="amount" class="field"><input id="slip-amount" type="number" min="0" step="0.00000001" placeholder="0.00" aria-label="Amount"  /></div>
+<span id="particle6" aria-hidden="true" class="slip-dot">.</span>
+<div id="particle7" data-slip-field="from" class="field"><input id="slip-from" type="text" autocomplete="off" spellcheck="false" placeholder="from" aria-label="From"  /></div>
 <div id="slip-route" class="route-box"></div>
-<div id="particle9" data-slip-field="note" class="field"><label id="slip-note-label" for="slip-note" >Note</label>
-<input id="slip-note" type="text" placeholder="What is it for?"  /></div></div>
-<div id="particle2" class="modal-actions"><button id="particle1" class="btn ghost" type="button" data-action="close" class="btn ghost">Cancel</button>
-<button id="slip-submit" class="btn primary" type="submit" class="btn primary">Pay</button></div></form></div></div>
+<div id="particle9" data-slip-field="note" class="field"><input id="slip-note" type="text" placeholder="Why?" aria-label="Why?"  /></div></div>
+<div id="particle2" class="modal-actions"><button id="slip-submit" class="btn primary" type="submit" aria-label="Record slip" title="Record slip" class="btn primary"></button></div></form></div></div>
 <div id="modal-about" data-modal="about" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">About</h3>
 <div id="particle2" class="modal-body"><div id="particle1" class="about-wrap"><img id="particle1" src="founders.jpg" alt="Breck and Steph, founders of Slips" class="about-photo" />
 <p id="particle2" class="about-caption">Breck and Steph</p>
@@ -14922,6 +14926,7 @@ button.paper:active{scale:.96}</style>
    return out;
   }
   const out = {}, consume = new Set(baseSkip);
+  const actorRef = String(actor || "").trim();
   const fget = (...keys) => { for (const k of keys) if (fields[k] != null) return fields[k]; return ""; };
   const fromField = fget("from", "account"), toField = fget("to");
   if (verb === "paid" || verb === "gave") {
@@ -14960,6 +14965,7 @@ button.paper:active{scale:.96}</style>
    out.command = verb; out.amount = amount; out.note = note; out.from = fromField; out.to = cp; consume.add("from"); consume.add("to"); consume.add("account");
   }
   Object.keys(fields).forEach(k => { if (!consume.has(k) && !(k in out)) out[k] = fields[k]; });
+  if (actorRef && actorRef.toLowerCase() !== "i" && !out.actor) out.actor = actorRef;
   if (time) out.time = time;
   return out;
  }
@@ -15048,7 +15054,7 @@ button.paper:active{scale:.96}</style>
  // Slip field order: verb, amount, from, to (account on deposits), date, then any other fields.
  const SLIP_FIELD_ORDER = ["command", "amount", "from", "to", "account", "time"];
  const slipFieldName = k => k === "time" ? "date" : k;
- // requests can name their counterparty with "name"; show it where "from" goes.
+ // requests can name their receiver with "name"; show it where "from" goes.
  const slipOrderKeys = t => t.command === "request" && t.name && !t.from && !t.to ? SLIP_FIELD_ORDER.map(k => k === "from" ? "name" : k) : SLIP_FIELD_ORDER;
  const txValue = v => typeof v === "number" ? v.toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 20 }) : String(v);
  function narrativeFieldLine(k, v) {
@@ -15102,14 +15108,15 @@ button.paper:active{scale:.96}</style>
    fields.filter(Boolean).forEach(f => body.push(f));
    return body.join("\n");
   };
-  const extras = skip => Object.keys(t).filter(k => !skip.has(k) && !["command","amount","time","date","note"].includes(k) && t[k] !== undefined && t[k] !== null && String(t[k]) !== "").map(k => narrativeFieldLine(k, txValue(t[k])));
+  const actorName = String(t.actor || "").trim() || "i";
+  const extras = skip => Object.keys(t).filter(k => !skip.has(k) && !["command","amount","time","date","note","actor"].includes(k) && t[k] !== undefined && t[k] !== null && String(t[k]) !== "").map(k => narrativeFieldLine(k, txValue(t[k])));
   const noteLine = () => t.note ? narrativeFieldLine("for", txValue(t.note)) : "";
   const c = t.command;
-  if (c === "pay") return linesFor("i", "paid", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
-  if (c === "deposit" || c === "receive") return linesFor(narrativeDepositSource(t), "paid", "me", [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
+  if (c === "pay") return linesFor(actorName, "paid", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+  if (c === "deposit" || c === "receive") return linesFor(String(t.actor || "").trim() || narrativeDepositSource(t), "paid", "me", [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
   if (c === "transfer") {
    if (String(t.to || "").trim()) {
-    const body = ["i", "transferred"];
+    const body = [actorName, "transferred"];
     if (amount !== "") body.push(amount);
     body.push(".");
     if (t.time) body.push("on " + String(t.time));
@@ -15119,19 +15126,19 @@ button.paper:active{scale:.96}</style>
     body.push(...extras(new Set(["from","to"])));
     return body.join("\n");
    }
-   return linesFor("i", "removed", narrativeRef(t.from) || "funds", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+   return linesFor(actorName, "removed", narrativeRef(t.from) || "funds", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
   }
   if (c === "borrow") {
-   if (String(t.to || "").trim()) return linesFor("i", "borrowed", t.to, [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
-   return linesFor(narrativeRef(t.from) || "i", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
+   if (String(t.to || "").trim()) return linesFor(actorName, "borrowed", t.to, [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+   return linesFor(String(t.actor || "").trim() || narrativeRef(t.from) || "i", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
   }
-  if (c === "lend") return linesFor("i", "lent", narrativeRef(t.to || t.name || t.account || "external"), [noteLine(), ...extras(new Set(["from","to","name","account"]))]);
-  if (c === "billDue") return linesFor("i", "owe", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
-  if (c === "incomeExpected") return linesFor("i", "expect", narrativeDepositSource(t), [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
-  if (c === "request") return linesFor(t.from || t.name || "requester", "requested", t.to || "me", [noteLine(), ...extras(new Set(["from","to","name"]))]);
-  if (c === "approveRequest") return linesFor("i", "approved", t.request || "request", [t.account ? "account " + narrativeRef(t.account) : "", t.from ? "from " + narrativeRef(t.from) : "", ...extras(new Set(["request","account","from"]))]);
-  if (c === "declineRequest") return linesFor("i", "declined", t.request || "request", [...extras(new Set(["request"]))]);
-  if (c === "appraise") return linesFor("i", "appraised", narrativeRef(t.account), [noteLine(), ...extras(new Set(["account","to"]))]);
+  if (c === "lend") return linesFor(actorName, "lent", narrativeRef(t.to || t.name || t.account || "external"), [noteLine(), ...extras(new Set(["from","to","name","account"]))]);
+  if (c === "billDue") return linesFor(actorName, "owe", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
+  if (c === "incomeExpected") return linesFor(actorName, "expect", narrativeDepositSource(t), [t.account ? "to " + narrativeRef(t.account) : "", noteLine(), ...extras(new Set(["account","to","from"]))]);
+  if (c === "request") return linesFor(String(t.actor || "").trim() || t.from || t.name || "requester", "requested", t.to || "me", [noteLine(), ...extras(new Set(["from","to","name"]))]);
+  if (c === "approveRequest") return linesFor(actorName, "approved", t.request || "request", [t.account ? "account " + narrativeRef(t.account) : "", t.from ? "from " + narrativeRef(t.from) : "", ...extras(new Set(["request","account","from"]))]);
+  if (c === "declineRequest") return linesFor(actorName, "declined", t.request || "request", [...extras(new Set(["request"]))]);
+  if (c === "appraise") return linesFor(actorName, "appraised", narrativeRef(t.account), [noteLine(), ...extras(new Set(["account","to"]))]);
   return "command " + c + "\n" + Object.keys(t).filter(k => k !== "command" && t[k] !== undefined && t[k] !== null).map(k => k === "time" ? "date " + txValue(t[k]) : narrativeFieldLine(k, txValue(t[k]))).join("\n");
  }
  const logToText = txs => txs.map(serializeTx).join("\n\n") + "\n";
@@ -16585,72 +16592,64 @@ button.paper:active{scale:.96}</style>
  }
  function render() { renderTopIcons(); renderGreeting(); renderAccounts(); renderChart(); renderSecondary(); syncLiftedSlips(); }
  // ===== Selects + prefill =====
- function accountOptions(selected, list) {
-  const accs = list || state.accounts;
-  return accs.map(a => '<option value="' + esc(accountAddr(a)) + '"' + (getAccount(selected) === a ? " selected" : "") + ">" + esc(accountAddr(a)) + " · " + formatMoney(a.balance, a.currency) + "</option>").join("");
- }
  const setVal = (id, v) => { const el = document.getElementById(id); if (el && v != null && v !== "") el.value = v; };
  const NEW_SLIP_COMMANDS = ["pay", "deposit", "transfer", "request", "borrow", "lend"];
  const NEW_SLIP_FIELDS = {
-  pay: ["amount", "from", "to", "note"],
-  transfer: ["amount", "from", "to", "note"],
-  lend: ["amount", "account", "note"],
-  borrow: ["amount", "account", "note"],
-  deposit: ["amount", "account", "note"],
-  request: ["amount", "party", "to", "note"]
+  pay: ["actor", "verb", "receiver", "amount", "from", "note"],
+  transfer: ["actor", "verb", "receiver", "amount", "from", "note"],
+  lend: ["actor", "verb", "receiver", "amount", "note"],
+  borrow: ["actor", "verb", "receiver", "amount", "note"],
+  deposit: ["actor", "verb", "receiver", "amount", "note"],
+  request: ["actor", "verb", "receiver", "amount", "note"]
  };
- const NEW_SLIP_LABELS = { pay: "Pay", transfer: "Transfer", lend: "Lend", borrow: "Borrow", deposit: "Deposit", request: "Request" };
  function syncNewSlipFields(cmd) {
   if (!NEW_SLIP_FIELDS[cmd]) cmd = "pay";
   const cmdInput = $("#slip-command"); if (cmdInput) cmdInput.value = cmd;
   $$("#modal-new-slip [data-slip-command]").forEach(b => b.classList.toggle("on", b.getAttribute("data-slip-command") === cmd));
   const allowed = NEW_SLIP_FIELDS[cmd];
   $$("#modal-new-slip [data-slip-field]").forEach(el => { el.hidden = !allowed.includes(el.getAttribute("data-slip-field")); });
-  const max = $("#slip-max-btn"); if (max) max.hidden = !(cmd === "pay" || cmd === "transfer");
-  const accountLabel = $("#slip-account-label");
-  if (accountLabel) accountLabel.textContent = cmd === "borrow" ? "From" : cmd === "lend" ? "To" : "Account";
-  const partyLabel = $("#slip-party-label");
-  if (partyLabel) partyLabel.textContent = "From";
-  const toInput = $("#slip-to");
-  if (toInput) toInput.placeholder = cmd === "transfer" ? "Leave empty to remove" : "account or address";
-  const noteLabel = $("#slip-note-label"); if (noteLabel) noteLabel.textContent = cmd === "request" ? "For" : "Note";
-  const note = $("#slip-note"); if (note) note.placeholder = cmd === "request" ? "Monthly subscription" : "What is it for?";
-  const submit = $("#slip-submit"); if (submit) submit.textContent = NEW_SLIP_LABELS[cmd];
+  const submit = $("#slip-submit"); if (submit) submit.innerHTML = svgIcon("check");
   if (cmd !== "pay" && cmd !== "transfer") { const box = $("#slip-route"); if (box) { box.hidden = true; box.innerHTML = ""; } }
  }
  function updateNewSlipRoute() {
-  const box = $("#slip-route"), sub = $("#slip-submit");
+  const box = $("#slip-route");
   if (!box) return;
   const cmd = val("slip-command") || "pay";
   if (cmd !== "pay" && cmd !== "transfer") { box.hidden = true; box.innerHTML = ""; return; }
-  const fromRef = val("slip-from"), toRef = val("slip-to").trim();
+  const fromRef = val("slip-from"), toRef = val("slip-receiver").trim();
   const from = getAccount(fromRef), to = getAccount(toRef);
-  const baseLabel = NEW_SLIP_LABELS[cmd] || "Pay";
   box.classList.remove("unlinked");
-  if (!from || !to || from === to) { box.hidden = true; box.innerHTML = ""; if (sub) sub.textContent = baseLabel; return; }
-  if (from.currency !== to.currency) { box.hidden = true; box.innerHTML = ""; if (sub) sub.textContent = baseLabel; return; }
+  if (!from || !to || from === to) { box.hidden = true; box.innerHTML = ""; return; }
+  if (from.currency !== to.currency) { box.hidden = true; box.innerHTML = ""; return; }
   const hops = findRoute(accountAddr(from), accountAddr(to));
-  if (hops && hops.length === 1) { box.hidden = true; box.innerHTML = ""; if (sub) sub.textContent = baseLabel; return; }
+  if (hops && hops.length === 1) { box.hidden = true; box.innerHTML = ""; return; }
   if (hops && hops.length > 1) {
    box.hidden = false;
    box.innerHTML = '<div class="route-head"><span>Proposed route</span><span class="muted">' + hops.length + ' steps</span></div>' +
     '<div class="route-steps">' + hops.map((h, i) => '<div class="route-step"><span>' + (i + 1) + '. ' + esc(h.from.id) + ' → ' + esc(h.to.id) + '</span><span class="step-kind">Move</span></div>').join("") + '</div>';
-   if (sub) sub.textContent = baseLabel + " in " + hops.length + " steps";
    return;
   }
   box.hidden = false;
   box.classList.add("unlinked");
   box.innerHTML = '<div class="route-head"><span>No link between these accounts</span><button type="button" class="btn small" data-action="quick-link" data-from="' + esc(accountAddr(from)) + '" data-to="' + esc(accountAddr(to)) + '">Link accounts</button></div>';
-  if (sub) sub.textContent = baseLabel;
  }
  function populate(name, opts) {
   opts = opts || {};
   const my = state.accounts;
   if (name === "new-slip") {
    const cmd = NEW_SLIP_COMMANDS.includes(opts.command) ? opts.command : "pay";
-   $("#slip-from").innerHTML = accountOptions(opts.from || (my[0] && accountAddr(my[0])), my);
-   $("#slip-account").innerHTML = accountOptions(opts.account || opts.from || (my[0] && accountAddr(my[0])), my);
-   setVal("slip-to", opts.to); setVal("slip-party", opts.party);
+   let dl = $("#slip-who-list");
+   if (!dl) {
+    dl = document.createElement("datalist");
+    dl.id = "slip-who-list";
+    const form = $("#modal-new-slip form");
+    if (form) form.appendChild(dl);
+   }
+   ["slip-actor", "slip-receiver", "slip-from"].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute("list", "slip-who-list"); });
+   dl.innerHTML = my.map(a => '<option value="' + esc(accountAddr(a)) + '"></option>').join("");
+   setVal("slip-actor", opts.actor || opts.party || "i");
+   setVal("slip-from", opts.from);
+   setVal("slip-receiver", opts.receiver || opts.to || opts.account);
    setVal("slip-amount", opts.amount); setVal("slip-note", opts.note);
    syncNewSlipFields(cmd);
    updateNewSlipRoute();
@@ -16900,7 +16899,7 @@ button.paper:active{scale:.96}</style>
  // ===== URL state: every form field in an open view is mirrored into the hash =====
  // Param names per view. Values equal to the view's defaults are left out of the URL.
  const FIELDS = {
-  "new-slip": { command: "slip-command", amount: "slip-amount", from: "slip-from", account: "slip-account", to: "slip-to", party: "slip-party", note: "slip-note" },
+  "new-slip": { command: "slip-command", actor: "slip-actor", amount: "slip-amount", from: "slip-from", receiver: "slip-receiver", note: "slip-note" },
  };
  let view = null, viewDefaults = {};
  const snapshot = key => { const out = {}, f = FIELDS[key] || {}; Object.keys(f).forEach(k => { out[k] = val(f[k]); }); return out; };
@@ -17101,26 +17100,6 @@ button.paper:active{scale:.96}</style>
   const fresh = getAccount(nid) || getAccount(addr) || a;
   openAccountDetail(accountAddr(fresh));
  }
- // ===== Max amount buttons =====
- function maxAmountFor(id) {
-  if (id === "slip-amount") { const a = getAccount(val("slip-from")); return a ? a.balance : 0; }
-  return 0;
- }
- function amountInputString(n) {
-  const v = round2(n);
-  if (!(v > 0)) return "0";
-  let str = v.toFixed(8);
-  if (str.includes(".")) str = str.replace(/0+$/, "").replace(/\.$/, "");
-  return str;
- }
- function fillMaxAmount(btn) {
-  const id = btn.getAttribute("data-amount"), input = document.getElementById(id);
-  if (!input) return;
-  input.value = amountInputString(maxAmountFor(id));
-  input.focus();
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  input.dispatchEvent(new Event("change", { bubbles: true }));
- }
  // ===== Forms =====
  const val = id => { const el = document.getElementById(id); return el ? el.value : ""; };
  function handleForm(name, form, dry) {
@@ -17128,10 +17107,12 @@ button.paper:active{scale:.96}</style>
   if (name === "new-slip") {
    const cmd = val("slip-command") || "pay";
    const amount = round2(parseFloat(val("slip-amount"))), note = val("slip-note").trim();
+   const actorRaw = val("slip-actor").trim();
+   const withActor = tx => { if (actorRaw && actorRaw.toLowerCase() !== "i") tx.actor = actorRaw; return tx; };
    if (!(amount > 0)) return;
    if (cmd === "pay" || cmd === "transfer") {
     const from = getAccount(val("slip-from"));
-    let toRaw = val("slip-to").trim();
+    let toRaw = val("slip-receiver").trim();
     const dest = getAccount(toRaw);
     if (!from) return;
     if (cmd === "transfer" && toRaw && !dest) return;
@@ -17140,31 +17121,31 @@ button.paper:active{scale:.96}</style>
     if (dest && dest.currency !== from.currency) return;
     if (from.balance < amount) return;
     if (cmd === "transfer" && !toRaw) {
-     append({ command: "transfer", from: accountAddr(from), amount, note });
+     append(withActor({ command: "transfer", from: accountAddr(from), amount, note }));
      return closeAndClear();
     }
     if (dest) {
      const hops = findRoute(accountAddr(from), accountAddr(dest));
      if (!hops) return;
-     const txs = hops.map(h => ({ command: h.kind, from: accountAddr(h.from), to: accountAddr(h.to), amount, note }));
+     const txs = hops.map(h => withActor({ command: h.kind, from: accountAddr(h.from), to: accountAddr(h.to), amount, note }));
      append.apply(null, txs);
      return closeAndClear();
     }
-    append({ command: "pay", from: accountAddr(from), to: toRaw, amount, note });
+    append(withActor({ command: "pay", from: accountAddr(from), to: toRaw, amount, note }));
     return closeAndClear();
    }
    if (cmd === "deposit") {
-    const acc = getAccount(val("slip-account"));
+    const acc = getAccount(val("slip-receiver"));
     if (!acc) return;
-    const tx = { command: "deposit", account: accountAddr(acc), amount };
+    const tx = withActor({ command: "deposit", account: accountAddr(acc), amount });
     if (note) tx.note = note;
     append(tx);
     return closeAndClear();
    }
    if (cmd === "borrow" || cmd === "lend") {
-    const acc = getAccount(val("slip-account"));
+    const acc = getAccount(val("slip-receiver"));
     if (!acc) return;
-    const tx = { command: cmd, amount };
+    const tx = withActor({ command: cmd, amount });
     if (cmd === "borrow") tx.from = accountAddr(acc); else tx.to = accountAddr(acc);
     if (note) tx.note = note;
     append(tx);
@@ -17172,8 +17153,10 @@ button.paper:active{scale:.96}</style>
    }
    if (cmd === "request") {
     const me = state.holder || state.owner || "You";
-    const fromRaw = val("slip-party").trim(), toRaw = val("slip-to").trim();
-    const fromParty = fromRaw || (toRaw ? me : "Requester");
+    const toRaw = val("slip-receiver").trim();
+    const actorKey = actorRaw.toLowerCase();
+    const selfNames = ["i", "me", "self", "you", String(state.owner || "").toLowerCase(), String(state.holder || "").toLowerCase()].filter(Boolean);
+    const fromParty = actorRaw && !selfNames.includes(actorKey) ? actorRaw : (toRaw ? me : "Requester");
     const toParty = toRaw || me;
     append({ command: "request", from: fromParty, to: toParty, amount, note });
     return closeAndClear();
@@ -17946,11 +17929,20 @@ button.paper:active{scale:.96}</style>
    const cmd = val("slip-command") || "pay", o = { command: cmd };
    const amount = val("slip-amount"); if (amount !== "") o.amount = amount;
    const note = val("slip-note").trim(); if (note) o.note = note;
-   if (cmd === "pay" || cmd === "transfer") { o.from = val("slip-from"); o.to = val("slip-to").trim(); }
-   else if (cmd === "deposit") o.account = val("slip-account");
-   else if (cmd === "borrow") o.from = val("slip-account");
-   else if (cmd === "lend") o.to = val("slip-account");
-   else if (cmd === "request") { o.from = val("slip-party").trim(); o.to = val("slip-to").trim(); }
+   const actorRaw = val("slip-actor").trim();
+   if (cmd === "pay" || cmd === "transfer") { o.from = val("slip-from"); o.to = val("slip-receiver").trim(); }
+   else if (cmd === "deposit") o.account = val("slip-receiver").trim();
+   else if (cmd === "borrow") o.from = val("slip-receiver").trim();
+   else if (cmd === "lend") o.to = val("slip-receiver").trim();
+   else if (cmd === "request") {
+    const me = state.holder || state.owner || "You";
+    const actorKey = actorRaw.toLowerCase();
+    const selfNames = ["i", "me", "self", "you", String(state.owner || "").toLowerCase(), String(state.holder || "").toLowerCase()].filter(Boolean);
+    o.from = actorRaw && !selfNames.includes(actorKey) ? actorRaw : me;
+    o.to = val("slip-receiver").trim() || me;
+    return [o];
+   }
+   if (actorRaw && actorRaw.toLowerCase() !== "i") o.actor = actorRaw;
    return [o];
   }
   return [];
@@ -17971,15 +17963,17 @@ button.paper:active{scale:.96}</style>
    const first = txs[0], last = txs[txs.length - 1];
    if (txs.length > 1 && (first.command === "transfer" || first.command === "pay")) {
     setVal("slip-command", first.command);
-    setSlipSelect("slip-from", first.from); setSlipSelect("slip-to", last.to); setVal("slip-amount", first.amount); setVal("slip-note", first.note || "");
+    setVal("slip-actor", first.actor || "i");
+    setSlipSelect("slip-from", first.from); setSlipSelect("slip-receiver", last.to); setVal("slip-amount", first.amount); setVal("slip-note", first.note || "");
    } else {
     const cmd = NEW_SLIP_COMMANDS.includes(first.command) ? first.command : "pay";
-    setVal("slip-command", cmd); setVal("slip-amount", first.amount != null ? first.amount : ""); setVal("slip-note", first.note || "");
-    if (cmd === "pay" || cmd === "transfer") { setSlipSelect("slip-from", first.from || ""); setSlipSelect("slip-to", first.to || ""); }
-    else if (cmd === "deposit") setSlipSelect("slip-account", first.account || "");
-    else if (cmd === "borrow") setSlipSelect("slip-account", first.from || first.account || "");
-    else if (cmd === "lend") setSlipSelect("slip-account", first.to || first.account || "");
-    else if (cmd === "request") { setSlipSelect("slip-party", first.from || first.name || ""); setSlipSelect("slip-to", first.to || ""); }
+    setVal("slip-command", cmd); setVal("slip-actor", first.actor || (cmd === "request" ? (first.from || first.name || "i") : "i"));
+    setVal("slip-amount", first.amount != null ? first.amount : ""); setVal("slip-note", first.note || "");
+    if (cmd === "pay" || cmd === "transfer") { setSlipSelect("slip-from", first.from || ""); setSlipSelect("slip-receiver", first.to || ""); }
+    else if (cmd === "deposit") setSlipSelect("slip-receiver", first.account || "");
+    else if (cmd === "borrow") setSlipSelect("slip-receiver", first.from || first.account || "");
+    else if (cmd === "lend") setSlipSelect("slip-receiver", first.to || first.account || "");
+    else if (cmd === "request") setSlipSelect("slip-receiver", first.to || "");
    }
    syncNewSlipFields(val("slip-command") || "pay");
    updateNewSlipRoute();
@@ -18129,7 +18123,6 @@ button.paper:active{scale:.96}</style>
    if (action === "imp-file") { e.preventDefault(); const fi = $("#imp-file-input"); if (fi) fi.click(); return; }
    if (action === "run-cmd") { e.preventDefault(); return runShortcut(SHORTCUTS[Number(el.getAttribute("data-cmd"))]); }
    if (action === "close") { e.preventDefault(); if (accountModalOpen() && el.closest("#modal-detail")) return closeAccountAnimated(); return closeAndClear(); }
-   if (action === "amount-max") { e.preventDefault(); return fillMaxAmount(el); }
    if (action === "acct-rename") { e.preventDefault(); return startInlineEdit(el, "id"); }
    if (action === "acct-currency") { e.preventDefault(); return startInlineEdit(el, "currency"); }
    if (action === "add-link") { e.preventDefault(); const from = el.getAttribute("data-account"), to = val("link-target"); if (!from || !to) return; append({ command: "addLink", from, to }); openAccountDetail(from); return; }
@@ -18334,7 +18327,7 @@ button.paper:active{scale:.96}</style>
   goHash(a.getAttribute("href"));
  });
  ["input", "change"].forEach(t => document.addEventListener(t, e => { if (view && e.target.closest && e.target.closest(".modal.open")) syncUrl(); }));
- ["slip-from", "slip-to"].forEach(id => { const el = document.getElementById(id); if (el) { el.addEventListener("input", updateNewSlipRoute); el.addEventListener("change", updateNewSlipRoute); } });
+ ["slip-from", "slip-receiver"].forEach(id => { const el = document.getElementById(id); if (el) { el.addEventListener("input", updateNewSlipRoute); el.addEventListener("change", updateNewSlipRoute); } });
  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-slip-command]"); if (!b) return; e.preventDefault(); syncNewSlipFields(b.getAttribute("data-slip-command")); updateNewSlipRoute(); if (view && view.key === "new-slip") syncUrl(); });
  // ===== CSV / TSV / JSON importer (source: importer.scroll) =====
  const importer = createMoneyImporter({

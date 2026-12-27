@@ -139,7 +139,7 @@ We want to write things like this:
 
 [actor]
 [verb]
-[counterparty]
+[receiver]
 [amount]
 .
 [date either raw, or as indicated by "on [date]" ]
