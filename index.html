@@ -12106,6 +12106,9 @@ button.slip-file-btn:active{scale:.88}
 .history-search:focus{outline:none;border:0;background:transparent;box-shadow:none}
 .history-count{font-size:12px;color:var(--muted);white-space:nowrap}
 #detail-title .history-order-btn{margin-left:auto;flex:none}
+.history-icon-btn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--muted);cursor:pointer;padding:0;flex:none}
+.history-icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.history-icon-btn svg{width:17px;height:17px;display:block}
 .history-lock{position:relative;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--muted);cursor:pointer;user-select:none}
 .history-lock:hover{background:var(--surface-2);color:var(--ink)}
 .history-lock input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -14867,6 +14870,16 @@ button.paper:active{scale:.96}</style>
   dropBusy = true;
   runDropQueue();
  }
+ function pickImportFiles() {
+  const fi = document.createElement("input");
+  fi.type = "file"; fi.multiple = true;
+  fi.accept = ".scroll,.csv,.tsv,.json,.ndjson,.jsonl,.txt,text/csv,text/tab-separated-values,application/json,text/plain";
+  fi.style.display = "none";
+  fi.addEventListener("change", () => { const files = fi.files ? Array.from(fi.files) : []; fi.remove(); if (files.length) handleDroppedFiles(files); });
+  fi.addEventListener("cancel", () => fi.remove());
+  document.body.appendChild(fi);
+  fi.click();
+ }
  function releaseDropQueue() {
   if (!dropWaiting) return;
   dropWaiting = false;
@@ -14919,13 +14932,13 @@ button.paper:active{scale:.96}</style>
   const part = historyLogParts(editable);
   $("#detail-title").innerHTML = '<span>Slips file</span>' +
    (accountFilter ? "" : '<label class="history-lock" title="Lock / unlock editing" aria-label="Lock or unlock editing"><input type="checkbox" id="history-editable"' + (editable ? " checked" : "") + '><span class="lock-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.7"/></svg></span></label>') +
+   '<button type="button" class="history-icon-btn" data-action="download-log" title="Download slips.scroll" aria-label="Download slips.scroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M5 19h14"/></svg></button>' +
    '<button type="button" class="btn ghost small history-order-btn" id="history-order">' + (historyNewestFirst ? "Newest up top ↕" : "Oldest up top ↕") + "</button>";
   $("#detail-body").innerHTML =
    '<div class="history-search-wrap"><svg class="history-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="history-search" class="history-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" value="' + esc(historyQuery) + '"><span id="history-count" class="history-count">' + esc(part.count) + "</span></div>" +
    (accountFilter ? '<div class="muted" style="font-size:12.5px;margin:8px 0 0">Showing slips involving <b>' + esc(accountFilter.id) + '</b> <button type="button" class="btn ghost small" data-action="history-clear-account">Show all</button></div>' : "") +
    '<p id="history-error" style="display:none;color:var(--danger);font-size:13px;margin:8px 0 0"></p>' +
-   '<div id="history-log">' + part.html + "</div>" +
-   '<div class="detail-actions"><button class="btn small" data-action="download-log">Download slips.scroll</button><button class="btn small" data-action="import-slips">Import slips</button><input type="file" id="history-file-input" multiple accept=".scroll,.csv,.tsv,.json,.ndjson,.jsonl,.txt,text/csv,text/tab-separated-values,application/json,text/plain" style="display:none"></div>';
+   '<div id="history-log">' + part.html + "</div>";
   const bindTextarea = () => {
    const ta = $("#history-text");
    if (ta) ta.addEventListener("input", () => {
@@ -14958,12 +14971,6 @@ button.paper:active{scale:.96}</style>
    if (ta) applyHistoryEdit(ta.value, historyNewestFirst);
    historyNewestFirst = !historyNewestFirst;
    fillHistoryBody();
-  });
-  const fi = $("#history-file-input");
-  if (fi) fi.addEventListener("change", () => {
-   const files = fi.files ? Array.from(fi.files) : [];
-   fi.value = "";
-   if (files.length) handleDroppedFiles(files);
   });
  }
  function openHistory(keepFocus) {
@@ -15000,6 +15007,7 @@ button.paper:active{scale:.96}</style>
   { label: "Requests", hash: "#requests" },
   { label: "Edit name", hash: "#name" },
   { key: "f", label: "Slips file", hash: "#history" },
+  { key: "i", label: "Import slips", fn: () => pickImportFiles(), keepModal: true },
   { label: "Level", hash: "#rank" },
   { key: "s", label: "Sort accounts", fn: () => setSortMode(true) },
   { key: "t", label: "Switch theme", fn: () => cycleTheme() },
@@ -15015,7 +15023,7 @@ button.paper:active{scale:.96}</style>
    if (routeHash !== sc.hash) goHash(sc.hash);
    return;
   }
-  if (sc.fn) { if (sc.key === "t" && view && view.key === "rank" && $("#modal-detail").classList.contains("open")) { sc.fn(); return; } closeAndClear(); sc.fn(); }
+  if (sc.fn) { if (sc.keepModal) { sc.fn(); return; } if (sc.key === "t" && view && view.key === "rank" && $("#modal-detail").classList.contains("open")) { sc.fn(); return; } closeAndClear(); sc.fn(); }
  }
  // ===== Rank: wealth levels, same columns + data as wealthLevels src/data/wealthLevels.js + src/ui/overview.js =====
  const WEALTH_LEVELS = [
@@ -15805,7 +15813,6 @@ button.paper:active{scale:.96}</style>
    if (action === "download-log") { e.preventDefault(); return downloadLog(); }
    if (action === "imp-commit") { e.preventDefault(); return impCommit(); }
    if (action === "imp-file") { e.preventDefault(); const fi = $("#imp-file-input"); if (fi) fi.click(); return; }
-   if (action === "import-slips") { e.preventDefault(); const fi = $("#history-file-input"); if (fi) fi.click(); return; }
    if (action === "run-cmd") { e.preventDefault(); return runShortcut(SHORTCUTS[Number(el.getAttribute("data-cmd"))]); }
    if (action === "close") { e.preventDefault(); if (accountModalOpen() && el.closest("#modal-detail")) return closeAccountAnimated(); return closeAndClear(); }
    if (action === "amount-max") { e.preventDefault(); return fillMaxAmount(el); }
