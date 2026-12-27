@@ -16348,7 +16348,7 @@ button.paper:active{scale:.96}</style>
   });
   return round2(total);
  }
- const repMonthGrid = values => '<div class="rep-months">' + REPORT_MONTHS.map((m, i) => '<span><i>' + m + '</i><b>' + esc(repUSD(values[i])) + '</b></span>').join("") + "</div>";
+ const repMonthGrid = (values, signed) => '<div class="rep-months">' + REPORT_MONTHS.map((m, i) => { const v = values[i], txt = signed ? (v < 0 ? "−" : "+") + repUSD(Math.abs(v)) : repUSD(v); return '<span><i>' + m + '</i><b>' + esc(txt) + '</b></span>'; }).join("") + "</div>";
  const repRows = rows => rows.length ? '<div class="rep-rows">' + rows.map(([k, v, cur]) => '<span><em>' + esc(k) + '</em><b>' + esc(formatMoney(v, cur || "USD")) + '</b></span>').join("") + "</div>" : "";
  function reportBodyHtml() {
   const years = repYears();
@@ -16379,22 +16379,22 @@ button.paper:active{scale:.96}</style>
   const fedPaid = repTaxPaid(year, "federal", stateCode), statePaid = repTaxPaid(year, "state", stateCode);
   const fedDue = Math.max(0, round2(fedTax - fedPaid)), stateDue = Math.max(0, round2(stateTax - statePaid));
   const totalDue = round2(fedDue + stateDue), quarterly = round2(totalDue / 4);
-  const asOf = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const asOf = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const meta = '<div class="rep-meta"><label>Year <select id="report-year-inline">' + years.map(y => '<option value="' + y + '"' + (y === year ? " selected" : "") + ">" + y + "</option>").join("") +
    "</select></label></div>";
-  const balance = '<section class="rep-sec"><h2>Balance sheet <span class="rep-dim">as of ' + esc(asOf) + "</span></h2>" +
+  const balance = '<section class="rep-sec"><h2>Balances</h2>' +
    '<div class="rep-kpis"><span>Assets <b>' + esc(repUSD(assets)) + "</b></span><span>Debts <b>" + esc(repUSD(debts)) + "</b></span><span>Net <b>" + esc(repUSD(netWorth)) + "</b></span></div>" +
    (balanceRows.length ? repRows(balanceRows) : '<p class="rep-line">No accounts.</p>') + "</section>";
-  const incomeSec = '<section class="rep-sec"><h2>Incoming <span class="rep-dim">' + year + "</span></h2>" +
+  const incomeSec = '<section class="rep-sec"><h2>Incoming</h2>' +
    '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Avg <b>" + esc(repUSD(avgActive(income))) + "</b></span><span>Slips <b>" + income.length + "</b></span></div>" +
    repMonthGrid(incMonths) + repRows(topSources) + "</section>";
-  const spendSec = '<section class="rep-sec"><h2>Outgoing <span class="rep-dim">' + year + "</span></h2>" +
+  const spendSec = '<section class="rep-sec"><h2>Outgoing</h2>' +
    '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(spendingTotal)) + "</b></span><span>Avg <b>" + esc(repUSD(avgActive(spending))) + "</b></span><span>Slips <b>" + spending.length + "</b></span></div>" +
    repMonthGrid(spMonths) + repRows(topPayees) + "</section>";
-  const cashSec = '<section class="rep-sec"><h2>Cash flow <span class="rep-dim">' + year + " · net by month</span></h2>" +
-   '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(round2(incomeTotal - spendingTotal))) + "</b></span></div>" +
-   repMonthGrid(netMonths) + "</section>";
-  const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim">' + esc(year) + ' · <select class="rep-state-select" id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></span></h2>" +
+  const cashSec = '<section class="rep-sec"><h2>Net</h2>' +
+   '<div class="rep-kpis"><span>Total <b>' + esc((round2(incomeTotal - spendingTotal) < 0 ? "−" : "+") + repUSD(Math.abs(round2(incomeTotal - spendingTotal)))) + "</b></span></div>" +
+   repMonthGrid(netMonths, true) + "</section>";
+  const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim"><select class="rep-state-select" id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></span></h2>" +
    '<div class="rep-kpis"><span>Income <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Federal <b>" + esc(repUSD(fedTax)) + "</b></span><span>State <b>" + esc(repUSD(stateTax)) + "</b></span></div></section>";
   return meta + balance + incomeSec + spendSec + cashSec + taxSec;
  }
