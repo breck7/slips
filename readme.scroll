@@ -1872,7 +1872,7 @@ script
    const el = $("#sec-strip");
    if (!el) return;
    const items = [
-    { href: "#reports", icon: "report", label: "Report" }
+    { href: "#reports", icon: "report", label: "Summary" }
    ];
    el.innerHTML = items.map(it =>
     '<a class="picto-mini" href="' + it.href + '" title="' + it.label + '" aria-label="' + it.label + '">' +
@@ -3752,7 +3752,7 @@ script
   const SHORTCUTS = [
    { key: "a", label: "Create account", hash: "#new-account" },
    { key: "n", label: "New transaction", hash: "#new-slip" },
-   { key: "r", label: "Report", hash: "#reports" },
+   { key: "r", label: "Summary", hash: "#reports" },
    { label: "Requests", hash: "#requests" },
    { label: "Edit name", hash: "#name" },
    { key: "f", label: "Slips file", hash: "#history" },
@@ -3932,7 +3932,7 @@ script
    return meta + balance + incomeSec + spendSec + cashSec + taxSec;
   }
   function fillReportBody() {
-   $("#detail-title").textContent = "Report";
+   $("#detail-title").textContent = "Summary";
    $("#detail-body").innerHTML = reportBodyHtml();
    const yearSel = $("#report-year-inline");
    if (yearSel) yearSel.addEventListener("change", () => { reportYear = Number(yearSel.value); fillReportBody(); });
