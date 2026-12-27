@@ -818,3 +818,368 @@ place Doha
  lat 25.2854
  lon 51.531
  keys doha
+
+// Country and state bounds for map zoom levels.
+country US
+ name United States
+ west -170
+ south 18.5
+ east -66
+ north 71.5
+
+state AL
+ name Alabama
+ west -88.47
+ south 30.25
+ east -84.89
+ north 35.00
+
+state AK
+ name Alaska
+ west -180.00
+ south 51.61
+ east -129.99
+ north 71.35
+
+state AZ
+ name Arizona
+ west -114.82
+ south 31.33
+ east -109.04
+ north 37.01
+
+state AR
+ name Arkansas
+ west -94.62
+ south 33.00
+ east -89.73
+ north 36.50
+
+state CA
+ name California
+ west -124.41
+ south 32.54
+ east -114.14
+ north 42.01
+
+state CO
+ name Colorado
+ west -109.06
+ south 36.99
+ east -102.04
+ north 41.00
+
+state CT
+ name Connecticut
+ west -73.73
+ south 40.99
+ east -71.80
+ north 42.05
+
+state DE
+ name Delaware
+ west -75.79
+ south 38.45
+ east -75.05
+ north 39.83
+
+state DC
+ name District of Columbia
+ west -77.12
+ south 38.79
+ east -76.91
+ north 38.99
+
+state FL
+ name Florida
+ west -87.63
+ south 25.12
+ east -80.03
+ north 31.00
+
+state GA
+ name Georgia
+ west -85.61
+ south 30.36
+ east -80.89
+ north 35.00
+
+state HI
+ name Hawaii
+ west -159.76
+ south 18.95
+ east -154.81
+ north 22.23
+
+state ID
+ name Idaho
+ west -117.24
+ south 42.00
+ east -111.05
+ north 49.00
+
+state IL
+ name Illinois
+ west -91.51
+ south 36.98
+ east -87.50
+ north 42.51
+
+state IN
+ name Indiana
+ west -88.06
+ south 37.79
+ east -84.80
+ north 41.76
+
+state IA
+ name Iowa
+ west -96.63
+ south 40.38
+ east -90.14
+ north 43.50
+
+state KS
+ name Kansas
+ west -102.05
+ south 36.99
+ east -94.61
+ north 40.00
+
+state KY
+ name Kentucky
+ west -89.42
+ south 36.50
+ east -81.97
+ north 39.10
+
+state LA
+ name Louisiana
+ west -94.04
+ south 29.01
+ east -89.00
+ north 33.02
+
+state ME
+ name Maine
+ west -71.08
+ south 43.06
+ east -66.98
+ north 47.46
+
+state MD
+ name Maryland
+ west -79.49
+ south 37.91
+ east -75.05
+ north 39.72
+
+state MA
+ name Massachusetts
+ west -73.51
+ south 41.50
+ east -69.94
+ north 42.89
+
+state MI
+ name Michigan
+ west -90.42
+ south 41.69
+ east -82.41
+ north 48.17
+
+state MN
+ name Minnesota
+ west -97.23
+ south 43.50
+ east -89.62
+ north 49.38
+
+state MS
+ name Mississippi
+ west -91.64
+ south 30.18
+ east -88.10
+ north 35.00
+
+state MO
+ name Missouri
+ west -95.77
+ south 36.00
+ east -89.13
+ north 40.62
+
+state MT
+ name Montana
+ west -116.05
+ south 44.39
+ east -104.04
+ north 49.00
+
+state NE
+ name Nebraska
+ west -104.05
+ south 40.00
+ east -95.31
+ north 43.00
+
+state NV
+ name Nevada
+ west -120.00
+ south 35.00
+ east -114.04
+ north 42.00
+
+state NH
+ name New Hampshire
+ west -72.54
+ south 42.70
+ east -70.70
+ north 45.30
+
+state NJ
+ name New Jersey
+ west -75.56
+ south 38.99
+ east -73.90
+ north 41.36
+
+state NM
+ name New Mexico
+ west -109.05
+ south 31.33
+ east -103.00
+ north 37.00
+
+state NY
+ name New York
+ west -79.76
+ south 40.54
+ east -72.10
+ north 45.02
+
+state NC
+ name North Carolina
+ west -84.32
+ south 33.85
+ east -75.72
+ north 36.59
+
+state ND
+ name North Dakota
+ west -104.05
+ south 45.93
+ east -96.56
+ north 49.00
+
+state OH
+ name Ohio
+ west -84.82
+ south 38.42
+ east -80.52
+ north 41.98
+
+state OK
+ name Oklahoma
+ west -103.00
+ south 33.64
+ east -94.43
+ north 37.00
+
+state OR
+ name Oregon
+ west -124.55
+ south 41.99
+ east -116.46
+ north 46.26
+
+state PA
+ name Pennsylvania
+ west -80.52
+ south 39.72
+ east -74.70
+ north 42.27
+
+state RI
+ name Rhode Island
+ west -71.86
+ south 41.32
+ east -71.12
+ north 42.02
+
+state SC
+ name South Carolina
+ west -83.34
+ south 32.03
+ east -78.54
+ north 35.20
+
+state SD
+ name South Dakota
+ west -104.06
+ south 42.49
+ east -96.43
+ north 45.94
+
+state TN
+ name Tennessee
+ west -90.31
+ south 34.98
+ east -81.68
+ north 36.68
+
+state TX
+ name Texas
+ west -106.64
+ south 25.89
+ east -93.53
+ north 36.50
+
+state UT
+ name Utah
+ west -114.05
+ south 37.00
+ east -109.04
+ north 42.00
+
+state VT
+ name Vermont
+ west -73.44
+ south 42.73
+ east -71.49
+ north 45.01
+
+state VA
+ name Virginia
+ west -83.67
+ south 36.54
+ east -75.24
+ north 39.46
+
+state WA
+ name Washington
+ west -124.71
+ south 45.55
+ east -116.92
+ north 49.00
+
+state WV
+ name West Virginia
+ west -82.62
+ south 37.20
+ east -77.72
+ north 40.64
+
+state WI
+ name Wisconsin
+ west -92.89
+ south 42.49
+ east -87.03
+ north 46.96
+
+state WY
+ name Wyoming
+ west -111.05
+ south 41.00
+ east -104.05
+ north 45.00

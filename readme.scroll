@@ -392,6 +392,8 @@ css
  }
  /* ===== paper world map board ===== */
  .map-board{padding:10px 12px 13px}
+ .map-zoom{position:absolute;top:9px;right:12px;z-index:6;font-size:10px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+ .map-zoom button{font-size:10px;padding:2px 7px;line-height:1.25;white-space:nowrap}
  .map-scroll{overflow-x:auto;overflow-y:hidden;border-radius:2px;scrollbar-width:thin}
  .map-paper{position:relative;width:100%;min-width:720px;aspect-ratio:360/145;overflow:hidden;border-radius:2px;border:1px solid rgba(118,88,46,.48);background:radial-gradient(ellipse at 18% 10%,rgba(255,255,255,.55),rgba(255,255,255,0) 54%),radial-gradient(ellipse at 84% 90%,rgba(128,94,42,.16),rgba(128,94,42,0) 58%),repeating-linear-gradient(97deg,rgba(110,86,48,.025) 0 1px,transparent 1px 4px),linear-gradient(155deg,#f6eed9 0%,#eee1c4 56%,#e3d2ad 100%);box-shadow:0 2px 1px rgba(48,28,10,.34),0 8px 14px -6px rgba(48,28,10,.46),inset 0 0 34px rgba(156,120,62,.18)}
  .map-paper::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 49.8%,rgba(101,74,35,.16) 49.94%,rgba(255,252,236,.42) 50.08%,transparent 50.22%),linear-gradient(0deg,transparent 0 49.8%,rgba(101,74,35,.14) 49.94%,rgba(255,252,236,.38) 50.08%,transparent 50.22%)}
@@ -401,7 +403,6 @@ css
  .world-map .map-land{fill:#d7c69a;stroke:#9b8054;stroke-width:.55;stroke-linejoin:round;vector-effect:non-scaling-stroke}
  .world-map .map-borders{fill:none;stroke:rgba(113,86,48,.42);stroke-width:.35;stroke-linejoin:round;vector-effect:non-scaling-stroke}
  .map-marker-layer{position:absolute;inset:0;z-index:2}
- .map-empty{position:absolute;inset:0;z-index:3;display:grid;place-items:center;font:600 12px var(--sans);color:rgba(72,50,22,.65);pointer-events:none}
  .map-marker{position:absolute;width:0;height:0;z-index:3}
  .map-marker:hover,.map-marker:focus-within{z-index:80}
  .map-anchor{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#9b4a26;box-shadow:0 0 0 1.2px rgba(255,248,226,.92),0 1px 1.5px rgba(40,24,10,.5);pointer-events:none}
@@ -418,7 +419,7 @@ css
  .map-count{position:absolute;left:8px;bottom:25px;min-width:12px;height:12px;padding:0 2px;border-radius:999px;background:#fffaf0;border:1px solid rgba(112,80,40,.38);box-shadow:0 1px 2px rgba(40,24,10,.26);font:700 7.5px/10px var(--mono);color:#4b3420;text-align:center;white-space:nowrap;pointer-events:none}
  .map-place-label{position:absolute;left:50%;top:6px;transform:translate(-50%,0);opacity:0;pointer-events:none;white-space:nowrap;z-index:6;font:600 9.5px/1.1 var(--sans);color:#3b2a18;background:rgba(255,250,236,.96);border:1px solid rgba(112,80,40,.36);border-radius:4px;padding:2px 5px;box-shadow:0 2px 5px rgba(40,24,10,.25);transition:opacity .14s,transform .14s}
  .map-marker:hover .map-place-label,.map-marker:focus-within .map-place-label{opacity:1;transform:translate(-50%,3px)}
- @media(max-width:640px){.map-board{padding:8px 9px 11px}.map-paper{min-width:720px}}
+ @media(max-width:640px){.map-board{padding:8px 9px 11px}.map-paper{min-width:720px}.map-zoom{top:7px;right:9px}}
  /* ===== portrait receipt slip viewer ===== */
  #modal-detail.slip-mode .modal-card{width:min(470px,100%)}
  .hw-viewer{justify-content:center}
@@ -2435,22 +2436,39 @@ script
    rerenderPeg(true);
   });
   // ===== paper world map board: offline geography from geo.scroll, slips stacked by place =====
+  const MAP_ZOOM_KEY = "slips.mapZoom";
+  const MAP_ZOOM_LEVELS = ["world", "country", "state"];
+  const MAP_ASPECT = 360 / 145;
   let geoCache = null;
+  let mapZoom = (() => { try { const v = localStorage.getItem(MAP_ZOOM_KEY); return MAP_ZOOM_LEVELS.includes(v) ? v : "world"; } catch (e) { return "world"; } })();
+  function setMapZoom(next) {
+   if (!MAP_ZOOM_LEVELS.includes(next) || mapZoom === next) return;
+   mapZoom = next;
+   try { localStorage.setItem(MAP_ZOOM_KEY, next); } catch (e) {}
+   renderChart();
+  }
   const normGeoKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   function loadGeo() {
    if (geoCache) return geoCache;
-   const out = { land: "", borders: "", places: [], fallback: null };
+   const out = { land: "", borders: "", places: [], states: {}, countries: {}, fallback: null };
    const el = $("#geo");
-   let cur = null;
+   let cur = null, curKind = "";
    const flush = () => {
     if (!cur) return;
-    if (Number.isFinite(cur.lat) && Number.isFinite(cur.lon)) {
-     cur.keys = cur.keys.filter(Boolean);
-     const own = normGeoKey(cur.name);
-     if (own && !cur.keys.includes(own)) cur.keys.unshift(own);
-     if (cur.keys.length) out.places.push(cur);
+    if (curKind === "place") {
+     if (Number.isFinite(cur.lat) && Number.isFinite(cur.lon)) {
+      cur.keys = cur.keys.filter(Boolean);
+      const own = normGeoKey(cur.name);
+      if (own && !cur.keys.includes(own)) cur.keys.unshift(own);
+      if (cur.keys.length) out.places.push(cur);
+     }
+    } else if (curKind === "state" || curKind === "country") {
+     if ([cur.west, cur.south, cur.east, cur.north].every(Number.isFinite)) {
+      if (curKind === "state") out.states[cur.code] = cur;
+      else out.countries[cur.code] = cur;
+     }
     }
-    cur = null;
+    cur = null; curKind = "";
    };
    String((el && el.textContent) || "").split(/\r?\n/).forEach(raw => {
     const line = raw.trim();
@@ -2460,15 +2478,52 @@ script
     const val = sp < 0 ? "" : line.slice(sp + 1).trim();
     if (key === "landPath") out.land = val;
     else if (key === "borderPath") out.borders = val;
-    else if (key === "place") { flush(); cur = { name: val, lat: NaN, lon: NaN, keys: [] }; }
-    else if (cur && key === "lat") cur.lat = Number(val);
-    else if (cur && key === "lon") cur.lon = Number(val);
-    else if (cur && key === "keys") cur.keys = val.split(",").map(normGeoKey).filter(Boolean);
+    else if (key === "place") { flush(); cur = { name: val, lat: NaN, lon: NaN, keys: [] }; curKind = "place"; }
+    else if (key === "state" || key === "country") { flush(); cur = { code: val.toUpperCase(), name: "", west: NaN, south: NaN, east: NaN, north: NaN }; curKind = key; }
+    else if (cur && curKind === "place") {
+     if (key === "lat") cur.lat = Number(val);
+     else if (key === "lon") cur.lon = Number(val);
+     else if (key === "keys") cur.keys = val.split(",").map(normGeoKey).filter(Boolean);
+    } else if (cur) {
+     if (key === "name") cur.name = val;
+     else if (key === "west" || key === "south" || key === "east" || key === "north") cur[key] = Number(val);
+    }
    });
    flush();
    out.fallback = out.places.find(p => p.name === "Honolulu") || out.places[0] || { name: "Unknown", lat: 0, lon: 0, keys: [] };
    geoCache = out;
    return out;
+  }
+  function mapFitView(west, east, south, north) {
+   const cx = (west + east) / 2 + 180, cy = 92 - (south + north) / 2;
+   let w = Math.max(0.2, east - west) * 1.12, h = Math.max(0.2, north - south) * 1.12;
+   if (w / h < MAP_ASPECT) w = h * MAP_ASPECT; else h = w / MAP_ASPECT;
+   return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
+  function mapView(geo) {
+   const country = geo.countries.US;
+   if (mapZoom === "state") {
+    const code = String((state.settings && state.settings.state) || "HI").toUpperCase();
+    const s = geo.states[code];
+    if (s) return mapFitView(s.west, s.east, s.south, s.north);
+   }
+   if ((mapZoom === "country" || mapZoom === "state") && country) return mapFitView(country.west, country.east, country.south, country.north);
+   return { x: 0, y: 12, w: 360, h: 145 };
+  }
+  function mapGraticule(view) {
+   const lonStep = view.w <= 20 ? 1 : view.w <= 50 ? 2 : view.w <= 90 ? 5 : view.w <= 180 ? 10 : view.w <= 260 ? 20 : 30;
+   const latStep = view.h <= 8 ? 1 : view.h <= 16 ? 2 : view.h <= 32 ? 5 : view.h <= 70 ? 10 : view.h <= 110 ? 15 : 20;
+   const x0 = view.x, x1 = view.x + view.w, y0 = view.y, y1 = view.y + view.h;
+   let html = "";
+   for (let lon = Math.ceil((x0 - 180) / lonStep) * lonStep; lon <= x1 - 180; lon += lonStep) {
+    const x = lon + 180;
+    html += '<path d="M' + x.toFixed(2) + " " + y0.toFixed(2) + "V" + y1.toFixed(2) + '"/>';
+   }
+   for (let lat = Math.ceil((92 - y1) / latStep) * latStep; lat <= 92 - y0; lat += latStep) {
+    const y = 92 - lat;
+    html += '<path d="M' + x0.toFixed(2) + " " + y.toFixed(2) + "H" + x1.toFixed(2) + '"' + (lat === 0 ? ' class="map-equator"' : "") + "/>";
+   }
+   return html;
   }
   function findSlipPlace(t, geo) {
    const hay = " " + normGeoKey([t.to, t.note, t.from, t.account, t.kind].join(" ")) + " ";
@@ -2484,16 +2539,16 @@ script
    });
    return best || geo.fallback;
   }
-  function mapMarkerLayout(groups, mapW) {
-   const mapH = mapW * 145 / 360;
+  function mapMarkerLayout(groups, mapW, view) {
+   const mapH = mapW * view.h / view.w;
    const gapX = 26 / mapW * 100, gapY = 32 / mapH * 100;
-   const padX = 2.2, padTop = Math.min(22, 42 / mapH * 100 + 1), padBottom = 8;
+   const padX = 2.2, padTop = Math.min(22, 42 / mapH * 100 + 1), padBottom = 12;
    const offsets = [];
    for (let dx = -7; dx <= 7; dx++) for (let dy = -9; dy <= 9; dy++) if (dx || dy) offsets.push({ dx, dy, d: dx * dx + dy * dy + Math.abs(dx) * .15 });
    offsets.sort((a, b) => a.d - b.d);
    const markers = groups.map(g => {
-    const tx = (g.place.lon + 180) / 360 * 100;
-    const ty = ((92 - g.place.lat) - 12) / 145 * 100;
+    const tx = ((g.place.lon + 180) - view.x) / view.w * 100;
+    const ty = ((92 - g.place.lat) - view.y) / view.h * 100;
     return { place: g.place, items: g.items, tx, ty, x: tx, y: ty };
    }).sort((a, b) => b.items.length - a.items.length || a.place.name.localeCompare(b.place.name));
    const placed = [];
@@ -2535,8 +2590,13 @@ script
    });
    const list = Array.from(groups.values());
    list.forEach(g => g.items.sort((a, b) => (a.t.ts - b.t.ts) || (a.idx - b.idx)));
+   const view = mapView(geo);
+   const visibleList = mapZoom === "world" ? list : list.filter(g => {
+    const px = g.place.lon + 180, py = 92 - g.place.lat;
+    return px >= view.x && px <= view.x + view.w && py >= view.y && py <= view.y + view.h;
+   });
    const mapW = Math.max(720, (wrap.clientWidth || scene.clientWidth || 1000) - 34);
-   const markers = mapMarkerLayout(list, mapW);
+   const markers = mapMarkerLayout(visibleList, mapW, view);
    calPapers = [];
    const markerHtml = markers.map(({ place, items, x, y }) => {
     const shown = items.slice(-5).sort((a, b) => stackRank(a) - stackRank(b));
@@ -2549,13 +2609,13 @@ script
     const placeLabel = place.name + " · " + items.length + " slip" + (items.length === 1 ? "" : "s");
     return '<div class="map-marker" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" data-place="' + esc(place.name) + '" title="' + esc(placeLabel) + '"><div class="map-stack">' + papers + '</div><span class="map-count">' + items.length + '</span><span class="map-place-label">' + esc(placeLabel) + '</span><span class="map-anchor" aria-hidden="true"></span></div>';
    }).join("");
-   let graticule = "";
-   for (let lon = -150; lon <= 150; lon += 30) { const x = lon + 180; graticule += '<path d="M' + x + ' 12V157"/>'; }
-   for (let lat = -40; lat <= 80; lat += 20) { const y = 92 - lat; graticule += '<path d="M0 ' + y + 'H360"' + (lat === 0 ? ' class="map-equator"' : "") + "/>"; }
-   const mapSvg = '<svg class="world-map" viewBox="0 12 360 145" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="map-graticule">' + graticule + '</g><path class="map-land" d="' + geo.land + '" fill-rule="evenodd"/><path class="map-borders" d="' + geo.borders + '"/></svg>';
-   const total = list.reduce((n, g) => n + g.items.length, 0);
+   const graticule = mapGraticule(view);
+   const viewBox = [view.x, view.y, view.w, view.h].map(n => n.toFixed(2)).join(" ");
+   const mapSvg = '<svg class="world-map" viewBox="' + viewBox + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="map-graticule">' + graticule + '</g><path class="map-land" d="' + geo.land + '" fill-rule="evenodd"/><path class="map-borders" d="' + geo.borders + '"/></svg>';
+   const zoomBtn = level => '<button type="button" class="' + (mapZoom === level ? "on" : "") + '" data-action="map-zoom" data-zoom="' + level + '" aria-pressed="' + (mapZoom === level) + '">' + level + "</button>";
+   const zoomHtml = '<div class="range-pills map-zoom" role="group" aria-label="Map zoom">' + MAP_ZOOM_LEVELS.map(zoomBtn).join("") + "</div>";
    updateCalBar(wrap);
-   mountCalScene(scene, '<div class="cal-scene map-scene" data-view="map"><div class="cal-board map-board"><div class="map-scroll"><div class="map-paper">' + mapSvg + '<div class="map-marker-layer">' + markerHtml + "</div>" + (total ? "" : '<div class="map-empty">No slips to plot</div>') + "</div></div></div></div>");
+   mountCalScene(scene, '<div class="cal-scene map-scene" data-view="map"><div class="cal-board map-board"><div class="map-scroll"><div class="map-paper">' + mapSvg + '<div class="map-marker-layer">' + markerHtml + "</div></div></div>" + zoomHtml + "</div></div>");
   }
   function renderChart() {
    const wrap = $("#chart-wrap");
@@ -4574,6 +4634,7 @@ script
     if (action === "slip-prev") { e.preventDefault(); return stepSlip(-1); }
     if (action === "slip-next") { e.preventDefault(); return stepSlip(1); }
     if (action === "cal-board-mode") { e.preventDefault(); return setCalBoardMode(el.getAttribute("data-mode")); }
+    if (action === "map-zoom") { e.preventDefault(); return setMapZoom(el.getAttribute("data-zoom")); }
     if (action === "cal-range") { e.preventDefault(); return setCalRange(el.getAttribute("data-range")); }
     if (action === "cal-filter") { e.preventDefault(); return toggleCalFilter(el.getAttribute("data-filter")); }
     if (action === "new-slip") { e.preventDefault(); const ad = enc(el.getAttribute("data-account") || ""); return goHash("#new-slip?from=" + ad + "&account=" + ad); }
