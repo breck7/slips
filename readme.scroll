@@ -397,6 +397,12 @@ css
  .map-scroll{overflow-x:auto;overflow-y:hidden;border-radius:2px;scrollbar-width:thin}
  .map-paper{position:relative;width:100%;min-width:720px;aspect-ratio:360/145;overflow:hidden;border-radius:2px;border:1px solid rgba(118,88,46,.48);background:radial-gradient(ellipse at 18% 10%,rgba(255,255,255,.55),rgba(255,255,255,0) 54%),radial-gradient(ellipse at 84% 90%,rgba(128,94,42,.16),rgba(128,94,42,0) 58%),repeating-linear-gradient(97deg,rgba(110,86,48,.025) 0 1px,transparent 1px 4px),linear-gradient(155deg,#f6eed9 0%,#eee1c4 56%,#e3d2ad 100%);box-shadow:0 2px 1px rgba(48,28,10,.34),0 8px 14px -6px rgba(48,28,10,.46),inset 0 0 34px rgba(156,120,62,.18)}
  .map-paper::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 49.8%,rgba(101,74,35,.16) 49.94%,rgba(255,252,236,.42) 50.08%,transparent 50.22%),linear-gradient(0deg,transparent 0 49.8%,rgba(101,74,35,.14) 49.94%,rgba(255,252,236,.38) 50.08%,transparent 50.22%)}
+ html[data-theme="glass"] .map-paper{background:radial-gradient(ellipse at 18% 10%,rgba(255,255,255,.85),rgba(255,255,255,0) 54%),radial-gradient(ellipse at 84% 90%,rgba(130,150,150,.10),rgba(130,150,150,0) 58%),repeating-linear-gradient(97deg,rgba(120,140,140,.025) 0 1px,transparent 1px 4px),linear-gradient(155deg,#ffffff 0%,#f9fbfb 56%,#eef3f2 100%);border-color:rgba(120,150,148,.42);box-shadow:0 2px 1px rgba(20,50,48,.20),0 8px 14px -6px rgba(20,50,48,.30),inset 0 0 34px rgba(110,140,138,.12)}
+ html[data-theme="glass"] .map-paper::before{background:linear-gradient(90deg,transparent 0 49.8%,rgba(120,140,140,.12) 49.94%,rgba(255,255,255,.65) 50.08%,transparent 50.22%),linear-gradient(0deg,transparent 0 49.8%,rgba(120,140,140,.10) 49.94%,rgba(255,255,255,.60) 50.08%,transparent 50.22%)}
+ html[data-theme="glass"] .world-map .map-land{fill:#d4e5e1;stroke:#82a7a2}
+ html[data-theme="glass"] .world-map .map-borders{stroke:rgba(86,133,129,.38)}
+ html[data-theme="glass"] .world-map .map-graticule path{stroke:rgba(86,133,129,.17)}
+ html[data-theme="glass"] .world-map .map-graticule path.map-equator{stroke:rgba(86,133,129,.28)}
  .world-map{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
  .world-map .map-graticule path{fill:none;stroke:rgba(119,93,55,.16);stroke-width:.45;vector-effect:non-scaling-stroke}
  .world-map .map-graticule path.map-equator{stroke:rgba(119,93,55,.27);stroke-width:.6}
@@ -2437,7 +2443,7 @@ script
   });
   // ===== paper world map board: offline geography from geo.scroll, slips stacked by place =====
   const MAP_ZOOM_KEY = "slips.mapZoom";
-  const MAP_ZOOM_LEVELS = ["world", "country", "state"];
+  const MAP_ZOOM_LEVELS = ["world", "country", "state", "city"];
   const MAP_ASPECT = 360 / 145;
   let geoCache = null;
   let mapZoom = (() => { try { const v = localStorage.getItem(MAP_ZOOM_KEY); return MAP_ZOOM_LEVELS.includes(v) ? v : "world"; } catch (e) { return "world"; } })();
@@ -2500,19 +2506,23 @@ script
    if (w / h < MAP_ASPECT) w = h * MAP_ASPECT; else h = w / MAP_ASPECT;
    return { x: cx - w / 2, y: cy - h / 2, w, h };
   }
-  function mapView(geo) {
+  function mapView(geo, cityPlace) {
    const country = geo.countries.US;
-   if (mapZoom === "state") {
+   if (mapZoom === "city" && cityPlace) {
+    const w = 1.5, h = w / MAP_ASPECT;
+    return { x: cityPlace.lon + 180 - w / 2, y: 92 - cityPlace.lat - h / 2, w, h };
+   }
+   if (mapZoom === "state" || mapZoom === "city") {
     const code = String((state.settings && state.settings.state) || "HI").toUpperCase();
     const s = geo.states[code];
     if (s) return mapFitView(s.west, s.east, s.south, s.north);
    }
-   if ((mapZoom === "country" || mapZoom === "state") && country) return mapFitView(country.west, country.east, country.south, country.north);
+   if ((mapZoom === "country" || mapZoom === "state" || mapZoom === "city") && country) return mapFitView(country.west, country.east, country.south, country.north);
    return { x: 0, y: 12, w: 360, h: 145 };
   }
   function mapGraticule(view) {
-   const lonStep = view.w <= 20 ? 1 : view.w <= 50 ? 2 : view.w <= 90 ? 5 : view.w <= 180 ? 10 : view.w <= 260 ? 20 : 30;
-   const latStep = view.h <= 8 ? 1 : view.h <= 16 ? 2 : view.h <= 32 ? 5 : view.h <= 70 ? 10 : view.h <= 110 ? 15 : 20;
+   const lonStep = view.w <= 2 ? 0.25 : view.w <= 6 ? 0.5 : view.w <= 20 ? 1 : view.w <= 50 ? 2 : view.w <= 90 ? 5 : view.w <= 180 ? 10 : view.w <= 260 ? 20 : 30;
+   const latStep = view.h <= 1 ? 0.1 : view.h <= 3 ? 0.25 : view.h <= 8 ? 0.5 : view.h <= 16 ? 2 : view.h <= 32 ? 5 : view.h <= 70 ? 10 : view.h <= 110 ? 15 : 20;
    const x0 = view.x, x1 = view.x + view.w, y0 = view.y, y1 = view.y + view.h;
    let html = "";
    for (let lon = Math.ceil((x0 - 180) / lonStep) * lonStep; lon <= x1 - 180; lon += lonStep) {
@@ -2590,7 +2600,8 @@ script
    });
    const list = Array.from(groups.values());
    list.forEach(g => g.items.sort((a, b) => (a.t.ts - b.t.ts) || (a.idx - b.idx)));
-   const view = mapView(geo);
+   const cityGroup = list.reduce((best, g) => !best || g.items.length > best.items.length ? g : best, null);
+   const view = mapView(geo, cityGroup && cityGroup.place);
    const visibleList = mapZoom === "world" ? list : list.filter(g => {
     const px = g.place.lon + 180, py = 92 - g.place.lat;
     return px >= view.x && px <= view.x + view.w && py >= view.y && py <= view.y + view.h;
