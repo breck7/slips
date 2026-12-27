@@ -566,62 +566,25 @@ css
  .help-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;font-weight:500;text-align:left;transition:border-color .12s,background .12s}
  .help-row:hover{border-color:var(--line-2);background:var(--surface)}
  .help-row kbd{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 6px;border:1px solid var(--line-2);border-radius:5px;background:var(--surface);color:var(--ink)}
- /* ===== reports: paper stack + handwritten reports ===== */
- .report-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:8px}
- .report-year{display:inline-flex;align-items:center;gap:8px}
- .report-year b{font-size:14px;white-space:nowrap}.report-year .btn{padding:5px 9px}
- .report-viewer{display:flex;align-items:stretch;height:min(74vh,660px);min-height:440px;margin:0 auto}
- .report-tabs{display:flex;flex-direction:column;gap:5px;flex:0 0 152px;padding:18px 0 0;position:sticky;top:0;align-self:flex-start;max-height:100%;overflow:auto;z-index:3}
- .report-tab{font-family:"Patrick Hand","Comic Sans MS","Trebuchet MS",sans-serif;font-size:14px;text-align:left;padding:7px 10px;border:1px solid rgba(118,108,92,.38);border-right:0;border-radius:8px 0 0 8px;background:#f1eadb;color:#6f5b44;line-height:1.15;cursor:pointer;transform:translateX(5px);transition:transform .12s,background .12s;box-shadow:-1px 1px 3px rgba(30,20,8,.14)}
- .report-tab:hover{background:#f8f1e2;color:#3a2412;transform:translateX(1px)}
- .report-tab.on{background:#fffef9;color:#1b263b;border-color:rgba(118,108,92,.55);transform:translateX(0);box-shadow:-1px 2px 5px rgba(30,20,8,.18)}
- .report-stack{position:relative;flex:1;min-width:0;height:100%}
- .report-stack::before,.report-stack::after{content:"";position:absolute;inset:0;border-radius:4px 5px 4px 3px;border:1px solid rgba(118,108,92,.3);background:linear-gradient(162deg,#f5f0e4,#e8e0cf);box-shadow:0 8px 18px -12px rgba(18,15,10,.36)}
- .report-stack::before{transform:translate(5px,5px) rotate(.55deg)}
- .report-stack::after{transform:translate(10px,10px) rotate(-.4deg);background:linear-gradient(162deg,#efe8d9,#dfd5c0)}
- .report-slip{position:relative;z-index:1;height:100%;overflow:auto;padding:26px 30px 24px;border-radius:4px 5px 4px 3px;border:1px solid rgba(118,108,92,.34);box-shadow:0 1px 1px rgba(0,0,0,.14),0 10px 22px -8px rgba(18,15,10,.36),0 26px 48px -16px rgba(18,15,10,.42);color:#1b263b;font-family:"Patrick Hand","Comic Sans MS","Trebuchet MS",sans-serif;transform:rotate(-.45deg);transform-origin:50% 30%;overflow-x:hidden}
- .report-slip.rp-in{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),linear-gradient(162deg,#ecf7ef 0%,#e0f1e5 55%,#d5ebd9 100%);border-color:rgba(52,116,74,.32)}
- .report-slip.rp-out{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),linear-gradient(162deg,#fcf0ed 0%,#f7e3de 55%,#f1d6d0 100%);border-color:rgba(154,68,60,.3)}
- .report-slip.rp-neu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),linear-gradient(162deg,#fcf9f2 0%,#f5f0e4 55%,#ede6d6 100%)}
- .report-slip.turn-right{animation:report-turn-right .3s cubic-bezier(.22,1,.36,1)}
- .report-slip.turn-left{animation:report-turn-left .3s cubic-bezier(.22,1,.36,1)}
- @keyframes report-turn-right{from{transform:perspective(900px) rotateY(20deg) translateX(12px) rotate(-.45deg);opacity:.35}to{transform:rotate(-.45deg);opacity:1}}
- @keyframes report-turn-left{from{transform:perspective(900px) rotateY(-20deg) translateX(-12px) rotate(-.45deg);opacity:.35}to{transform:rotate(-.45deg);opacity:1}}
- .report-slip h1{font-size:29px;font-weight:400;line-height:1.05;margin:0 0 2px;color:#1d3a6e}
- .report-sub{font-size:16px;color:#7c4a2d;margin:0 0 8px;line-height:1.2}
- .report-meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}.report-meta-edit{display:inline-flex;align-items:baseline;gap:5px;font-size:13px;color:#7c4a2d}
- .report-inline-select{font-family:"Patrick Hand","Comic Sans MS","Trebuchet MS",sans-serif;font-size:18px;color:#1d3a6e;background:transparent;border:0;border-bottom:1.5px dashed rgba(25,43,77,.45);padding:0 2px 1px;cursor:pointer;outline:none}
- .report-inline-select:focus{border-bottom-color:#1d3a6e}
- .report-keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 16px;margin:14px 0 8px;padding:10px 0 12px;border-top:1px dashed rgba(25,43,77,.25);border-bottom:1px dashed rgba(25,43,77,.25)}
- .report-keynum{display:flex;flex-direction:column;gap:0}
- .report-key-label{font-size:13px;color:#7c4a2d;line-height:1.1}
- .report-key-value{font-size:30px;line-height:1.05;color:#1d3a6e;white-space:nowrap}
- .report-key-value.key-text{font-size:21px;line-height:1.15;white-space:normal}
- .report-slip h2{font-size:15px;font-weight:400;letter-spacing:.02em;color:#7c4a2d;margin:16px 0 3px;padding-bottom:2px;border-bottom:1px solid rgba(25,43,77,.22)}
- .report-slip table{width:100%;border-collapse:collapse;font-size:16px}
- .report-slip th,.report-slip td{padding:2px 3px;border-bottom:1px dotted rgba(25,43,77,.2);text-align:left;vertical-align:top;font-weight:400}
- .report-slip th{color:#1b263b;width:58%}
- .report-slip td{font-family:"Patrick Hand","Comic Sans MS","Trebuchet MS",sans-serif;font-size:16px;text-align:right;white-space:nowrap;color:#1d3a6e}
- .report-slip ul{padding-left:18px;margin:4px 0 0;font-size:14px;color:#58657a;line-height:1.4}
- .report-view-actions{margin-top:16px;padding-top:10px;border-top:1px dashed rgba(25,43,77,.25);text-align:right}
- .report-download-link{background:none;border:none;padding:0;color:#1d3a6e;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
- .report-download-link:hover{color:#7c4a2d}
- .report-note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.45}
- .report-chart-slot{margin:10px 0 4px;padding:8px 8px 2px;border:1px dashed rgba(25,43,77,.25);border-radius:8px;background:rgba(255,255,255,.32)}
- .report-chart-title{font-size:13px;color:#7c4a2d;margin:0 0 2px}
- .report-chart-loading{font-size:12px;color:#58657a;margin:8px 0}
- .report-chart-slot svg{display:block;max-width:100%;height:auto;margin:0 auto}
- #modal-detail.report-mode .modal-card{width:min(900px,100%);max-height:none;height:auto;overflow:visible;background:transparent!important;border:0!important;box-shadow:none!important;padding:0;display:flex;flex-direction:column;align-items:center}
- #modal-detail.report-mode .modal-title{display:none}
- #modal-detail.report-mode .modal-body{padding:0;overflow:visible;display:block;width:100%}
- #modal-detail.report-mode .report-head{width:max-content;max-width:100%;margin:0 auto 12px;padding:7px 14px;border-radius:999px;background:rgba(255,254,251,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(154,186,182,.42);box-shadow:0 12px 28px -18px rgba(0,0,0,.45);color:#13221c}
- #modal-detail.report-mode .report-head .imp-field>span{color:#5d6b64}
- #modal-detail.report-mode .report-head .imp-field select{background:rgba(255,255,255,.72);color:#13221c;border-color:rgba(154,186,182,.45)}
- #modal-detail.report-mode .report-head .report-year b{font-family:var(--sans);color:#13221c}
- #modal-detail.report-mode .report-head .btn{color:#13221c;background:rgba(255,255,255,.55);border-color:rgba(154,186,182,.45)}
- #modal-detail.report-mode .report-viewer{width:min(880px,92vw);margin:0 auto}
- #modal-detail.report-mode .report-note{text-align:center;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.45)}
- @media(max-width:640px){.report-viewer{height:min(62vh,520px);min-height:340px}.report-tabs{flex-basis:108px}.report-tab{font-size:11.5px;padding:6px 7px}.report-slip{padding:18px 16px}.report-key-value{font-size:24px}.report-slip h1{font-size:24px}}
+ /* ===== report ===== */
+ .rep-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px;color:var(--muted)}
+ .rep-meta label{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+ .rep-meta select{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:0;border-bottom:1px dotted var(--muted);padding:0 2px 1px;outline:none;cursor:pointer}
+ .rep-sec{margin-top:14px}
+ .rep-sec h2{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.01em;margin:0 0 4px;color:var(--ink)}
+ .rep-dim{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+ .rep-kpis{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--muted)}
+ .rep-kpis b{font-family:var(--mono);font-weight:700;color:var(--ink)}
+ .rep-line{font-size:12px;line-height:1.45;color:var(--muted);margin:3px 0 0}
+ .rep-rows{display:grid;gap:1px;font-size:12px;margin-top:4px}
+ .rep-rows span{display:flex;justify-content:space-between;gap:10px;min-width:0}
+ .rep-rows em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .rep-rows b{font-family:var(--mono);font-weight:600;white-space:nowrap}
+ .rep-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 8px;font-family:var(--mono);font-size:10.5px;margin-top:4px}
+ .rep-months span{display:flex;justify-content:space-between;gap:4px;min-width:0}
+ .rep-months i{font-style:normal;color:var(--muted)}
+ .rep-months b{font-weight:600;white-space:nowrap}
+ @media(max-width:480px){.rep-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
  /* ===== form / raw toggle ===== */
  .raw-toggle{display:flex;justify-content:flex-end;gap:4px;padding:10px 18px 0}
  .raw-toggle button{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
@@ -822,13 +785,13 @@ css
  html[data-theme="glass"] #modal-detail.rank-mode .rank-head-net{color:#173b38}
  @media(max-width:640px){#modal-detail.rank-mode .modal-body{padding:8px 10px 10px}#modal-detail.rank-mode .modal-title{padding:10px 12px 9px}#modal-detail.rank-mode .modal-title{font-size:19px;gap:7px}#modal-detail.rank-mode .rank-head-net{font-size:17px}}
  /* ===== all modals follow the active theme (slip viewer .slip-mode excluded) ===== */
- html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode):not(.report-mode) .modal-card{color:#2b1d12;max-height:none;overflow:visible;min-width:0;max-width:100%;margin:auto 0;padding:26px 12px 12px;border-radius:10px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%2038%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27m%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f3f4ef%27%2F%3E%3Cstop%20offset%3D%27.22%27%20stop-color%3D%27%23d7dad4%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23b2b6b1%27%2F%3E%3Cstop%20offset%3D%27.78%27%20stop-color%3D%27%238d928d%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23666b67%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27w%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.55%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.05%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%27.15%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2710%27%20y%3D%2716%27%20width%3D%27100%27%20height%3D%2718%27%20rx%3D%275%27%20fill%3D%27%232a1a0a%27%20opacity%3D%27.32%27%2F%3E%3Cellipse%20cx%3D%2760%27%20cy%3D%2726%27%20rx%3D%2743%27%20ry%3D%275%27%20fill%3D%27%232a1a0a%27%20opacity%3D%27.18%27%2F%3E%3Cpath%20d%3D%27M36%2018%20C36%207%2046%203%2060%203%20C74%203%2084%207%2084%2018%20L77%2018%20C77%2010%2070%208%2060%208%20C50%208%2043%2010%2043%2018%20Z%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%23555a56%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2711%27%20width%3D%27104%27%20height%3D%2720%27%20rx%3D%275.5%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%234f5450%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%2712.5%27%20width%3D%27100%27%20height%3D%2717%27%20rx%3D%274.5%27%20fill%3D%27url%28%23w%29%27%2F%3E%3Cpath%20d%3D%27M14%2015h92%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M14%2027h92%27%20stroke%3D%27%233e423f%27%20stroke-opacity%3D%27.4%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2724%27%20y%3D%2715.5%27%20width%3D%2772%27%20height%3D%2711%27%20rx%3D%274%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%235c615c%27%20stroke-width%3D%27.8%27%2F%3E%3Crect%20x%3D%2726%27%20y%3D%2717%27%20width%3D%2768%27%20height%3D%278%27%20rx%3D%273%27%20fill%3D%27url%28%23w%29%27%2F%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2721%27%20r%3D%272.6%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%23525752%27%20stroke-width%3D%27.8%27%2F%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%2721%27%20r%3D%272.6%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%23525752%27%20stroke-width%3D%27.8%27%2F%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 18% 6%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 46%),repeating-linear-gradient(92deg,rgba(110,92,66,.028) 0 1px,transparent 1px 4px),repeating-linear-gradient(7deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5px),linear-gradient(160deg,#fffdf6 0%,#f8f0e1 100%),repeating-linear-gradient(1.4deg,rgba(74,42,18,.07) 0 2px,rgba(255,228,188,.035) 2px 6px,rgba(52,28,10,.04) 6px 12px),linear-gradient(160deg,#a97848 0%,#8b5a2e 56%,#74471f 100%);background-position:50% 2px,0 0,0 0,0 0,0 0,0 0,0 0;background-size:98px 31px,auto,auto,auto,auto,auto,auto;background-repeat:no-repeat,no-repeat,repeat,repeat,no-repeat,repeat,no-repeat;background-origin:border-box,content-box,content-box,content-box,content-box,border-box,border-box;background-clip:border-box,content-box,content-box,content-box,content-box,border-box,border-box;border:1px solid rgba(66,40,18,.8);border-bottom:3px solid #5d3a1b;box-shadow:inset 0 1px 0 rgba(255,232,196,.42),inset 0 -1px 0 rgba(40,22,8,.28),0 24px 44px -18px rgba(34,18,4,.58),0 8px 14px -8px rgba(34,18,4,.34)}
- html[data-theme="wood"] #modal-new-slip,html[data-theme="wood"] #modal-about,html[data-theme="wood"] #modal-name,html[data-theme="wood"] #modal-welcome,html[data-theme="wood"] #modal-detail:not(.account-mode):not(.slip-mode):not(.rank-mode):not(.report-mode){flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:24px 18px}
- html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode):not(.report-mode) .modal-body{width:100%;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
- html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode):not(.report-mode) .modal-card>form{width:100%;min-width:0}
- html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode):not(.report-mode) .modal-body>*{min-width:0}
- html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode):not(.report-mode) .modal-actions{flex-wrap:wrap}
- @media(max-width:640px){html[data-theme="wood"] #modal-new-slip,html[data-theme="wood"] #modal-about,html[data-theme="wood"] #modal-name,html[data-theme="wood"] #modal-welcome,html[data-theme="wood"] #modal-detail:not(.account-mode):not(.slip-mode):not(.rank-mode):not(.report-mode){padding:12px 10px}}
+ html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode) .modal-card{color:#2b1d12;max-height:none;overflow:visible;min-width:0;max-width:100%;margin:auto 0;padding:26px 12px 12px;border-radius:10px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%2038%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27m%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f3f4ef%27%2F%3E%3Cstop%20offset%3D%27.22%27%20stop-color%3D%27%23d7dad4%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23b2b6b1%27%2F%3E%3Cstop%20offset%3D%27.78%27%20stop-color%3D%27%238d928d%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23666b67%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27w%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.55%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.05%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000%27%20stop-opacity%3D%27.15%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2710%27%20y%3D%2716%27%20width%3D%27100%27%20height%3D%2718%27%20rx%3D%275%27%20fill%3D%27%232a1a0a%27%20opacity%3D%27.32%27%2F%3E%3Cellipse%20cx%3D%2760%27%20cy%3D%2726%27%20rx%3D%2743%27%20ry%3D%275%27%20fill%3D%27%232a1a0a%27%20opacity%3D%27.18%27%2F%3E%3Cpath%20d%3D%27M36%2018%20C36%207%2046%203%2060%203%20C74%203%2084%207%2084%2018%20L77%2018%20C77%2010%2070%208%2060%208%20C50%208%2043%2010%2043%2018%20Z%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%23555a56%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2711%27%20width%3D%27104%27%20height%3D%2720%27%20rx%3D%275.5%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%234f5450%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%2712.5%27%20width%3D%27100%27%20height%3D%2717%27%20rx%3D%274.5%27%20fill%3D%27url%28%23w%29%27%2F%3E%3Cpath%20d%3D%27M14%2015h92%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M14%2027h92%27%20stroke%3D%27%233e423f%27%20stroke-opacity%3D%27.4%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2724%27%20y%3D%2715.5%27%20width%3D%2772%27%20height%3D%2711%27%20rx%3D%274%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%235c615c%27%20stroke-width%3D%27.8%27%2F%3E%3Crect%20x%3D%2726%27%20y%3D%2717%27%20width%3D%2768%27%20height%3D%278%27%20rx%3D%273%27%20fill%3D%27url%28%23w%29%27%2F%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2721%27%20r%3D%272.6%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%23525752%27%20stroke-width%3D%27.8%27%2F%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%2721%27%20r%3D%272.6%27%20fill%3D%27url%28%23m%29%27%20stroke%3D%27%23525752%27%20stroke-width%3D%27.8%27%2F%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 18% 6%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 46%),repeating-linear-gradient(92deg,rgba(110,92,66,.028) 0 1px,transparent 1px 4px),repeating-linear-gradient(7deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5px),linear-gradient(160deg,#fffdf6 0%,#f8f0e1 100%),repeating-linear-gradient(1.4deg,rgba(74,42,18,.07) 0 2px,rgba(255,228,188,.035) 2px 6px,rgba(52,28,10,.04) 6px 12px),linear-gradient(160deg,#a97848 0%,#8b5a2e 56%,#74471f 100%);background-position:50% 2px,0 0,0 0,0 0,0 0,0 0,0 0;background-size:98px 31px,auto,auto,auto,auto,auto,auto;background-repeat:no-repeat,no-repeat,repeat,repeat,no-repeat,repeat,no-repeat;background-origin:border-box,content-box,content-box,content-box,content-box,border-box,border-box;background-clip:border-box,content-box,content-box,content-box,content-box,border-box,border-box;border:1px solid rgba(66,40,18,.8);border-bottom:3px solid #5d3a1b;box-shadow:inset 0 1px 0 rgba(255,232,196,.42),inset 0 -1px 0 rgba(40,22,8,.28),0 24px 44px -18px rgba(34,18,4,.58),0 8px 14px -8px rgba(34,18,4,.34)}
+ html[data-theme="wood"] #modal-new-slip,html[data-theme="wood"] #modal-about,html[data-theme="wood"] #modal-name,html[data-theme="wood"] #modal-welcome,html[data-theme="wood"] #modal-detail:not(.account-mode):not(.slip-mode):not(.rank-mode){flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:24px 18px}
+ html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode) .modal-body{width:100%;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+ html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode) .modal-card>form{width:100%;min-width:0}
+ html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode) .modal-body>*{min-width:0}
+ html[data-theme="wood"] .modal:not(.slip-mode):not(.account-mode):not(.rank-mode) .modal-actions{flex-wrap:wrap}
+ @media(max-width:640px){html[data-theme="wood"] #modal-new-slip,html[data-theme="wood"] #modal-about,html[data-theme="wood"] #modal-name,html[data-theme="wood"] #modal-welcome,html[data-theme="wood"] #modal-detail:not(.account-mode):not(.slip-mode):not(.rank-mode){padding:12px 10px}}
  html[data-theme="wood"] #modal-detail.account-mode .modal-card{color:#2b1d12;border-radius:3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%274%27%20seed%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%27linear%27%20slope%3D%27.55%27%20intercept%3D%270%27%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E") 0 0/180px 180px,repeating-linear-gradient(93deg,rgba(70,46,18,.10) 0 1px,transparent 1px 4px),repeating-linear-gradient(7deg,rgba(255,248,222,.12) 0 1px,transparent 1px 5px),radial-gradient(ellipse at 16% 6%,rgba(255,249,226,.42) 0%,rgba(255,246,216,.10) 32%,rgba(255,246,216,0) 60%),radial-gradient(ellipse at 82% 96%,rgba(76,48,16,.20) 0%,rgba(76,48,16,0) 58%),radial-gradient(ellipse at 34% 70%,rgba(126,86,34,.10) 0%,rgba(126,86,34,0) 48%),radial-gradient(ellipse at 72% 18%,rgba(255,246,214,.14) 0%,rgba(255,246,214,0) 46%),repeating-linear-gradient(94deg,rgba(108,70,22,.028) 0 1px,transparent 1px 3px),repeating-linear-gradient(8deg,rgba(255,244,212,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(137deg,rgba(96,62,20,.018) 0 1px,transparent 1px 6px),linear-gradient(155deg,#dec18a 0%,#d2b06d 48%,#bf9550 100%);background-blend-mode:overlay,normal,normal,normal,normal,normal,normal,normal,normal,normal,normal;border:1px solid rgba(122,84,36,.62);border-bottom:1.5px solid rgba(104,68,26,.55);box-shadow:inset 0 1px 0 rgba(255,249,230,.55),inset 1px 0 0 rgba(255,246,218,.28),inset 0 -1px 0 rgba(94,60,20,.24),inset -1px 0 0 rgba(94,60,20,.14),0 1px 1px rgba(50,30,8,.22),1px 7px 11px -7px rgba(50,30,8,.48),2px 14px 20px -14px rgba(50,30,8,.32)}
  #modal-detail.account-mode .detail-sec{border-top-color:transparent}
  #modal-detail.account-mode .tag-pill{padding:0;border:0;background:transparent;box-shadow:none}
@@ -1909,7 +1872,7 @@ script
    const el = $("#sec-strip");
    if (!el) return;
    const items = [
-    { href: "#reports", icon: "report", label: "Reports" }
+    { href: "#reports", icon: "report", label: "Report" }
    ];
    el.innerHTML = items.map(it =>
     '<a class="picto-mini" href="' + it.href + '" title="' + it.label + '" aria-label="' + it.label + '">' +
@@ -3118,7 +3081,7 @@ script
   }
   function openModal(name, opts, v) {
    closeModals();
-   $("#modal-detail").classList.remove("wide", "slip-mode", "rank-mode", "import-mode", "report-mode", "account-mode");
+   $("#modal-detail").classList.remove("wide", "slip-mode", "rank-mode", "import-mode", "account-mode");
    const el = document.getElementById("modal-" + name);
    if (!el) return;
    v = v || { path: name, arg: "", key: name };
@@ -3789,7 +3752,7 @@ script
   const SHORTCUTS = [
    { key: "a", label: "Create account", hash: "#new-account" },
    { key: "n", label: "New transaction", hash: "#new-slip" },
-   { key: "r", label: "Reports", hash: "#reports" },
+   { key: "r", label: "Report", hash: "#reports" },
    { label: "Requests", hash: "#requests" },
    { label: "Edit name", hash: "#name" },
    { key: "f", label: "Slips file", hash: "#history" },
@@ -3883,49 +3846,30 @@ script
    ).join("") + "</div>";
    openModal("detail", null, { path: "shortcuts", arg: "", key: "shortcuts" });
   }
-  // ===== Reports: basic estimated tax returns =====
+  // ===== Report: one dense combined report =====
   const US_STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"],["DC","District of Columbia"]];
   const REPORT_NO_INCOME_TAX = new Set(["AK","FL","NV","NH","SD","TN","TX","WA","WY"]);
   const REPORT_FED_BRACKETS = [[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]];
-  const REPORT_STATE_RATE = 0.05;
-  const reportPct = v => (Number(v) || 0).toFixed(2) + "%";
-  const reportMoney = n => { const v = Math.round((Number(n) || 0) * 100) / 100; return (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  const reportAmount = (n, cur) => isFiat(cur) ? reportMoney(n) : reportMoney(n) + " " + cur;
+  const REPORT_STATE_RATE = 0.05, REPORT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   let reportYear = new Date().getFullYear();
-  let reportKind = "balances";
-  let reportTurnDir = 0;
-  const startOfReportDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
-  const endOfReportDay = ts => { const d = new Date(ts); d.setHours(23, 59, 59, 999); return d.getTime(); };
-  const fmtReportDate = ts => new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const reportDateSlug = ts => { const d = new Date(ts); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-  const stateNameOf = code => { const hit = US_STATES.find(x => x[0] === String(code || "").toUpperCase()); return hit ? hit[1] : ""; };
-  const reportStateCode = () => String((state.settings && state.settings.state) || "HI").toUpperCase();
-  const reportFactor = year => Math.pow(1.025, Math.max(-3, Math.min(6, year - 2025)));
-  function reportBracketsTax(income, brackets) {
-   let tax = 0, prev = 0;
-   for (const [top, rate] of brackets) {
-    const slice = Math.max(0, Math.min(income, top) - prev);
-    tax += slice * rate;
-    if (income <= top) break;
-    prev = top;
-   }
-   return round2(tax);
-  }
-  function reportYears() {
-   const now = new Date().getFullYear();
-   const ys = state.slips.map(t => new Date(t.ts).getFullYear()).filter(y => y >= 1900 && y <= now);
-   const minY = Math.min(now - 4, ...(ys.length ? ys : [now]));
-   const out = [];
-   for (let y = now; y >= minY; y--) out.push(y);
-   return out;
-  }
-  function reportTaxPayments(year, kind, stateCode) {
-   const stName = stateNameOf(stateCode).toLowerCase();
+  const repUSD = n => formatMoney(n, "USD");
+  const repPct = v => (Number(v) || 0).toFixed(2) + "%";
+  const repStateCode = () => String((state.settings && state.settings.state) || "HI").toUpperCase();
+  const repStateName = code => { const hit = US_STATES.find(x => x[0] === String(code || "").toUpperCase()); return hit ? hit[1] : ""; };
+  const repYearOf = t => new Date(t.ts).getFullYear();
+  const repSum = list => round2(list.reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0));
+  const repMonths = list => REPORT_MONTHS.map((m, i) => repSum(list.filter(t => new Date(t.ts).getMonth() === i)));
+  const repPayee = ref => { const to = String(ref || "").trim(); const m = matchProvider(to); return m ? m.provider.name : to; };
+  const repIncomeSource = t => { const n = String(t.note || "").trim(); if (n && !/^(Deposit|Received) ·/i.test(n)) return n.split(" · ")[0]; return accountName(t.to); };
+  const repTop = (list, labelFn) => { const map = new Map(); list.forEach(t => { const k = labelFn(t); map.set(k, round2((map.get(k) || 0) + Math.abs(Number(t.amount) || 0))); }); return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5); };
+  const repYears = () => { const now = new Date().getFullYear(); const ys = state.slips.map(t => repYearOf(t)).filter(y => y >= 1900 && y <= now); const minY = Math.min(now - 4, ...(ys.length ? ys : [now])); const out = []; for (let y = now; y >= minY; y--) out.push(y); return out; };
+  const repFactor = year => Math.pow(1.025, Math.max(-3, Math.min(6, year - 2025)));
+  function repBracketTax(income, brackets) { let tax = 0, prev = 0; for (const [top, rate] of brackets) { const slice = Math.max(0, Math.min(income, top) - prev); tax += slice * rate; if (income <= top) break; prev = top; } return round2(tax); }
+  function repTaxPaid(year, kind, stateCode) {
+   const stName = repStateName(stateCode).toLowerCase();
    let total = 0;
    state.slips.forEach(t => {
-    if (t.kind !== "send") return;
-    const d = new Date(t.ts);
-    if (d.getFullYear() !== year) return;
+    if (t.kind !== "send" || repYearOf(t) !== year) return;
     const to = String(t.to || "").trim().toLowerCase();
     const m = matchProvider(to), p = m && m.provider;
     const pText = String((p && p.name) || "") + " " + String((p && p.domain) || "");
@@ -3936,367 +3880,68 @@ script
    });
    return round2(total);
   }
-  function taxReportData(year) {
-   const stateCode = reportStateCode();
-   const stateName = stateNameOf(stateCode);
-   let grossIncome = 0, spending = 0, transfers = 0, count = 0;
-   state.slips.forEach(t => {
-    const d = new Date(t.ts);
-    if (d.getFullYear() !== year) return;
-    count++;
-    const amt = Math.abs(Number(t.amount) || 0);
-    if (t.kind === "deposit") grossIncome += amt;
-    else if (t.kind === "send") spending += amt;
-    else if (t.kind === "transfer") transfers += amt;
-   });
-   grossIncome = round2(grossIncome); spending = round2(spending); transfers = round2(transfers);
-   const factor = reportFactor(year);
-   const standardDeduction = round2(15000 * factor);
-   const federalTaxable = Math.max(0, round2(grossIncome - standardDeduction));
-   const stateTaxable = Math.max(0, grossIncome);
-   const stateRate = REPORT_NO_INCOME_TAX.has(stateCode) ? 0 : REPORT_STATE_RATE;
-   const federalTax = reportBracketsTax(federalTaxable, REPORT_FED_BRACKETS.map(([top, r]) => [top * factor, r]));
-   const stateTax = round2(stateTaxable * stateRate);
-   const federalPaid = reportTaxPayments(year, "federal", stateCode);
-   const statePaid = reportTaxPayments(year, "state", stateCode);
-   const federalDue = Math.max(0, round2(federalTax - federalPaid));
-   const stateDue = Math.max(0, round2(stateTax - statePaid));
-   const federalQuarterly = round2(federalDue / 4);
-   const stateQuarterly = round2(stateDue / 4);
-   const totalTax = round2(federalTax + stateTax);
-   const totalPaid = round2(federalPaid + statePaid);
-   const totalDue = round2(federalDue + stateDue);
-   const quarterly = round2(totalDue / 4);
-   return { kind: "tax", year, stateCode, stateName, title: "Tax Return", taxpayer: state.holder || state.owner || "You", grossIncome, spending, transfers, standardDeduction, federalTaxable, stateTaxable, federalTax, stateTax, totalTax, federalPaid, statePaid, totalPaid, federalDue, stateDue, totalDue, federalQuarterly, stateQuarterly, quarterly, rate: stateRate, count, generatedAt: formatHumanTime(nowSec()) };
-  }
-  function taxReportDescriptor(year) {
-   const d = taxReportData(year);
-   const sections = [
-    { heading: "Summary", rows: [
-     ["Taxpayer", d.taxpayer],
-     ["Tax year", String(d.year)],
-     ["State", d.stateName || "Not set"],
-     ["Gross income", reportMoney(d.grossIncome)],
-     ["Federal standard deduction", reportMoney(d.standardDeduction)],
-     ["Federal taxable income", reportMoney(d.federalTaxable)],
-     ["State taxable income", reportMoney(d.stateTaxable)]
-    ] },
-    { heading: "Federal estimated tax", rows: [
-     ["Estimated federal tax", reportMoney(d.federalTax)],
-     ["Federal estimated tax payments recorded", reportMoney(d.federalPaid)],
-     ["Federal estimated tax still due", reportMoney(d.federalDue)],
-     ["Suggested federal quarterly estimate", reportMoney(d.federalQuarterly)]
-    ] },
-    { heading: "State estimated tax", rows: [
-     ["State", d.stateName || "Not set"],
-     ["Estimated state tax rate", reportPct(d.rate * 100)],
-     ["Estimated state tax", reportMoney(d.stateTax)],
-     ["State estimated tax payments recorded", reportMoney(d.statePaid)],
-     ["State estimated tax still due", reportMoney(d.stateDue)],
-     ["Suggested state quarterly estimate", reportMoney(d.stateQuarterly)]
-    ] },
-    { heading: "Estimated quarterly schedule", rows: [
-     ["Q1 (April 15)", reportMoney(d.quarterly)],
-     ["Q2 (June 15)", reportMoney(d.quarterly)],
-     ["Q3 (September 15)", reportMoney(d.quarterly)],
-     ["Q4 (January 15)", reportMoney(d.quarterly)]
-    ] },
-    { heading: "Activity in " + d.year, rows: [
-     ["Recorded slips", String(d.count)],
-     ["Outgoing payments", reportMoney(d.spending)],
-     ["Internal transfers", reportMoney(d.transfers)]
-    ] }
-   ];
-   return {
-    kind: "tax", year: d.year, title: d.title,
-    subtitle: "Combined federal and " + (d.stateName || "state") + " estimates.",
-    stats: [
-     { label: "Income", value: reportMoney(d.grossIncome) },
-     { label: "Federal tax", value: reportMoney(d.federalTax) },
-     { label: "State tax", value: reportMoney(d.stateTax) },
-     { label: "Still due", value: reportMoney(d.totalDue) }
-    ],
-    sections,
-    filenameBase: "tax-return-" + d.year
-   };
-  }
-  function commonReportData(kind, year) {
-   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-   const yearSlips = state.slips.filter(t => new Date(t.ts).getFullYear() === year);
+  const repMonthGrid = values => '<div class="rep-months">' + REPORT_MONTHS.map((m, i) => '<span><i>' + m + '</i><b>' + esc(repUSD(values[i])) + '</b></span>').join("") + "</div>";
+  const repRows = rows => rows.length ? '<div class="rep-rows">' + rows.map(([k, v, cur]) => '<span><em>' + esc(k) + '</em><b>' + esc(formatMoney(v, cur || "USD")) + '</b></span>').join("") + "</div>" : "";
+  function reportBodyHtml() {
+   const years = repYears();
+   if (!years.includes(reportYear)) reportYear = years[0];
+   const year = reportYear, stateCode = repStateCode(), stateName = repStateName(stateCode);
+   const yearSlips = state.slips.filter(t => repYearOf(t) === year);
    const income = yearSlips.filter(t => t.kind === "deposit");
    const spending = yearSlips.filter(t => t.kind === "send");
    const transfers = yearSlips.filter(t => t.kind === "transfer");
-   const sum = list => round2(list.reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0));
-   const byMonth = list => months.map((m, i) => [m, round2(sum(list.filter(t => new Date(t.ts).getMonth() === i)))]);
-   const byMonthRows = list => byMonth(list).map(([m, v]) => [m, reportMoney(v)]);
-   const payeeLabel = ref => {
-    const to = String(ref || "").trim();
-    const m = matchProvider(to);
-    return m ? m.provider.name : to;
-   };
-   const incomeSource = t => {
-    const n = String(t.note || "").trim();
-    if (n && !/^(Deposit|Received) ·/i.test(n)) return n.split(" · ")[0];
-    return accountName(t.to);
-   };
-   const topGroups = (list, labelFn, limit) => {
-    const map = new Map();
-    list.forEach(t => { const k = labelFn(t); map.set(k, round2((map.get(k) || 0) + Math.abs(Number(t.amount) || 0))); });
-    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([k, v]) => [k, reportMoney(v)]);
-   };
-   const incomeTotal = sum(income), spendingTotal = sum(spending), transferTotal = sum(transfers);
-   if (kind === "income") {
-    const avg = round2(incomeTotal / Math.max(1, new Set(income.map(t => new Date(t.ts).getMonth())).size));
-    const sources = Array.from(new Set(income.map(incomeSource))).length;
-    const incomeMonths = byMonth(income);
-    return {
-     kind, year, title: year + " Inslips",
-     subtitle: "Money coming in during " + year + ".",
-     stats: [
-      { label: "Income", value: reportMoney(incomeTotal) },
-      { label: "Avg / active month", value: reportMoney(avg) },
-      { label: "Income sources", value: String(sources) }
-     ],
-     sections: [
-      { heading: "Summary", rows: [["Total income", reportMoney(incomeTotal)], ["Deposits", String(income.length)], ["Average per active month", reportMoney(avg)]] },
-      { heading: "Income by month", rows: byMonthRows(income) },
-      { heading: "Top income sources", rows: topGroups(income, incomeSource, 10) }
-     ],
-     chart: { type: "bar", title: "Income by month", data: incomeMonths.map(([label, value]) => ({ label, value })), x: "label", y: "value", domain: months, color: SHADE_IN[3], yLabel: "Income" },
-     filenameBase: "inslips-" + year
-    };
-   }
-   if (kind === "spending") {
-    const avg = round2(spendingTotal / Math.max(1, new Set(spending.map(t => new Date(t.ts).getMonth())).size));
-    const top = topGroups(spending, t => payeeLabel(t.to), 1)[0];
-    const spendingMonths = byMonth(spending);
-    return {
-     kind, year, title: year + " Outslips",
-     subtitle: "Money going out during " + year + ".",
-     stats: [
-      { label: "Spending", value: reportMoney(spendingTotal) },
-      { label: "Avg / active month", value: reportMoney(avg) },
-      { label: "Top payee", value: top ? top[0] : "—" }
-     ],
-     sections: [
-      { heading: "Summary", rows: [["Total spending", reportMoney(spendingTotal)], ["Payments", String(spending.length)], ["Average per active month", reportMoney(avg)]] },
-      { heading: "Spending by month", rows: byMonthRows(spending) },
-      { heading: "Top payees", rows: topGroups(spending, t => payeeLabel(t.to), 12) }
-     ],
-     chart: { type: "bar", title: "Spending by month", data: spendingMonths.map(([label, value]) => ({ label, value })), x: "label", y: "value", domain: months, color: SHADE_OUT[3], yLabel: "Spending" },
-     filenameBase: "outslips-" + year
-    };
-   }
-   if (kind === "cashflow") {
-    const net = round2(incomeTotal - spendingTotal);
-    const netByMonth = months.map((m, i) => [m, round2(sum(income.filter(t => new Date(t.ts).getMonth() === i)) - sum(spending.filter(t => new Date(t.ts).getMonth() === i)))]);
-    const cfChartData = months.flatMap((m, i) => [
-     { label: m, series: "Income", value: round2(sum(income.filter(t => new Date(t.ts).getMonth() === i))) },
-     { label: m, series: "Spending", value: round2(sum(spending.filter(t => new Date(t.ts).getMonth() === i))) }
-    ]);
-    return {
-     kind, year, title: year + " Cash Flow",
-     subtitle: "Income, spending, and net cash flow for " + year + ".",
-     stats: [
-      { label: "Income", value: reportMoney(incomeTotal) },
-      { label: "Spending", value: reportMoney(spendingTotal) },
-      { label: "Net cash flow", value: reportMoney(net) }
-     ],
-     sections: [
-      { heading: "Summary", rows: [["Income", reportMoney(incomeTotal)], ["Spending", reportMoney(spendingTotal)], ["Net cash flow", reportMoney(net)], ["Internal transfers", reportMoney(transferTotal)]] },
-      { heading: "Monthly cash flow", rows: netByMonth.map(([m, v]) => [m, reportMoney(v)]) }
-     ],
-     chart: { type: "line", title: "Income vs spending", data: cfChartData, x: "label", y: "value", series: "series", domain: months, colors: [SHADE_IN[3], SHADE_OUT[3]], yLabel: "Amount" },
-     filenameBase: "cash-flow-" + year
-    };
-   }
-   // balance sheet as of today
-   const balanceYear = new Date().getFullYear();
-   const asOf = startOfReportDay(Date.now());
-   const asOfLabel = fmtReportDate(asOf);
-   const endTs = endOfReportDay(asOf);
-   const asOfLog = fullLog().filter(t => { const ts = parseTime(t.time, 0); return !ts || ts <= endTs; });
-   const snap = replay(asOfLog);
-   const ownSnap = snap.accounts;
-   const fiatAccounts = ownSnap.filter(a => isFiat(a.currency));
-   const assetsTotal = round2(fiatAccounts.reduce((s, a) => s + Math.max(0, accountTotal(a)), 0));
-   const liabilities = round2(fiatAccounts.reduce((s, a) => s + Math.max(0, -accountTotal(a)), 0));
-   const netWorth = round2(assetsTotal - liabilities);
-   const assetAccounts = ownSnap.filter(a => accountTotal(a) >= 0);
-   const debtAccounts = ownSnap.filter(a => accountTotal(a) < 0);
-   const assetRows = assetAccounts.map(a => [a.id + " (" + a.currency + ")", reportAmount(accountTotal(a), a.currency)]);
-   const debtRows = debtAccounts.map(a => [a.id + " (" + a.currency + ")", reportAmount(-accountTotal(a), a.currency)]);
-   const chartAccounts = (assetAccounts.some(a => isFiat(a.currency)) ? assetAccounts.filter(a => isFiat(a.currency)) : assetAccounts).map(a => ({ label: a.id, value: round2(accountTotal(a)) })).sort((a, b) => Math.abs(b.value) - Math.abs(a.value)).slice(0, 10);
-   return {
-    kind: "balances", year: balanceYear, title: "Balance Sheet",
-    subtitle: "As of " + asOfLabel + ".",
-    stats: [
-     { label: "Assets", value: reportMoney(assetsTotal) },
-     { label: "Debts", value: reportMoney(liabilities) },
-     { label: "Net worth", value: reportMoney(netWorth) }
-    ],
-    sections: [
-     { heading: "Balance Sheet", rows: [["As of", asOfLabel], ["Total assets", reportMoney(assetsTotal)], ["Debts", reportMoney(liabilities)], ["Net worth", reportMoney(netWorth)]] },
-     { heading: "Assets", rows: assetRows.length ? assetRows.concat([["Total assets", reportMoney(assetsTotal)]]) : [["No assets", reportMoney(0)]] },
-     { heading: "Debts", rows: debtRows.length ? debtRows.concat([["Total debts", reportMoney(liabilities)]]) : [["Total debts", reportMoney(liabilities)]] },
-     { heading: "Net Worth", rows: [["Net worth", reportMoney(netWorth)]] }
-    ],
-    chart: chartAccounts.length ? { type: "bar", title: "Assets by account", data: chartAccounts, x: "label", y: "value", color: SHADE_IN[3], yLabel: "Balance" } : null,
-    filenameBase: "balance-sheet-" + reportDateSlug(asOf)
-   };
+   const incomeTotal = repSum(income), spendingTotal = repSum(spending), transferTotal = repSum(transfers);
+   const incMonths = repMonths(income), spMonths = repMonths(spending);
+   const netMonths = incMonths.map((v, i) => round2(v - spMonths[i]));
+   const avgActive = list => round2(repSum(list) / Math.max(1, new Set(list.map(t => new Date(t.ts).getMonth())).size));
+   const topSources = repTop(income, repIncomeSource), topPayees = repTop(spending, t => repPayee(t.to));
+   const sourcesCount = new Set(income.map(repIncomeSource)).size;
+   const endTs = (() => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); })();
+   const snap = replay(fullLog().filter(t => { const ts = parseTime(t.time, 0); return !ts || ts <= endTs; }));
+   const own = snap.accounts, fiat = own.filter(a => isFiat(a.currency));
+   const assets = round2(fiat.reduce((s, a) => s + Math.max(0, accountTotal(a)), 0));
+   const debts = round2(fiat.reduce((s, a) => s + Math.max(0, -accountTotal(a)), 0));
+   const netWorth = round2(assets - debts);
+   const balanceRows = own.slice().sort((a, b) => Math.abs(accountTotal(b)) - Math.abs(accountTotal(a))).map(a => [a.id + (a.currency && a.currency !== "USD" ? " (" + a.currency + ")" : ""), accountTotal(a), a.currency]);
+   const factor = repFactor(year);
+   const stdDeduction = round2(15000 * factor), fedTaxable = Math.max(0, round2(incomeTotal - stdDeduction)), stateTaxable = Math.max(0, incomeTotal);
+   const stateRate = REPORT_NO_INCOME_TAX.has(stateCode) ? 0 : REPORT_STATE_RATE;
+   const fedTax = repBracketTax(fedTaxable, REPORT_FED_BRACKETS.map(([top, rate]) => [top * factor, rate]));
+   const stateTax = round2(stateTaxable * stateRate);
+   const fedPaid = repTaxPaid(year, "federal", stateCode), statePaid = repTaxPaid(year, "state", stateCode);
+   const fedDue = Math.max(0, round2(fedTax - fedPaid)), stateDue = Math.max(0, round2(stateTax - statePaid));
+   const totalDue = round2(fedDue + stateDue), quarterly = round2(totalDue / 4);
+   const asOf = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+   const meta = '<div class="rep-meta"><label>Year <select id="report-year-inline">' + years.map(y => '<option value="' + y + '"' + (y === year ? " selected" : "") + ">" + y + "</option>").join("") +
+    '</select></label><label>State <select id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></label></div>";
+   const balance = '<section class="rep-sec"><h2>Balance sheet <span class="rep-dim">as of ' + esc(asOf) + "</span></h2>" +
+    '<div class="rep-kpis"><span>Net worth <b>' + esc(repUSD(netWorth)) + "</b></span><span>Assets <b>" + esc(repUSD(assets)) + "</b></span><span>Debts <b>" + esc(repUSD(debts)) + "</b></span></div>" +
+    (balanceRows.length ? repRows(balanceRows) : '<p class="rep-line">No accounts.</p>') + "</section>";
+   const incomeSec = '<section class="rep-sec"><h2>Income <span class="rep-dim">' + year + "</span></h2>" +
+    '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Deposits <b>" + income.length + "</b></span><span>Avg / active mo <b>" + esc(repUSD(avgActive(income))) + "</b></span><span>Sources <b>" + sourcesCount + "</b></span></div>" +
+    repMonthGrid(incMonths) + repRows(topSources) + "</section>";
+   const spendSec = '<section class="rep-sec"><h2>Spending <span class="rep-dim">' + year + "</span></h2>" +
+    '<div class="rep-kpis"><span>Total <b>' + esc(repUSD(spendingTotal)) + "</b></span><span>Payments <b>" + spending.length + "</b></span><span>Avg / active mo <b>" + esc(repUSD(avgActive(spending))) + "</b></span></div>" +
+    repMonthGrid(spMonths) + repRows(topPayees) + "</section>";
+   const cashSec = '<section class="rep-sec"><h2>Cash flow <span class="rep-dim">' + year + " · net by month</span></h2>" +
+    '<div class="rep-kpis"><span>Income <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Spending <b>" + esc(repUSD(spendingTotal)) + "</b></span><span>Net <b>" + esc(repUSD(round2(incomeTotal - spendingTotal))) + "</b></span><span>Transfers <b>" + esc(repUSD(transferTotal)) + "</b></span></div>" +
+    repMonthGrid(netMonths) + "</section>";
+   const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim">' + esc(year) + " · " + esc(stateName || stateCode) + "</span></h2>" +
+    '<div class="rep-kpis"><span>Gross <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Federal <b>" + esc(repUSD(fedTax)) + "</b></span><span>State <b>" + esc(repUSD(stateTax)) + "</b></span><span>Still due <b>" + esc(repUSD(totalDue)) + "</b></span></div>" +
+    '<p class="rep-line">Federal: taxable ' + esc(repUSD(fedTaxable)) + " · paid " + esc(repUSD(fedPaid)) + " · due " + esc(repUSD(fedDue)) + " · " + esc(repUSD(round2(fedDue / 4))) + "/qtr<br>State (" + esc(repPct(stateRate * 100)) + "): taxable " + esc(repUSD(stateTaxable)) + " · paid " + esc(repUSD(statePaid)) + " · due " + esc(repUSD(stateDue)) + " · " + esc(repUSD(round2(stateDue / 4))) + "/qtr<br>Standard deduction " + esc(repUSD(stdDeduction)) + " · Quarterly " + esc(repUSD(quarterly)) + " · Q1 Apr 15, Q2 Jun 15, Q3 Sep 15, Q4 Jan 15<br>Activity: " + yearSlips.length + " slips · " + esc(repUSD(spendingTotal)) + " out · " + esc(repUSD(transferTotal)) + " transfers</p></section>";
+   return meta + balance + incomeSec + spendSec + cashSec + taxSec;
   }
-  function reportDescriptor(kind, year) {
-   return kind === "tax" ? taxReportDescriptor(year) : commonReportData(kind, year);
-  }
-  function reportScrollText(d) {
-   const lines = ["title " + d.title, "description " + d.subtitle, "tags Finance Reports", "", "# " + d.title, "", d.subtitle, ""];
-   d.sections.forEach(sec => {
-    lines.push("## " + sec.heading, "");
-    sec.rows.forEach(([k, v]) => lines.push(k + ": " + v));
-    lines.push("");
-   });
-   return lines.join("\n") + "\n";
-  }
-  let plotLoaderPromise = null;
-  function ensurePlotLibs() {
-   if (window.Plot && window.d3) return Promise.resolve();
-   if (!plotLoaderPromise) {
-    const load = src => new Promise((resolve, reject) => {
-     const sc = document.createElement("script");
-     sc.src = src; sc.onload = resolve; sc.onerror = reject; document.head.appendChild(sc);
-    });
-    plotLoaderPromise = load("d3.min.js").then(() => load("plot.umd.min.js")).catch(err => { plotLoaderPromise = null; throw err; });
-   }
-   return plotLoaderPromise;
-  }
-  function reportPlotOptions(spec, width) {
-   const fmt = v => "$" + d3.format(",.0f")(v);
-   const seriesLine = spec.series
-    ? [Plot.line(spec.data, { x: spec.x, y: spec.y, z: spec.series, stroke: spec.series, strokeWidth: 2.5 }), Plot.dot(spec.data, { x: spec.x, y: spec.y, z: spec.series, stroke: spec.series, r: 2.5 })]
-    : spec.type === "line"
-    ? [Plot.line(spec.data, { x: spec.x, y: spec.y, stroke: spec.color || SHADE_IN[2], strokeWidth: 2.5 }), Plot.dot(spec.data, { x: spec.x, y: spec.y, fill: spec.color || SHADE_IN[2], r: 3 })]
-    : [];
-   const marks = seriesLine.length ? seriesLine : [Plot.barY(spec.data, { x: spec.x, y: spec.y, fill: spec.color || SHADE_IN[2], rx: 3 }), Plot.ruleY([0])];
-   const xOpt = { label: null, tickRotate: spec.data && spec.data.length > 8 ? -35 : 0 };
-   if (spec.domain) xOpt.domain = spec.domain;
-   const colorOpt = { legend: !!spec.series, range: spec.colors || [spec.color || SHADE_IN[2]] };
-   return {
-    width: Math.max(260, Math.min(620, width || 540)), height: 220,
-    style: { background: "transparent", color: "#1b263b", fontFamily: "Patrick Hand, sans-serif", fontSize: "12px" },
-    marginLeft: 66, marginRight: 16, marginTop: 8, marginBottom: 34,
-    x: xOpt,
-    y: { label: spec.yLabel || null, grid: true, tickFormat: fmt },
-    color: colorOpt,
-    marks
-   };
-  }
-  function reportCharts(d) {
-   return d.charts && d.charts.length ? d.charts : (d.chart ? [d.chart] : []);
-  }
-  function chartSlotHtml(d, index) {
-   const charts = reportCharts(d);
-   if (!charts[index]) return "";
-   return '<div class="report-chart-slot" data-chart-kind="' + d.kind + '" data-chart-year="' + d.year + '" data-chart-index="' + index + '"><p class="report-chart-loading">Loading chart…</p></div>';
-  }
-  function drawReportChart() {
-   $$("#detail-body .report-chart-slot").forEach(slot => {
-    const d = reportDescriptor(slot.getAttribute("data-chart-kind"), Number(slot.getAttribute("data-chart-year")));
-    const spec = reportCharts(d)[Number(slot.getAttribute("data-chart-index") || 0)];
-    if (!spec) return;
-    ensurePlotLibs().then(() => {
-     if (!slot.isConnected) return;
-     slot.innerHTML = "";
-     if (spec.title) { const t = document.createElement("div"); t.className = "report-chart-title"; t.textContent = spec.title; slot.appendChild(t); }
-     const chartEl = document.createElement("div"); slot.appendChild(chartEl);
-     try { chartEl.appendChild(Plot.plot(reportPlotOptions(spec, slot.clientWidth - 22))); }
-     catch (e) { chartEl.textContent = "Could not render chart."; }
-    }).catch(() => { if (slot.isConnected) slot.innerHTML = '<p class="report-chart-loading">Chart unavailable offline.</p>'; });
-   });
-  }
-  function reportBodyHtml(d, chartOverride, metaHtml) {
-   const keynums = d.stats && d.stats.length ? '<div class="report-keynums">' + d.stats.map(st => '<div class="report-keynum"><span class="report-key-label">' + esc(st.label) + '</span><span class="report-key-value' + (/[0-9]/.test(st.value) ? "" : " key-text") + '">' + esc(st.value) + "</span></div>").join("") + "</div>" : "";
-   const stats = d.sections.map(sec => '<h2>' + esc(sec.heading) + '</h2><table>' + sec.rows.map(([k, v]) => '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join("") + '</table>').join("");
-   const chart = chartOverride === undefined ? reportCharts(d).map((_, i) => chartSlotHtml(d, i)).join("") : chartOverride;
-   return '<h1>' + esc(d.title) + '</h1><p class="report-sub">' + esc(d.subtitle) + '</p>' + (metaHtml || "") + keynums + chart + stats;
-  }
-  function reportHtml(d) {
-   const endScript = "<" + "/script>";
-   const charts = reportCharts(d);
-   const chartBox = charts.map((_, i) => '<div id="reportChart' + i + '" class="report-chart" style="margin:18px 0;padding:10px;border:1px solid #e3e3d8;border-radius:12px;background:#fff"></div>').join("");
-   const specJson = JSON.stringify(charts).replace(/</g, "\\u003c");
-   const render = 'specs.forEach((spec,idx)=>{const el=document.getElementById("reportChart"+idx);if(!el||!window.Plot)return;const fmt=v=>"$"+d3.format(",.0f")(v);const marks=spec.series?[Plot.line(spec.data,{x:spec.x,y:spec.y,z:spec.series,stroke:spec.series,strokeWidth:2.5}),Plot.dot(spec.data,{x:spec.x,y:spec.y,z:spec.series,stroke:spec.series,r:2.5})]:spec.type==="line"?[Plot.line(spec.data,{x:spec.x,y:spec.y,stroke:spec.color||"#16a34a",strokeWidth:2.5}),Plot.dot(spec.data,{x:spec.x,y:spec.y,fill:spec.color||"#16a34a",r:3})]:[Plot.barY(spec.data,{x:spec.x,y:spec.y,fill:spec.color||"#16a34a",rx:3}),Plot.ruleY([0])];const xOpt={label:null,tickRotate:spec.data.length>8?-35:0};if(spec.domain)xOpt.domain=spec.domain;const colorOpt={legend:!!spec.series,range:spec.colors||[spec.color||"#16a34a"]};el.appendChild(Plot.plot({width:Math.min(620,el.clientWidth||560),height:220,style:{background:"transparent",color:"#1b263b",fontFamily:"Georgia,serif",fontSize:"11px"},marginLeft:66,marginRight:16,x:xOpt,y:{label:spec.yLabel||null,grid:true,tickFormat:fmt},color:colorOpt,marks}));});';
-   const chartScript = charts.length ? '<script src="d3.min.js">' + endScript + '<script src="plot.umd.min.js">' + endScript + '<script>(function(){const specs=' + specJson + ';' + render + '})();' + endScript : "";
-   const style = '<style>body{max-width:760px;margin:40px auto;padding:0 20px;color:#1b263b;font-family:Georgia,serif;line-height:1.5}h1{font-size:28px;margin:0 0 6px}h2{font-size:18px;margin:26px 0 8px}.report-sub{color:#667085;margin:0 0 24px}table{border-collapse:collapse;width:100%;margin:14px 0}th,td{padding:8px 10px;border-bottom:1px solid #e3e3d8;text-align:left}th{font-weight:600;color:#667085;width:55%}td{font-family:ui-monospace,Menlo,monospace}ul{padding-left:20px;color:#667085}.report-chart{overflow-x:auto}.report-chart svg{display:block;max-width:100%;height:auto;margin:0 auto}.report-keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 16px;margin:14px 0 8px;padding:10px 0 12px;border-top:1px dashed #ccd;border-bottom:1px dashed #ccd}.report-keynum{display:flex;flex-direction:column}.report-key-label{font-size:13px;color:#7c4a2d}.report-key-value{font-size:30px;color:#1d3a6e}.report-key-value.key-text{font-size:21px}</style>';
-   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + esc(d.title) + '</title>' + style + '</head><body>' + reportBodyHtml(d, chartBox) + chartScript + '</body></html>';
-  }
-  function downloadTextFile(filename, text, mime) {
-   const url = URL.createObjectURL(new Blob([text], { type: mime }));
-   const link = document.createElement("a");
-   link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
-   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-  function downloadReport(kind, year, format) {
-   const d = reportDescriptor(kind, year);
-   if (format === "html") downloadTextFile(d.filenameBase + ".html", reportHtml(d), "text/html");
-   else downloadTextFile(d.filenameBase + ".scroll", reportScrollText(d), "text/plain");
-  }
-  function reportList(year) {
-   return ["balances", "income", "spending", "cashflow", "tax"].map(k => reportDescriptor(k, year));
-  }
-  function reportTabLabel(d) {
-   if (d.kind === "tax") return "Tax Return";
-   if (d.kind === "income") return "Inslips";
-   if (d.kind === "spending") return "Outslips";
-   if (d.kind === "cashflow") return "Cash Flow";
-   return "Balance Sheet";
-  }
-  function reportPaperClass(kind) {
-   if (kind === "income") return " rp-in";
-   if (kind === "spending") return " rp-out";
-   return " rp-neu";
-  }
-  function stepReport(delta) {
-   const list = reportList(reportYear);
-   if (!list.length) return;
-   let idx = list.findIndex(d => d.kind === reportKind);
-   if (idx < 0) idx = 0;
-   idx = (idx + delta + list.length) % list.length;
-   reportKind = list[idx].kind;
-   reportTurnDir = delta;
-   fillReportsBody();
-  }
-  function fillReportsBody() {
-   const years = reportYears();
-   if (!years.includes(reportYear)) reportYear = years[0];
-   const list = reportList(reportYear);
-   if (!list.some(d => d.kind === reportKind)) reportKind = list[0].kind;
-   const active = list.find(d => d.kind === reportKind) || list[0];
-   const stateCode = reportStateCode();
-   const stateField = active.kind === "tax" ? '<label class="report-meta-edit"><span>State</span><select id="report-state-inline" class="report-inline-select">' +
-    US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") +
-    "</select></label>" : "";
-   const metaHtml = active.kind === "balances" ? "" : '<div class="report-meta-row"><label class="report-meta-edit"><span>Year</span><select id="report-year-inline" class="report-inline-select">' +
-    years.map(y => '<option value="' + y + '"' + (y === reportYear ? " selected" : "") + ">" + y + "</option>").join("") +
-    "</select></label>" + stateField + "</div>";
-   const bodyHtml = reportBodyHtml(active, undefined, metaHtml);
-   $("#detail-title").textContent = "Reports";
-   $("#detail-body").innerHTML =
-    '<div class="report-viewer"><div class="report-tabs">' + list.map(d => '<button type="button" class="report-tab' + (d.kind === active.kind ? " on" : "") + '" data-action="report-tab" data-report="' + d.kind + '">' + esc(reportTabLabel(d)) + "</button>").join("") + '</div>' +
-    '<div class="report-stack"><article class="report-slip' + reportPaperClass(active.kind) + (reportTurnDir < 0 ? " turn-left" : reportTurnDir > 0 ? " turn-right" : "") + '">' + bodyHtml +
-    '<div class="report-view-actions"><button type="button" class="report-download-link" data-action="report-download-scroll" data-report="' + active.kind + '" data-year="' + active.year + '">Download Scroll</button></div></article></div></div>';
-   reportTurnDir = 0;
+  function fillReportBody() {
+   $("#detail-title").textContent = "Report";
+   $("#detail-body").innerHTML = reportBodyHtml();
    const yearSel = $("#report-year-inline");
-   if (yearSel) yearSel.addEventListener("change", () => { reportYear = Number(yearSel.value); reportTurnDir = 0; fillReportsBody(); });
+   if (yearSel) yearSel.addEventListener("change", () => { reportYear = Number(yearSel.value); fillReportBody(); });
    const stateSel = $("#report-state-inline");
-   if (stateSel) stateSel.addEventListener("change", () => { append({ command: "setState", state: stateSel.value }); fillReportsBody(); });
-   drawReportChart();
+   if (stateSel) stateSel.addEventListener("change", () => { append({ command: "setState", state: stateSel.value }); fillReportBody(); });
   }
   function openReportsModal() {
-   const list = reportList(reportYear);
-   if (!list.some(d => d.kind === reportKind)) reportKind = list[0].kind;
    openModal("detail", null, { path: "reports", arg: "", key: "reports" });
-   $("#modal-detail").classList.add("report-mode");
-   fillReportsBody();
+   fillReportBody();
   }
   function openRequestsModal() {
    $("#detail-title").textContent = "Requests";
@@ -4588,9 +4233,6 @@ script
     if (action === "account-edit-save") { e.preventDefault(); return saveAccountEdit(el.getAttribute("data-account")); }
     if (action === "account-edit-cancel") { e.preventDefault(); return openAccountDetail(el.getAttribute("data-account")); }
     if (action === "history-clear-account") { e.preventDefault(); historyAccount = ""; historyQuery = ""; fillHistoryBody(); return; }
-    if (action === "reports-year") { e.preventDefault(); reportYear += Number(el.getAttribute("data-delta") || 0); fillReportsBody(); return; }
-    if (action === "report-tab") { e.preventDefault(); reportKind = el.getAttribute("data-report") || "balances"; reportTurnDir = 1; fillReportsBody(); return; }
-    if (action === "report-download-scroll") { e.preventDefault(); return downloadReport(el.getAttribute("data-report"), Number(el.getAttribute("data-year")), "scroll"); }
     if (action === "cal-search-clear") { e.preventDefault(); const si = $("#cal-search"); if (si) { si.value = ""; si.focus(); } setCalQuery(""); return; }
     if (action === "sort-done") { e.preventDefault(); return setSortMode(false); }
     if (action === "create-file") { e.preventDefault(); return createNewFile(); }
@@ -4626,12 +4268,6 @@ script
     if (mt && (mt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(mt.tagName))) return;
     e.preventDefault();
     return cycleTheme();
-   }
-   if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && view && view.key === "reports" && $("#modal-detail") && $("#modal-detail").classList.contains("open")) {
-    const st = e.target;
-    if (st && (st.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(st.tagName))) return;
-    e.preventDefault();
-    return stepReport(e.key === "ArrowLeft" ? -1 : 1);
    }
    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && view && view.key === "slip" && $("#modal-detail") && $("#modal-detail").classList.contains("open")) {
     const st = e.target;
