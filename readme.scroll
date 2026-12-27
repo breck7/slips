@@ -946,17 +946,17 @@ header
  div
   class topbar-inner wrap
   a
-   addClass ico-btn new-slip-btn
-   id btn-new-slip
-   href #new-slip
-   title New slip (n)
-   aria-label New slip
-  a
    addClass brand
    href #about
    title About
    span S
     addClass brand-mark
+  a
+   addClass ico-btn
+   id btn-new-slip
+   href #new-slip
+   title New slip (n)
+   aria-label New slip
   div
    addClass top-actions
    div
