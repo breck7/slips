@@ -68,11 +68,16 @@ css
  .picto-ico svg{width:22px;height:22px;display:block}
  .picto-id{font-weight:700;font-size:12px;letter-spacing:-.01em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .picto-bal{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .picto-bal-row{display:flex;align-items:baseline;justify-content:center;gap:5px;max-width:100%;min-width:0}
+ .picto-bal-row .picto-bal{min-width:0}
+ .picto-count{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);opacity:.7;flex:none;white-space:nowrap}
  .picto-box.picto-sm{grid-column:span 1;grid-row:span 1;gap:1px;padding:2px 3px 1px;min-height:0;border-radius:7px}
  .picto-box.picto-sm .picto-ico{width:12px;height:12px}
  .picto-box.picto-sm .picto-ico svg{width:11px;height:11px}
  .picto-box.picto-sm .picto-id{font-size:8px;line-height:1.1}
  .picto-box.picto-sm .picto-bal{font-size:7px;line-height:1.1}
+ .picto-box.picto-sm .picto-bal-row{gap:2px}
+ .picto-box.picto-sm .picto-count{font-size:7px;line-height:1.1}
  .picto-add{border-style:dashed;background:transparent;box-shadow:none;color:var(--icon)}
  .picto-add:hover{background:rgba(255,254,251,.6);color:var(--ink)}
  .sort-done{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
@@ -255,7 +260,7 @@ css
  html[data-theme="wood"] .picto-box:not(.picto-add)::before{content:"";box-sizing:border-box;position:absolute;top:0;left:0;right:0;height:9px;z-index:0;border-radius:0 0 24px 24px / 0 0 9px 9px;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,251,234,.40) 0%,rgba(255,249,226,0) 78%),linear-gradient(180deg,rgba(255,250,232,.30) 0%,rgba(255,250,232,0) 26%,rgba(110,74,28,.05) 72%,rgba(96,62,22,.14) 100%),linear-gradient(180deg,#e9d29d 0%,#e1c78e 55%,#d7b97a 100%);border:1px solid rgba(108,72,30,.32);border-top:0;border-bottom-color:rgba(104,68,26,.58);box-shadow:inset 0 -1px 0 rgba(255,246,216,.28),0 1px 0 rgba(255,247,220,.30),0 2px 3px rgba(76,48,16,.34),0 4px 6px -3px rgba(76,48,16,.24)}
  html[data-theme="wood"] .picto-box.picto-sm:not(.picto-add)::before{box-sizing:border-box;left:0;right:0;height:3px;border-radius:0 0 9px 9px / 0 0 3px 3px;background:radial-gradient(ellipse at 50% 0%,rgba(255,251,234,.40) 0%,rgba(255,249,226,0) 78%),linear-gradient(180deg,#e9d29d 0%,#e1c78e 55%,#d7b97a 100%)}
  html[data-theme="wood"] .picto-box:not(.picto-add)::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.9'%20numOctaves='4'%20seed='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type='linear'%20slope='0'%20intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='180'%20height='180'%20filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,repeating-linear-gradient(93deg,rgba(70,46,18,.45) 0 1px,transparent 1px 4px),repeating-linear-gradient(7deg,rgba(255,248,222,.42) 0 1px,transparent 1px 5px)}
- html[data-theme="wood"] .picto-box:not(.picto-add) .picto-ico,html[data-theme="wood"] .picto-box:not(.picto-add) .picto-id,html[data-theme="wood"] .picto-box:not(.picto-add) .picto-bal{position:relative;z-index:2}
+ html[data-theme="wood"] .picto-box:not(.picto-add) .picto-ico,html[data-theme="wood"] .picto-box:not(.picto-add) .picto-id,html[data-theme="wood"] .picto-box:not(.picto-add) .picto-bal,html[data-theme="wood"] .picto-box:not(.picto-add) .picto-bal-row{position:relative;z-index:2}
  html[data-theme="wood"] .picto-box:not(.picto-add) .picto-ico{color:#5a3e20;filter:drop-shadow(0 1px 0 rgba(255,248,222,.32))}
  html[data-theme="wood"] .picto-box:not(.picto-add) .picto-id{color:#2b1c0e;text-shadow:0 1px 0 rgba(255,247,220,.30)}
  html[data-theme="wood"] .picto-box:not(.picto-add) .picto-bal{color:#5b4026;text-shadow:0 1px 0 rgba(255,247,220,.25)}
@@ -1261,6 +1266,7 @@ script
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const round2 = n => Math.round((Number(n) || 0) * 1e8) / 1e8; // 8 decimals so crypto amounts survive
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const usdCompact = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 0 });
   const money = n => usd.format(Number(n) || 0);
   const enc = encodeURIComponent;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1853,13 +1859,20 @@ script
   function renderAccounts() {
    const grid = $("#accounts-grid");
    if (!grid) return;
+   const slipCounts = new Map();
+   state.slips.forEach(t => {
+    const refs = new Set([String(t.from || "").toLowerCase(), String(t.to || "").toLowerCase()].filter(Boolean));
+    refs.forEach(k => slipCounts.set(k, (slipCounts.get(k) || 0) + 1));
+   });
+   const envelopeMoney = (amount, currency) => { const raw = String(currency || "USD").trim(), c = raw.toUpperCase(), n = Number(amount) || 0; return (isFiat(raw) || isFiat(c)) ? usdCompact.format(n) : formatMoney(Math.round(n), currency).replace(/\.\d+/, "").replace(/,/g, ""); };
    const boxes = orderedAccounts().map(a => {
     const addr = accountAddr(a), ico = accountIcon(a);
     const tip = addr + " · " + a.currency;
+    const count = slipCounts.get(addr.toLowerCase()) || 0;
     return '<a class="picto-box" href="#account/' + addr + '" title="' + esc(tip) + '" data-icon="' + ico + '" draggable="false" data-drag-kind="account" data-drag-id="' + esc(addr) + '" data-drag-label="' + esc(a.id) + '">' +
      '<span class="picto-ico">' + svgIcon(ico) + '</span>' +
      '<span class="picto-id">' + esc(a.id) + '</span>' +
-     '<span class="picto-bal">' + esc(formatMoney(accountTotal(a), a.currency)) + '</span>' +
+     '<span class="picto-bal-row"><span class="picto-bal">' + esc(envelopeMoney(accountTotal(a), a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
      "</a>";
    });
    boxes.push('<a class="picto-box picto-add" href="#new-account" title="Create account (a)" aria-label="Create account"><span class="picto-ico">' + svgIcon("plus") + '</span></a>');
