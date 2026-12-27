@@ -12036,7 +12036,8 @@ button.slip-file-btn:active{scale:.88}
 /* ===== report ===== */
 .rep-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px;color:var(--muted)}
 .rep-meta label{display:inline-flex;align-items:center;gap:4px;font-weight:600}
-.rep-meta select{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:0;border-bottom:1px dotted var(--muted);padding:0 2px 1px;outline:none;cursor:pointer}
+.rep-meta select,.rep-state-select{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:0;border-bottom:1px dotted var(--muted);padding:0 2px 1px;outline:none;cursor:pointer}
+.rep-state-select{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted)}
 .rep-sec{margin-top:14px}
 .rep-sec h2{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.01em;margin:0 0 4px;color:var(--ink)}
 .rep-dim{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
@@ -15100,7 +15101,7 @@ button.paper:active{scale:.96}</style>
  function reportBodyHtml() {
   const years = repYears();
   if (!years.includes(reportYear)) reportYear = years[0];
-  const year = reportYear, stateCode = repStateCode(), stateName = repStateName(stateCode);
+  const year = reportYear, stateCode = repStateCode();
   const yearSlips = state.slips.filter(t => repYearOf(t) === year);
   const income = yearSlips.filter(t => t.kind === "deposit");
   const spending = yearSlips.filter(t => t.kind === "send");
@@ -15128,7 +15129,7 @@ button.paper:active{scale:.96}</style>
   const totalDue = round2(fedDue + stateDue), quarterly = round2(totalDue / 4);
   const asOf = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const meta = '<div class="rep-meta"><label>Year <select id="report-year-inline">' + years.map(y => '<option value="' + y + '"' + (y === year ? " selected" : "") + ">" + y + "</option>").join("") +
-   '</select></label><label>State <select id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></label></div>";
+   "</select></label></div>";
   const balance = '<section class="rep-sec"><h2>Balance sheet <span class="rep-dim">as of ' + esc(asOf) + "</span></h2>" +
    '<div class="rep-kpis"><span>Net worth <b>' + esc(repUSD(netWorth)) + "</b></span><span>Assets <b>" + esc(repUSD(assets)) + "</b></span><span>Debts <b>" + esc(repUSD(debts)) + "</b></span></div>" +
    (balanceRows.length ? repRows(balanceRows) : '<p class="rep-line">No accounts.</p>') + "</section>";
@@ -15141,7 +15142,7 @@ button.paper:active{scale:.96}</style>
   const cashSec = '<section class="rep-sec"><h2>Cash flow <span class="rep-dim">' + year + " · net by month</span></h2>" +
    '<div class="rep-kpis"><span>Income <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Spending <b>" + esc(repUSD(spendingTotal)) + "</b></span><span>Net <b>" + esc(repUSD(round2(incomeTotal - spendingTotal))) + "</b></span><span>Transfers <b>" + esc(repUSD(transferTotal)) + "</b></span></div>" +
    repMonthGrid(netMonths) + "</section>";
-  const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim">' + esc(year) + " · " + esc(stateName || stateCode) + "</span></h2>" +
+  const taxSec = '<section class="rep-sec"><h2>Tax estimate <span class="rep-dim">' + esc(year) + ' · <select class="rep-state-select" id="report-state-inline">' + US_STATES.map(([code, name]) => '<option value="' + code + '"' + (code === stateCode ? " selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></span></h2>" +
    '<div class="rep-kpis"><span>Gross <b>' + esc(repUSD(incomeTotal)) + "</b></span><span>Federal <b>" + esc(repUSD(fedTax)) + "</b></span><span>State <b>" + esc(repUSD(stateTax)) + "</b></span><span>Still due <b>" + esc(repUSD(totalDue)) + "</b></span></div>" +
    '<p class="rep-line">Federal: taxable ' + esc(repUSD(fedTaxable)) + " · paid " + esc(repUSD(fedPaid)) + " · due " + esc(repUSD(fedDue)) + " · " + esc(repUSD(round2(fedDue / 4))) + "/qtr<br>State (" + esc(repPct(stateRate * 100)) + "): taxable " + esc(repUSD(stateTaxable)) + " · paid " + esc(repUSD(statePaid)) + " · due " + esc(repUSD(stateDue)) + " · " + esc(repUSD(round2(stateDue / 4))) + "/qtr<br>Standard deduction " + esc(repUSD(stdDeduction)) + " · Quarterly " + esc(repUSD(quarterly)) + " · Q1 Apr 15, Q2 Jun 15, Q3 Sep 15, Q4 Jan 15<br>Activity: " + yearSlips.length + " slips · " + esc(repUSD(spendingTotal)) + " out · " + esc(repUSD(transferTotal)) + " transfers</p></section>";
   return meta + balance + incomeSec + spendSec + cashSec + taxSec;
