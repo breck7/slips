@@ -750,6 +750,8 @@ css
 
 css
  .tag-pill{display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:11.5px;padding:2px 4px 2px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2)}
+ .hw-tag-list{align-self:center;gap:5px}
+ .hw-tag-list .hw-tag-pill{font-family:"Patrick Hand","Comic Sans MS","Trebuchet MS",sans-serif;font-size:16px;line-height:1.2;padding:1px 9px;color:inherit;background:transparent;border:1px solid currentColor;box-shadow:none;max-width:100%;overflow-wrap:anywhere}
  .tag-pill button{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:13px}
  .tag-pill button:hover{color:var(--ink);background:var(--surface)}
  .tag-plus{width:22px;height:22px;border-radius:999px;border:1px dashed var(--line-2);background:transparent;color:var(--muted);display:inline-grid;place-items:center;font-size:14px;line-height:1;cursor:pointer;padding:0;flex:none;transition:border-color .15s,color .15s,background .15s}
@@ -1721,6 +1723,7 @@ script
    }
    return null;
   }
+  const slipTagList = raw => parseTagList(Array.isArray(raw) ? raw.join(" ") : raw);
   const parseAccountOrder = v => Array.from(new Set(String(v || "").split(",").map(x => String(x).trim().toLowerCase()).filter(Boolean)));
   // Pure reducer: log in, state out. Account ids are user-chosen; request IDs are sequential (r1, r2, ...),
   // randomness is seeded from each slip, so replay is identical everywhere.
@@ -1732,7 +1735,11 @@ script
    txs.forEach((t, i) => {
     const r = rng(hashStr(i + "|" + t.command + "|" + (t.name || t.id || "")));
     const ts = parseTime(t.time, 0), amt = round2(t.amount);
-    const log = o => s.slips.unshift(Object.assign({ id: "t" + (i + 1), ts }, o));
+    const log = o => {
+     const slip = Object.assign({ id: "t" + (i + 1), ts }, o);
+     if (t.tags != null) { const tags = slipTagList(t.tags); if (tags.length) slip.tags = tags; }
+     s.slips.unshift(slip);
+    };
     const a = findAccountIn(s.accounts, t.account, s.owner), from = findAccountIn(s.accounts, t.from, s.owner);
     if (t.command === "createFile") { if (t.id) s.owner = cleanOwner(t.id); s.file = { id: s.owner }; }
     else if (t.command === "setName") s.holder = t.name || "";
@@ -1741,7 +1748,7 @@ script
      const currency = t.currency || "USD", id = String(t.id || "");
      const addr = id.toLowerCase();
      if (ID_RE.test(id) && !s.accounts.some(x => x.id.toLowerCase() === addr)) {
-      s.accounts.push({ id, currency, number: t.number != null ? String(t.number).trim() : "", icon: t.icon != null ? String(t.icon).trim() : "", url: t.url != null ? String(t.url).trim() : "", balance: 0, tags: smartTagsForId(id), createdAt: ts });
+      s.accounts.push({ id, currency, number: t.number != null ? String(t.number).trim() : "", icon: t.icon != null ? String(t.icon).trim() : "", url: t.url != null ? String(t.url).trim() : "", balance: 0, tags: t.tags != null ? slipTagList(t.tags) : smartTagsForId(id), createdAt: ts });
       const rank = x => { const i = s.accountOrder.indexOf(x); return i < 0 ? Infinity : i; };
       const others = s.accounts.slice(0, -1).map((x, i) => ({ k: accountAddr(x, s.owner).toLowerCase(), i, r: rank(accountAddr(x, s.owner).toLowerCase()) })).sort((x, y) => x.r === y.r ? x.i - y.i : x.r - y.r).map(x => x.k);
       s.accountOrder = others.filter(k => k !== addr).concat([addr]);
@@ -1768,7 +1775,7 @@ script
       s.slips.forEach(x => ["from", "to", "note"].forEach(k => { if (typeof x[k] === "string" && x[k].includes(oldAddr)) x[k] = x[k].split(oldAddr).join(newAddr); }));
       s.links.forEach(l => { if (l.from.toLowerCase() === oldAddr.toLowerCase()) l.from = newAddr; if (l.to.toLowerCase() === oldAddr.toLowerCase()) l.to = newAddr; });
      }
-     if (t.tags != null) a.tags = parseTagList(t.tags);
+     if (t.tags != null) a.tags = slipTagList(t.tags);
     } }
     else if (t.command === "closeAccount") { if (a && a.balance <= 0.01) { const ad = accountAddr(a, s.owner).toLowerCase(); s.accounts.splice(s.accounts.indexOf(a), 1); s.accountOrder = s.accountOrder.filter(x => x !== ad); s.links = s.links.filter(l => l.from.toLowerCase() !== ad && l.to.toLowerCase() !== ad); } }
     else if (t.command === "addLink") { const fa = findAccountIn(s.accounts, t.from, s.owner), fb = findAccountIn(s.accounts, t.to, s.owner); const ca = fa ? accountAddr(fa, s.owner) : String(t.from || "").trim(), cb = fb ? accountAddr(fb, s.owner) : String(t.to || "").trim(); if (ADDR_RE.test(ca) && ADDR_RE.test(cb) && ca.toLowerCase() !== cb.toLowerCase() && !s.links.some(l => linkMatch(l, ca, cb))) s.links.push({ from: ca, to: cb }); }
@@ -2258,7 +2265,7 @@ script
   function slipMatchesQuery(t, m, tokens) {
    if (!tokens.length) return true;
    const cur = txCurrency(t), amt = Math.abs(Number(t.amount) || 0);
-   const hay = [m.desc, t.note, t.from, t.to, t.account, t.kind, amt ? String(amt) : "", amt ? formatMoney(amt, cur) : "", formatHumanTime(t.ts), new Date(t.ts).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })].join(" ").toLowerCase();
+   const hay = [m.desc, t.note, t.from, t.to, t.account, t.kind, t.tags ? slipTagList(t.tags).join(" ") : "", amt ? String(amt) : "", amt ? formatMoney(amt, cur) : "", formatHumanTime(t.ts), new Date(t.ts).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })].join(" ").toLowerCase();
    return tokens.every(tok => hay.includes(tok));
   }
   function ensureCalShell(wrap) {
@@ -2820,14 +2827,19 @@ script
    return (m.sign > 0 ? "hw-in" : m.sign < 0 ? "hw-out" : "hw-neu") + (expected ? " hw-exp" : "");
   }
   function slipLinesHtml(t) {
+   const tags = slipTagList(t.tags);
+   const tagRow = '<div class="hw-row hw-tags-row"><span class="hw-k">tags</span><span class="tag-list hw-tag-list">' + tags.map(tg => '<span class="tag-pill hw-tag-pill">' + esc(tg) + '</span>').join("") + '</span></div>';
+   let tagsShown = false;
    const src = fullLog()[Number(String(t.id || "").slice(1)) - 1];
    const raw = src ? serializeTx(src) : "";
-   return raw ? raw.split("\n").filter(Boolean).map((line, i) => {
+   const html = raw ? raw.split("\n").filter(Boolean).map((line, i) => {
     const sp = line.indexOf(" ");
     const k = sp > 0 ? line.slice(0, sp) : line;
     const v = sp > 0 ? line.slice(sp + 1) : "";
+    if (tags.length && !tagsShown && line.startsWith("tags ") && slipTagList(line.slice(5)).join(" ") === tags.join(" ")) { tagsShown = true; return tagRow; }
     return '<div class="hw-row' + (i === 0 ? " hw-first" : "") + '"><span class="hw-k">' + esc(k) + '</span>' + (v ? '<span class="hw-v">' + esc(v) + "</span>" : "") + "</div>";
    }).join("") : "";
+   return tags.length && !tagsShown ? html + tagRow : html;
   }
   // Handwritten settle line at the bottom of an unsettled billDue / incomeExpected slip: "paid [ ]" / "received [ ]".
   function slipCheckHtml(t, idx) {
@@ -3918,6 +3930,8 @@ script
    const refsAcct = (t, ca) => {
     const id = String(ca.id || "").trim().toLowerCase();
     if (!id) return false;
+    // Links may name accounts before those accounts are created, so they do not move account creation earlier.
+    if (t.command === "addLink" || t.command === "removeLink") return false;
     return [t.account, t.from, t.to].some(ref => {
      ref = String(ref || "").trim().toLowerCase();
      return !!ref && (ref === id || ref === fid + "." + id);

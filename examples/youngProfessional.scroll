@@ -366,6 +366,7 @@ $69.00
 on 1/6/26 8:01am Mountain
 from citybank.checking
 for Student loan interest
+tags tax-deductible education
 
 I
 paid
@@ -602,6 +603,7 @@ $120
 on 2/2/26 4:35pm UTC
 from citybank.checking
 for Bought 120 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 Breckchain
 paid
@@ -611,6 +613,7 @@ me
 on 2/2/26 4:36pm UTC
 to breckchain.wallet
 for Bought 120 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 I
 paid
@@ -665,6 +668,7 @@ $69.00
 on 2/6/26 8:01am Mountain
 from citybank.checking
 for Student loan interest
+tags tax-deductible education
 
 I
 paid
@@ -767,6 +771,7 @@ $100.00
 on 2/18/26 8:00am Mountain
 to paypal
 for Shared gift reimbursement
+tags gift reimbursable
 
 I
 borrowed
@@ -902,6 +907,7 @@ $69.00
 on 3/6/26 8:01am Mountain
 from citybank.checking
 for Student loan interest
+tags tax-deductible education
 
 I
 paid
@@ -931,6 +937,7 @@ $90
 on 3/8/26 6:00pm UTC
 from bankofbreck.checking
 for Biology and stats tutoring for sister MCAT prep
+tags education
 
 I
 paid
@@ -1196,6 +1203,7 @@ $150.00
 on 4/9/26 8:01am Mountain
 from citybank.checking
 for SQL and analytics course
+tags career education
 
 I
 borrowed
@@ -1578,6 +1586,7 @@ $350
 on 5/28/26 6:00pm UTC
 to bankofbreck.checking
 for Freelance campaign analytics audit for Brightpath
+tags business
 
 Northline Analytics
 paid
@@ -1965,6 +1974,7 @@ $60.00
 on 7/12/26 8:00am Mountain
 from paypal
 for Data visualization course
+tags career education
 
 // Daniel receives 45 brecks on Breckchain from Ethan Ellison for a resume and LinkedIn review.
 
@@ -1976,6 +1986,7 @@ me
 on 7/14/26 6:00pm UTC
 to breckchain.wallet
 for Resume and LinkedIn review for lab internship
+tags crypto career
 
 Northline Analytics
 paid
@@ -2099,6 +2110,7 @@ $65
 on 7/29/26 5:00pm UTC
 from bankofbreck.checking
 for Split cost of community photo book print run
+tags community
 
 Northline Analytics
 paid
@@ -2218,6 +2230,7 @@ $180.00
 on 8/11/26 8:00am Mountain
 from rewards.visa
 for Marketing conference ticket
+tags business reimbursable
 
 Northline Analytics
 paid
@@ -2281,6 +2294,7 @@ $180.00
 on 8/20/26 8:00am Mountain
 to citybank.checking
 for Reimbursement · marketing conference
+tags business reimbursable
 
 I
 paid
@@ -2457,6 +2471,7 @@ on 9/12/26 8:01am Mountain
 from citybank.travel
 to citybank.checking
 for Reimburse checking for trip flight
+tags business reimbursable
 
 Northline Analytics
 paid
@@ -2804,6 +2819,7 @@ $350.00
 on 10/18/26 8:00am Mountain
 to paypal
 for Freelance dashboard project
+tags business
 
 I
 borrowed
@@ -2860,6 +2876,7 @@ owen.breckchain
 on 10/24/26 6:00pm UTC
 from breckchain.wallet
 for Startup playbook and founder Q&A dinner split
+tags crypto business
 
 I
 paid
@@ -2988,6 +3005,7 @@ me
 on 11/8/26 6:00pm UTC
 to breckchain.wallet
 for Social media ad setup for Hale Woodworks holiday sale
+tags crypto business tax-deductible
 
 I
 paid
@@ -3235,6 +3253,7 @@ me
 on 12/6/26 6:00pm UTC
 to breckchain.wallet
 for Shared holiday gift basket split
+tags crypto gift
 
 I
 paid
@@ -3264,6 +3283,7 @@ $185.00
 on 12/8/26 8:01am Mountain
 from rewards.visa
 for Holiday gifts
+tags gift
 
 I
 paid
@@ -3365,6 +3385,7 @@ $75.00
 on 12/20/26 8:00am Mountain
 from citybank.checking
 for Year-end donation
+tags tax-deductible donation
 
 I
 paid

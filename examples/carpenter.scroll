@@ -312,6 +312,7 @@ $1650.00
 on 1/1/26 8:00am Pacific
 from woodworks.checking
 for Woodshop rent · January
+tags business tax-deductible
 
 I
 paid
@@ -330,6 +331,7 @@ $240.00
 on 1/3/26 8:00am Pacific
 from woodworks.checking
 for Business liability insurance
+tags business tax-deductible
 
 I
 transferred
@@ -375,6 +377,7 @@ $1425.00
 on 1/7/26 8:00am Pacific
 from woodworks.visa
 for Lumber for current jobs
+tags business tax-deductible
 
 I
 paid
@@ -488,6 +491,7 @@ $2600.00
 on 1/20/26 8:00am Pacific
 to woodworks.checking
 for Library reading benches
+tags business
 
 I
 borrowed
@@ -557,6 +561,7 @@ $120
 on 1/22/26 4:35pm UTC
 from personal.checking
 for Bought 120 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 Breckchain
 paid
@@ -566,6 +571,7 @@ me
 on 1/22/26 4:36pm UTC
 to breckchain.wallet
 for Bought 120 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 I
 transferred
@@ -800,6 +806,7 @@ on 2/9/26 9:00am Pacific
 from brokerage
 to brokerage.stocks
 for Bought 6 shares of AAPL at $200.00
+tags stocks
 
 Local library
 paid
@@ -883,6 +890,7 @@ on 2/20/26 9:00am Pacific
 from brokerage
 to brokerage.stocks
 for Bought 3 shares of VTI at $270.00
+tags stocks
 
 I
 borrowed
@@ -1051,6 +1059,7 @@ $3000
 on 3/5/26 5:05pm UTC
 from bankofbreck.loan
 for Bank of Breck small-business shop expansion loan
+tags business loan
 
 Bank of Breck
 paid
@@ -1060,6 +1069,7 @@ $3000
 on 3/5/26 5:06pm UTC
 to bankofbreck.checking
 for Bank of Breck small-business shop expansion loan proceeds
+tags business loan
 
 I
 paid
@@ -1155,6 +1165,7 @@ $8.40
 on 3/16/26 9:00am Pacific
 to brokerage
 for Dividend · AAPL
+tags stocks
 
 I
 paid
@@ -1184,6 +1195,7 @@ $950
 on 3/18/26 5:00pm UTC
 to bankofbreck.checking
 for Custom walnut conference table for Brightpath office
+tags business tax-deductible
 
 Morgan household
 paid
@@ -1354,6 +1366,7 @@ $15
 on 4/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (4/2026)
+tags business tax-deductible
 
 I
 paid
@@ -1419,6 +1432,7 @@ $420
 on 4/14/26 5:00pm UTC
 to bankofbreck.checking
 for Custom mudroom bench and coat rack from Hale Woodworks
+tags home
 
 I
 transferred
@@ -1656,6 +1670,7 @@ $15
 on 5/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (5/2026)
+tags business tax-deductible
 
 I
 paid
@@ -1930,6 +1945,7 @@ $15
 on 6/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (6/2026)
+tags business tax-deductible
 
 I
 paid
@@ -2041,6 +2057,7 @@ $3500.00
 on 6/20/26 8:00am Pacific
 to woodworks.checking
 for Kitchen cabinet design and initial work
+tags business
 
 I
 borrowed
@@ -2263,6 +2280,7 @@ $15
 on 7/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (7/2026)
+tags business tax-deductible
 
 I
 paid
@@ -2546,6 +2564,7 @@ $15
 on 8/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (8/2026)
+tags business tax-deductible
 
 // Marcus sends Ethan Ellison 80 brecks on Breckchain in a peer-to-peer breck trade.
 
@@ -2557,6 +2576,7 @@ ethan.breckchain
 on 8/5/26 6:00pm UTC
 from breckchain.wallet
 for Peer-to-peer breck trade for crypto portfolio test
+tags crypto
 
 I
 paid
@@ -2566,6 +2586,7 @@ breckchain.validators
 on 8/5/26 6:01pm UTC
 from breckchain.wallet
 for Breckchain network fee
+tags crypto network-fee
 
 I
 paid
@@ -2746,6 +2767,7 @@ me
 on 8/22/26 6:00pm UTC
 to breckchain.wallet
 for Standing desk riser and shelf build for home office
+tags crypto business tax-deductible
 
 I
 transferred
@@ -2872,6 +2894,7 @@ $15
 on 9/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (9/2026)
+tags business tax-deductible
 
 I
 paid
@@ -3015,6 +3038,7 @@ me
 on 9/19/26 6:00pm UTC
 to breckchain.wallet
 for Cedar planter boxes for front porch
+tags crypto home
 
 Rivera household
 paid
@@ -3199,6 +3223,7 @@ $15
 on 10/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (10/2026)
+tags business tax-deductible
 
 I
 paid
@@ -3482,6 +3507,7 @@ $15
 on 11/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (11/2026)
+tags business tax-deductible
 
 I
 paid
@@ -3531,6 +3557,7 @@ daniel.breckchain
 on 11/8/26 6:00pm UTC
 from breckchain.wallet
 for Social media ad setup for Hale Woodworks holiday sale
+tags crypto business tax-deductible
 
 I
 paid
@@ -3660,6 +3687,7 @@ $1800.00
 on 11/20/26 8:00am Pacific
 to woodworks.checking
 for Holiday furniture orders
+tags business
 
 I
 borrowed
@@ -3813,6 +3841,7 @@ $15
 on 12/5/26 5:01pm UTC
 from bankofbreck.checking
 for Bank of Breck shop loan interest (12/2026)
+tags business tax-deductible
 
 I
 paid
@@ -3869,6 +3898,7 @@ $400.00
 on 12/10/26 8:01am Pacific
 from woodworks.checking
 for Holiday bonus for apprentice
+tags business
 
 I
 transferred
@@ -3964,6 +3994,7 @@ $240.00
 on 12/18/26 8:01am Pacific
 from personal.checking
 for Holiday gifts for family
+tags gift
 
 Cedar house
 paid

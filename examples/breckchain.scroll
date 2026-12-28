@@ -74,6 +74,7 @@ me
 on 1/1/26 12:10pm UTC
 to genesis.treasury
 for Genesis mint of 10,000 brecks ($1/breck)
+tags crypto
 
 // Owen Brooks registers wallet.owen on Breckchain and acquires 300 brecks from the treasury.
 
@@ -100,6 +101,7 @@ on 1/18/26 4:36pm UTC
 from genesis.treasury
 to wallet.owen
 for Bought 300 brecks from Breckchain treasury ($1/breck) (Owen Brooks)
+tags crypto
 
 // Marcus Hale registers wallet.marcus on Breckchain and acquires 120 brecks from the treasury.
 
@@ -126,6 +128,7 @@ on 1/22/26 4:36pm UTC
 from genesis.treasury
 to wallet.marcus
 for Bought 120 brecks from Breckchain treasury ($1/breck) (Marcus Hale)
+tags crypto
 
 // Daniel Reyes registers wallet.daniel on Breckchain and acquires 120 brecks from the treasury.
 
@@ -152,6 +155,7 @@ on 2/2/26 4:36pm UTC
 from genesis.treasury
 to wallet.daniel
 for Bought 120 brecks from Breckchain treasury ($1/breck) (Daniel Reyes)
+tags crypto
 
 // Denise Carter registers wallet.denise on Breckchain and acquires 200 brecks from the treasury.
 
@@ -178,6 +182,7 @@ on 2/5/26 4:36pm UTC
 from genesis.treasury
 to wallet.denise
 for Bought 200 brecks from Breckchain treasury ($1/breck) (Denise Carter)
+tags crypto
 
 // Ethan Ellison registers wallet.ethan on Breckchain and acquires 60 brecks from the treasury.
 
@@ -204,6 +209,7 @@ on 2/8/26 4:36pm UTC
 from genesis.treasury
 to wallet.ethan
 for Bought 60 brecks from Breckchain treasury ($1/breck) (Ethan Ellison)
+tags crypto
 
 // Owen Brooks sends 150 brecks to Ethan Ellison (Micro-grant for open-source biology data script).
 
@@ -215,6 +221,7 @@ on 5/12/26 6:00pm UTC
 from wallet.owen
 to wallet.ethan
 for Micro-grant for open-source biology data script
+tags crypto business
 
 I
 transferred
@@ -224,6 +231,7 @@ on 5/12/26 6:01pm UTC
 from wallet.owen
 to validators.pool
 for Breckchain network fee (Owen Brooks)
+tags crypto network-fee
 
 // Ethan Ellison sends 45 brecks to Daniel Reyes (Resume and LinkedIn review for lab internship).
 
@@ -235,6 +243,7 @@ on 7/14/26 6:00pm UTC
 from wallet.ethan
 to wallet.daniel
 for Resume and LinkedIn review for lab internship
+tags crypto career
 
 I
 transferred
@@ -244,6 +253,7 @@ on 7/14/26 6:01pm UTC
 from wallet.ethan
 to validators.pool
 for Breckchain network fee (Ethan Ellison)
+tags crypto network-fee
 
 // Marcus Hale sends 80 brecks to Ethan Ellison (Peer-to-peer breck trade for crypto portfolio test).
 
@@ -255,6 +265,7 @@ on 8/5/26 6:00pm UTC
 from wallet.marcus
 to wallet.ethan
 for Peer-to-peer breck trade for crypto portfolio test
+tags crypto
 
 I
 transferred
@@ -264,6 +275,7 @@ on 8/5/26 6:01pm UTC
 from wallet.marcus
 to validators.pool
 for Breckchain network fee (Marcus Hale)
+tags crypto network-fee
 
 // Owen Brooks sends 120 brecks to Marcus Hale (Standing desk riser and shelf build for home office).
 
@@ -275,6 +287,7 @@ on 8/22/26 6:00pm UTC
 from wallet.owen
 to wallet.marcus
 for Standing desk riser and shelf build for home office
+tags crypto business tax-deductible
 
 I
 transferred
@@ -295,6 +308,7 @@ on 9/19/26 6:00pm UTC
 from wallet.denise
 to wallet.marcus
 for Cedar planter boxes for front porch
+tags crypto home
 
 I
 transferred
@@ -315,6 +329,7 @@ on 10/11/26 6:00pm UTC
 from wallet.denise
 to wallet.ethan
 for Fall midterm biology study sessions for Ava
+tags crypto kids education
 
 I
 transferred
@@ -335,6 +350,7 @@ on 10/24/26 6:00pm UTC
 from wallet.daniel
 to wallet.owen
 for Startup playbook and founder Q&A dinner split
+tags crypto business
 
 I
 transferred
@@ -355,6 +371,7 @@ on 11/8/26 6:00pm UTC
 from wallet.marcus
 to wallet.daniel
 for Social media ad setup for Hale Woodworks holiday sale
+tags crypto business tax-deductible
 
 I
 transferred
@@ -375,6 +392,7 @@ on 11/20/26 6:00pm UTC
 from wallet.ethan
 to genesis.treasury
 for Sold 50 brecks back to Breckchain treasury ($1/breck) (Ethan Ellison)
+tags crypto
 
 I
 transferred
@@ -395,6 +413,7 @@ on 11/28/26 6:00pm UTC
 from wallet.denise
 to wallet.owen
 for Group charity toy drive match pool
+tags crypto tax-deductible donation
 
 I
 transferred
@@ -415,6 +434,7 @@ on 12/6/26 6:00pm UTC
 from wallet.denise
 to wallet.daniel
 for Shared holiday gift basket split
+tags crypto gift
 
 I
 transferred

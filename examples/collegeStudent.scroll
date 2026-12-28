@@ -257,6 +257,7 @@ $650.00
 on 1/8/26 8:00am Eastern
 to communitybank.checking
 for Spring grant refund
+tags tuition
 
 I
 paid
@@ -266,6 +267,7 @@ $172.40
 on 1/9/26 8:00am Eastern
 from communitybank.checking
 for Spring textbooks
+tags education
 
 University library
 paid
@@ -422,6 +424,7 @@ on 1/21/26 9:00am Eastern
 from coinbase
 for Bought 0.002 BTC at $90,000
 transactionId CB-100241
+tags crypto
 
 Coinbase
 paid
@@ -431,6 +434,7 @@ me
 on 1/21/26 9:01am Eastern
 to coinbase.bitcoin
 for Bought 0.002 BTC at $90,000
+tags crypto
 
 I
 paid
@@ -485,6 +489,7 @@ $64.00
 on 1/28/26 9:00am Eastern
 from coinbase
 for Bought 0.02 ETH at $3,200
+tags crypto
 
 Coinbase
 paid
@@ -494,6 +499,7 @@ me
 on 1/28/26 9:01am Eastern
 to coinbase.ethereum
 for Bought 0.02 ETH at $3,200
+tags crypto
 
 I
 paid
@@ -592,6 +598,7 @@ $60
 on 2/8/26 4:35pm UTC
 from communitybank.checking
 for Bought 60 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 Breckchain
 paid
@@ -601,6 +608,7 @@ me
 on 2/8/26 4:36pm UTC
 to breckchain.wallet
 for Bought 60 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 University library
 paid
@@ -622,6 +630,7 @@ coinbase.exchange
 on 2/10/26 9:00am Eastern
 from coinbase.bitcoin
 for Sold 0.0005 BTC at $100,000
+tags crypto
 
 Coinbase
 paid
@@ -631,6 +640,7 @@ $50.00
 on 2/10/26 9:01am Eastern
 to coinbase
 for Sold 0.0005 BTC at $100,000 · gain $5.00
+tags crypto
 
 I
 transferred
@@ -678,6 +688,7 @@ on 2/18/26 9:00am Eastern
 from coinbase.bitcoin
 to wallet.bitcoin
 for Move BTC to personal wallet
+tags crypto
 
 Campus science club
 paid
@@ -687,6 +698,7 @@ $40.00
 on 2/20/26 8:00am Eastern
 to venmo
 for Reimbursement for club supplies
+tags reimbursable
 
 I
 paid
@@ -779,6 +791,7 @@ staking
 on 3/6/26 9:00am Eastern
 to coinbase.ethereum
 for ETH staking reward
+tags crypto
 
 // Ethan receives $90 via Bank of Breck from Daniel Reyes for tutoring his sister.
 
@@ -790,6 +803,7 @@ $90
 on 3/8/26 6:00pm UTC
 to bankofbreck.checking
 for Biology and stats tutoring for sister MCAT prep
+tags education
 
 University library
 paid
@@ -828,6 +842,7 @@ $45.00
 on 3/14/26 9:00am Eastern
 from coinbase
 for Bought 0.015 ETH at $3,000
+tags crypto
 
 Coinbase
 paid
@@ -837,6 +852,7 @@ me
 on 3/14/26 9:01am Eastern
 to coinbase.ethereum
 for Bought 0.015 ETH at $3,000
+tags crypto
 
 // March: Ethan and his friends take a budget spring-break trip to a nearby city.
 
@@ -1070,6 +1086,7 @@ $110
 on 4/26/26 6:00pm UTC
 to bankofbreck.checking
 for Online biology tutoring sessions for Ava
+tags kids education
 
 I
 transferred
@@ -1165,6 +1182,7 @@ me
 on 5/12/26 6:00pm UTC
 to breckchain.wallet
 for Micro-grant for open-source biology data script
+tags crypto business
 
 I
 paid
@@ -1569,6 +1587,7 @@ daniel.breckchain
 on 7/14/26 6:00pm UTC
 from breckchain.wallet
 for Resume and LinkedIn review for lab internship
+tags crypto career
 
 I
 paid
@@ -1578,6 +1597,7 @@ breckchain.validators
 on 7/14/26 6:01pm UTC
 from breckchain.wallet
 for Breckchain network fee
+tags crypto network-fee
 
 // Ethan turns 19 in July. His grandmother sends money and asks him to buy something fun.
 
@@ -1589,6 +1609,7 @@ $100.00
 on 7/15/26 8:00am Eastern
 to venmo
 for Birthday gift from grandmother
+tags gift
 
 I
 paid
@@ -1711,6 +1732,7 @@ me
 on 8/5/26 6:00pm UTC
 to breckchain.wallet
 for Peer-to-peer breck trade for crypto portfolio test
+tags crypto
 
 I
 paid
@@ -1750,6 +1772,7 @@ $1850.00
 on 8/12/26 8:00am Eastern
 to communitybank.checking
 for Fall scholarship and grant refund
+tags tuition
 
 I
 paid
@@ -1768,6 +1791,7 @@ $186.50
 on 8/14/26 8:00am Eastern
 from communitybank.checking
 for Used textbooks
+tags education
 
 // August: Settling into his apartment, Ethan buys ether at about $3,500.
 
@@ -1844,6 +1868,7 @@ on 8/22/26 8:01am Eastern
 from communitybank.checking
 to communitybank.savings
 for Set aside aid for later in the semester
+tags tuition
 
 Campus bookstore
 paid
@@ -1945,6 +1970,7 @@ $45.00
 on 9/9/26 8:00am Eastern
 from student.visa
 for Biology lab supplies
+tags education
 
 University library
 paid
@@ -2152,6 +2178,7 @@ me
 on 10/11/26 6:00pm UTC
 to breckchain.wallet
 for Fall midterm biology study sessions for Ava
+tags crypto kids education
 
 I
 paid
@@ -2344,6 +2371,7 @@ $80
 on 11/15/26 6:00pm UTC
 from bankofbreck.checking
 for Student ticket for Brightpath founder workshop
+tags education
 
 I
 paid
@@ -2364,6 +2392,7 @@ breckchain.treasury
 on 11/20/26 6:00pm UTC
 from breckchain.wallet
 for Sold 50 brecks back to Breckchain treasury ($1/breck)
+tags crypto
 
 I
 paid
@@ -2382,6 +2411,7 @@ $50
 on 11/20/26 6:02pm UTC
 to communitybank.checking
 for Sold 50 brecks back to Breckchain treasury ($1/breck)
+tags crypto
 
 I
 paid
@@ -2672,6 +2702,7 @@ $68.00
 on 12/18/26 8:01am Eastern
 from communitybank.checking
 for Holiday gifts for family
+tags gift
 
 I
 paid

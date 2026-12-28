@@ -322,6 +322,7 @@ $1140.00
 on 1/2/26 8:01am Central
 from homebank.checking
 for Mortgage interest and escrow · January
+tags tax-deductible
 
 Child support
 paid
@@ -358,6 +359,7 @@ $110.00
 on 1/5/26 8:01am Central
 from homebank.checking
 for School lunch accounts for both children
+tags kids
 
 I
 borrowed
@@ -396,6 +398,7 @@ $146.00
 on 1/8/26 8:01am Central
 from homebank.checking
 for Winter boots and coats for the children
+tags kids
 
 Employer retirement
 paid
@@ -423,6 +426,7 @@ $180.00
 on 1/11/26 8:00am Central
 from homebank.checking
 for Leo after-school program
+tags kids
 
 County medical office
 paid
@@ -596,6 +600,7 @@ $1140.00
 on 2/2/26 8:01am Central
 from homebank.checking
 for Mortgage interest and escrow · February
+tags tax-deductible
 
 Child support
 paid
@@ -683,6 +688,7 @@ $200
 on 2/5/26 4:35pm UTC
 from homebank.checking
 for Bought 200 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 Breckchain
 paid
@@ -692,6 +698,7 @@ me
 on 2/5/26 4:36pm UTC
 to breckchain.wallet
 for Bought 200 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 I
 borrowed
@@ -766,6 +773,7 @@ $45.00
 on 2/14/26 8:01am Central
 from family.visa
 for Ava birthday gift
+tags gift
 
 County medical office
 paid
@@ -928,6 +936,7 @@ $1140.00
 on 3/2/26 8:01am Central
 from homebank.checking
 for Mortgage interest and escrow · March
+tags tax-deductible
 
 Child support
 paid
@@ -1322,6 +1331,7 @@ $420
 on 4/14/26 5:00pm UTC
 from bankofbreck.checking
 for Custom mudroom bench and coat rack from Hale Woodworks
+tags home
 
 County medical office
 paid
@@ -1450,6 +1460,7 @@ $110
 on 4/26/26 6:00pm UTC
 from bankofbreck.checking
 for Online biology tutoring sessions for Ava
+tags kids education
 
 I
 paid
@@ -1777,6 +1788,7 @@ $95.00
 on 5/28/26 8:02am Central
 from homebank.checking
 for Leo end-of-year field trip
+tags kids
 
 County medical office
 paid
@@ -1934,6 +1946,7 @@ $240
 on 6/16/26 5:00pm UTC
 to bankofbreck.checking
 for User research interview and product feedback for Brightpath
+tags business
 
 I
 transferred
@@ -2342,6 +2355,7 @@ $65
 on 7/29/26 5:00pm UTC
 to bankofbreck.checking
 for Split cost of community photo book print run
+tags community
 
 County medical office
 paid
@@ -2461,6 +2475,7 @@ $168.90
 on 8/13/26 8:00am Central
 from family.visa
 for Back-to-school clothes and supplies
+tags kids
 
 County medical office
 paid
@@ -2715,6 +2730,7 @@ $125.00
 on 9/9/26 8:01am Central
 from homebank.checking
 for Ava soccer registration
+tags kids
 
 I
 paid
@@ -2809,6 +2825,7 @@ marcus.breckchain
 on 9/19/26 6:00pm UTC
 from breckchain.wallet
 for Cedar planter boxes for front porch
+tags crypto home
 
 I
 paid
@@ -3047,6 +3064,7 @@ ethan.breckchain
 on 10/11/26 6:00pm UTC
 from breckchain.wallet
 for Fall midterm biology study sessions for Ava
+tags crypto kids education
 
 I
 paid
@@ -3343,6 +3361,7 @@ $280.00
 on 11/12/26 8:00am Central
 from homebank.checking
 for Ava driving lessons
+tags kids
 
 Ava
 paid
@@ -3507,6 +3526,7 @@ owen.breckchain
 on 11/28/26 6:00pm UTC
 from breckchain.wallet
 for Group charity toy drive match pool
+tags crypto tax-deductible donation
 
 I
 paid
@@ -3590,6 +3610,7 @@ $115.00
 on 12/5/26 8:01am Central
 from homebank.checking
 for Leo birthday gift · basketball shoes
+tags gift
 
 I
 borrowed
@@ -3619,6 +3640,7 @@ daniel.breckchain
 on 12/6/26 6:00pm UTC
 from breckchain.wallet
 for Shared holiday gift basket split
+tags crypto gift
 
 I
 paid
@@ -3718,6 +3740,7 @@ $210.00
 on 12/17/26 8:01am Central
 from family.visa
 for Holiday gifts for Ava and Leo
+tags kids gift
 
 I
 paid

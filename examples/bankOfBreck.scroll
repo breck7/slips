@@ -71,6 +71,7 @@ $250000
 on 1/1/26 12:10pm UTC
 to reserves.cash
 for Initial paid-in bank capital
+tags business
 
 I
 transferred
@@ -80,6 +81,7 @@ on 1/1/26 12:15pm UTC
 from reserves.cash
 to operating.checking
 for Annual operating budget allocation
+tags business
 
 I
 paid
@@ -89,6 +91,7 @@ $3200
 on 1/15/26 6:00pm UTC
 from operating.checking
 for January core ledger servers and compliance hosting
+tags business tax-deductible
 
 // Owen Brooks opens a Bank of Breck checking account and funds it with $1500.
 
@@ -298,6 +301,7 @@ $3200
 on 2/15/26 6:00pm UTC
 from operating.checking
 for February core ledger servers and compliance hosting
+tags business tax-deductible
 
 // Bank of Breck originates a $3,000 small-business loan to Marcus Hale, crediting his checking account directly.
 
@@ -322,6 +326,7 @@ $3000
 .
 on 3/5/26 5:05pm UTC
 for Bank of Breck small-business shop expansion loan (Marcus Hale)
+tags business loan
 
 I
 borrowed
@@ -330,6 +335,7 @@ $3000
 on 3/5/26 5:06pm UTC
 from deposits.marcus
 for Bank of Breck small-business shop expansion loan proceeds (Marcus Hale)
+tags business loan
 
 // Internal Bank of Breck transfer: Daniel Reyes pays Ethan Ellison $90 (Biology and stats tutoring for sister MCAT prep).
 
@@ -340,6 +346,7 @@ $90
 .
 on 3/8/26 6:00pm UTC
 for Biology and stats tutoring for sister MCAT prep (debit Daniel Reyes)
+tags education
 
 I
 borrowed
@@ -348,6 +355,7 @@ $90
 on 3/8/26 6:01pm UTC
 from deposits.ethan
 for Biology and stats tutoring for sister MCAT prep (credit Ethan Ellison)
+tags education
 
 I
 paid
@@ -357,6 +365,7 @@ $3350
 on 3/15/26 6:00pm UTC
 from operating.checking
 for March core ledger servers and audit tooling
+tags business tax-deductible
 
 // Internal Bank of Breck transfer: Owen Brooks pays Marcus Hale $950 (Custom walnut conference table for Brightpath office).
 
@@ -367,6 +376,7 @@ $950
 .
 on 3/18/26 5:00pm UTC
 for Custom walnut conference table for Brightpath office (debit Owen Brooks)
+tags business tax-deductible
 
 I
 borrowed
@@ -375,6 +385,7 @@ $950
 on 3/18/26 5:01pm UTC
 from deposits.marcus
 for Custom walnut conference table for Brightpath office (credit Marcus Hale)
+tags business tax-deductible
 
 Owen Brooks
 paid
@@ -384,6 +395,7 @@ $15
 on 3/18/26 5:05pm UTC
 to deposits.owen
 for Same-day Bank of Breck priority transfer fee (Owen Brooks)
+tags business
 
 I
 transferred
@@ -402,6 +414,7 @@ $15
 on 4/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (4/2026) (Marcus Hale)
+tags business tax-deductible
 
 // Internal Bank of Breck transfer: Denise Carter pays Marcus Hale $420 (Custom mudroom bench and coat rack from Hale Woodworks).
 
@@ -412,6 +425,7 @@ $420
 .
 on 4/14/26 5:00pm UTC
 for Custom mudroom bench and coat rack from Hale Woodworks (debit Denise Carter)
+tags home
 
 I
 borrowed
@@ -420,6 +434,7 @@ $420
 on 4/14/26 5:01pm UTC
 from deposits.marcus
 for Custom mudroom bench and coat rack from Hale Woodworks (credit Marcus Hale)
+tags home
 
 I
 paid
@@ -429,6 +444,7 @@ $3200
 on 4/15/26 6:00pm UTC
 from operating.checking
 for April core ledger servers and compliance hosting
+tags business tax-deductible
 
 // Internal Bank of Breck transfer: Denise Carter pays Ethan Ellison $110 (Online biology tutoring sessions for Ava).
 
@@ -439,6 +455,7 @@ $110
 .
 on 4/26/26 6:00pm UTC
 for Online biology tutoring sessions for Ava (debit Denise Carter)
+tags kids education
 
 I
 borrowed
@@ -447,6 +464,7 @@ $110
 on 4/26/26 6:01pm UTC
 from deposits.ethan
 for Online biology tutoring sessions for Ava (credit Ethan Ellison)
+tags kids education
 
 I
 transferred
@@ -465,6 +483,7 @@ $15
 on 5/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (5/2026) (Marcus Hale)
+tags business tax-deductible
 
 I
 paid
@@ -484,6 +503,7 @@ $350
 .
 on 5/28/26 6:00pm UTC
 for Freelance campaign analytics audit for Brightpath (debit Owen Brooks)
+tags business
 
 I
 borrowed
@@ -492,6 +512,7 @@ $350
 on 5/28/26 6:01pm UTC
 from deposits.daniel
 for Freelance campaign analytics audit for Brightpath (credit Daniel Reyes)
+tags business
 
 I
 transferred
@@ -510,6 +531,7 @@ $15
 on 6/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (6/2026) (Marcus Hale)
+tags business tax-deductible
 
 // Owen Brooks deposits an additional $1,000 into his checking account.
 
@@ -548,6 +570,7 @@ $240
 .
 on 6/16/26 5:00pm UTC
 for User research interview and product feedback for Brightpath (debit Owen Brooks)
+tags business
 
 I
 borrowed
@@ -556,6 +579,7 @@ $240
 on 6/16/26 5:01pm UTC
 from deposits.denise
 for User research interview and product feedback for Brightpath (credit Denise Carter)
+tags business
 
 // Internal Bank of Breck transfer: Daniel Reyes pays Marcus Hale $180 (Handcrafted walnut bookshelf for Denver apartment).
 
@@ -632,6 +656,7 @@ $15
 on 7/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (7/2026) (Marcus Hale)
+tags business tax-deductible
 
 I
 paid
@@ -651,6 +676,7 @@ $65
 .
 on 7/29/26 5:00pm UTC
 for Split cost of community photo book print run (debit Daniel Reyes)
+tags community
 
 I
 borrowed
@@ -659,6 +685,7 @@ $65
 on 7/29/26 5:01pm UTC
 from deposits.denise
 for Split cost of community photo book print run (credit Denise Carter)
+tags community
 
 I
 transferred
@@ -677,6 +704,7 @@ $15
 on 8/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (8/2026) (Marcus Hale)
+tags business tax-deductible
 
 I
 paid
@@ -704,6 +732,7 @@ $15
 on 9/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (9/2026) (Marcus Hale)
+tags business tax-deductible
 
 // Marcus Hale withdraws $400 from his Bank of Breck checking account.
 
@@ -742,6 +771,7 @@ $15
 on 10/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (10/2026) (Marcus Hale)
+tags business tax-deductible
 
 I
 paid
@@ -769,6 +799,7 @@ $15
 on 11/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (11/2026) (Marcus Hale)
+tags business tax-deductible
 
 I
 paid
@@ -788,6 +819,7 @@ $80
 .
 on 11/15/26 6:00pm UTC
 for Student ticket for Brightpath founder workshop (debit Ethan Ellison)
+tags education
 
 I
 borrowed
@@ -796,6 +828,7 @@ $80
 on 11/15/26 6:01pm UTC
 from deposits.owen
 for Student ticket for Brightpath founder workshop (credit Owen Brooks)
+tags education
 
 I
 transferred
@@ -814,6 +847,7 @@ $15
 on 12/5/26 5:01pm UTC
 to deposits.marcus
 for Bank of Breck shop loan interest (12/2026) (Marcus Hale)
+tags business tax-deductible
 
 // Internal Bank of Breck transfer: Ethan Ellison pays Marcus Hale $85 (Custom walnut desk organizer for apartment).
 

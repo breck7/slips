@@ -375,6 +375,7 @@ $2200.00
 on 1/2/26 8:00am Pacific
 from brightpath.checking
 for Office rent · January
+tags business tax-deductible
 
 I
 transferred
@@ -402,6 +403,7 @@ $850.00
 on 1/3/26 8:00am Pacific
 from brightpath.checking
 for Cloud hosting
+tags business tax-deductible
 
 I
 paid
@@ -411,6 +413,7 @@ $980.00
 on 1/4/26 8:00am Pacific
 from family.checking
 for Preschool tuition
+tags tuition kids
 
 I
 borrowed
@@ -438,6 +441,7 @@ $480.00
 on 1/7/26 8:00am Pacific
 from brightpath.checking
 for Business insurance
+tags business tax-deductible
 
 I
 paid
@@ -548,6 +552,7 @@ $1000.00
 on 1/18/26 8:01am Pacific
 from family.checking
 for Monthly savings contribution to son's college plan
+tags kids education
 
 I
 updated
@@ -599,6 +604,7 @@ $300
 on 1/18/26 4:35pm UTC
 from family.checking
 for Bought 300 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 Breckchain
 paid
@@ -608,6 +614,7 @@ me
 on 1/18/26 4:36pm UTC
 to breckchain.wallet
 for Bought 300 brecks from Breckchain treasury ($1/breck)
+tags crypto
 
 I
 paid
@@ -734,6 +741,7 @@ $980.00
 on 2/4/26 8:00am Pacific
 from family.checking
 for Preschool tuition
+tags tuition kids
 
 I
 borrowed
@@ -846,6 +854,7 @@ $10000.00
 on 2/12/26 9:03am Pacific
 from family.brokerage
 for Angel check · SAFE in Lumen Robotics
+tags angel-investment
 
 Lumen Robotics
 paid
@@ -855,6 +864,7 @@ $10000.00
 on 2/12/26 9:04am Pacific
 to angel.lumen
 for SAFE in Lumen Robotics recorded at cost
+tags angel-investment
 
 // Owen and his wife celebrate their wedding anniversary.
 
@@ -911,6 +921,7 @@ $1000.00
 on 2/18/26 8:01am Pacific
 from family.checking
 for Monthly savings contribution to son's college plan
+tags kids education
 
 I
 transferred
@@ -1046,6 +1057,7 @@ $980.00
 on 3/4/26 8:00am Pacific
 from family.checking
 for Preschool tuition
+tags tuition kids
 
 I
 borrowed
@@ -1166,6 +1178,7 @@ $1000.00
 on 3/18/26 8:01am Pacific
 from family.checking
 for Monthly savings contribution to son's college plan
+tags kids education
 
 I
 transferred
@@ -1186,6 +1199,7 @@ $950
 on 3/18/26 5:00pm UTC
 from bankofbreck.checking
 for Custom walnut conference table for Brightpath office
+tags business tax-deductible
 
 I
 paid
@@ -1195,6 +1209,7 @@ $15
 on 3/18/26 5:05pm UTC
 from bankofbreck.checking
 for Same-day Bank of Breck priority transfer fee
+tags business
 
 I
 paid
@@ -1696,6 +1711,7 @@ ethan.breckchain
 on 5/12/26 6:00pm UTC
 from breckchain.wallet
 for Micro-grant for open-source biology data script
+tags crypto business
 
 I
 paid
@@ -1705,6 +1721,7 @@ breckchain.validators
 on 5/12/26 6:01pm UTC
 from breckchain.wallet
 for Breckchain network fee
+tags crypto network-fee
 
 // May: Owen invests $8,000 in Harbor Health, a clinic scheduling startup, through a convertible note.
 
@@ -1737,6 +1754,7 @@ $8000.00
 on 5/14/26 9:03am Pacific
 from family.brokerage
 for Angel check · convertible note in Harbor Health
+tags angel-investment
 
 Harbor Health
 paid
@@ -1746,6 +1764,7 @@ $8000.00
 on 5/14/26 9:04am Pacific
 to angel.harbor
 for Convertible note in Harbor Health recorded at cost
+tags angel-investment
 
 I
 transferred
@@ -1912,6 +1931,7 @@ $350
 on 5/28/26 6:00pm UTC
 from bankofbreck.checking
 for Freelance campaign analytics audit for Brightpath
+tags business
 
 Brightpath customers
 paid
@@ -2032,6 +2052,7 @@ $680.00
 on 6/10/26 8:01am Pacific
 from brightpath.checking
 for Travel to investor meeting
+tags business reimbursable
 
 // Owen moves another $1,000 into his Bank of Breck checking account ahead of summer projects.
 
@@ -2081,6 +2102,7 @@ $240
 on 6/16/26 5:00pm UTC
 from bankofbreck.checking
 for User research interview and product feedback for Brightpath
+tags business
 
 I
 borrowed
@@ -2619,6 +2641,7 @@ $680.00
 on 8/11/26 8:00am Pacific
 from family.visa
 for Flights to customer conference
+tags business reimbursable
 
 I
 paid
@@ -2639,6 +2662,7 @@ on 8/13/26 8:00am Pacific
 from brightpath.checking
 to family.checking
 for Reimburse founder for business travel
+tags business reimbursable
 
 // August: Owen buys $5,000 of equity in Cedar Analytics, a small data startup, in its seed round.
 
@@ -2671,6 +2695,7 @@ $5000.00
 on 8/13/26 9:03am Pacific
 from family.brokerage
 for Angel check · equity in Cedar Analytics
+tags angel-investment
 
 Cedar Analytics
 paid
@@ -2680,6 +2705,7 @@ $5000.00
 on 8/13/26 9:04am Pacific
 to angel.cedar
 for Equity in Cedar Analytics recorded at cost
+tags angel-investment
 
 I
 borrowed
@@ -2790,6 +2816,7 @@ marcus.breckchain
 on 8/22/26 6:00pm UTC
 from breckchain.wallet
 for Standing desk riser and shelf build for home office
+tags crypto business tax-deductible
 
 I
 paid
@@ -3298,6 +3325,7 @@ $5000.00
 on 10/15/26 9:00am Pacific
 from family.brokerage
 for Follow-on angel check · Lumen Robotics
+tags angel-investment
 
 Lumen Robotics
 paid
@@ -3307,6 +3335,7 @@ $5000.00
 on 10/15/26 9:01am Pacific
 to angel.lumen
 for Follow-on investment in Lumen Robotics at cost
+tags angel-investment
 
 // A prospective enterprise customer requires a security audit before signing.
 
@@ -3419,6 +3448,7 @@ me
 on 10/24/26 6:00pm UTC
 to breckchain.wallet
 for Startup playbook and founder Q&A dinner split
+tags crypto business
 
 I
 paid
@@ -3603,6 +3633,7 @@ $80
 on 11/15/26 6:00pm UTC
 to bankofbreck.checking
 for Student ticket for Brightpath founder workshop
+tags education
 
 I
 borrowed
@@ -3681,6 +3712,7 @@ $9000.00
 .
 on 11/19/26 9:00am Pacific
 for Cedar Analytics exit value · gain $4,000.00
+tags angel-investment
 
 I
 transferred
@@ -3690,6 +3722,7 @@ on 11/19/26 9:01am Pacific
 from angel.cedar
 to family.brokerage
 for Cedar Analytics acquisition proceeds
+tags angel-investment
 
 I
 updated
@@ -3789,6 +3822,7 @@ me
 on 11/28/26 6:00pm UTC
 to breckchain.wallet
 for Group charity toy drive match pool
+tags crypto tax-deductible donation
 
 Brightpath customers
 paid
@@ -3919,6 +3953,7 @@ $0.00
 .
 on 12/10/26 9:00am Pacific
 for Harbor Health shut down · write-down of $8,000.00
+tags angel-investment
 
 I
 transferred
@@ -3991,6 +4026,7 @@ $420.00
 on 12/16/26 8:00am Pacific
 from family.visa
 for Holiday gifts for family
+tags gift
 
 I
 borrowed
@@ -4027,6 +4063,7 @@ $500.00
 on 12/18/26 8:02am Pacific
 from family.checking
 for Year-end family donation
+tags tax-deductible donation
 
 I
 paid

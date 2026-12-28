@@ -50,7 +50,7 @@ slipRequestIdAtom
  paint constant
 
 slipTagAtom
- description Single account tag token (e.g. checking, debt, crypto, business, emergencyFund).
+ description Single tag token used on accounts or slips (e.g. checking, debt, crypto, business, tax-deductible).
  regex ^[A-Za-z0-9_-]+$
  paint constant
 
@@ -188,13 +188,13 @@ urlParser
  example
   url https://bank.breck.lol
 
-accountTagsParser
- cue accountTags
- description Comma- or space-separated tags list for createAccount or updateAccount.
+slipsTagsParser
+ cue tags
+ description Space-separated tags (commas also accepted). On createAccount or updateAccount, sets the account's tags; on an ordinary transaction slip (paid, deposit, transferred, ...), labels that slip, e.g. for search. Named slipsTagsParser so it does not clash with Scroll's built-in scrollTagsParser (cue tags).
  extends abstractStringMeasureParser
  float sortIndex 15
  example
-  accountTags checking business
+  tags tax-deductible business
 
 requestParser
  cue request
