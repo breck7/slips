@@ -485,6 +485,8 @@ css
  .hw-slip.hw-out,.hw-under.hw-out{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),linear-gradient(162deg,#fcf0ed 0%,#f7e3de 55%,#f1d6d0 100%);border:1px solid rgba(154,68,60,.3)}
  .hw-slip.hw-neu,.hw-under.hw-neu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),linear-gradient(162deg,#fcf9f2 0%,#f5f0e4 55%,#ede6d6 100%);border:1px solid rgba(118,108,92,.34)}
  .hw-slip.hw-exp,.hw-under.hw-exp{border-style:dashed}
+ /* ===== zoomed slip viewer paper matches the clicked pile slip color (same direction + amount shade) ===== */
+ .hw-slip.hw-matched{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),var(--slip-paper);border-color:color-mix(in srgb,var(--slip-paper) 70%,#13221c)}
  .hw-nav-side{position:relative;display:flex;flex-direction:column;align-items:center;z-index:40}
  .slip-file-btn{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:999px;color:rgba(255,255,255,.48);cursor:pointer;z-index:40;pointer-events:auto;transition:color .12s,background .12s,scale .08s}
  .slip-file-btn:hover{color:rgba(255,255,255,.86);background:rgba(255,255,255,.10)}
@@ -2839,10 +2841,21 @@ script
    return "translate(" + (f[0] + j) + "px," + f[1] + "px) rotate(" + (f[2] + j * 0.3).toFixed(2) + "deg)";
   }
   const HW_OFF = "translate(calc(50vw + 260px),-24px) rotate(16deg)";
+  // Paper color of a slip in the board piles: amount-shaded green (in) / red (out), white for transfers.
+  function slipPaperColor(t) {
+   const m = txMeta(t), amt = Math.abs(Number(t.amount) || 0);
+   return txShade(m.sign, amt) || "#fffefb";
+  }
+  // Paint a zoomed viewer slip with its pile color. Font colors stay the same on every slip.
+  function applySlipPaper(el, t) {
+   el.classList.add("hw-matched");
+   el.style.setProperty("--slip-paper", slipPaperColor(t));
+  }
   function makeHwSlip(o) {
    const el = document.createElement("div");
    const expected = o.t.kind === "bill" || o.t.kind === "income";
    el.className = "hw-slip " + slipStock(o.t) + " " + slipTone(o.t);
+   applySlipPaper(el, o.t);
    el.dataset.idx = String(o.idx);
    el.innerHTML = '<div class="hw-scroll-lines">' + slipLinesHtml(o.t) + (expected ? slipCheckHtml(o.t, o.idx) : "") + "</div>";
    return el;
