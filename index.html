@@ -18058,19 +18058,16 @@ button.paper:active{scale:.96}</style>
  }
  function submitRawForm(form) {
   const ta = $(".raw-tx", form), err = $(".raw-err", form);
-  err.textContent = "";
-  const res = validateSlipsText(ta.value);
-  if (res.error) { err.textContent = res.error + (res.detail ? " " + res.detail : ""); return; }
+  if (err) err.textContent = "";
+  const raw = ta ? ta.value : "";
+  const blocks = String(raw).replace(/\r\n?/g, "\n").split(/\n[ \t]*\n/).map(parseBlock).filter(o => Object.keys(o).length);
+  if (!blocks.length) return;
   const now = formatHumanTime(nowSec());
-  const txs = res.txs.map(t => t.time ? t : Object.assign({}, t, { time: now }));
-  let log = fullLog();
-  txs.forEach((t, i) => {
-   if (err.textContent) return;
-   const before = replay(log);
-   log = log.concat([txs[i]]);
-   if (!rawApplied(before, replay(log), txs[i])) { err.textContent = "Slip " + (i + 1) + " (" + txs[i].command + ") could not be applied. Check the ids, amounts, and balances."; return; }
+  const txs = blocks.map(t => {
+   const o = Object.assign({}, t);
+   if (!o.time) o.time = now;
+   return o;
   });
-  if (err.textContent) return;
   txs.forEach(t => txLog.push(t));
   refresh();
   closeAndClear();
