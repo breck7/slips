@@ -467,7 +467,7 @@ css
  #modal-detail.slip-mode .modal-body{padding:0;overflow:visible;display:block}
  /* Transparent wrappers around the zoomed stack let backdrop clicks through; only the visible slip and nav buttons catch clicks. */
  #modal-detail.slip-mode .modal-card,#modal-detail.slip-mode .modal-body,#modal-detail.slip-mode .hw-viewer,#modal-detail.slip-mode .hw-stack{pointer-events:none}
- #modal-detail.slip-mode .hw-stack .hw-slip.hw-top,#modal-detail.slip-mode .hw-nav-btn,#modal-detail.slip-mode .slip-file-btn{pointer-events:auto}
+ #modal-detail.slip-mode .hw-stack .hw-slip,#modal-detail.slip-mode .hw-nav-btn,#modal-detail.slip-mode .slip-file-btn{pointer-events:auto}
  .cal-day.has,.cal-day.has *{cursor:pointer}
  .hw-viewer{display:flex;align-items:center;gap:14px}
  .hw-stack{position:relative;flex:1 1 auto;min-width:0;margin:26px 22px 30px 12px;isolation:isolate}
@@ -928,7 +928,7 @@ css
  .hw-stack{position:relative;flex:0 0 auto;width:min(360px,84vw);height:min(560px,calc(100vh - 48px));margin:0;overflow:visible}
  .hw-stack .hw-slip{position:absolute;top:0;left:0;width:100%;min-height:0;margin:0;transform-origin:50% 30%;transition:transform 260ms cubic-bezier(0.22, 1, 0.36, 1),opacity 260ms ease;will-change:transform}
  .hw-stack .hw-slip.hw-top{pointer-events:auto}
- .hw-stack .hw-slip:not(.hw-top){pointer-events:none}
+ .hw-stack .hw-slip:not(.hw-top){pointer-events:auto;cursor:pointer}
  .hw-stack .hw-slip:not(.hw-top) .hw-check-row{pointer-events:none}
  .hw-stack .hw-slip.hw-notrans{transition:none!important}
  .hw-stack .hw-slip.hw-thrown-real{z-index:40!important;pointer-events:none}
@@ -2444,15 +2444,13 @@ script
    rerenderPeg(true);
   });
   // ===== paper world map board: offline geography from geo.scroll, slips stacked by place =====
-  const MAP_ZOOM_KEY = "slips.mapZoom";
   const MAP_ZOOM_LEVELS = ["world", "country", "state", "city"];
   const MAP_ASPECT = 360 / 145;
   let geoCache = null;
-  let mapZoom = (() => { try { const v = localStorage.getItem(MAP_ZOOM_KEY); return MAP_ZOOM_LEVELS.includes(v) ? v : "world"; } catch (e) { return "world"; } })();
+  let mapZoom = "world"; // restored from the URL on load (see view URL state)
   function setMapZoom(next) {
    if (!MAP_ZOOM_LEVELS.includes(next) || mapZoom === next) return;
    mapZoom = next;
-   try { localStorage.setItem(MAP_ZOOM_KEY, next); } catch (e) {}
    renderChart();
   }
   const normGeoKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -2634,6 +2632,7 @@ script
    const wrap = $("#chart-wrap");
    if (!wrap) return;
    clampCal();
+   syncViewUrl();
    const { scene } = ensureCalShell(wrap);
    if (calBoardMode === "map") return renderMapChart(wrap, scene);
    if (calRange === "3mo") return renderQuarterChart(wrap, scene);
@@ -2899,8 +2898,42 @@ script
    modal.classList.add("slip-mode");
    if (!quiet) runFlipOpen("slip");
   }
+  // Clicking a slip peeking out behind the top of the zoomed stack walks to it with the existing arrow flip animation,
+  // firing the arrow steps in rapid succession (like fast arrow-key presses) rather than waiting for each flip to finish,
+  // in whichever direction (next / prev) is shorter.
+  let stackWalk = 0, stackWalkInternal = false;
+  function cancelStackWalk() { stackWalk++; }
+  function openStackSlip(targetEl) {
+   if (slipClosing || !slipModalOpen() || !targetEl || targetEl.classList.contains("hw-thrown-real")) return;
+   cancelStackWalk();
+   const token = stackWalk;
+   hwFinishPending();
+   const slot = hwStackEls.indexOf(targetEl);
+   if (slot <= 0) return;
+   const curIdx = parseInt(view.arg, 10);
+   const ordered = slipStackOrdered(curIdx);
+   const n = ordered.length;
+   const pos = ordered.findIndex(o => o.idx === curIdx);
+   const targetIdx = parseInt(targetEl.dataset.idx, 10);
+   const tpos = ordered.findIndex(o => o.idx === targetIdx);
+   if (pos < 0 || tpos < 0 || n < 2) return;
+   const forward = (tpos - pos + n) % n, backward = (pos - tpos + n) % n;
+   const dir = backward < forward ? -1 : 1;
+   let remaining = Math.min(forward, backward);
+   const step = () => {
+    if (token !== stackWalk || remaining <= 0 || slipClosing || !slipModalOpen()) return;
+    if (parseInt(view.arg, 10) === targetIdx) return;
+    remaining--;
+    stackWalkInternal = true;
+    try { stepSlip(dir); } finally { stackWalkInternal = false; }
+    if (remaining > 0) setTimeout(step, STACK_WALK_STEP_MS);
+   };
+   step();
+  }
+  const STACK_WALK_STEP_MS = 75; // cadence between rapid arrow steps when walking to a clicked slip
   function stepSlip(delta) {
    if (slipClosing || !view || view.key !== "slip" || !state.slips.length) return;
+   if (!stackWalkInternal) cancelStackWalk();
    hwFinishPending();
    const stack = $("#detail-body .hw-stack");
    if (!stack || !hwStackEls.length) return;
@@ -3288,6 +3321,7 @@ script
    }));
   }
   function closeModals() {
+   cancelStackWalk();
    closeIconPicker();
    if (liftedSlipIdxs) { liftedSlipIdxs = null; syncLiftedSlips(); }
    $("#modal-detail").classList.remove("slip-closing", "account-mode");
@@ -3301,9 +3335,10 @@ script
    view = null; $$(".modal.open").forEach(m => m.classList.remove("open", "slip-mode", "rank-mode"));
   }
   function clearHash() { routeHash = ""; }
-  // Nothing is ever written to the URL: the slips log lives in localStorage and the view lives in memory (routeHash).
+  // The slips log is never written to the URL (it lives in localStorage) and modal routes live in memory (routeHash).
+  // The query string only carries visual view settings (see view URL state).
   let routeHash = "";
-  function cleanUrl() { if (location.search || location.hash) { try { history.replaceState(null, "", location.pathname); } catch (e) {} } }
+  function cleanUrl() { syncViewUrl(true); }
   function goHash(h) { routeHash = h || ""; route(); }
   function stepAccount(dir) {
    const list = [...document.querySelectorAll('#accounts-grid a.picto-box[data-drag-kind="account"]')].map(t => t.getAttribute("data-drag-id")).filter(Boolean);
@@ -4625,6 +4660,8 @@ script
   });
   document.addEventListener("click", e => {
    const fileBtn = e.target.closest && e.target.closest(".slip-file-btn");
+   const stackSlip = e.target.closest && e.target.closest("#modal-detail.slip-mode.open .hw-stack .hw-slip");
+   if (stackSlip && !stackSlip.classList.contains("hw-top")) { e.preventDefault(); openStackSlip(stackSlip); return; }
    if (fileBtn) { e.preventDefault(); e.stopPropagation(); const sidx = parseInt(fileBtn.getAttribute("data-file-slip"), 10); if (Number.isInteger(sidx)) openHistoryAtSlip(sidx); return; }
    const mname = e.target.closest && e.target.closest(".cal-month-name[data-goto-month]");
    if (mname && !mname.closest(".cal-ghost")) { e.preventDefault(); const ym = mname.getAttribute("data-goto-month").split("-").map(Number); calRange = "1mo"; calYear = ym[0]; calMonth = ym[1]; calZoomAnim = "zoom-in"; calSlideDir = 0; renderChart(); return; }
@@ -4899,9 +4936,66 @@ script
   document.addEventListener("keydown", e => { const bad = idBadRe(e.target); if (bad && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && (bad.test(e.key) || dotBlocked(e.target, e.key))) e.preventDefault(); });
   document.addEventListener("input", e => cleanIdInput(e.target));
   document.addEventListener("paste", e => { if (idBadRe(e.target)) setTimeout(() => cleanIdInput(e.target), 0); });
+  // ===== View URL state: visual settings live in the query string so refresh / shared links restore the same view =====
+  // board=map (calendar is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
+  // zoom=country|state|city (map zoom), hide=in,out,neu (hidden slip categories), q=search text.
+  // Defaults are left out, so the default view keeps a clean URL. The slips log itself never goes in the URL.
+  const VIEW_KEYS = ["board", "range", "month", "zoom", "hide", "q"];
+  const ymParam = (y, m) => y + "-" + String(m + 1).padStart(2, "0");
+  // An incoming ?... can be an old shared log (Patch rows like createFile=id=me), view settings, or both.
+  // A part is a view setting only if its key is a view key followed by "=" and it is not a Patch row (which has more "=").
+  function splitIncomingSearch(search) {
+   const raw = String(search || "").replace(/^\?/, "");
+   const view = {}, log = [];
+   raw.split("&").forEach(part => {
+    if (!part) return;
+    const eq = part.indexOf("=");
+    const key = eq > 0 ? part.slice(0, eq) : "";
+    if (eq > 0 && VIEW_KEYS.includes(key) && part.indexOf("=", eq + 1) < 0) {
+     try { view[key] = decodeURIComponent(part.slice(eq + 1).replace(/\+/g, " ")); } catch (e) { view[key] = part.slice(eq + 1); }
+    } else log.push(part);
+   });
+   return { view, log: log.join("&") };
+  }
+  function applyViewParams(v) {
+   if (v.board === "map" || v.board === "calendar") calBoardMode = v.board;
+   if (CAL_RANGES.includes(v.range)) calRange = v.range;
+   const m = /^(\d{4})-(\d{1,2})$/.exec(v.month || "");
+   if (m && +m[2] >= 1 && +m[2] <= 12) { calYear = +m[1]; calMonth = +m[2] - 1; }
+   else if (/^\d{4}$/.test(v.month || "")) calYear = +v.month;
+   if (MAP_ZOOM_LEVELS.includes(v.zoom)) mapZoom = v.zoom;
+   if (v.hide != null) { const hidden = String(v.hide).split(","); ["in", "out", "neu"].forEach(c => { calFilter[c] = !hidden.includes(c); }); }
+   if (v.q != null) calQuery = String(v.q);
+   try { localStorage.removeItem("slips.mapZoom"); } catch (e) {} // old view-only key, now kept in the URL
+  }
+  function viewQuery() {
+   const parts = [];
+   const add = (k, val) => parts.push(k + "=" + encodeURIComponent(val));
+   if (calBoardMode !== "calendar") add("board", calBoardMode);
+   if (calRange !== "1mo") add("range", calRange);
+   const now = new Date();
+   if (calYear !== now.getFullYear() || calMonth !== now.getMonth()) add("month", ymParam(calYear, calMonth));
+   if (mapZoom !== "world") add("zoom", mapZoom);
+   const hidden = ["in", "out", "neu"].filter(c => !calFilter[c]);
+   if (hidden.length) add("hide", hidden.join(","));
+   if (calQuery) add("q", calQuery);
+   return parts.length ? "?" + parts.join("&") : "";
+  }
+  let viewUrlReady = false; // don't touch the URL until boot has read the incoming log / deep link
+  function syncViewUrl(force) {
+   if (!viewUrlReady && !force) return;
+   viewUrlReady = true;
+   const search = viewQuery();
+   if (location.search === search && !location.hash) return;
+   const url = location.pathname + search;
+   try { history.replaceState(history.state, "", url); }
+   catch (e) {}
+  }
   async function boot() {
    const incomingHash = location.hash; // captured before persist() clears the URL
-   let qs = location.search.replace(/^\?/, "");
+   const incoming = splitIncomingSearch(location.search);
+   applyViewParams(incoming.view);
+   let qs = incoming.log;
    if (!qs) { try { qs = localStorage.getItem(LAST_KEY) || ""; } catch (e) {} } // an old shared ?... URL is still read once, then stripped by persist()
    let welcome = false;
    if (qs) {
@@ -4925,10 +5019,10 @@ script
    state = replay(fullLog());
    render();
    persist();
-   // Load an incoming deep link once, then clear the URL.
+   // Load an incoming deep link once, then clear the hash (the view query stays).
    routeHash = incomingHash;
-   cleanUrl();
    route();
+   cleanUrl();
    if (welcome) openWelcome();
   }
   boot();
