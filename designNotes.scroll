@@ -110,7 +110,7 @@ Every account has a currency. USD by default.
 
 Slips supports any type of financial transaction you can imagine using slips.
 
-See examples.scroll for 100 slip examples that represent the most common types of financial transactions.
+See the five full-year stories in the examples folder (collegeStudent.scroll, youngProfessional.scroll, carpenter.scroll, singleMom.scroll, and startupFounder.scroll) for slips that represent the most common types of financial transactions.
 
 
 ...

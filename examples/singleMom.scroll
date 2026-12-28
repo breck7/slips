@@ -1,0 +1,3667 @@
+// Narrative Accounting: Denise Carter, 50, single mother and homeowner.
+// Denise is a salaried W-2 office manager in Minnesota. She owns her home and raises two children:
+// Ava, 16, and Leo, 12. She receives child support and is rebuilding her emergency fund.
+// This fictional story covers January through December 2026.
+//
+// Debt convention: a borrowed slip records a new charge or loan on the debt account,
+// which carries a negative balance. A transfer into that account reduces the debt.
+// When loan money arrives in a bank account, a matching deposit records the cash.
+
+I
+updated
+slips
+.
+on 1/1/26 6:00am Central
+createFile denise
+
+I
+updated
+slips
+.
+on 1/1/26 6:01am Central
+setName Denise Carter
+
+I
+updated
+slips
+.
+on 1/1/26 6:02am Central
+setState MN
+
+I
+updated
+slips
+.
+on 1/1/26 6:03am Central
+createAccount homebank.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:04am Central
+createAccount homebank.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:05am Central
+addTag homebank.savings emergencyFund
+
+I
+updated
+slips
+.
+on 1/1/26 6:06am Central
+addLink homebank.checking homebank.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:07am Central
+createAccount homebank.college
+
+I
+updated
+slips
+.
+on 1/1/26 6:08am Central
+addTag homebank.college collegeFund
+
+I
+updated
+slips
+.
+on 1/1/26 6:09am Central
+addLink homebank.checking homebank.college
+
+I
+updated
+slips
+.
+on 1/1/26 6:10am Central
+createAccount cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:11am Central
+addLink homebank.checking cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:12am Central
+createAccount venmo
+
+I
+updated
+slips
+.
+on 1/1/26 6:13am Central
+addLink homebank.checking venmo
+
+I
+updated
+slips
+.
+on 1/1/26 6:14am Central
+createAccount family.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:15am Central
+addTag family.visa credit
+
+I
+updated
+slips
+.
+on 1/1/26 6:16am Central
+addLink homebank.checking family.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:17am Central
+createAccount home
+
+I
+updated
+slips
+.
+on 1/1/26 6:18am Central
+addTag home asset
+
+I
+updated
+slips
+.
+on 1/1/26 6:19am Central
+addLink homebank.checking home
+
+I
+updated
+slips
+.
+on 1/1/26 6:20am Central
+createAccount homebank.mortgage
+
+I
+updated
+slips
+.
+on 1/1/26 6:21am Central
+addTag homebank.mortgage debt
+
+I
+updated
+slips
+.
+on 1/1/26 6:22am Central
+addLink homebank.checking homebank.mortgage
+
+I
+updated
+slips
+.
+on 1/1/26 6:23am Central
+createAccount employer.retirement
+
+I
+updated
+slips
+.
+on 1/1/26 6:25am Central
+addLink homebank.checking employer.retirement
+
+I
+updated
+slips
+.
+on 1/1/26 6:26am Central
+createAccount car
+
+I
+updated
+slips
+.
+on 1/1/26 6:27am Central
+addTag car asset
+
+I
+updated
+slips
+.
+on 1/1/26 6:28am Central
+addLink homebank.checking car
+
+Opening balance
+paid
+me
+$2400.00
+.
+on 1/1/26 6:29am Central
+to homebank.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$2500.00
+.
+on 1/1/26 6:30am Central
+to homebank.savings
+for Opening balance
+
+Opening balance
+paid
+me
+$5600.00
+.
+on 1/1/26 6:31am Central
+to homebank.college
+for Opening balance
+
+Opening balance
+paid
+me
+$70.00
+.
+on 1/1/26 6:32am Central
+to cash
+for Opening balance
+
+Opening balance
+paid
+me
+$45.00
+.
+on 1/1/26 6:33am Central
+to venmo
+for Opening balance
+
+I
+borrowed
+family.visa
+$650.00
+.
+on 1/1/26 6:34am Central
+from family.visa
+for Opening debt
+
+Opening balance
+paid
+me
+$315000.00
+.
+on 1/1/26 6:35am Central
+to home
+for Opening balance
+
+I
+borrowed
+homebank.mortgage
+$202120.00
+.
+on 1/1/26 6:36am Central
+from homebank.mortgage
+for Opening debt
+
+Opening balance
+paid
+me
+$64080.00
+.
+on 1/1/26 6:37am Central
+to employer.retirement
+for Opening balance
+
+Opening balance
+paid
+me
+$11200.00
+.
+on 1/1/26 6:38am Central
+to car
+for Opening balance
+
+// January: Denise's take-home pay is after income taxes, health insurance, and her payroll retirement
+// contributions.
+
+County medical office
+paid
+me
+$2640.00
+.
+on 1/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 1/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · January
+
+I
+paid
+mortgage.servicer
+$1140.00
+.
+on 1/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · January
+
+Child support
+paid
+me
+$850.00
+.
+on 1/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 1/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 1/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+paid
+school.lunch
+$110.00
+.
+on 1/5/26 8:01am Central
+from homebank.checking
+for School lunch accounts for both children
+
+I
+borrowed
+neighborhood.grocery
+$194.65
+.
+on 1/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 1/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$69.20
+.
+on 1/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+// January: A cold Minnesota winter means new winter boots and coats for both children.
+
+I
+paid
+clothing.store
+$146.00
+.
+on 1/8/26 8:01am Central
+from homebank.checking
+for Winter boots and coats for the children
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 1/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$265.00
+.
+on 1/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 1/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+County medical office
+paid
+me
+$2640.00
+.
+on 1/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 1/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 1/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 1/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 1/18/26 8:00am Central
+from cash
+for Allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$182.40
+.
+on 1/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$61.80
+.
+on 1/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 1/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$55.35
+.
+on 1/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+// Denise also helps pay for her elderly mother's assisted living each month.
+
+I
+paid
+senior.living
+$850.00
+.
+on 1/24/26 8:00am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+snow.removal
+$120.00
+.
+on 1/24/26 8:01am Central
+from homebank.checking
+for Snow removal
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 1/25/26 8:00am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 1/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 1/27/26 8:00am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$5.40
+.
+on 1/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$650.00
+.
+on 1/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 2/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 2/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · February
+
+I
+paid
+mortgage.servicer
+$1140.00
+.
+on 2/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · February
+
+Child support
+paid
+me
+$850.00
+.
+on 2/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 2/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 2/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+paid
+school.lunch
+$110.00
+.
+on 2/5/26 8:01am Central
+from homebank.checking
+for School lunch accounts for both children
+
+I
+borrowed
+neighborhood.grocery
+$206.90
+.
+on 2/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 2/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$64.20
+.
+on 2/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 2/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$250.00
+.
+on 2/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 2/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+// February: Ava turns 16. Denise takes both children out for dinner.
+
+I
+paid
+family.restaurant
+$86.00
+.
+on 2/14/26 8:00am Central
+from homebank.checking
+for Family dinner for Ava's birthday
+
+I
+borrowed
+bookstore
+$45.00
+.
+on 2/14/26 8:01am Central
+from family.visa
+for Ava birthday gift
+
+County medical office
+paid
+me
+$2640.00
+.
+on 2/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 2/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 2/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 2/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 2/18/26 8:00am Central
+from cash
+for Allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$171.80
+.
+on 2/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$61.80
+.
+on 2/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 2/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$55.35
+.
+on 2/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 2/24/26 8:00am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 2/25/26 8:00am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 2/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 2/27/26 8:00am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$5.40
+.
+on 2/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$650.00
+.
+on 2/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 3/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 3/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · March
+
+I
+paid
+mortgage.servicer
+$1140.00
+.
+on 3/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · March
+
+Child support
+paid
+me
+$850.00
+.
+on 3/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 3/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 3/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+paid
+school.lunch
+$110.00
+.
+on 3/5/26 8:01am Central
+from homebank.checking
+for School lunch accounts for both children
+
+I
+borrowed
+neighborhood.grocery
+$182.40
+.
+on 3/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 3/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$69.20
+.
+on 3/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 3/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$205.00
+.
+on 3/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 3/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+// March: Denise receives her tax refund and uses most of it to rebuild her emergency fund.
+
+Federal tax refund
+paid
+me
+$1450.00
+.
+on 3/12/26 8:00am Central
+to homebank.checking
+for Tax refund
+
+I
+transferred
+$1000.00
+.
+on 3/13/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Save tax refund
+
+I
+transferred
+$300.00
+.
+on 3/13/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Add tax refund to college savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 3/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 3/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 3/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 3/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 3/18/26 8:00am Central
+from cash
+for Allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$182.40
+.
+on 3/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$61.80
+.
+on 3/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 3/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$55.35
+.
+on 3/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 3/24/26 8:00am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 3/25/26 8:00am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 3/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 3/27/26 8:00am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$5.40
+.
+on 3/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$650.00
+.
+on 3/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 4/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 4/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · April
+
+I
+paid
+mortgage.servicer
+$1140.00
+.
+on 4/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · April
+
+Child support
+paid
+me
+$850.00
+.
+on 4/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 4/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 4/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+paid
+school.lunch
+$110.00
+.
+on 4/5/26 8:01am Central
+from homebank.checking
+for School lunch accounts for both children
+
+I
+borrowed
+neighborhood.grocery
+$194.65
+.
+on 4/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 4/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$64.20
+.
+on 4/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 4/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$165.00
+.
+on 4/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 4/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+// April: Leo needs dental work not fully covered by insurance. Denise puts the cost on her credit card
+// and plans to pay it down over the coming months.
+
+I
+borrowed
+dentist
+$680.00
+.
+on 4/14/26 8:00am Central
+from family.visa
+for Leo orthodontic consultation and dental work
+
+County medical office
+paid
+me
+$2640.00
+.
+on 4/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 4/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 4/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 4/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 4/18/26 8:00am Central
+from cash
+for Allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$171.80
+.
+on 4/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$61.80
+.
+on 4/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 4/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+paid
+car.service
+$210.00
+.
+on 4/22/26 8:00am Central
+from homebank.checking
+for Spring tire change
+
+I
+borrowed
+household.store
+$55.35
+.
+on 4/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 4/24/26 8:00am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 4/25/26 8:00am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 4/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 4/27/26 8:00am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$5.40
+.
+on 4/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$650.00
+.
+on 4/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 5/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 5/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · May
+
+I
+paid
+mortgage.servicer
+$1140.00
+.
+on 5/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · May
+
+Child support
+paid
+me
+$850.00
+.
+on 5/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 5/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 5/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+paid
+school.lunch
+$110.00
+.
+on 5/5/26 8:01am Central
+from homebank.checking
+for School lunch accounts for both children
+
+I
+borrowed
+neighborhood.grocery
+$206.90
+.
+on 5/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 5/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$69.20
+.
+on 5/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 5/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+// May: Denise and the children plant a small vegetable garden.
+
+I
+paid
+garden.center
+$78.50
+.
+on 5/9/26 8:01am Central
+from homebank.checking
+for Plants and soil for family garden
+
+I
+paid
+electric.gas
+$140.00
+.
+on 5/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+Ava and Leo
+paid
+me
+$15.00
+.
+on 5/10/26 8:01am Central
+to cash
+for Mother's Day cash from selling lemonade
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 5/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+County medical office
+paid
+me
+$2640.00
+.
+on 5/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 5/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 5/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 5/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 5/18/26 8:00am Central
+from cash
+for Allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$182.40
+.
+on 5/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$61.80
+.
+on 5/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+// May: A neighbor sends Denise a payment request for plants for the community garden, but Denise
+// already bought plants for her own garden, so she declines it.
+
+Neighbor
+requested
+Denise
+$35.00
+.
+on 5/20/26 9:00am Central
+for Community garden plants
+
+I
+paid
+music.school
+$90.00
+.
+on 5/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+declined
+r1
+0
+.
+on 5/21/26 9:00am Central
+request r1
+
+I
+borrowed
+household.store
+$55.35
+.
+on 5/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 5/24/26 8:00am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 5/25/26 8:00am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 5/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 5/27/26 8:00am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$5.40
+.
+on 5/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$650.00
+.
+on 5/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+I
+paid
+school.trip
+$95.00
+.
+on 5/28/26 8:02am Central
+from homebank.checking
+for Leo end-of-year field trip
+
+County medical office
+paid
+me
+$2640.00
+.
+on 6/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 6/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · June
+
+I
+paid
+mortgage.servicer
+$1140.00
+.
+on 6/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · June
+
+Child support
+paid
+me
+$850.00
+.
+on 6/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 6/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 6/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+borrowed
+neighborhood.grocery
+$182.40
+.
+on 6/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 6/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$64.20
+.
+on 6/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 6/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$140.00
+.
+on 6/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+// June: School ends, and Leo starts summer day camp while Denise is at work.
+
+I
+paid
+summer.daycamp
+$320.00
+.
+on 6/11/26 8:00am Central
+from homebank.checking
+for Leo summer day camp
+
+County medical office
+paid
+me
+$2640.00
+.
+on 6/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 6/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 6/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+paid
+bookstore
+$48.00
+.
+on 6/16/26 8:02am Central
+from homebank.checking
+for Summer reading books
+
+I
+transferred
+$80.00
+.
+on 6/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 6/18/26 8:00am Central
+from cash
+for Allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$171.80
+.
+on 6/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$61.80
+.
+on 6/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+// June: The furnace needs a repair before the family relies on it again next winter. Denise uses part
+// of her emergency fund.
+
+I
+transferred
+$900.00
+.
+on 6/20/26 8:01am Central
+from homebank.savings
+to homebank.checking
+for Use savings for furnace repair
+
+I
+paid
+heating.service
+$980.00
+.
+on 6/20/26 8:02am Central
+from homebank.checking
+for Furnace repair
+
+I
+paid
+music.school
+$90.00
+.
+on 6/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$55.35
+.
+on 6/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 6/24/26 8:00am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 6/25/26 8:00am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 6/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 6/27/26 8:00am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$5.40
+.
+on 6/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$650.00
+.
+on 6/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+// July: Denise continues to record her take-home pay after income taxes, health insurance, and
+// retirement contributions.
+
+County medical office
+paid
+me
+$2640.00
+.
+on 7/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 7/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · July
+
+I
+paid
+mortgage.servicer
+$1130.00
+.
+on 7/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · July
+
+Child support
+paid
+me
+$850.00
+.
+on 7/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 7/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 7/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+borrowed
+neighborhood.grocery
+$200.65
+.
+on 7/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 7/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$70.20
+.
+on 7/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 7/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$145.00
+.
+on 7/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+summer.daycamp
+$320.00
+.
+on 7/11/26 8:00am Central
+from homebank.checking
+for Leo summer day camp
+
+// July: The children are out of school, and Denise plans inexpensive summer outings.
+
+I
+paid
+city.pool
+$48.00
+.
+on 7/12/26 8:00am Central
+from homebank.checking
+for Family swim passes
+
+County medical office
+paid
+me
+$2640.00
+.
+on 7/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 7/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 7/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 7/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 7/18/26 8:00am Central
+from cash
+for Weekly allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$186.40
+.
+on 7/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$62.80
+.
+on 7/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 7/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$58.35
+.
+on 7/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 7/24/26 11:30am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 7/25/26 11:30am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+// Denise continues paying down the card balance left from Leo's April dental work.
+
+I
+transferred
+$500.00
+.
+on 7/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 7/27/26 11:30am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$6.20
+.
+on 7/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$1000.00
+.
+on 7/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 8/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 8/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · August
+
+I
+paid
+mortgage.servicer
+$1130.00
+.
+on 8/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · August
+
+Child support
+paid
+me
+$850.00
+.
+on 8/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 8/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 8/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+borrowed
+neighborhood.grocery
+$214.90
+.
+on 8/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 8/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$65.20
+.
+on 8/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 8/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$145.00
+.
+on 8/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+summer.daycamp
+$320.00
+.
+on 8/11/26 8:00am Central
+from homebank.checking
+for Leo summer day camp
+
+// August: Back-to-school shopping arrives before the summer camp bills have ended.
+
+I
+borrowed
+school.supplies
+$168.90
+.
+on 8/13/26 8:00am Central
+from family.visa
+for Back-to-school clothes and supplies
+
+County medical office
+paid
+me
+$2640.00
+.
+on 8/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 8/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 8/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 8/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 8/18/26 8:00am Central
+from cash
+for Weekly allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$174.80
+.
+on 8/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$62.80
+.
+on 8/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 8/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+paid
+dentist
+$120.00
+.
+on 8/22/26 8:00am Central
+from homebank.checking
+for Leo dental checkup
+
+I
+borrowed
+household.store
+$58.35
+.
+on 8/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 8/24/26 11:30am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 8/25/26 11:30am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 8/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 8/27/26 11:30am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$6.20
+.
+on 8/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$1000.00
+.
+on 8/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 9/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 9/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · September
+
+I
+paid
+mortgage.servicer
+$1130.00
+.
+on 9/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · September
+
+Child support
+paid
+me
+$850.00
+.
+on 9/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 9/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 9/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+// September: School starts. Ava joins the soccer team, and Denise pays the registration fee.
+
+I
+paid
+school.lunch
+$110.00
+.
+on 9/5/26 8:01am Central
+from homebank.checking
+for School lunch accounts for both children
+
+I
+borrowed
+neighborhood.grocery
+$186.40
+.
+on 9/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 9/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$70.20
+.
+on 9/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 9/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+highschool.athletics
+$125.00
+.
+on 9/9/26 8:01am Central
+from homebank.checking
+for Ava soccer registration
+
+I
+paid
+electric.gas
+$145.00
+.
+on 9/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 9/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+County medical office
+paid
+me
+$2640.00
+.
+on 9/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$150.00
+.
+on 9/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 9/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 9/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 9/18/26 8:00am Central
+from cash
+for Weekly allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$186.40
+.
+on 9/19/26 8:00am Central
+from family.visa
+for Groceries
+
+// September: Denise's sister asks her to chip in for their mother's birthday gift, and Denise approves
+// the request from checking.
+
+Denise's sister
+requested
+Denise
+$60.00
+.
+on 9/19/26 9:00am Central
+for Share of Mom's birthday gift
+
+I
+paid
+fuel.station
+$62.80
+.
+on 9/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+approved
+r2
+0
+.
+on 9/20/26 9:00am Central
+from homebank.checking
+request r2
+
+I
+paid
+music.school
+$90.00
+.
+on 9/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$58.35
+.
+on 9/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+// The water heater fails on a cold morning. Denise uses her emergency fund to replace it.
+
+I
+transferred
+$1400.00
+.
+on 9/24/26 8:00am Central
+from homebank.savings
+to homebank.checking
+for Emergency savings for water heater
+
+I
+paid
+plumbing.service
+$1650.00
+.
+on 9/24/26 8:01am Central
+from homebank.checking
+for Replace broken water heater
+
+I
+paid
+senior.living
+$850.00
+.
+on 9/24/26 11:30am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 9/25/26 11:30am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$500.00
+.
+on 9/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Credit card payment
+
+I
+paid
+children.activities
+$180.00
+.
+on 9/27/26 11:30am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$6.20
+.
+on 9/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$1000.00
+.
+on 9/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Move monthly surplus to savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 10/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 10/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · October
+
+I
+paid
+mortgage.servicer
+$1130.00
+.
+on 10/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · October
+
+Child support
+paid
+me
+$850.00
+.
+on 10/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 10/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 10/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+borrowed
+neighborhood.grocery
+$200.65
+.
+on 10/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 10/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$65.20
+.
+on 10/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 10/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$145.00
+.
+on 10/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 10/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+County medical office
+paid
+me
+$2640.00
+.
+on 10/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+// October: Denise receives a performance bonus and puts most of it back into emergency savings.
+
+County medical office
+paid
+me
+$600.00
+.
+on 10/15/26 8:01am Central
+to homebank.checking
+for Annual performance bonus
+
+I
+transferred
+$150.00
+.
+on 10/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 10/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 10/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+transferred
+$450.00
+.
+on 10/17/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Restore emergency savings with bonus
+
+I
+paid
+children.allowance
+$40.00
+.
+on 10/18/26 8:00am Central
+from cash
+for Weekly allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$174.80
+.
+on 10/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$62.80
+.
+on 10/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 10/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$58.35
+.
+on 10/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 10/24/26 11:30am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+pharmacy
+$36.40
+.
+on 10/25/26 8:00am Central
+from homebank.checking
+for Prescription copays
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 10/25/26 11:30am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$1364.90
+.
+on 10/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Pay family credit card
+
+I
+paid
+children.activities
+$180.00
+.
+on 10/27/26 11:30am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$6.20
+.
+on 10/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+// With the credit card paid off, Denise directs her monthly surplus toward rebuilding the emergency
+// fund.
+
+I
+transferred
+$1800.00
+.
+on 10/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Rebuild emergency savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 11/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 11/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · November
+
+I
+paid
+mortgage.servicer
+$1130.00
+.
+on 11/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · November
+
+Child support
+paid
+me
+$850.00
+.
+on 11/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 11/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+I
+paid
+home.internet
+$70.00
+.
+on 11/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+borrowed
+neighborhood.grocery
+$214.90
+.
+on 11/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 11/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$70.20
+.
+on 11/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 11/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$205.00
+.
+on 11/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 11/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+// November: Ava is learning to drive. Denise pays for lessons, and Ava contributes some of her
+// babysitting money.
+
+I
+paid
+driving.school
+$280.00
+.
+on 11/12/26 8:00am Central
+from homebank.checking
+for Ava driving lessons
+
+Ava
+paid
+me
+$100.00
+.
+on 11/13/26 8:00am Central
+to venmo
+for Ava contribution toward driving lessons
+
+County medical office
+paid
+me
+$2640.00
+.
+on 11/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 11/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 11/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 11/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+paid
+children.allowance
+$40.00
+.
+on 11/18/26 8:00am Central
+from cash
+for Weekly allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$186.40
+.
+on 11/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$62.80
+.
+on 11/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 11/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+I
+borrowed
+household.store
+$58.35
+.
+on 11/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 11/24/26 11:30am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+neighborhood.grocery
+$132.60
+.
+on 11/25/26 8:00am Central
+from homebank.checking
+for Thanksgiving dinner groceries
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 11/25/26 11:30am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$459.65
+.
+on 11/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Pay family credit card
+
+I
+paid
+children.activities
+$180.00
+.
+on 11/27/26 11:30am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$6.20
+.
+on 11/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$1800.00
+.
+on 11/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Rebuild emergency savings
+
+County medical office
+paid
+me
+$2640.00
+.
+on 12/1/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$620.00
+.
+on 12/2/26 8:00am Central
+from homebank.checking
+to homebank.mortgage
+for Mortgage principal · December
+
+I
+paid
+mortgage.servicer
+$1130.00
+.
+on 12/2/26 8:01am Central
+from homebank.checking
+for Mortgage interest and escrow · December
+
+Child support
+paid
+me
+$850.00
+.
+on 12/3/26 8:00am Central
+to homebank.checking
+for Monthly child support
+
+I
+paid
+mobile.family
+$115.00
+.
+on 12/4/26 8:00am Central
+from homebank.checking
+for Family phone plan
+
+// December: Leo turns 13, and the family celebrates a modest holiday season.
+
+Ava
+paid
+me
+$20.00
+.
+on 12/4/26 8:01am Central
+to cash
+for Ava contribution to Leo's birthday gift
+
+I
+paid
+home.internet
+$70.00
+.
+on 12/5/26 8:00am Central
+from homebank.checking
+for Internet
+
+I
+paid
+sporting.goods
+$115.00
+.
+on 12/5/26 8:01am Central
+from homebank.checking
+for Leo birthday gift · basketball shoes
+
+I
+borrowed
+neighborhood.grocery
+$186.40
+.
+on 12/6/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+pizza.place
+$54.80
+.
+on 12/6/26 8:01am Central
+from homebank.checking
+for Leo birthday dinner
+
+I
+paid
+auto.insurance
+$132.00
+.
+on 12/7/26 8:00am Central
+from homebank.checking
+for Auto insurance
+
+I
+paid
+fuel.station
+$65.20
+.
+on 12/8/26 8:00am Central
+from homebank.checking
+for Gas
+
+Employer retirement
+paid
+me
+$720.00
+.
+on 12/9/26 8:00am Central
+to employer.retirement
+for Payroll retirement contribution and employer match
+
+I
+paid
+electric.gas
+$240.00
+.
+on 12/10/26 8:00am Central
+from homebank.checking
+for Electricity and heating
+
+I
+paid
+afterschool.program
+$180.00
+.
+on 12/11/26 8:00am Central
+from homebank.checking
+for Leo after-school program
+
+County medical office
+paid
+me
+$2640.00
+.
+on 12/15/26 8:00am Central
+to homebank.checking
+for W-2 paycheck · County medical office
+
+I
+transferred
+$300.00
+.
+on 12/16/26 8:00am Central
+from homebank.checking
+to homebank.savings
+for Monthly emergency savings
+
+I
+transferred
+$100.00
+.
+on 12/16/26 8:01am Central
+from homebank.checking
+to homebank.college
+for Monthly college savings
+
+I
+transferred
+$80.00
+.
+on 12/17/26 8:00am Central
+from homebank.checking
+to cash
+for ATM withdrawal for allowances and small purchases
+
+I
+borrowed
+toy.bookstore
+$210.00
+.
+on 12/17/26 8:01am Central
+from family.visa
+for Holiday gifts for Ava and Leo
+
+I
+paid
+children.allowance
+$40.00
+.
+on 12/18/26 8:00am Central
+from cash
+for Weekly allowances for Ava and Leo
+
+I
+borrowed
+neighborhood.grocery
+$174.80
+.
+on 12/19/26 8:00am Central
+from family.visa
+for Groceries
+
+I
+paid
+fuel.station
+$62.80
+.
+on 12/20/26 8:00am Central
+from homebank.checking
+for Gas
+
+I
+paid
+music.school
+$90.00
+.
+on 12/21/26 8:00am Central
+from homebank.checking
+for Leo piano lessons
+
+Denise's sister
+paid
+me
+$100.00
+.
+on 12/21/26 8:01am Central
+to venmo
+for Holiday gift for the children
+
+I
+transferred
+$150.00
+.
+on 12/22/26 8:00am Central
+from venmo
+to homebank.checking
+for Move peer-to-peer balance to checking
+
+I
+borrowed
+household.store
+$58.35
+.
+on 12/23/26 8:00am Central
+from family.visa
+for Household supplies
+
+I
+paid
+senior.living
+$850.00
+.
+on 12/24/26 11:30am Central
+from homebank.checking
+for Contribution to mother's assisted living
+
+I
+paid
+veterinary.clinic
+$65.00
+.
+on 12/25/26 11:30am Central
+from homebank.checking
+for Pet food and care for the family dog
+
+I
+transferred
+$629.55
+.
+on 12/26/26 8:00am Central
+from homebank.checking
+to family.visa
+for Pay family credit card
+
+// Denise notes the January lunch bill ahead of time.
+
+I
+owe
+school.lunch
+$110.00
+.
+on 12/27/26 8:00am Central
+from homebank.checking
+for January school lunch accounts
+
+I
+paid
+children.activities
+$180.00
+.
+on 12/27/26 11:30am Central
+from homebank.checking
+for Children's activities and clothing
+
+Home bank
+paid
+me
+$6.20
+.
+on 12/28/26 8:00am Central
+to homebank.savings
+for Savings interest
+
+I
+transferred
+$1800.00
+.
+on 12/28/26 8:01am Central
+from homebank.checking
+to homebank.savings
+for Rebuild emergency savings
+
+// December 31: Denise ends the year having handled major home repairs, paid off her credit card, and
+// continued saving for emergencies and college.
+
+I
+transferred
+$100.00
+.
+on 12/31/26 6:00pm Central
+from cash
+to homebank.checking
+for Deposit leftover cash before the new year

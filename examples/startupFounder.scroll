@@ -1,0 +1,3948 @@
+// Narrative Accounting: Owen Brooks, 45, startup founder and angel investor.
+// Owen runs Brightpath Labs, a small software startup in Washington, while supporting his wife
+// and their young son. He keeps company funds, personal finances, and shared family expenses
+// separate. He also invests personally as an angel investor in a few other startups.
+// This fictional story covers January through December 2026.
+//
+// Debt convention: a borrowed slip records a new charge or loan on the debt account,
+// which carries a negative balance. A transfer into that account reduces the debt.
+// When loan money arrives in a bank account, a matching deposit records the cash.
+
+I
+updated
+slips
+.
+on 1/1/26 6:00am Pacific
+createFile owen
+
+I
+updated
+slips
+.
+on 1/1/26 6:01am Pacific
+setName Owen Brooks
+
+I
+updated
+slips
+.
+on 1/1/26 6:02am Pacific
+setState WA
+
+I
+updated
+slips
+.
+on 1/1/26 6:03am Pacific
+createAccount brightpath.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:04am Pacific
+addTag brightpath.checking business
+
+I
+updated
+slips
+.
+on 1/1/26 6:05am Pacific
+addLink family.checking brightpath.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:06am Pacific
+createAccount brightpath.reserve
+
+I
+updated
+slips
+.
+on 1/1/26 6:07am Pacific
+addTag brightpath.reserve business
+
+I
+updated
+slips
+.
+on 1/1/26 6:08am Pacific
+addLink family.checking brightpath.reserve
+
+I
+updated
+slips
+.
+on 1/1/26 6:09am Pacific
+createAccount brightpath.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:10am Pacific
+addTag brightpath.visa credit
+
+I
+updated
+slips
+.
+on 1/1/26 6:11am Pacific
+addLink family.checking brightpath.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:12am Pacific
+createAccount brightpath.lineofcredit
+
+I
+updated
+slips
+.
+on 1/1/26 6:13am Pacific
+addTag brightpath.lineofcredit debt
+
+I
+updated
+slips
+.
+on 1/1/26 6:14am Pacific
+addLink family.checking brightpath.lineofcredit
+
+I
+updated
+slips
+.
+on 1/1/26 6:15am Pacific
+createAccount family.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:16am Pacific
+createAccount family.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:17am Pacific
+addTag family.savings emergencyFund
+
+I
+updated
+slips
+.
+on 1/1/26 6:18am Pacific
+addLink family.checking family.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:19am Pacific
+createAccount family.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:20am Pacific
+addTag family.visa credit
+
+I
+updated
+slips
+.
+on 1/1/26 6:21am Pacific
+addLink family.checking family.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:22am Pacific
+createAccount family.brokerage
+
+I
+updated
+slips
+.
+on 1/1/26 6:23am Pacific
+addTag family.brokerage investment
+
+I
+updated
+slips
+.
+on 1/1/26 6:24am Pacific
+addLink family.checking family.brokerage
+
+I
+updated
+slips
+.
+on 1/1/26 6:25am Pacific
+createAccount cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:26am Pacific
+addLink family.checking cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:27am Pacific
+createAccount paypal
+
+I
+updated
+slips
+.
+on 1/1/26 6:28am Pacific
+addLink family.checking paypal
+
+I
+updated
+slips
+.
+on 1/1/26 6:29am Pacific
+createAccount home
+
+I
+updated
+slips
+.
+on 1/1/26 6:30am Pacific
+addTag home asset
+
+I
+updated
+slips
+.
+on 1/1/26 6:31am Pacific
+addLink family.checking home
+
+I
+updated
+slips
+.
+on 1/1/26 6:32am Pacific
+createAccount home.mortgage
+
+I
+updated
+slips
+.
+on 1/1/26 6:33am Pacific
+addTag home.mortgage debt
+
+I
+updated
+slips
+.
+on 1/1/26 6:34am Pacific
+addLink family.checking home.mortgage
+
+I
+updated
+slips
+.
+on 1/1/26 6:35am Pacific
+addLink brightpath.checking brightpath.reserve
+
+I
+updated
+slips
+.
+on 1/1/26 6:36am Pacific
+addLink brightpath.checking brightpath.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:37am Pacific
+addLink brightpath.checking brightpath.lineofcredit
+
+Opening balance
+paid
+me
+$220000.00
+.
+on 1/1/26 6:39am Pacific
+to brightpath.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$120000.00
+.
+on 1/1/26 6:40am Pacific
+to brightpath.reserve
+for Opening balance
+
+Opening balance
+paid
+me
+$6500.00
+.
+on 1/1/26 6:41am Pacific
+to family.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$18000.00
+.
+on 1/1/26 6:42am Pacific
+to family.savings
+for Opening balance
+
+Opening balance
+paid
+me
+$61000.00
+.
+on 1/1/26 6:43am Pacific
+to family.brokerage
+for Opening balance
+
+Opening balance
+paid
+me
+$120.00
+.
+on 1/1/26 6:44am Pacific
+to cash
+for Opening balance
+
+Opening balance
+paid
+me
+$80.00
+.
+on 1/1/26 6:45am Pacific
+to paypal
+for Opening balance
+
+Opening balance
+paid
+me
+$720000.00
+.
+on 1/1/26 6:46am Pacific
+to home
+for Opening balance
+
+I
+borrowed
+home.mortgage
+$491100.00
+.
+on 1/1/26 6:47am Pacific
+from home.mortgage
+for Opening debt
+
+// January: Brightpath begins the year with the first tranche of its seed funding and a growing base of
+// subscribers.
+
+Brightpath customers
+paid
+me
+$8200.00
+.
+on 1/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · January
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 1/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · January
+
+I
+transferred
+$850.00
+.
+on 1/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · January
+
+I
+paid
+mortgage.servicer
+$2370.00
+.
+on 1/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · January
+
+I
+paid
+cloud.hosting
+$850.00
+.
+on 1/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 1/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 1/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 1/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 1/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$300.00
+.
+on 1/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+paid
+state.filing
+$450.00
+.
+on 1/8/26 8:01am Pacific
+from brightpath.checking
+for Annual company registration
+
+I
+borrowed
+neighborhood.grocery
+$254.60
+.
+on 1/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 1/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 1/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+// Owen continues to take a steady salary from the company; payroll taxes are paid separately by the business.
+
+I
+transferred
+$6500.00
+.
+on 1/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 1/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+paid
+federal.tax
+$1800.00
+.
+on 1/16/26 8:00am Pacific
+from family.checking
+for Personal estimated taxes
+
+I
+borrowed
+neighborhood.grocery
+$221.90
+.
+on 1/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 1/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+paid
+family.college
+$1000.00
+.
+on 1/18/26 8:01am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+transferred
+$500.00
+.
+on 1/18/26 8:02am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+mobile.family
+$120.00
+.
+on 1/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 1/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 1/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 1/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 1/23/26 8:00am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 1/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 1/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$476.50
+.
+on 1/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$8900.00
+.
+on 2/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · February
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 2/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · February
+
+I
+transferred
+$850.00
+.
+on 2/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · February
+
+I
+paid
+mortgage.servicer
+$2370.00
+.
+on 2/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · February
+
+I
+paid
+cloud.hosting
+$915.00
+.
+on 2/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 2/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 2/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 2/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 2/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$300.00
+.
+on 2/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$270.60
+.
+on 2/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 2/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+// February: Brightpath hires a contractor to simplify onboarding for new customers.
+
+I
+paid
+design.contractor
+$3200.00
+.
+on 2/11/26 8:00am Pacific
+from brightpath.checking
+for Product redesign contractor
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 2/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+// February: Owen is also an angel investor. He writes his first angel check, $10,000 for a SAFE in
+// Lumen Robotics, a friend's warehouse robotics startup, paid from the family's brokerage account.
+
+I
+updated
+slips
+.
+on 2/12/26 9:00am Pacific
+createAccount angel.lumen
+
+I
+updated
+slips
+.
+on 2/12/26 9:01am Pacific
+addTag angel.lumen angelInvestment
+
+I
+updated
+slips
+.
+on 2/12/26 9:02am Pacific
+addLink family.brokerage angel.lumen
+
+// Owen keeps a separate account for each startup he backs. When he writes a check, the money
+// leaves his brokerage account, and he records the new investment for the same amount. If a
+// startup's value changes, he updates that account, and when a startup is sold he moves the
+// money he receives back to his brokerage account.
+
+I
+paid
+lumen.robotics
+$10000.00
+.
+on 2/12/26 9:03am Pacific
+from family.brokerage
+for Angel check · SAFE in Lumen Robotics
+
+Lumen Robotics
+paid
+me
+$10000.00
+.
+on 2/12/26 9:04am Pacific
+to angel.lumen
+for SAFE in Lumen Robotics recorded at cost
+
+// Owen and his wife celebrate their wedding anniversary.
+
+I
+borrowed
+family.restaurant
+$145.00
+.
+on 2/14/26 8:00am Pacific
+from family.visa
+for Wedding anniversary dinner
+
+I
+transferred
+$6500.00
+.
+on 2/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 2/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+borrowed
+neighborhood.grocery
+$221.90
+.
+on 2/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 2/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+paid
+family.college
+$1000.00
+.
+on 2/18/26 8:01am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+transferred
+$500.00
+.
+on 2/18/26 8:02am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+mobile.family
+$120.00
+.
+on 2/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 2/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 2/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 2/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 2/23/26 8:00am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 2/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 2/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$637.50
+.
+on 2/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$9600.00
+.
+on 3/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · March
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 3/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · March
+
+I
+transferred
+$850.00
+.
+on 3/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · March
+
+I
+paid
+mortgage.servicer
+$2370.00
+.
+on 3/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · March
+
+I
+paid
+cloud.hosting
+$980.00
+.
+on 3/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 3/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 3/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 3/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 3/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$270.00
+.
+on 3/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$238.60
+.
+on 3/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 3/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 3/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+// March: A regional business pays for a product pilot, giving the team useful feedback and extra
+// runway.
+
+Pilot customer
+paid
+me
+$12000.00
+.
+on 3/12/26 8:01am Pacific
+to brightpath.checking
+for Paid product pilot
+
+I
+transferred
+$6500.00
+.
+on 3/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 3/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+borrowed
+neighborhood.grocery
+$221.90
+.
+on 3/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 3/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+paid
+family.college
+$1000.00
+.
+on 3/18/26 8:01am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+transferred
+$500.00
+.
+on 3/18/26 8:02am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+mobile.family
+$120.00
+.
+on 3/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 3/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+Investment fund
+paid
+me
+$390.00
+.
+on 3/20/26 8:01am Pacific
+to family.brokerage
+for Quarterly dividends
+
+I
+transferred
+$100.00
+.
+on 3/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 3/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 3/23/26 8:00am Pacific
+from family.checking
+for Home maintenance and yard care
+
+// Owen transfers money from the company reserve to cover operating costs while revenue grows.
+
+I
+transferred
+$40000.00
+.
+on 3/24/26 8:00am Pacific
+from brightpath.reserve
+to brightpath.checking
+for Move reserve funds to operating account
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 3/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 3/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$460.50
+.
+on 3/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$10400.00
+.
+on 4/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · April
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 4/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · April
+
+I
+transferred
+$850.00
+.
+on 4/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · April
+
+I
+paid
+mortgage.servicer
+$2370.00
+.
+on 4/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · April
+
+I
+paid
+cloud.hosting
+$1045.00
+.
+on 4/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 4/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 4/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 4/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 4/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$270.00
+.
+on 4/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$254.60
+.
+on 4/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+// April: Owen files the company's and the family's annual tax returns.
+
+I
+paid
+accountant
+$1800.00
+.
+on 4/9/26 8:01am Pacific
+from brightpath.checking
+for Annual company tax filing
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 4/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 4/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+transferred
+$6500.00
+.
+on 4/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 4/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+paid
+federal.tax
+$1800.00
+.
+on 4/15/26 8:02am Pacific
+from family.checking
+for Personal estimated taxes
+
+I
+borrowed
+neighborhood.grocery
+$221.90
+.
+on 4/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 4/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+paid
+family.college
+$1000.00
+.
+on 4/18/26 8:01am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+transferred
+$500.00
+.
+on 4/18/26 8:02am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+mobile.family
+$120.00
+.
+on 4/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 4/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 4/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 4/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 4/23/26 8:00am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+borrowed
+travel.train
+$420.00
+.
+on 4/23/26 8:01am Pacific
+from family.visa
+for Spring break family train trip
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 4/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 4/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$896.50
+.
+on 4/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$11100.00
+.
+on 5/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · May
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 5/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · May
+
+I
+transferred
+$850.00
+.
+on 5/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · May
+
+I
+paid
+mortgage.servicer
+$2370.00
+.
+on 5/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · May
+
+I
+paid
+cloud.hosting
+$1110.00
+.
+on 5/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 5/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 5/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 5/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 5/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$270.00
+.
+on 5/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+paid
+trademark.service
+$900.00
+.
+on 5/8/26 8:01am Pacific
+from brightpath.checking
+for Trademark filing for Brightpath
+
+I
+borrowed
+neighborhood.grocery
+$270.60
+.
+on 5/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 5/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 5/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+// May: Owen invests $8,000 in Harbor Health, a clinic scheduling startup, through a convertible note.
+
+I
+updated
+slips
+.
+on 5/14/26 9:00am Pacific
+createAccount angel.harbor
+
+I
+updated
+slips
+.
+on 5/14/26 9:01am Pacific
+addTag angel.harbor angelInvestment
+
+I
+updated
+slips
+.
+on 5/14/26 9:02am Pacific
+addLink family.brokerage angel.harbor
+
+I
+paid
+harbor.health
+$8000.00
+.
+on 5/14/26 9:03am Pacific
+from family.brokerage
+for Angel check · convertible note in Harbor Health
+
+Harbor Health
+paid
+me
+$8000.00
+.
+on 5/14/26 9:04am Pacific
+to angel.harbor
+for Convertible note in Harbor Health recorded at cost
+
+I
+transferred
+$6500.00
+.
+on 5/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 5/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+// May: Owen buys a monitor for his home office and keeps the purchase personal.
+
+I
+borrowed
+electronics.store
+$360.00
+.
+on 5/16/26 8:00am Pacific
+from family.visa
+for Home office monitor
+
+I
+borrowed
+neighborhood.grocery
+$221.90
+.
+on 5/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 5/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+paid
+family.college
+$1000.00
+.
+on 5/18/26 8:01am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+transferred
+$500.00
+.
+on 5/18/26 8:02am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+mobile.family
+$120.00
+.
+on 5/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 5/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 5/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 5/22/26 8:00am Pacific
+from cash
+for Community market
+
+Brightpath customer
+paid
+me
+$2500.00
+.
+on 5/22/26 8:01am Pacific
+to brightpath.checking
+for Annual support add-on
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 5/23/26 8:00am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+transferred
+$40000.00
+.
+on 5/24/26 8:00am Pacific
+from brightpath.reserve
+to brightpath.checking
+for Move reserve funds to operating account
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 5/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 5/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$852.50
+.
+on 5/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$11800.00
+.
+on 6/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · June
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 6/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · June
+
+I
+transferred
+$850.00
+.
+on 6/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · June
+
+I
+paid
+mortgage.servicer
+$2370.00
+.
+on 6/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · June
+
+I
+paid
+cloud.hosting
+$1175.00
+.
+on 6/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 6/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 6/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 6/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 6/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$270.00
+.
+on 6/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$238.60
+.
+on 6/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 6/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+// June: Owen presents the company's progress to its seed investors, who agree to release the second
+// funding tranche in July.
+
+I
+paid
+investor.meeting
+$680.00
+.
+on 6/10/26 8:01am Pacific
+from brightpath.checking
+for Travel to investor meeting
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 6/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+transferred
+$6500.00
+.
+on 6/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 6/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+borrowed
+neighborhood.grocery
+$221.90
+.
+on 6/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 6/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+paid
+family.college
+$1000.00
+.
+on 6/18/26 8:01am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+transferred
+$500.00
+.
+on 6/18/26 8:02am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+pediatric.clinic
+$85.00
+.
+on 6/18/26 8:03am Pacific
+from family.checking
+for Son's annual checkup
+
+I
+paid
+mobile.family
+$120.00
+.
+on 6/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 6/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+Investment fund
+paid
+me
+$400.00
+.
+on 6/20/26 8:01am Pacific
+to family.brokerage
+for Quarterly dividends
+
+I
+transferred
+$100.00
+.
+on 6/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 6/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 6/23/26 8:00am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 6/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 6/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$460.50
+.
+on 6/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+I
+transferred
+$3000.00
+.
+on 6/29/26 8:00am Pacific
+from family.checking
+to family.savings
+for Midyear family savings
+
+Brightpath customers
+paid
+me
+$12500.00
+.
+on 7/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · July
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 7/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · July
+
+I
+transferred
+$850.00
+.
+on 7/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · July
+
+I
+paid
+mortgage.servicer
+$2350.00
+.
+on 7/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · July
+
+I
+paid
+cloud.hosting
+$1180.00
+.
+on 7/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 7/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 7/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 7/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 7/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$305.00
+.
+on 7/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+// July: Brightpath receives the second tranche of its seed funding. Owen moves part of it into reserve
+// to protect payroll.
+
+Seed investors
+paid
+me
+$150000.00
+.
+on 7/8/26 8:01am Pacific
+to brightpath.checking
+for Seed funding · second tranche
+
+I
+borrowed
+neighborhood.grocery
+$263.60
+.
+on 7/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$60000.00
+.
+on 7/9/26 8:01am Pacific
+from brightpath.checking
+to brightpath.reserve
+for Increase company cash reserve
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 7/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 7/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+paid
+law.firm
+$3500.00
+.
+on 7/14/26 8:00am Pacific
+from brightpath.checking
+for Legal fees for financing documents
+
+// Owen continues to take a steady salary from the company; payroll taxes are paid separately by the business.
+
+I
+transferred
+$6500.00
+.
+on 7/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 7/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+borrowed
+neighborhood.grocery
+$228.90
+.
+on 7/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 7/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+transferred
+$500.00
+.
+on 7/18/26 8:01am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+family.college
+$1000.00
+.
+on 7/18/26 11:30am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+paid
+mobile.family
+$120.00
+.
+on 7/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 7/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 7/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 7/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 7/23/26 11:30am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 7/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 7/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$492.50
+.
+on 7/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$14200.00
+.
+on 8/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · August
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 8/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · August
+
+I
+transferred
+$850.00
+.
+on 8/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · August
+
+I
+paid
+mortgage.servicer
+$2350.00
+.
+on 8/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · August
+
+I
+paid
+cloud.hosting
+$1325.00
+.
+on 8/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 8/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 8/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 8/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 8/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$325.00
+.
+on 8/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$281.60
+.
+on 8/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 8/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+// August: Owen accidentally books a business trip on the family credit card.
+
+I
+borrowed
+travel.airline
+$680.00
+.
+on 8/11/26 8:00am Pacific
+from family.visa
+for Flights to customer conference
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 8/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+// The company reimburses him as soon as he submits the expense report.
+
+I
+transferred
+$680.00
+.
+on 8/13/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Reimburse founder for business travel
+
+// August: Owen buys $5,000 of equity in Cedar Analytics, a small data startup, in its seed round.
+
+I
+updated
+slips
+.
+on 8/13/26 9:00am Pacific
+createAccount angel.cedar
+
+I
+updated
+slips
+.
+on 8/13/26 9:01am Pacific
+addTag angel.cedar angelInvestment
+
+I
+updated
+slips
+.
+on 8/13/26 9:02am Pacific
+addLink family.brokerage angel.cedar
+
+I
+paid
+cedar.analytics
+$5000.00
+.
+on 8/13/26 9:03am Pacific
+from family.brokerage
+for Angel check · equity in Cedar Analytics
+
+Cedar Analytics
+paid
+me
+$5000.00
+.
+on 8/13/26 9:04am Pacific
+to angel.cedar
+for Equity in Cedar Analytics recorded at cost
+
+I
+borrowed
+conference.hotel
+$920.00
+.
+on 8/14/26 8:00am Pacific
+from brightpath.visa
+for Hotel for customer conference
+
+I
+transferred
+$6500.00
+.
+on 8/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 8/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+borrowed
+neighborhood.grocery
+$228.90
+.
+on 8/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 8/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+transferred
+$500.00
+.
+on 8/18/26 8:01am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+family.college
+$1000.00
+.
+on 8/18/26 11:30am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+paid
+mobile.family
+$120.00
+.
+on 8/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 8/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 8/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 8/22/26 8:00am Pacific
+from cash
+for Community market
+
+// Owen takes a weekend off and goes camping with his family.
+
+I
+paid
+family.camping
+$340.00
+.
+on 8/23/26 8:00am Pacific
+from family.checking
+for Family camping weekend
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 8/23/26 11:30am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 8/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$1560.00
+.
+on 8/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$1190.50
+.
+on 8/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$15800.00
+.
+on 9/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · September
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 9/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · September
+
+I
+transferred
+$850.00
+.
+on 9/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · September
+
+I
+paid
+mortgage.servicer
+$2350.00
+.
+on 9/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · September
+
+I
+paid
+cloud.hosting
+$1470.00
+.
+on 9/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 9/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 9/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 9/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 9/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$285.00
+.
+on 9/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$245.60
+.
+on 9/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 9/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+// September: The team needs another engineer. Owen starts recruiting but waits to make an offer until
+// revenue is steadier.
+
+I
+paid
+recruiting.service
+$2800.00
+.
+on 9/11/26 8:00am Pacific
+from brightpath.checking
+for Recruiting fee
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 9/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+transferred
+$6500.00
+.
+on 9/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 9/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+paid
+federal.tax
+$1800.00
+.
+on 9/15/26 8:02am Pacific
+from family.checking
+for Personal estimated taxes
+
+I
+borrowed
+neighborhood.grocery
+$228.90
+.
+on 9/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 9/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+transferred
+$500.00
+.
+on 9/18/26 8:01am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+family.college
+$1000.00
+.
+on 9/18/26 11:30am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+paid
+mobile.family
+$120.00
+.
+on 9/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 9/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+Investment fund
+paid
+me
+$420.00
+.
+on 9/20/26 8:01am Pacific
+to family.brokerage
+for Quarterly dividends
+
+I
+transferred
+$100.00
+.
+on 9/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 9/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 9/23/26 11:30am Pacific
+from family.checking
+for Home maintenance and yard care
+
+// Owen moves part of the reserve back into the operating account to fund payroll.
+
+I
+transferred
+$20000.00
+.
+on 9/24/26 8:00am Pacific
+from brightpath.reserve
+to brightpath.checking
+for Move reserve funds to operating account
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 9/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 9/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$474.50
+.
+on 9/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$17600.00
+.
+on 10/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · October
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 10/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · October
+
+I
+transferred
+$850.00
+.
+on 10/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · October
+
+I
+paid
+mortgage.servicer
+$2350.00
+.
+on 10/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · October
+
+I
+paid
+cloud.hosting
+$1615.00
+.
+on 10/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 10/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 10/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 10/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 10/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$305.00
+.
+on 10/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+// October: A storm damages the family home's roof. Owen pays personally and does not use company
+// money.
+
+I
+paid
+home.repair
+$1850.00
+.
+on 10/8/26 8:01am Pacific
+from family.checking
+for Repair leaking roof
+
+I
+borrowed
+neighborhood.grocery
+$263.60
+.
+on 10/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$1000.00
+.
+on 10/9/26 8:01am Pacific
+from family.savings
+to family.checking
+for Use family savings for roof repair
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 10/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 10/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+transferred
+$6500.00
+.
+on 10/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$4200.00
+.
+on 10/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+// October: Lumen Robotics raises a priced round, and Owen adds a $5,000 follow-on investment to his
+// SAFE position.
+
+I
+paid
+lumen.robotics
+$5000.00
+.
+on 10/15/26 9:00am Pacific
+from family.brokerage
+for Follow-on angel check · Lumen Robotics
+
+Lumen Robotics
+paid
+me
+$5000.00
+.
+on 10/15/26 9:01am Pacific
+to angel.lumen
+for Follow-on investment in Lumen Robotics at cost
+
+// A prospective enterprise customer requires a security audit before signing.
+
+I
+paid
+security.audit
+$4800.00
+.
+on 10/16/26 8:00am Pacific
+from brightpath.checking
+for Security audit for enterprise customer
+
+I
+borrowed
+neighborhood.grocery
+$228.90
+.
+on 10/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 10/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+transferred
+$500.00
+.
+on 10/18/26 8:01am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+paid
+family.college
+$1000.00
+.
+on 10/18/26 11:30am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+paid
+mobile.family
+$120.00
+.
+on 10/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 10/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 10/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 10/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 10/23/26 11:30am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+transferred
+$20000.00
+.
+on 10/24/26 8:00am Pacific
+from brightpath.reserve
+to brightpath.checking
+for Move reserve funds to operating account
+
+I
+paid
+payroll.service
+$14800.00
+.
+on 10/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 10/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$492.50
+.
+on 10/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$19400.00
+.
+on 11/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · November
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 11/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · November
+
+I
+transferred
+$850.00
+.
+on 11/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · November
+
+I
+paid
+mortgage.servicer
+$2350.00
+.
+on 11/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · November
+
+I
+paid
+cloud.hosting
+$1760.00
+.
+on 11/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+// November: Brightpath hires the engineer after the audit is completed.
+
+I
+paid
+computer.store
+$2600.00
+.
+on 11/3/26 8:01am Pacific
+from brightpath.checking
+for Laptop for new engineer
+
+I
+paid
+preschool
+$980.00
+.
+on 11/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 11/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 11/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 11/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$325.00
+.
+on 11/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$281.60
+.
+on 11/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$18700.00
+.
+on 11/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 11/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+transferred
+$6500.00
+.
+on 11/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$5100.00
+.
+on 11/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+borrowed
+neighborhood.grocery
+$228.90
+.
+on 11/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 11/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+transferred
+$500.00
+.
+on 11/18/26 8:01am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+// An enterprise customer signs an annual contract but will pay in 30 days. Owen draws on the company's
+// line of credit to cover onboarding costs.
+
+I
+borrowed
+brightpath.checking
+$20000.00
+.
+on 11/18/26 8:02am Pacific
+from brightpath.lineofcredit
+for Bridge financing for annual contract onboarding
+
+Business lender
+paid
+me
+$20000.00
+.
+on 11/18/26 8:03am Pacific
+to brightpath.checking
+for Loan proceeds · Bridge financing for annual contract onboarding
+
+I
+paid
+family.college
+$1000.00
+.
+on 11/18/26 11:30am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+paid
+mobile.family
+$120.00
+.
+on 11/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+// November: A larger company acquires Cedar Analytics. Owen receives $9,000 for his shares, $4,000
+// more than he invested. He records the sale price, moves the money to his brokerage account, and
+// closes the empty Cedar account.
+
+I
+appraised
+angel.cedar
+$9000.00
+.
+on 11/19/26 9:00am Pacific
+for Cedar Analytics exit value · gain $4,000.00
+
+I
+transferred
+$9000.00
+.
+on 11/19/26 9:01am Pacific
+from angel.cedar
+to family.brokerage
+for Cedar Analytics acquisition proceeds
+
+I
+updated
+slips
+.
+on 11/19/26 9:02am Pacific
+closeAccount angel.cedar
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 11/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+paid
+integration.contractor
+$8500.00
+.
+on 11/20/26 8:01am Pacific
+from brightpath.checking
+for Enterprise customer onboarding contractor
+
+I
+transferred
+$100.00
+.
+on 11/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 11/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 11/23/26 11:30am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+transferred
+$20000.00
+.
+on 11/24/26 8:00am Pacific
+from brightpath.reserve
+to brightpath.checking
+for Move reserve funds to operating account
+
+I
+paid
+payroll.service
+$18700.00
+.
+on 11/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 11/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$510.50
+.
+on 11/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+Brightpath customers
+paid
+me
+$26800.00
+.
+on 12/1/26 8:00am Pacific
+to brightpath.checking
+for Monthly subscription revenue · December
+
+I
+paid
+coworking.office
+$2200.00
+.
+on 12/2/26 8:00am Pacific
+from brightpath.checking
+for Office rent · December
+
+I
+transferred
+$850.00
+.
+on 12/2/26 8:01am Pacific
+from family.checking
+to home.mortgage
+for Mortgage principal · December
+
+I
+paid
+mortgage.servicer
+$2350.00
+.
+on 12/2/26 8:02am Pacific
+from family.checking
+for Mortgage interest and escrow · December
+
+I
+paid
+cloud.hosting
+$1905.00
+.
+on 12/3/26 8:00am Pacific
+from brightpath.checking
+for Cloud hosting
+
+I
+paid
+preschool
+$980.00
+.
+on 12/4/26 8:00am Pacific
+from family.checking
+for Preschool tuition
+
+I
+borrowed
+software.services
+$640.00
+.
+on 12/5/26 8:00am Pacific
+from brightpath.visa
+for Design and collaboration software
+
+Owen's spouse employer
+paid
+me
+$3200.00
+.
+on 12/6/26 8:00am Pacific
+to family.checking
+for Spouse paycheck · part-time teaching
+
+I
+paid
+business.insurance
+$480.00
+.
+on 12/7/26 8:00am Pacific
+from brightpath.checking
+for Business insurance
+
+I
+paid
+home.utilities
+$285.00
+.
+on 12/8/26 8:00am Pacific
+from family.checking
+for Home utilities and internet
+
+I
+borrowed
+neighborhood.grocery
+$245.60
+.
+on 12/9/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+paid
+payroll.service
+$18700.00
+.
+on 12/10/26 8:00am Pacific
+from brightpath.checking
+for Payroll · first half
+
+// December: The enterprise customer pays its annual contract. Owen repays the credit line immediately.
+
+Enterprise customer
+paid
+me
+$60000.00
+.
+on 12/10/26 8:01am Pacific
+to brightpath.checking
+for Annual enterprise contract
+
+// December: Harbor Health runs out of money and shuts down. Owen writes the convertible note down to
+// zero, an $8,000 loss.
+
+I
+appraised
+angel.harbor
+$0.00
+.
+on 12/10/26 9:00am Pacific
+for Harbor Health shut down · write-down of $8,000.00
+
+I
+transferred
+$20000.00
+.
+on 12/11/26 8:00am Pacific
+from brightpath.checking
+to brightpath.lineofcredit
+for Repay line of credit principal
+
+I
+paid
+business.lender
+$145.00
+.
+on 12/11/26 8:01am Pacific
+from brightpath.checking
+for Line of credit interest
+
+I
+paid
+auto.insurance
+$146.00
+.
+on 12/12/26 8:00am Pacific
+from family.checking
+for Family auto insurance
+
+I
+transferred
+$15000.00
+.
+on 12/12/26 8:01am Pacific
+from brightpath.checking
+to brightpath.reserve
+for Add contract proceeds to reserve
+
+I
+transferred
+$6500.00
+.
+on 12/15/26 8:00am Pacific
+from brightpath.checking
+to family.checking
+for Founder salary · take-home pay
+
+I
+paid
+payroll.taxes
+$5100.00
+.
+on 12/15/26 8:01am Pacific
+from brightpath.checking
+for Payroll taxes
+
+I
+paid
+accountant
+$1200.00
+.
+on 12/15/26 8:02am Pacific
+from brightpath.checking
+for Year-end accounting
+
+I
+borrowed
+gift.shop
+$420.00
+.
+on 12/16/26 8:00am Pacific
+from family.visa
+for Holiday gifts for family
+
+I
+borrowed
+neighborhood.grocery
+$228.90
+.
+on 12/17/26 8:00am Pacific
+from family.visa
+for Groceries
+
+I
+transferred
+$700.00
+.
+on 12/18/26 8:00am Pacific
+from family.checking
+to family.savings
+for Family emergency savings
+
+I
+transferred
+$500.00
+.
+on 12/18/26 8:01am Pacific
+from family.checking
+to family.brokerage
+for Family long-term investments
+
+I
+gave
+community.charity
+$500.00
+.
+on 12/18/26 8:02am Pacific
+from family.checking
+for Year-end family donation
+
+I
+paid
+family.college
+$1000.00
+.
+on 12/18/26 11:30am Pacific
+from family.checking
+for Monthly savings contribution to son's college plan
+
+I
+paid
+mobile.family
+$120.00
+.
+on 12/19/26 8:00am Pacific
+from family.checking
+for Family phone plan
+
+I
+paid
+marketing.ads
+$1500.00
+.
+on 12/20/26 8:00am Pacific
+from brightpath.checking
+for Customer acquisition advertising
+
+I
+transferred
+$100.00
+.
+on 12/21/26 8:00am Pacific
+from family.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+community.market
+$65.00
+.
+on 12/22/26 8:00am Pacific
+from cash
+for Community market
+
+I
+paid
+team.dinner
+$780.00
+.
+on 12/22/26 8:01am Pacific
+from brightpath.checking
+for Year-end team dinner
+
+I
+paid
+home.maintenance
+$350.00
+.
+on 12/23/26 11:30am Pacific
+from family.checking
+for Home maintenance and yard care
+
+I
+paid
+payroll.service
+$18700.00
+.
+on 12/25/26 8:00am Pacific
+from brightpath.checking
+for Payroll · second half
+
+I
+transferred
+$640.00
+.
+on 12/26/26 8:00am Pacific
+from brightpath.checking
+to brightpath.visa
+for Pay business credit card in full
+
+I
+transferred
+$894.50
+.
+on 12/27/26 8:00am Pacific
+from family.checking
+to family.visa
+for Pay family credit card in full
+
+// Owen reviews the company's runway and the family's budget before taking the last week of December
+// off.
+
+I
+expect
+Brightpath customers
+$28500.00
+.
+on 12/27/26 8:01am Pacific
+to brightpath.checking
+for January subscription revenue
+
+// December 31: Owen ends the year with the credit line repaid, a larger company reserve than at
+// midyear, and his personal and business finances kept separate.
+
+I
+transferred
+$100.00
+.
+on 12/31/26 6:00pm Pacific
+from cash
+to family.checking
+for Deposit leftover cash before the new year

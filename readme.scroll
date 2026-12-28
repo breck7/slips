@@ -14,11 +14,15 @@ inlineJs businesses.js
 importer.scroll
 
 // Account ids are arbitrary full names.
-// ===== Demo slips file =====
-// The demo bank is built by replaying demoSlipsFile.scroll (a plain slips file, same format
-// as a downloaded slips.scroll), then any slips in the URL. It is inlined below at build time.
-// Note: changing that file changes what existing share links point to.
-inlineText demoSlipsFile.scroll
+// ===== Demo slips files =====
+// The demo banks are the five narrative examples in examples/ (plain slips files, same format
+// as a downloaded slips.scroll). They are inlined below at build time. "Create from Demo"
+// opens a picker; the default demo (used until one is picked) is youngProfessional.
+inlineText examples/collegeStudent.scroll
+inlineText examples/youngProfessional.scroll
+inlineText examples/carpenter.scroll
+inlineText examples/singleMom.scroll
+inlineText examples/startupFounder.scroll
 inlineText geo.scroll
 
 css
@@ -601,7 +605,7 @@ css
  .about-handles{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:1.3;color:var(--muted);margin-top:-8px}
  .about-handles a{color:var(--accent-dark);font-weight:600;text-decoration:none}
  .about-handles a:hover{text-decoration:underline}
- .about-text{font-size:16px;line-height:1.55;color:var(--ink)}
+ .about-text{font-size:16px;line-height:1.55;text-align:center;color:var(--ink)}
  .about-source{justify-self:center;font-size:13px;font-weight:600;color:var(--accent-dark);text-decoration:none}
  .about-source:hover{text-decoration:underline}
  /* ===== rank ===== */
@@ -628,6 +632,10 @@ css
  .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  .help-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;font-weight:500;text-align:left;transition:border-color .12s,background .12s}
  .help-row:hover{border-color:var(--line-2);background:var(--surface)}
+ .demo-list{display:grid;grid-template-columns:1fr;gap:6px}
+ .demo-row{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px}
+ .demo-label{font-size:13.5px;font-weight:650}
+ .demo-desc{font-size:12px;font-weight:400;color:var(--muted)}
  .help-row kbd{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 6px;border:1px solid var(--line-2);border-radius:5px;background:var(--surface);color:var(--ink)}
  /* ===== report ===== */
  .rep-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px;color:var(--muted)}
@@ -1468,6 +1476,8 @@ script
   function parseBlock(block) {
    const raw = String(block || "").replace(/\r/g, "");
    const lines = raw.split("\n");
+   // Ignore standalone comment blocks, such as the story notes in the narrative examples.
+   if (lines.some(l => l.trim()) && lines.every(l => !l.trim() || l.trim().startsWith("//"))) return {};
    if (lines.some(l => !/^[ \t]/.test(l) && l.trim() === ".")) {
     const narrated = parseNarrativeBlock(raw);
     if (narrated) return narrated;
@@ -1779,12 +1789,22 @@ script
    });
    return s;
   }
-  // Starter slips come from demoSlipsFile.scroll, inlined as <script type="text/plain">.
+  // Starter slips come from the five examples in examples/, inlined as <script type="text/plain">.
+  const DEMOS = [
+   { id: "collegeStudent", label: "College student", desc: "Maya, 19, a college student who also trades crypto." },
+   { id: "youngProfessional", label: "Young professional", desc: "Daniel, 25, in his second year of his first career job." },
+   { id: "carpenter", label: "Carpenter", desc: "Marcus, 35, runs his own carpentry shop and actively trades stocks." },
+   { id: "singleMom", label: "Single mom", desc: "Denise, 50, a homeowner with a W-2 job and 2 kids." },
+   { id: "startupFounder", label: "Startup founder", desc: "Owen, 45, runs his startup and invests as an angel." }
+  ];
+  const DEFAULT_DEMO = "youngProfessional";
+  let demoId = DEFAULT_DEMO; // which demo the seed comes from
+  const isDemoId = id => DEMOS.some(d => d.id === id);
   function seedTime(v, now) {
    return parseTime(v, now);
   }
   function seedLog(now) {
-   const demo = document.getElementById("demoSlipsFile");
+   const demo = document.getElementById("examples/" + (isDemoId(demoId) ? demoId : DEFAULT_DEMO));
    return normalizeSlips(parseLog(demo ? demo.textContent : "")).map(t => {
     const o = Object.assign({}, t);
     o.time = formatHumanTime(seedTime(t.time, now));
@@ -1909,7 +1929,7 @@ script
   }
   const nowSec = () => Math.floor(Date.now() / 1000) * 1000; // times are whole seconds so URLs replay exactly
   const LAST_KEY = "slips.lastLog"; // remembers the full slips log in localStorage
-  const DEMO_KEY = "slips.demo"; // remembers that the demo account was chosen when the log is empty
+  const DEMO_KEY = "slips.demo"; // remembers which demo was chosen (its id; older saves stored "1") when the log is the demo
   // The slips log is persisted in localStorage, never in the URL.
   const seedNow = nowSec();
   let state = null;
@@ -1924,7 +1944,7 @@ script
    cleanUrl();
    try {
     if (qs) localStorage.setItem(LAST_KEY, qs); else localStorage.removeItem(LAST_KEY);
-    if (overrideSeed) localStorage.removeItem(DEMO_KEY); else localStorage.setItem(DEMO_KEY, "1");
+    if (overrideSeed) localStorage.removeItem(DEMO_KEY); else localStorage.setItem(DEMO_KEY, demoId);
    } catch (e) {}
   }
   // ===== Model helpers =====
@@ -2117,7 +2137,15 @@ script
    }
    return { firstIdx, firstYear, maxIdx, maxYear: Math.floor((maxIdx - 11) / 12) };
   }
+  let importView = null, keptImportCal = "", keptImportMap = null, renderedMap = null;
+  const calViewKey = () => calRange + "|" + calYear + "|" + calMonth;
+  const mapViewKey = () => [calBoardMode, calRange, calYear, calMonth, mapZoom, calQuery, calFilter.in, calFilter.out, calFilter.neu].join("|");
   function clampCal() {
+   if (importView) return false;
+   if (keptImportCal) {
+    if (keptImportCal === calViewKey()) return false;
+    keptImportCal = "";
+   }
    const b = calBounds();
    let y = calYear, m = calMonth;
    if (calRange === "12mo") {
@@ -2143,6 +2171,7 @@ script
   }
   function setCalRange(next) {
    if (!CAL_RANGES.includes(next) || calRange === next) return;
+   keptImportCal = "";
    const prevIdx = CAL_RANGES.indexOf(calRange), nextIdx = CAL_RANGES.indexOf(next);
    calRange = next;
    clampCal();
@@ -2161,6 +2190,7 @@ script
    setCalRange(CAL_RANGES[(CAL_RANGES.indexOf(calRange) + 1) % CAL_RANGES.length]);
   }
   function stepCal(delta) {
+   keptImportCal = "";
    const oldY = calYear, oldM = calMonth;
    if (calRange === "12mo") calYear += delta;
    else {
@@ -2192,6 +2222,8 @@ script
    const q = String(addr || "").trim();
    if (!q) return;
    closeAndClear();
+   keptImportCal = "";
+   keptImportMap = null;
    calBoardMode = "calendar";
    calQuery = q;
    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -2565,7 +2597,13 @@ script
    const list = Array.from(groups.values());
    list.forEach(g => g.items.sort((a, b) => (a.t.ts - b.t.ts) || (a.idx - b.idx)));
    const cityGroup = list.reduce((best, g) => !best || g.items.length > best.items.length ? g : best, null);
-   const view = mapView(geo, cityGroup && cityGroup.place);
+   let view = mapView(geo, cityGroup && cityGroup.place);
+   const mapKey = mapViewKey();
+   if (keptImportMap) {
+    if (keptImportMap.key === mapKey) view = keptImportMap.view;
+    else keptImportMap = null;
+   }
+   renderedMap = { key: mapKey, view: view };
    const visibleList = mapZoom === "world" ? list : list.filter(g => {
     const px = g.place.lon + 180, py = 92 - g.place.lat;
     return px >= view.x && px <= view.x + view.w && py >= view.y && py <= view.y + view.h;
@@ -2597,6 +2635,7 @@ script
    if (!wrap) return;
    clampCal();
    syncViewUrl();
+   if (calBoardMode !== "map") { keptImportMap = null; renderedMap = null; }
    const { scene } = ensureCalShell(wrap);
    if (calBoardMode === "map") return renderMapChart(wrap, scene);
    if (calRange === "3mo") return renderQuarterChart(wrap, scene);
@@ -3758,8 +3797,18 @@ script
    if (!name) return;
    append({ command: "setName", name });
   }
-  function createFromDemo(noConfirm) {
-   if (!noConfirm && !confirm("Create a new file from Demo? This replaces the current file in your browser.")) return;
+  // "Create from Demo" opens the demo picker; picking one loads that demo.
+  function createFromDemo() { openDemoPicker(); }
+  function openDemoPicker() {
+   $("#detail-title").textContent = "Create from Demo";
+   $("#detail-body").innerHTML = '<div class="demo-list">' + DEMOS.map(d =>
+    '<button type="button" class="help-row demo-row" data-action="pick-demo" data-demo="' + d.id + '"><span class="demo-label">' + esc(d.label) + '</span><span class="demo-desc">' + esc(d.desc) + "</span></button>"
+   ).join("") + "</div>";
+   openModal("detail", null, { path: "demos", arg: "", key: "demos" });
+  }
+  function loadDemo(id) {
+   if (!isDemoId(id)) return;
+   demoId = id;
    txLog = [];
    overrideSeed = false;
    refresh();
@@ -3932,7 +3981,39 @@ script
    }));
    return { merged: sortSlipsChrono(base.concat(synth, added)), added: synth.length + added.length };
   }
-  function importSlipsText(text, labelText) {
+  // Importing only changes the data. Keep the current board, period, map area, and scroll positions.
+  function preservingImportView(fn) {
+   if (importView) return fn();
+   const selectors = ["#accounts-grid", "#chart-wrap .cal-scene:not(.cal-ghost) .map-scroll", "#modal-detail", "#modal-detail .modal-card", "#detail-body", "#history-log"];
+   const scrolls = [];
+   selectors.forEach(sel => {
+    const el = $(sel);
+    if (el) scrolls.push({ sel: sel, el: el, top: el.scrollTop, left: el.scrollLeft });
+   });
+   const winX = window.scrollX, winY = window.scrollY, bodyX = document.body.scrollLeft, bodyY = document.body.scrollTop;
+   const before = { range: calRange, year: calYear, month: calMonth };
+   const prevMap = calBoardMode === "map" && (mapZoom === "state" || mapZoom === "city") ? renderedMap : null;
+   keptImportCal = calViewKey();
+   if (prevMap && prevMap.key === mapViewKey()) keptImportMap = prevMap;
+   importView = true;
+   try { return fn(); }
+   finally {
+    importView = null;
+    calRange = before.range; calYear = before.year; calMonth = before.month;
+    scrolls.forEach(o => {
+     const el = o.el.isConnected ? o.el : $(o.sel);
+     if (el) {
+      if (el.scrollTop !== o.top) el.scrollTop = o.top;
+      if (el.scrollLeft !== o.left) el.scrollLeft = o.left;
+     }
+    });
+    if (document.body.scrollLeft !== bodyX) document.body.scrollLeft = bodyX;
+    if (document.body.scrollTop !== bodyY) document.body.scrollTop = bodyY;
+    if (window.scrollX !== winX || window.scrollY !== winY) window.scrollTo(winX, winY);
+   }
+  }
+  function importSlipsText(text, labelText) { return preservingImportView(() => mergeImportedSlipsText(text, labelText)); }
+  function mergeImportedSlipsText(text, labelText) {
    const res = validateSlipsText(text);
    if (res.error) { showImportErrorModal(res.error, res.detail, res.showExample); return; }
    const prevLog = txLog, prevOverride = overrideSeed;
@@ -3941,9 +4022,6 @@ script
    txLog = m.merged;
    try { refresh(); }
    catch (e) { txLog = prevLog; overrideSeed = prevOverride; refresh(); showImportErrorModal("Could not merge these slips.", e.message || String(e), false); return; }
-   let latest = 0;
-   res.txs.forEach(t => { const ts = slipTs(t); if (ts > latest && ts < Date.now() + 366 * DAY) latest = ts; });
-   if (latest) { const d = new Date(latest); calRange = "1mo"; calYear = d.getFullYear(); calMonth = d.getMonth(); }
    if (view && view.key === "import") closeAndClear();
    else if (view && view.key === "history") fillHistoryBody();
    render();
@@ -3974,8 +4052,7 @@ script
    if (!file) { dropBusy = false; return; }
    dropBusy = true;
    try { await impHandleFile(file); } catch (e) {}
-   const md = $("#modal-detail");
-   if (md && md.classList.contains("open")) { dropWaiting = true; return; }
+   // Imports no longer open a modal, so keep going even if an account/detail modal is open.
    runDropQueue();
   }
   function handleDroppedFiles(files) {
@@ -4460,6 +4537,7 @@ script
    if (p === "account" && r.arg) return openAccountDetail(r.arg);
    if (p === "history") return openHistory();
    if (p === "shortcuts") return openShortcuts();
+   if (p === "demos") return openDemoPicker();
    if (p === "rank" || p === "level") return openRank();
    closeModals();
   }
@@ -4668,7 +4746,8 @@ script
     if (action === "sort-done") { e.preventDefault(); return setSortMode(false); }
     if (action === "create-file") { e.preventDefault(); return createNewFile(); }
     if (action === "create-demo") { e.preventDefault(); return createFromDemo(); }
-    if (action === "play-demo") { e.preventDefault(); return createFromDemo(true); }
+    if (action === "play-demo") { e.preventDefault(); return createFromDemo(); }
+    if (action === "pick-demo") { e.preventDefault(); return loadDemo(el.getAttribute("data-demo")); }
     if (action === "download-log") { e.preventDefault(); return downloadLog(); }
     if (action === "run-cmd") { e.preventDefault(); return runShortcut(SHORTCUTS[Number(el.getAttribute("data-cmd"))]); }
     if (action === "close") { e.preventDefault(); if (accountModalOpen() && el.closest("#modal-detail")) return closeAccountAnimated(); return closeAndClear(); }
@@ -4884,9 +4963,7 @@ script
    get state() { return state; },
    get txLog() { return txLog; }, set txLog(v) { txLog = v; },
    get overrideSeed() { return overrideSeed; }, set overrideSeed(v) { overrideSeed = v; },
-   get calRange() { return calRange; }, set calRange(v) { calRange = v; },
-   get calYear() { return calYear; }, set calYear(v) { calYear = v; },
-   get calMonth() { return calMonth; }, set calMonth(v) { calMonth = v; }
+   preservingImportView,
   });
   const { impHandleFile, impLooksTabular, impLoadText } = importer;
   // ===== Boot: read the history file from the URL and replay it =====
@@ -4979,9 +5056,9 @@ script
      else if (txs.length) txLog = txs;
     } catch (e) { }
    } else {
-    let demo = false;
-    try { demo = localStorage.getItem(DEMO_KEY) === "1"; } catch (e) {}
-    if (demo) { txLog = []; overrideSeed = false; }
+    let demo = "";
+    try { demo = localStorage.getItem(DEMO_KEY) || ""; } catch (e) {}
+    if (demo) { demoId = isDemoId(demo) ? demo : DEFAULT_DEMO; txLog = []; overrideSeed = false; }
     else {
      txLog = [{ command: "createFile", time: formatHumanTime(nowSec()), id: "me" }];
      overrideSeed = true;

@@ -1,0 +1,2586 @@
+// Narrative Accounting: Maya Ellison, 19, college student and crypto trader.
+// Maya studies biology at a state university in Ohio. She begins the year as an 18-year-old freshman
+// living in a dorm and turns 19 in July. After finishing her freshman year, she works at the campus
+// bookstore and lives with her aunt over the summer. In August she moves into a shared apartment
+// for her sophomore year. Alongside school and work, she actively trades small amounts of bitcoin
+// and ether on a crypto exchange and keeps some bitcoin in her own wallet. Her goal is to manage
+// college without carrying credit card debt.
+// This is a fictional story covering January through December 2026.
+//
+// Debt convention: a borrowed slip records a new charge or loan on the debt account,
+// which carries a negative balance. A transfer into that account reduces the debt.
+// When loan money arrives in a bank account, a matching deposit records the cash.
+
+I
+updated
+slips
+.
+on 1/1/26 6:00am Eastern
+createFile maya
+
+I
+updated
+slips
+.
+on 1/1/26 6:01am Eastern
+setName Maya Ellison
+
+I
+updated
+slips
+.
+on 1/1/26 6:02am Eastern
+setState OH
+
+I
+updated
+slips
+.
+on 1/1/26 6:03am Eastern
+createAccount communitybank.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:04am Eastern
+createAccount communitybank.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:05am Eastern
+addTag communitybank.savings emergencyFund
+
+I
+updated
+slips
+.
+on 1/1/26 6:06am Eastern
+addLink communitybank.checking communitybank.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:07am Eastern
+createAccount cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:08am Eastern
+addLink communitybank.checking cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:09am Eastern
+createAccount venmo
+
+I
+updated
+slips
+.
+on 1/1/26 6:10am Eastern
+addLink communitybank.checking venmo
+
+I
+updated
+slips
+.
+on 1/1/26 6:11am Eastern
+createAccount student.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:12am Eastern
+addTag student.visa credit
+
+I
+updated
+slips
+.
+on 1/1/26 6:13am Eastern
+addLink communitybank.checking student.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:14am Eastern
+createAccount studentloan
+
+I
+updated
+slips
+.
+on 1/1/26 6:15am Eastern
+addTag studentloan debt
+
+I
+updated
+slips
+.
+on 1/1/26 6:16am Eastern
+addLink communitybank.checking studentloan
+
+I
+updated
+slips
+.
+on 1/1/26 6:17am Eastern
+createAccount nora
+
+I
+updated
+slips
+.
+on 1/1/26 6:18am Eastern
+addTag nora friend
+
+I
+updated
+slips
+.
+on 1/1/26 6:19am Eastern
+addLink communitybank.checking nora
+
+Opening balance
+paid
+me
+$480.00
+.
+on 1/1/26 6:20am Eastern
+to communitybank.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$600.00
+.
+on 1/1/26 6:21am Eastern
+to communitybank.savings
+for Opening balance
+
+Opening balance
+paid
+me
+$35.00
+.
+on 1/1/26 6:22am Eastern
+to cash
+for Opening balance
+
+Opening balance
+paid
+me
+$20.00
+.
+on 1/1/26 6:23am Eastern
+to venmo
+for Opening balance
+
+I
+borrowed
+studentloan
+$4200.00
+.
+on 1/1/26 6:24am Eastern
+from studentloan
+for Opening debt
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 1/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 1/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+// January: Maya pays the part of her dorm and meal plan not covered by her scholarship in monthly
+// installments.
+
+I
+paid
+university.housing
+$350.00
+.
+on 1/5/26 8:00am Eastern
+from communitybank.checking
+for Monthly dorm and meal plan payment
+
+// January: Maya returns to campus for the spring semester of her freshman year.
+
+I
+paid
+intercity.bus
+$54.00
+.
+on 1/5/26 8:01am Eastern
+from communitybank.checking
+for Bus ticket back to campus
+
+I
+paid
+neighborhood.grocery
+$42.75
+.
+on 1/6/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+// Her scholarship covers dorm housing and most tuition. A small grant refund covers books and other
+// school costs.
+
+University financial aid
+paid
+me
+$650.00
+.
+on 1/8/26 8:00am Eastern
+to communitybank.checking
+for Spring grant refund
+
+I
+paid
+campus.bookstore
+$172.40
+.
+on 1/9/26 8:00am Eastern
+from communitybank.checking
+for Spring textbooks
+
+University library
+paid
+me
+$360.00
+.
+on 1/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 1/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+city.transit
+$90.00
+.
+on 1/12/26 8:00am Eastern
+from communitybank.checking
+for Semester bus pass
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 1/13/26 8:00am Eastern
+from cash
+for Produce
+
+I
+paid
+neighborhood.grocery
+$47.85
+.
+on 1/18/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+// January: A classmate in Maya's statistics course trades crypto, and Maya decides to learn by
+// trading small amounts herself. She opens an account at a crypto exchange and keeps her
+// trading money separate from her college spending.
+
+I
+updated
+slips
+.
+on 1/20/26 9:00am Eastern
+createAccount coinbase
+
+I
+updated
+slips
+.
+on 1/20/26 9:01am Eastern
+addTag coinbase crypto
+
+I
+updated
+slips
+.
+on 1/20/26 9:02am Eastern
+addLink communitybank.checking coinbase
+
+I
+updated
+slips
+.
+on 1/20/26 9:03am Eastern
+createAccount coinbase.bitcoin
+currency BTC
+
+I
+updated
+slips
+.
+on 1/20/26 9:04am Eastern
+addTag coinbase.bitcoin crypto
+
+I
+updated
+slips
+.
+on 1/20/26 9:05am Eastern
+createAccount coinbase.ethereum
+currency ETH
+
+I
+updated
+slips
+.
+on 1/20/26 9:06am Eastern
+addTag coinbase.ethereum crypto
+
+I
+updated
+slips
+.
+on 1/20/26 9:07am Eastern
+createAccount wallet.bitcoin
+currency BTC
+
+I
+updated
+slips
+.
+on 1/20/26 9:08am Eastern
+addTag wallet.bitcoin crypto
+
+I
+updated
+slips
+.
+on 1/20/26 9:09am Eastern
+addLink coinbase.bitcoin wallet.bitcoin
+
+I
+updated
+slips
+.
+on 1/20/26 9:10am Eastern
+updateAccount coinbase
+number 7781204
+
+// Maya keeps her bitcoin and ether in separate accounts, counted in coins rather than dollars.
+// When she buys, she pays the exchange in dollars and records the coins she gets back. When she
+// sells, she sends coins to the exchange and records the dollars she gets back. Comparing those
+// dollar amounts tells her whether the trade made or lost money.
+
+I
+transferred
+$250.00
+.
+on 1/20/26 9:11am Eastern
+from communitybank.savings
+to coinbase
+for Fund crypto exchange account
+
+// Maya makes her first trade, buying bitcoin at about $90,000 per coin.
+
+I
+paid
+coinbase.exchange
+$180.00
+.
+on 1/21/26 9:00am Eastern
+from coinbase
+for Bought 0.002 BTC at $90,000
+transactionId CB-100241
+
+Coinbase
+paid
+me
+0.002
+.
+on 1/21/26 9:01am Eastern
+to coinbase.bitcoin
+for Bought 0.002 BTC at $90,000
+
+I
+paid
+laundromat
+$10.00
+.
+on 1/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$360.00
+.
+on 1/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$150.00
+.
+on 1/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$6.00
+.
+on 1/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay credit card in full
+
+Community bank
+paid
+me
+$1.50
+.
+on 1/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+coinbase.exchange
+$64.00
+.
+on 1/28/26 9:00am Eastern
+from coinbase
+for Bought 0.02 ETH at $3,200
+
+Coinbase
+paid
+me
+0.02
+.
+on 1/28/26 9:01am Eastern
+to coinbase.ethereum
+for Bought 0.02 ETH at $3,200
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 2/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 2/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+university.housing
+$350.00
+.
+on 2/5/26 8:00am Eastern
+from communitybank.checking
+for Monthly dorm and meal plan payment
+
+I
+paid
+neighborhood.grocery
+$47.00
+.
+on 2/6/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+// February: Maya catches the flu and visits the campus clinic.
+
+I
+paid
+campus.clinic
+$45.00
+.
+on 2/8/26 8:00am Eastern
+from communitybank.checking
+for Clinic visit and prescription
+
+University library
+paid
+me
+$360.00
+.
+on 2/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+// February: Bitcoin rises to about $100,000, and Maya sells a quarter of her bitcoin for a small gain
+// of $5.
+
+I
+paid
+coinbase.exchange
+0.0005
+.
+on 2/10/26 9:00am Eastern
+from coinbase.bitcoin
+for Sold 0.0005 BTC at $100,000
+
+Coinbase
+paid
+me
+$50.00
+.
+on 2/10/26 9:01am Eastern
+to coinbase
+for Sold 0.0005 BTC at $100,000 · gain $5.00
+
+I
+transferred
+$30.00
+.
+on 2/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 2/13/26 8:00am Eastern
+from cash
+for Produce
+
+I
+borrowed
+campus.cafe
+$28.00
+.
+on 2/14/26 8:00am Eastern
+from student.visa
+for Dinner with friends
+
+I
+paid
+neighborhood.grocery
+$42.75
+.
+on 2/18/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+// Maya moves most of her remaining bitcoin to her own wallet for safekeeping.
+
+I
+transferred
+0.001
+.
+on 2/18/26 9:00am Eastern
+from coinbase.bitcoin
+to wallet.bitcoin
+for Move BTC to personal wallet
+
+Campus science club
+paid
+me
+$40.00
+.
+on 2/20/26 8:00am Eastern
+to venmo
+for Reimbursement for club supplies
+
+I
+paid
+laundromat
+$10.00
+.
+on 2/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$360.00
+.
+on 2/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$150.00
+.
+on 2/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$34.00
+.
+on 2/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay credit card in full
+
+Community bank
+paid
+me
+$1.60
+.
+on 2/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 3/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 3/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+university.housing
+$350.00
+.
+on 3/5/26 8:00am Eastern
+from communitybank.checking
+for Monthly dorm and meal plan payment
+
+I
+paid
+neighborhood.grocery
+$38.50
+.
+on 3/6/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+// March: Maya stakes her ether on the exchange and receives her first staking reward.
+
+Coinbase
+received
+staking
+0.0004
+.
+on 3/6/26 9:00am Eastern
+to coinbase.ethereum
+for ETH staking reward
+
+University library
+paid
+me
+$360.00
+.
+on 3/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 3/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 3/13/26 8:00am Eastern
+from cash
+for Produce
+
+// Ether dips to about $3,000, and Maya buys a little more.
+
+I
+paid
+coinbase.exchange
+$45.00
+.
+on 3/14/26 9:00am Eastern
+from coinbase
+for Bought 0.015 ETH at $3,000
+
+Coinbase
+paid
+me
+0.015
+.
+on 3/14/26 9:01am Eastern
+to coinbase.ethereum
+for Bought 0.015 ETH at $3,000
+
+// March: Maya and her friends take a budget spring-break trip to a nearby city.
+
+I
+transferred
+$80.00
+.
+on 3/15/26 8:00am Eastern
+from communitybank.checking
+to venmo
+for Fund spring break trip
+
+I
+paid
+hostel
+$75.00
+.
+on 3/16/26 8:00am Eastern
+from venmo
+for Shared hostel room
+
+I
+paid
+train.station
+$46.00
+.
+on 3/17/26 8:00am Eastern
+from communitybank.checking
+for Round-trip train ticket
+
+I
+paid
+neighborhood.grocery
+$47.85
+.
+on 3/18/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+I
+paid
+laundromat
+$10.00
+.
+on 3/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$360.00
+.
+on 3/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$150.00
+.
+on 3/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$6.00
+.
+on 3/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay credit card in full
+
+Community bank
+paid
+me
+$1.70
+.
+on 3/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 4/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 4/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+university.housing
+$350.00
+.
+on 4/5/26 8:00am Eastern
+from communitybank.checking
+for Monthly dorm and meal plan payment
+
+I
+paid
+neighborhood.grocery
+$42.75
+.
+on 4/6/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+// April: Ether falls to about $2,700. Maya sells part of her ether and takes a loss of about $3.
+
+I
+paid
+coinbase.exchange
+0.01
+.
+on 4/9/26 9:00am Eastern
+from coinbase.ethereum
+for Sold 0.01 ETH at $2,700
+
+Coinbase
+paid
+me
+$27.00
+.
+on 4/9/26 9:01am Eastern
+to coinbase
+for Sold 0.01 ETH at $2,700 · loss $3.20
+
+University library
+paid
+me
+$360.00
+.
+on 4/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+// April: Maya applies for summer jobs and buys a few things for interviews.
+
+I
+paid
+thrift.store
+$36.80
+.
+on 4/10/26 8:01am Eastern
+from communitybank.checking
+for Interview clothes
+
+I
+transferred
+$30.00
+.
+on 4/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 4/13/26 8:00am Eastern
+from cash
+for Produce
+
+I
+paid
+neighborhood.grocery
+$42.75
+.
+on 4/18/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+I
+borrowed
+campus.lab
+$52.00
+.
+on 4/19/26 8:00am Eastern
+from student.visa
+for Chemistry lab notebook and goggles
+
+I
+paid
+laundromat
+$10.00
+.
+on 4/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$360.00
+.
+on 4/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$150.00
+.
+on 4/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$58.00
+.
+on 4/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay credit card in full
+
+Community bank
+paid
+me
+$1.80
+.
+on 4/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 5/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 5/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+university.housing
+$350.00
+.
+on 5/5/26 8:00am Eastern
+from communitybank.checking
+for Monthly dorm and meal plan payment
+
+I
+paid
+neighborhood.grocery
+$47.00
+.
+on 5/6/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+University library
+paid
+me
+$360.00
+.
+on 5/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 5/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+// May: Maya finishes her freshman year, sells her textbooks, and learns she received the bookstore
+// summer job.
+
+Campus bookstore
+paid
+me
+$70.00
+.
+on 5/12/26 8:00am Eastern
+to cash
+for Sold spring textbooks
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 5/13/26 8:00am Eastern
+from cash
+for Produce
+
+// May: After selling her spring textbooks, Maya adds $100 to her exchange account and buys bitcoin
+// at about $95,000.
+
+I
+transferred
+$100.00
+.
+on 5/13/26 9:00am Eastern
+from communitybank.savings
+to coinbase
+for Add to crypto exchange account
+
+I
+paid
+coinbase.exchange
+$95.00
+.
+on 5/14/26 9:00am Eastern
+from coinbase
+for Bought 0.001 BTC at $95,000
+
+Coinbase
+paid
+me
+0.001
+.
+on 5/14/26 9:01am Eastern
+to coinbase.bitcoin
+for Bought 0.001 BTC at $95,000
+
+I
+paid
+storage.unit
+$85.00
+.
+on 5/16/26 8:00am Eastern
+from communitybank.checking
+for Summer storage for dorm belongings
+
+I
+paid
+moving.van
+$60.00
+.
+on 5/17/26 8:00am Eastern
+from communitybank.checking
+for Shared ride to aunt's house
+
+I
+paid
+neighborhood.grocery
+$47.85
+.
+on 5/18/26 8:00am Eastern
+from communitybank.checking
+for Snacks and groceries beyond meal plan
+
+I
+transferred
+$50.00
+.
+on 5/20/26 8:00am Eastern
+from cash
+to communitybank.checking
+for Deposit textbook sale
+
+I
+paid
+laundromat
+$10.00
+.
+on 5/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$280.00
+.
+on 5/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$150.00
+.
+on 5/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$6.00
+.
+on 5/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay credit card in full
+
+Community bank
+paid
+me
+$1.90
+.
+on 5/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+// June: Maya moves in with her aunt for the summer and contributes to household groceries.
+
+I
+paid
+aunt.household
+$150.00
+.
+on 6/2/26 8:00am Eastern
+from communitybank.checking
+for Contribution to household groceries
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 6/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 6/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+neighborhood.grocery
+$76.40
+.
+on 6/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// June: Maya and her friend Nora sign a lease for an apartment near campus starting in August.
+
+I
+transferred
+$400.00
+.
+on 6/8/26 8:00am Eastern
+from communitybank.savings
+to communitybank.checking
+for Use savings for apartment deposit
+
+I
+paid
+maple.apartments
+$575.00
+.
+on 6/8/26 8:01am Eastern
+from communitybank.checking
+for Apartment application and holding deposit
+
+Campus bookstore
+paid
+me
+$640.00
+.
+on 6/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · summer bookstore shifts
+
+I
+transferred
+$30.00
+.
+on 6/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+// June: Maya moves a little more bitcoin to her wallet and pays a tiny network fee in bitcoin.
+
+I
+transferred
+0.0004
+.
+on 6/12/26 9:00am Eastern
+from coinbase.bitcoin
+to wallet.bitcoin
+for Move BTC to personal wallet
+
+I
+destroyed
+coinbase.bitcoin
+0.00001
+.
+on 6/12/26 9:01am Eastern
+from coinbase.bitcoin
+for Bitcoin network fee
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 6/13/26 8:00am Eastern
+from cash
+for Produce
+
+I
+paid
+campus.bookstore
+$35.00
+.
+on 6/15/26 8:00am Eastern
+from communitybank.checking
+for Work shoes for bookstore job
+
+I
+paid
+neighborhood.grocery
+$81.25
+.
+on 6/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+I
+paid
+laundromat
+$10.00
+.
+on 6/22/26 8:00am Eastern
+from cash
+for Laundry
+
+Campus bookstore
+paid
+me
+$640.00
+.
+on 6/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · summer bookstore shifts
+
+I
+transferred
+$400.00
+.
+on 6/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$6.00
+.
+on 6/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay credit card in full
+
+Community bank
+paid
+me
+$2.00
+.
+on 6/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+transferred
+$200.00
+.
+on 6/29/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Summer savings
+
+// July: Maya continues her summer job and saves as much of her pay as she can before classes begin.
+
+Summer job
+paid
+me
+$180.00
+.
+on 7/1/26 8:00am Eastern
+to communitybank.checking
+for Extra bookstore shift
+
+// Maya continues paying her aunt a small share of the household groceries while she stays there.
+
+I
+paid
+aunt.household
+$150.00
+.
+on 7/2/26 8:00am Eastern
+from communitybank.checking
+for Contribution to household groceries
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 7/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 7/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+neighborhood.grocery
+$84.55
+.
+on 7/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// Maya fixes her old bicycle so she can ride to campus instead of paying for rides.
+
+I
+paid
+bicycle.shop
+$42.00
+.
+on 7/8/26 8:00am Eastern
+from communitybank.checking
+for Bicycle tune-up
+
+Campus bookstore
+paid
+me
+$640.00
+.
+on 7/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · summer bookstore shifts
+
+I
+transferred
+$30.00
+.
+on 7/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 7/13/26 8:00am Eastern
+from cash
+for Produce
+
+// Maya turns 19 in July. Her grandmother sends money and asks her to buy something fun.
+
+Grandmother
+paid
+me
+$100.00
+.
+on 7/15/26 8:00am Eastern
+to venmo
+for Birthday gift from grandmother
+
+I
+paid
+cinema
+$24.00
+.
+on 7/16/26 8:00am Eastern
+from venmo
+for Movie with friends
+
+I
+transferred
+$80.00
+.
+on 7/17/26 8:00am Eastern
+from venmo
+to communitybank.savings
+for Save part of birthday money
+
+I
+paid
+neighborhood.grocery
+$92.55
+.
+on 7/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// July: Bitcoin climbs to about $108,000. Maya sells bitcoin from the exchange for a gain of about
+// $13.
+
+I
+paid
+coinbase.exchange
+0.001
+.
+on 7/18/26 9:00am Eastern
+from coinbase.bitcoin
+for Sold 0.001 BTC at $108,000
+
+Coinbase
+paid
+me
+$108.00
+.
+on 7/18/26 9:01am Eastern
+to coinbase
+for Sold 0.001 BTC at $108,000 · gain $13.00
+
+I
+paid
+laundromat
+$10.00
+.
+on 7/22/26 8:00am Eastern
+from cash
+for Laundry
+
+Campus bookstore
+paid
+me
+$640.00
+.
+on 7/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · summer bookstore shifts
+
+I
+transferred
+$450.00
+.
+on 7/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Summer savings for fall semester
+
+I
+transferred
+$6.00
+.
+on 7/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay student credit card in full
+
+Community bank
+paid
+me
+$2.10
+.
+on 7/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 8/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 8/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+neighborhood.grocery
+$90.70
+.
+on 8/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+Campus bookstore
+paid
+me
+$640.00
+.
+on 8/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · summer bookstore shifts
+
+I
+transferred
+$30.00
+.
+on 8/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+// August: Maya's scholarship and grant cover tuition. The remaining aid is refunded to her for books
+// and living costs.
+
+University financial aid
+paid
+me
+$1850.00
+.
+on 8/12/26 8:00am Eastern
+to communitybank.checking
+for Fall scholarship and grant refund
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 8/13/26 8:00am Eastern
+from cash
+for Produce
+
+I
+paid
+campus.bookstore
+$186.50
+.
+on 8/14/26 8:00am Eastern
+from communitybank.checking
+for Used textbooks
+
+// August: Settling into her apartment, Maya buys ether at about $3,500.
+
+I
+paid
+coinbase.exchange
+$28.00
+.
+on 8/14/26 9:00am Eastern
+from coinbase
+for Bought 0.008 ETH at $3,500
+
+Coinbase
+paid
+me
+0.008
+.
+on 8/14/26 9:01am Eastern
+to coinbase.ethereum
+for Bought 0.008 ETH at $3,500
+
+I
+paid
+thrift.store
+$64.80
+.
+on 8/15/26 8:00am Eastern
+from communitybank.checking
+for Desk lamp and kitchen supplies
+
+I
+paid
+neighborhood.grocery
+$84.25
+.
+on 8/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// Maya moves into the apartment and pays a combined partial rent and refundable deposit.
+
+I
+paid
+maple.apartments
+$575.00
+.
+on 8/20/26 8:00am Eastern
+from communitybank.checking
+for August rent · prorated and security deposit
+
+I
+paid
+city.transit
+$90.00
+.
+on 8/21/26 8:00am Eastern
+from communitybank.checking
+for Semester bus pass
+
+I
+paid
+laundromat
+$10.00
+.
+on 8/22/26 8:00am Eastern
+from cash
+for Laundry
+
+I
+transferred
+$500.00
+.
+on 8/22/26 8:01am Eastern
+from communitybank.checking
+to communitybank.savings
+for Set aside aid for later in the semester
+
+Campus bookstore
+paid
+me
+$640.00
+.
+on 8/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · summer bookstore shifts
+
+I
+transferred
+$450.00
+.
+on 8/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Summer savings for fall semester
+
+I
+transferred
+$6.00
+.
+on 8/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay student credit card in full
+
+Community bank
+paid
+me
+$2.45
+.
+on 8/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+maple.apartments
+$575.00
+.
+on 9/1/26 8:00am Eastern
+from communitybank.checking
+for Rent · September
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 9/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 9/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+shared.utilities
+$48.00
+.
+on 9/5/26 8:00am Eastern
+from communitybank.checking
+for Share of electricity and internet
+
+I
+paid
+neighborhood.grocery
+$78.40
+.
+on 9/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// September: Maya's roommate Nora is short on cash before her first paycheck. Maya lends her $60.
+
+I
+transferred
+$60.00
+.
+on 9/8/26 8:00am Eastern
+from communitybank.checking
+to nora
+for Lent Nora money for lab coat
+
+I
+borrowed
+campus.lab
+$45.00
+.
+on 9/9/26 8:00am Eastern
+from student.visa
+for Biology lab supplies
+
+University library
+paid
+me
+$420.00
+.
+on 9/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 9/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 9/13/26 8:00am Eastern
+from cash
+for Produce
+
+I
+paid
+neighborhood.grocery
+$92.55
+.
+on 9/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// September: Ether recovers to about $3,600, and Maya sells some for a small gain.
+
+I
+paid
+coinbase.exchange
+0.015
+.
+on 9/19/26 9:00am Eastern
+from coinbase.ethereum
+for Sold 0.015 ETH at $3,600
+
+Coinbase
+paid
+me
+$54.00
+.
+on 9/19/26 9:01am Eastern
+to coinbase
+for Sold 0.015 ETH at $3,600 · gain $3.30
+
+I
+paid
+laundromat
+$10.00
+.
+on 9/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$420.00
+.
+on 9/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$50.00
+.
+on 9/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+// Nora gets paid and returns the whole loan.
+
+I
+transferred
+$60.00
+.
+on 9/26/26 8:00am Eastern
+from nora
+to communitybank.checking
+for Nora repaid lab coat loan
+
+I
+transferred
+$51.00
+.
+on 9/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay student credit card in full
+
+Community bank
+paid
+me
+$2.80
+.
+on 9/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+maple.apartments
+$575.00
+.
+on 10/1/26 8:00am Eastern
+from communitybank.checking
+for Rent · October
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 10/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 10/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+shared.utilities
+$52.00
+.
+on 10/5/26 8:00am Eastern
+from communitybank.checking
+for Share of electricity and internet
+
+I
+paid
+neighborhood.grocery
+$84.55
+.
+on 10/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// October: Maya's laptop dies two days before a midterm paper. The repair goes on her student credit
+// card.
+
+I
+borrowed
+computer.repair
+$285.00
+.
+on 10/7/26 8:00am Eastern
+from student.visa
+for Laptop repair · failed battery
+
+I
+transferred
+$150.00
+.
+on 10/8/26 8:00am Eastern
+from communitybank.savings
+to communitybank.checking
+for Use emergency savings for laptop repair
+
+University library
+paid
+me
+$420.00
+.
+on 10/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 10/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 10/13/26 8:00am Eastern
+from cash
+for Produce
+
+// October: While her laptop repair is on her credit card, Maya keeps trading small and buys bitcoin
+// at about $105,000.
+
+I
+paid
+coinbase.exchange
+$84.00
+.
+on 10/17/26 9:00am Eastern
+from coinbase
+for Bought 0.0008 BTC at $105,000
+
+Coinbase
+paid
+me
+0.0008
+.
+on 10/17/26 9:01am Eastern
+to coinbase.bitcoin
+for Bought 0.0008 BTC at $105,000
+
+I
+paid
+neighborhood.grocery
+$84.25
+.
+on 10/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+I
+paid
+laundromat
+$10.00
+.
+on 10/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$420.00
+.
+on 10/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$20.00
+.
+on 10/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+// Maya cannot clear the whole card this month, so she takes extra tutoring shifts in November.
+
+I
+transferred
+$150.00
+.
+on 10/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Partial payment on laptop repair
+
+Community bank
+paid
+me
+$3.15
+.
+on 10/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+maple.apartments
+$575.00
+.
+on 11/1/26 8:00am Eastern
+from communitybank.checking
+for Rent · November
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 11/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 11/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+I
+paid
+shared.utilities
+$57.00
+.
+on 11/5/26 8:00am Eastern
+from communitybank.checking
+for Share of electricity and internet
+
+I
+paid
+neighborhood.grocery
+$90.70
+.
+on 11/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+// November: Maya starts tutoring first-year students in chemistry and biology.
+
+Tutoring students
+paid
+me
+$120.00
+.
+on 11/8/26 8:00am Eastern
+to venmo
+for Biology tutoring
+
+University library
+paid
+me
+$420.00
+.
+on 11/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 11/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 11/13/26 8:00am Eastern
+from cash
+for Produce
+
+// November: Maya moves more bitcoin to her wallet, then sells some bitcoin at about $96,000, a loss
+// of about $4 against what she paid in October.
+
+I
+transferred
+0.0004
+.
+on 11/14/26 9:00am Eastern
+from coinbase.bitcoin
+to wallet.bitcoin
+for Move BTC to personal wallet
+
+I
+paid
+neighborhood.grocery
+$92.55
+.
+on 11/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+I
+paid
+coinbase.exchange
+0.0004
+.
+on 11/21/26 9:00am Eastern
+from coinbase.bitcoin
+for Sold 0.0004 BTC at $96,000
+
+Coinbase
+paid
+me
+$38.40
+.
+on 11/21/26 9:01am Eastern
+to coinbase
+for Sold 0.0004 BTC at $96,000 · loss $3.60
+
+I
+paid
+laundromat
+$10.00
+.
+on 11/22/26 8:00am Eastern
+from cash
+for Laundry
+
+Tutoring students
+paid
+me
+$160.00
+.
+on 11/22/26 8:01am Eastern
+to venmo
+for Biology tutoring
+
+I
+transferred
+$250.00
+.
+on 11/23/26 8:00am Eastern
+from venmo
+to communitybank.checking
+for Move tutoring earnings to checking
+
+University library
+paid
+me
+$420.00
+.
+on 11/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+paid
+intercity.bus
+$58.00
+.
+on 11/24/26 8:01am Eastern
+from communitybank.checking
+for Round-trip bus ticket home for Thanksgiving
+
+I
+transferred
+$50.00
+.
+on 11/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+paid
+bakery
+$22.00
+.
+on 11/25/26 8:01am Eastern
+from communitybank.checking
+for Pie for Thanksgiving dinner
+
+I
+transferred
+$147.00
+.
+on 11/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay student credit card in full
+
+Community bank
+paid
+me
+$3.50
+.
+on 11/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+I
+paid
+maple.apartments
+$575.00
+.
+on 12/1/26 8:00am Eastern
+from communitybank.checking
+for Rent · December
+
+I
+paid
+mobile.plan
+$25.00
+.
+on 12/3/26 8:00am Eastern
+from communitybank.checking
+for Student phone plan
+
+I
+borrowed
+music.student
+$6.00
+.
+on 12/4/26 8:00am Eastern
+from student.visa
+for Student music subscription
+
+// December: Maya tutors through finals, sells two textbooks, and heads home for winter break.
+
+Tutoring students
+paid
+me
+$140.00
+.
+on 12/4/26 8:01am Eastern
+to venmo
+for Finals week tutoring
+
+I
+paid
+shared.utilities
+$63.00
+.
+on 12/5/26 8:00am Eastern
+from communitybank.checking
+for Share of electricity and internet
+
+// December: Maya lends her roommate Nora $25 for a rideshare home. She notes that Nora owes her
+// the money and records the cash leaving her checking account.
+
+I
+lent
+nora
+$25.00
+.
+on 12/5/26 9:00am Eastern
+for Lent Nora money for rideshare home
+
+I
+paid
+nora.rideshare
+$25.00
+.
+on 12/5/26 9:01am Eastern
+from communitybank.checking
+for Cash lent to Nora for rideshare
+
+I
+paid
+neighborhood.grocery
+$78.40
+.
+on 12/6/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+University library
+paid
+me
+$420.00
+.
+on 12/10/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$30.00
+.
+on 12/11/26 8:00am Eastern
+from communitybank.checking
+to cash
+for ATM withdrawal for market and laundry
+
+// Nora pays Maya back, and the repayment goes straight into Maya's checking account.
+
+I
+transferred
+$25.00
+.
+12/12/26 9:00am Eastern
+from nora
+to communitybank.checking
+for Nora repaid rideshare loan
+
+// December: Maya sells the rest of her ether at about $3,400 and withdraws her exchange dollars back
+// to savings. She keeps the bitcoin in her wallet for next year.
+
+I
+paid
+coinbase.exchange
+0.0184
+.
+on 12/12/26 9:02am Eastern
+from coinbase.ethereum
+for Sold 0.0184 ETH at $3,400
+
+Coinbase
+paid
+me
+$62.56
+.
+on 12/12/26 9:03am Eastern
+to coinbase
+for Sold 0.0184 ETH at $3,400
+
+I
+paid
+farmersmarket
+$18.00
+.
+on 12/13/26 8:00am Eastern
+from cash
+for Produce
+
+Campus bookstore
+paid
+me
+$95.00
+.
+on 12/14/26 8:00am Eastern
+to cash
+for Sold used textbooks
+
+I
+transferred
+$80.00
+.
+on 12/15/26 8:00am Eastern
+from cash
+to communitybank.checking
+for Deposit textbook sale
+
+I
+transferred
+$120.00
+.
+on 12/16/26 8:00am Eastern
+from venmo
+to communitybank.savings
+for Save tutoring earnings
+
+I
+paid
+neighborhood.grocery
+$84.25
+.
+on 12/18/26 8:00am Eastern
+from communitybank.checking
+for Groceries
+
+I
+paid
+gift.shop
+$68.00
+.
+on 12/18/26 8:01am Eastern
+from communitybank.checking
+for Holiday gifts for family
+
+I
+paid
+intercity.bus
+$62.00
+.
+on 12/19/26 8:00am Eastern
+from communitybank.checking
+for Bus ticket home for winter break
+
+I
+transferred
+$193.96
+.
+on 12/19/26 9:00am Eastern
+from coinbase
+to communitybank.savings
+for Withdraw exchange dollars to savings
+
+// Maya withdraws cash from an ATM for winter break spending.
+
+I
+withdrew
+cash
+$20.00
+.
+on 12/20/26 9:00am Eastern
+from communitybank.checking
+for ATM cash for winter break
+
+I
+paid
+laundromat
+$10.00
+.
+on 12/22/26 8:00am Eastern
+from cash
+for Laundry
+
+University library
+paid
+me
+$300.00
+.
+on 12/24/26 8:00am Eastern
+to communitybank.checking
+for Paycheck · library shifts
+
+I
+transferred
+$50.00
+.
+on 12/25/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for Monthly savings
+
+I
+transferred
+$300.00
+.
+on 12/26/26 8:00am Eastern
+from communitybank.checking
+to communitybank.savings
+for End-of-semester savings
+
+I
+transferred
+$6.00
+.
+on 12/27/26 8:00am Eastern
+from communitybank.checking
+to student.visa
+for Pay student credit card in full
+
+// Maya finishes the year with her credit card paid off and a plan for the spring semester.
+
+I
+expect
+University library
+$420.00
+.
+on 12/27/26 8:01am Eastern
+to communitybank.checking
+for January paycheck
+
+Community bank
+paid
+me
+$3.85
+.
+on 12/28/26 8:00am Eastern
+to communitybank.savings
+for Savings interest
+
+// December 31: Maya reviews her first full year of slips. Her credit card is paid off, her student
+// loan remains deferred while she is enrolled, and she still holds bitcoin in her wallet after a year
+// of small crypto trades with both gains and losses.
+
+I
+transferred
+$20.00
+.
+on 12/31/26 6:00pm Eastern
+from cash
+to communitybank.checking
+for Deposit leftover cash before the new year

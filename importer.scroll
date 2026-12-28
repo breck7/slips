@@ -3,7 +3,7 @@ script
  // Parses bank exports (Navy Federal, Chase, Amex, Venmo, PayPal, Apple Card, Mint, custom),
  // maps columns, and turns every row into a valid Scroll slip (deposit / pay / transfer).
  function createMoneyImporter(app) {
-   const { $, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText } = app;
+   const { preservingImportView, $, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText } = app;
    const impClean = v => String(v == null ? "" : v).replace(/[\r\n\t\u00a0]+/g, " ").replace(/\s+/g, " ").trim();
    const impNorm = h => String(h == null ? "" : h).toLowerCase().replace(/[^a-z0-9]/g, "");
    const impSlugId = v => String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 24);
@@ -756,7 +756,8 @@ script
     if (!file) return Promise.resolve();
     return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = null; console.warn("Slips import could not read " + (file.name || "that file") + "."); });
    }
-   function impCommit() {
+   function impCommit() { return preservingImportView(impCommitSlips); }
+   function impCommitSlips() {
     const st = impState;
     if (!st) return;
     const b = impBuildSlips();
@@ -770,8 +771,6 @@ script
     else { app.txLog = fullLog().concat(b.slips); app.overrideSeed = true; }
     try { refresh(); }
     catch (e) { app.txLog = prevLog; app.overrideSeed = prevOverride; refresh(); console.warn("Slips import failed for " + label + ": " + (e.message || e)); return; }
-    const rows = st.parsed.rows, last = rows[rows.length - 1];
-    if (last) { app.calRange = "1mo"; app.calYear = last.date.y; app.calMonth = last.date.m - 1; }
     // The old import modal replaced the welcome screen; keep that behavior so the imported slips are visible.
     const welcome = $("#modal-welcome");
     if (welcome && welcome.classList.contains("open")) closeAndClear();

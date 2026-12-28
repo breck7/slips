@@ -1,0 +1,3718 @@
+// Narrative Accounting: Marcus Hale, 35, carpenter running his own shop and active stock trader.
+// Marcus owns Hale Woodworks, a small carpentry shop in Oregon. He builds cabinets and custom
+// furniture, keeps his business and personal money separate, and pays himself a monthly draw.
+// He is also an active stock trader, buying and selling shares in a personal brokerage account.
+// This fictional story covers January through December 2026.
+//
+// Debt convention: a borrowed slip records a new charge or loan on the debt account,
+// which carries a negative balance. A transfer into that account reduces the debt.
+// When loan money arrives in a bank account, a matching deposit records the cash.
+
+I
+updated
+slips
+.
+on 1/1/26 6:00am Pacific
+createFile marcus
+
+I
+updated
+slips
+.
+on 1/1/26 6:01am Pacific
+setName Marcus Hale
+
+I
+updated
+slips
+.
+on 1/1/26 6:02am Pacific
+setState OR
+
+I
+updated
+slips
+.
+on 1/1/26 6:03am Pacific
+createAccount woodworks.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:04am Pacific
+addTag woodworks.checking business
+
+I
+updated
+slips
+.
+on 1/1/26 6:05am Pacific
+addLink personal.checking woodworks.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:06am Pacific
+createAccount woodworks.taxsavings
+
+I
+updated
+slips
+.
+on 1/1/26 6:07am Pacific
+addTag woodworks.taxsavings business
+
+I
+updated
+slips
+.
+on 1/1/26 6:08am Pacific
+addLink personal.checking woodworks.taxsavings
+
+I
+updated
+slips
+.
+on 1/1/26 6:09am Pacific
+createAccount woodworks.equipmentloan
+
+I
+updated
+slips
+.
+on 1/1/26 6:10am Pacific
+addTag woodworks.equipmentloan debt
+
+I
+updated
+slips
+.
+on 1/1/26 6:11am Pacific
+addLink personal.checking woodworks.equipmentloan
+
+I
+updated
+slips
+.
+on 1/1/26 6:12am Pacific
+createAccount woodworks.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:13am Pacific
+addTag woodworks.visa credit
+
+I
+updated
+slips
+.
+on 1/1/26 6:14am Pacific
+addLink personal.checking woodworks.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:15am Pacific
+createAccount woodworks.tools
+
+I
+updated
+slips
+.
+on 1/1/26 6:16am Pacific
+addTag woodworks.tools business
+
+I
+updated
+slips
+.
+on 1/1/26 6:17am Pacific
+addLink personal.checking woodworks.tools
+
+I
+updated
+slips
+.
+on 1/1/26 6:18am Pacific
+createAccount personal.checking
+
+I
+updated
+slips
+.
+on 1/1/26 6:19am Pacific
+createAccount personal.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:20am Pacific
+addTag personal.savings emergencyFund
+
+I
+updated
+slips
+.
+on 1/1/26 6:21am Pacific
+addLink personal.checking personal.savings
+
+I
+updated
+slips
+.
+on 1/1/26 6:22am Pacific
+createAccount cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:23am Pacific
+addLink personal.checking cash
+
+I
+updated
+slips
+.
+on 1/1/26 6:24am Pacific
+createAccount venmo
+
+I
+updated
+slips
+.
+on 1/1/26 6:25am Pacific
+addLink personal.checking venmo
+
+I
+updated
+slips
+.
+on 1/1/26 6:26am Pacific
+createAccount personal.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:27am Pacific
+addTag personal.visa credit
+
+I
+updated
+slips
+.
+on 1/1/26 6:28am Pacific
+addLink personal.checking personal.visa
+
+I
+updated
+slips
+.
+on 1/1/26 6:29am Pacific
+addLink woodworks.checking woodworks.taxsavings
+
+I
+updated
+slips
+.
+on 1/1/26 6:30am Pacific
+addLink woodworks.checking woodworks.equipmentloan
+
+I
+updated
+slips
+.
+on 1/1/26 6:31am Pacific
+addLink woodworks.checking woodworks.visa
+
+Opening balance
+paid
+me
+$12000.00
+.
+on 1/1/26 6:33am Pacific
+to woodworks.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$4200.00
+.
+on 1/1/26 6:34am Pacific
+to woodworks.taxsavings
+for Opening balance
+
+I
+borrowed
+woodworks.equipmentloan
+$10520.00
+.
+on 1/1/26 6:35am Pacific
+from woodworks.equipmentloan
+for Opening debt
+
+Opening balance
+paid
+me
+$18000.00
+.
+on 1/1/26 6:36am Pacific
+to woodworks.tools
+for Opening balance
+
+Opening balance
+paid
+me
+$3000.00
+.
+on 1/1/26 6:37am Pacific
+to personal.checking
+for Opening balance
+
+Opening balance
+paid
+me
+$4200.00
+.
+on 1/1/26 6:38am Pacific
+to personal.savings
+for Opening balance
+
+Opening balance
+paid
+me
+$100.00
+.
+on 1/1/26 6:39am Pacific
+to cash
+for Opening balance
+
+Opening balance
+paid
+me
+$40.00
+.
+on 1/1/26 6:40am Pacific
+to venmo
+for Opening balance
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 1/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · January
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 1/2/26 8:00am Pacific
+from personal.checking
+for Home rent · January
+
+I
+paid
+business.insurance
+$240.00
+.
+on 1/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 1/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$58.00
+.
+on 1/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 1/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$260.00
+.
+on 1/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1425.00
+.
+on 1/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$195.50
+.
+on 1/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+// January: Winter is a slower season for the shop, so Marcus relies on smaller repair jobs between
+// larger projects.
+
+Neighborhood customers
+paid
+me
+$2200.00
+.
+on 1/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Hill family
+paid
+me
+$4200.00
+.
+on 1/10/26 8:00am Pacific
+to woodworks.checking
+for Dining table
+
+I
+transferred
+$1000.00
+.
+on 1/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+paid
+city.business
+$120.00
+.
+on 1/14/26 8:00am Pacific
+from woodworks.checking
+for Annual business license renewal
+
+// Marcus continues to pay himself the same monthly draw, even when customer payments vary.
+
+I
+transferred
+$3400.00
+.
+on 1/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$172.40
+.
+on 1/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 1/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$155.00
+.
+on 1/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+I
+paid
+federal.tax
+$1400.00
+.
+on 1/18/26 8:01am Pacific
+from woodworks.taxsavings
+for Quarterly estimated federal tax
+
+I
+paid
+state.tax
+$500.00
+.
+on 1/18/26 8:02am Pacific
+from woodworks.taxsavings
+for Quarterly estimated state tax
+
+Local library
+paid
+me
+$2600.00
+.
+on 1/20/26 8:00am Pacific
+to woodworks.checking
+for Library reading benches
+
+I
+borrowed
+hardware.store
+$320.00
+.
+on 1/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$149.75
+.
+on 1/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 1/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 1/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 1/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1745.00
+.
+on 1/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$62.30
+.
+on 1/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$62.30
+.
+on 1/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 2/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · February
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 2/2/26 8:00am Pacific
+from personal.checking
+for Home rent · February
+
+I
+paid
+business.insurance
+$240.00
+.
+on 2/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 2/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$58.00
+.
+on 2/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 2/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$260.00
+.
+on 2/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1600.00
+.
+on 2/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+// February: Alongside the shop, Marcus is an active stock trader. He opens a personal brokerage
+// account, moves $2,500 from personal savings into it, and keeps a separate holdings account that
+// tracks the market value of the stocks he owns.
+
+I
+updated
+slips
+.
+on 2/7/26 9:00am Pacific
+createAccount brokerage
+
+I
+updated
+slips
+.
+on 2/7/26 9:01am Pacific
+addTag brokerage investment
+
+I
+updated
+slips
+.
+on 2/7/26 9:02am Pacific
+addLink personal.checking brokerage
+
+I
+updated
+slips
+.
+on 2/7/26 9:03am Pacific
+createAccount brokerage.stocks
+
+I
+updated
+slips
+.
+on 2/7/26 9:04am Pacific
+addTag brokerage.stocks investment
+
+I
+updated
+slips
+.
+on 2/7/26 9:05am Pacific
+addTag brokerage.stocks speculative
+
+I
+updated
+slips
+.
+on 2/7/26 9:06am Pacific
+addLink brokerage brokerage.stocks
+
+I
+updated
+slips
+.
+on 2/7/26 9:07am Pacific
+updateAccount brokerage
+number 5510228841
+
+I
+updated
+slips
+.
+on 2/7/26 9:08am Pacific
+changeAccountOrder woodworks.checking,woodworks.taxsavings,woodworks.equipmentloan,woodworks.visa,woodworks.tools,personal.checking,personal.savings,brokerage,brokerage.stocks,cash,venmo,personal.visa
+
+// When Marcus buys shares, he moves what he paid from his brokerage cash into his stock account.
+// Every so often he updates that account to what the shares are currently worth, showing how much
+// he has gained or lost on paper. When he sells, the money from the sale goes back into brokerage cash.
+
+I
+transferred
+$2500.00
+.
+on 2/7/26 9:09am Pacific
+from personal.savings
+to brokerage
+for Fund personal brokerage account
+
+I
+paid
+fuel.station
+$175.50
+.
+on 2/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$2200.00
+.
+on 2/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+I
+transferred
+$1200.00
+.
+on 2/9/26 9:00am Pacific
+from brokerage
+to brokerage.stocks
+for Bought 6 shares of AAPL at $200.00
+
+Local library
+paid
+me
+$3000.00
+.
+on 2/10/26 8:00am Pacific
+to woodworks.checking
+for Final payment · library reading benches
+
+I
+transferred
+$1000.00
+.
+on 2/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+// February: A dust collector stops working. Marcus repairs it rather than replacing it.
+
+I
+paid
+tool.repair
+$460.00
+.
+on 2/13/26 8:00am Pacific
+from woodworks.checking
+for Repair dust collector
+
+I
+transferred
+$3400.00
+.
+on 2/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$182.40
+.
+on 2/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 2/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$155.00
+.
+on 2/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Westside bakery
+paid
+me
+$3400.00
+.
+on 2/20/26 8:00am Pacific
+to woodworks.checking
+for Bakery display shelves
+
+I
+transferred
+$810.00
+.
+on 2/20/26 9:00am Pacific
+from brokerage
+to brokerage.stocks
+for Bought 3 shares of VTI at $270.00
+
+I
+borrowed
+hardware.store
+$350.00
+.
+on 2/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+// Marcus teaches a weekend workshop at the community center as a personal side project.
+
+Community center
+paid
+me
+$180.00
+.
+on 2/21/26 8:01am Pacific
+to venmo
+for Weekend woodworking workshop
+
+I
+paid
+neighborhood.grocery
+$149.75
+.
+on 2/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 2/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 2/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 2/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1950.00
+.
+on 2/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$62.30
+.
+on 2/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$62.30
+.
+on 2/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 3/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · March
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 3/2/26 8:00am Pacific
+from personal.checking
+for Home rent · March
+
+I
+paid
+business.insurance
+$240.00
+.
+on 3/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 3/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$58.00
+.
+on 3/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 3/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$205.00
+.
+on 3/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1250.00
+.
+on 3/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$195.50
+.
+on 3/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$2800.00
+.
+on 3/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Westside bakery
+paid
+me
+$2800.00
+.
+on 3/10/26 8:00am Pacific
+to woodworks.checking
+for Bakery counter repair
+
+// March: Marcus exhibits at a local home show and meets the Morgan family, who become customers.
+
+I
+paid
+trade.show
+$350.00
+.
+on 3/11/26 8:00am Pacific
+from woodworks.checking
+for Local home and garden show booth
+
+I
+transferred
+$1000.00
+.
+on 3/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+transferred
+$3400.00
+.
+on 3/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$162.40
+.
+on 3/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+// March: Apple pays a dividend. At the end of the quarter Marcus checks his portfolio: AAPL is at
+// $210 and VTI at $275, so his shares are worth $75 more than he paid.
+
+AAPL
+paid
+me
+$8.40
+.
+on 3/16/26 9:00am Pacific
+to brokerage
+for Dividend · AAPL
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 3/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$130.00
+.
+on 3/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Morgan household
+paid
+me
+$4600.00
+.
+on 3/20/26 8:00am Pacific
+to woodworks.checking
+for Mudroom cabinets
+
+I
+borrowed
+hardware.store
+$380.00
+.
+on 3/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$149.75
+.
+on 3/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 3/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 3/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 3/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1630.00
+.
+on 3/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+paid
+dentist
+$110.00
+.
+on 3/26/26 8:01am Pacific
+from personal.checking
+for Dental cleaning
+
+I
+borrowed
+local.restaurant
+$62.30
+.
+on 3/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$62.30
+.
+on 3/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+appraised
+brokerage.stocks
+$2085.00
+.
+on 3/31/26 9:00am Pacific
+for Quarter-end market value · AAPL $210, VTI $275 · unrealized gain $75.00
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 4/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · April
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 4/2/26 8:00am Pacific
+from personal.checking
+for Home rent · April
+
+I
+paid
+business.insurance
+$240.00
+.
+on 4/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 4/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$58.00
+.
+on 4/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 4/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$205.00
+.
+on 4/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1425.00
+.
+on 4/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$175.50
+.
+on 4/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$2800.00
+.
+on 4/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Morgan household
+paid
+me
+$3200.00
+.
+on 4/10/26 8:00am Pacific
+to woodworks.checking
+for Final payment · mudroom cabinets
+
+I
+transferred
+$1000.00
+.
+on 4/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+transferred
+$3400.00
+.
+on 4/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+// April: Marcus files his annual tax return and pays the next quarterly estimate from his tax savings.
+
+I
+paid
+federal.tax
+$1600.00
+.
+on 4/15/26 8:01am Pacific
+from woodworks.taxsavings
+for Quarterly estimated federal tax
+
+I
+paid
+state.tax
+$550.00
+.
+on 4/15/26 8:02am Pacific
+from woodworks.taxsavings
+for Quarterly estimated state tax
+
+I
+paid
+accountant
+$300.00
+.
+on 4/15/26 8:03am Pacific
+from personal.checking
+for Personal tax preparation
+
+I
+paid
+neighborhood.grocery
+$172.40
+.
+on 4/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 4/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$130.00
+.
+on 4/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Pine street school
+paid
+me
+$3800.00
+.
+on 4/20/26 8:00am Pacific
+to woodworks.checking
+for Classroom storage cubbies
+
+I
+borrowed
+hardware.store
+$290.00
+.
+on 4/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+// April: Apple reaches $225, and Marcus sells 2 shares for $450, a gain of $50 over their $400 cost.
+
+I
+appraised
+brokerage.stocks
+$2175.00
+.
+on 4/21/26 9:00am Pacific
+for Market value before sale · AAPL $225, VTI $275
+
+I
+transferred
+$450.00
+.
+on 4/21/26 9:01am Pacific
+from brokerage.stocks
+to brokerage
+for Sold 2 shares of AAPL · gain $50.00 over $400.00 cost
+
+I
+paid
+neighborhood.grocery
+$149.75
+.
+on 4/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 4/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 4/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 4/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1715.00
+.
+on 4/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$62.30
+.
+on 4/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$62.30
+.
+on 4/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 5/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · May
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 5/2/26 8:00am Pacific
+from personal.checking
+for Home rent · May
+
+I
+paid
+business.insurance
+$240.00
+.
+on 5/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 5/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$58.00
+.
+on 5/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 5/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$205.00
+.
+on 5/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1600.00
+.
+on 5/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$195.50
+.
+on 5/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$2800.00
+.
+on 5/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Pine street school
+paid
+me
+$2900.00
+.
+on 5/10/26 8:00am Pacific
+to woodworks.checking
+for Additional classroom cubbies
+
+I
+transferred
+$1000.00
+.
+on 5/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+// May: Marcus buys Microsoft at $420 a share.
+
+I
+transferred
+$840.00
+.
+on 5/12/26 9:00am Pacific
+from brokerage
+to brokerage.stocks
+for Bought 2 shares of MSFT at $420.00
+
+I
+paid
+tool.insurance
+$280.00
+.
+on 5/14/26 8:00am Pacific
+from woodworks.checking
+for Annual tool insurance renewal
+
+I
+transferred
+$3400.00
+.
+on 5/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$182.40
+.
+on 5/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 5/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$130.00
+.
+on 5/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Garden studio
+paid
+me
+$4100.00
+.
+on 5/20/26 8:00am Pacific
+to woodworks.checking
+for Outdoor benches and planters
+
+I
+borrowed
+hardware.store
+$320.00
+.
+on 5/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$149.75
+.
+on 5/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 5/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 5/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+// May: Marcus takes a rare long weekend and visits the Oregon coast with his brother.
+
+I
+paid
+coastal.cabin
+$520.00
+.
+on 5/24/26 8:01am Pacific
+from personal.checking
+for Weekend trip to the coast
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 5/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1920.00
+.
+on 5/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$62.30
+.
+on 5/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$62.30
+.
+on 5/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 6/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · June
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 6/2/26 8:00am Pacific
+from personal.checking
+for Home rent · June
+
+I
+paid
+business.insurance
+$240.00
+.
+on 6/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 6/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$58.00
+.
+on 6/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 6/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$205.00
+.
+on 6/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1250.00
+.
+on 6/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$175.50
+.
+on 6/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$2800.00
+.
+on 6/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Garden studio
+paid
+me
+$2200.00
+.
+on 6/10/26 8:00am Pacific
+to woodworks.checking
+for Final payment · outdoor furniture
+
+// June: Marcus wins the Linden family's kitchen cabinet project, which will keep the shop busy through
+// the summer.
+
+I
+paid
+lumber.yard
+$650.00
+.
+on 6/11/26 8:00am Pacific
+from woodworks.checking
+for Hardwood samples for kitchen design
+
+I
+transferred
+$1000.00
+.
+on 6/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+transferred
+$3400.00
+.
+on 6/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$162.40
+.
+on 6/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 6/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$130.00
+.
+on 6/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Linden family
+paid
+me
+$3500.00
+.
+on 6/20/26 8:00am Pacific
+to woodworks.checking
+for Kitchen cabinet design and initial work
+
+I
+borrowed
+hardware.store
+$350.00
+.
+on 6/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$149.75
+.
+on 6/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 6/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 6/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+// June: VTI pays a dividend. At quarter end Marcus checks his portfolio again: AAPL is at $218,
+// VTI at $280, and MSFT at $405. Microsoft is down, but the portfolio is still ahead overall.
+
+VTI
+paid
+me
+$7.20
+.
+on 6/24/26 9:00am Pacific
+to brokerage
+for Dividend · VTI
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 6/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1600.00
+.
+on 6/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+Tool buyer
+paid
+me
+$450.00
+.
+on 6/26/26 8:01am Pacific
+to woodworks.checking
+for Sold unused router
+
+I
+borrowed
+local.restaurant
+$62.30
+.
+on 6/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$62.30
+.
+on 6/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+transferred
+$150.00
+.
+on 6/29/26 8:00am Pacific
+from venmo
+to personal.checking
+for Move workshop earnings to personal checking
+
+I
+appraised
+brokerage.stocks
+$2522.00
+.
+on 6/30/26 9:00am Pacific
+for Quarter-end market value · AAPL $218, VTI $280, MSFT $405
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 7/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · July
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 7/2/26 8:00am Pacific
+from personal.checking
+for Home rent · July
+
+I
+paid
+business.insurance
+$240.00
+.
+on 7/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+// July: The Linden family's kitchen cabinet project moves into construction, and Marcus takes on a small repair job.
+
+Weekend repair
+paid
+me
+$150.00
+.
+on 7/3/26 8:01am Pacific
+to cash
+for Cash payment · repaired a neighbor's chair
+
+I
+transferred
+$320.00
+.
+on 7/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$48.00
+.
+on 7/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+transferred
+$150.00
+.
+on 7/4/26 8:02am Pacific
+from cash
+to woodworks.checking
+for Deposit cash job into business account
+
+I
+paid
+health.insurance
+$385.00
+.
+on 7/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$228.00
+.
+on 7/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1675.00
+.
+on 7/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$207.50
+.
+on 7/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+// Alongside larger projects, Marcus takes on smaller repair jobs for neighbors.
+
+Neighborhood customers
+paid
+me
+$3200.00
+.
+on 7/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Linden family
+paid
+me
+$6200.00
+.
+on 7/10/26 8:00am Pacific
+to woodworks.checking
+for Deposit · kitchen cabinets
+
+I
+transferred
+$1000.00
+.
+on 7/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+// July: Microsoft slides to $380. Marcus sells both shares for $760, a loss of $80.
+
+I
+appraised
+brokerage.stocks
+$2472.00
+.
+on 7/14/26 9:00am Pacific
+for Market value before sale · AAPL $218, VTI $280, MSFT $380
+
+I
+transferred
+$760.00
+.
+on 7/14/26 9:01am Pacific
+from brokerage.stocks
+to brokerage
+for Sold 2 shares of MSFT · loss $80.00 against $840.00 cost
+
+// Marcus continues to pay himself the same monthly draw, even when customer payments vary.
+
+I
+transferred
+$3400.00
+.
+on 7/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$180.40
+.
+on 7/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 7/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$135.00
+.
+on 7/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Corner cafe
+paid
+me
+$3800.00
+.
+on 7/20/26 8:00am Pacific
+to woodworks.checking
+for Cafe shelving
+
+I
+borrowed
+hardware.store
+$425.00
+.
+on 7/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$154.75
+.
+on 7/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 7/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 7/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 7/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$2100.00
+.
+on 7/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$64.30
+.
+on 7/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$64.30
+.
+on 7/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 8/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · August
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 8/2/26 8:00am Pacific
+from personal.checking
+for Home rent · August
+
+I
+paid
+business.insurance
+$240.00
+.
+on 8/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 8/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$48.00
+.
+on 8/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+// August: Marcus decides he does not want to trade on margin, closes the unused margin account he
+// opened earlier that week, and removes the speculative tag from his holdings.
+
+I
+updated
+slips
+.
+on 8/4/26 9:00am Pacific
+createAccount brokerage.margin
+
+I
+updated
+slips
+.
+on 8/4/26 9:01am Pacific
+addLink brokerage brokerage.margin
+
+I
+paid
+health.insurance
+$385.00
+.
+on 8/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$246.00
+.
+on 8/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+updated
+slips
+.
+on 8/6/26 9:00am Pacific
+removeLink brokerage brokerage.margin
+
+I
+updated
+slips
+.
+on 8/6/26 9:01am Pacific
+closeAccount brokerage.margin
+
+I
+updated
+slips
+.
+on 8/6/26 9:02am Pacific
+removeTag brokerage.stocks speculative
+
+I
+borrowed
+lumber.yard
+$1900.00
+.
+on 8/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$185.50
+.
+on 8/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$3200.00
+.
+on 8/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Linden family
+paid
+me
+$7800.00
+.
+on 8/10/26 8:00am Pacific
+to woodworks.checking
+for Final payment · kitchen cabinets
+
+I
+transferred
+$1000.00
+.
+on 8/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+// August: The kitchen job is finished. Marcus buys a used table saw to work faster and more safely.
+
+I
+paid
+tool.supplier
+$3200.00
+.
+on 8/13/26 8:00am Pacific
+from woodworks.checking
+for Used cabinet table saw
+
+I
+appraised
+woodworks.tools
+$21200.00
+.
+on 8/13/26 8:01am Pacific
+for Tools after table saw purchase
+
+I
+transferred
+$3400.00
+.
+on 8/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$192.40
+.
+on 8/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 8/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+// Marcus adds $500 from personal savings to his brokerage account, then buys an index fund of small
+// companies, VB, at $240 a share.
+
+I
+transferred
+$500.00
+.
+on 8/17/26 9:00am Pacific
+from personal.savings
+to brokerage
+for Add to personal brokerage account
+
+I
+paid
+home.utilities
+$135.00
+.
+on 8/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+I
+transferred
+$960.00
+.
+on 8/18/26 9:00am Pacific
+from brokerage
+to brokerage.stocks
+for Bought 4 shares of VB at $240.00
+
+I
+borrowed
+hardware.store
+$320.00
+.
+on 8/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$154.75
+.
+on 8/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 8/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 8/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 8/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$2220.00
+.
+on 8/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$64.30
+.
+on 8/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$64.30
+.
+on 8/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 9/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · September
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 9/2/26 8:00am Pacific
+from personal.checking
+for Home rent · September
+
+I
+paid
+business.insurance
+$240.00
+.
+on 9/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 9/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$48.00
+.
+on 9/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 9/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$210.00
+.
+on 9/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1450.00
+.
+on 9/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$207.50
+.
+on 9/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$3200.00
+.
+on 9/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Corner cafe
+paid
+me
+$2400.00
+.
+on 9/10/26 8:00am Pacific
+to woodworks.checking
+for Additional cafe tables
+
+I
+transferred
+$1000.00
+.
+on 9/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+transferred
+$3400.00
+.
+on 9/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+// September: Marcus pays quarterly taxes from the account he has been funding each month.
+
+I
+paid
+federal.tax
+$1800.00
+.
+on 9/15/26 8:01am Pacific
+from woodworks.taxsavings
+for Quarterly estimated federal tax
+
+I
+paid
+state.tax
+$650.00
+.
+on 9/15/26 8:02am Pacific
+from woodworks.taxsavings
+for Quarterly estimated state tax
+
+// September: Apple pays another dividend. Quarter-end market value: AAPL $230, VTI $290, VB $236.
+
+AAPL
+paid
+me
+$5.60
+.
+on 9/15/26 9:00am Pacific
+to brokerage
+for Dividend · AAPL
+
+I
+paid
+neighborhood.grocery
+$168.40
+.
+on 9/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 9/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$135.00
+.
+on 9/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Rivera household
+paid
+me
+$5200.00
+.
+on 9/20/26 8:00am Pacific
+to woodworks.checking
+for Built-in bookcases
+
+I
+borrowed
+hardware.store
+$355.00
+.
+on 9/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$154.75
+.
+on 9/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 9/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 9/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+// The work van breaks down on the way to an installation. Marcus pays for the repair from the business
+// account.
+
+I
+paid
+van.repair
+$780.00
+.
+on 9/24/26 8:01am Pacific
+from woodworks.checking
+for Work van repair · alternator
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 9/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1805.00
+.
+on 9/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$64.30
+.
+on 9/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$64.30
+.
+on 9/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+appraised
+brokerage.stocks
+$2734.00
+.
+on 9/30/26 9:00am Pacific
+for Quarter-end market value · AAPL $230, VTI $290, VB $236
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 10/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · October
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 10/2/26 8:00am Pacific
+from personal.checking
+for Home rent · October
+
+// October: With more orders coming in, Marcus hires an apprentice and buys her safety equipment.
+
+I
+paid
+safety.equipment
+$210.00
+.
+on 10/2/26 8:01am Pacific
+from woodworks.checking
+for Safety gear for new apprentice
+
+I
+paid
+business.insurance
+$240.00
+.
+on 10/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 10/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$48.00
+.
+on 10/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 10/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$228.00
+.
+on 10/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1675.00
+.
+on 10/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$185.50
+.
+on 10/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$4800.00
+.
+on 10/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Oak street clinic
+paid
+me
+$4600.00
+.
+on 10/10/26 8:00am Pacific
+to woodworks.checking
+for Reception desk deposit
+
+// The clinic's final payment is due later in the month; it arrives in November after the desk is
+// installed.
+
+I
+expect
+Oak street clinic
+$5400.00
+.
+on 10/11/26 8:00am Pacific
+to woodworks.checking
+for Reception desk final payment
+
+I
+transferred
+$1000.00
+.
+on 10/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+paid
+apprentice.wages
+$1100.00
+.
+on 10/14/26 8:00am Pacific
+from woodworks.checking
+for Apprentice wages · first half
+
+I
+transferred
+$3400.00
+.
+on 10/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$180.40
+.
+on 10/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 10/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$135.00
+.
+on 10/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Rivera household
+paid
+me
+$900.00
+.
+on 10/20/26 8:00am Pacific
+to woodworks.checking
+for Additional bookcase trim
+
+// October: Small companies dip, and VB falls to $228. Marcus notes the lower value and holds on.
+
+I
+appraised
+brokerage.stocks
+$2702.00
+.
+on 10/20/26 9:00am Pacific
+for Market value · AAPL $230, VTI $290, VB $228 · unrealized loss on VB
+
+I
+borrowed
+hardware.store
+$390.00
+.
+on 10/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$154.75
+.
+on 10/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 10/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 10/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 10/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$2065.00
+.
+on 10/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$64.30
+.
+on 10/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$64.30
+.
+on 10/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+apprentice.wages
+$1100.00
+.
+on 10/28/26 8:01am Pacific
+from woodworks.checking
+for Apprentice wages · second half
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 11/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · November
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 11/2/26 8:00am Pacific
+from personal.checking
+for Home rent · November
+
+I
+paid
+business.insurance
+$240.00
+.
+on 11/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 11/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$48.00
+.
+on 11/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 11/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$246.00
+.
+on 11/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+// November: A local advertisement brings in holiday orders.
+
+I
+paid
+community.newspaper
+$180.00
+.
+on 11/6/26 8:01am Pacific
+from woodworks.checking
+for Local advertising
+
+I
+borrowed
+lumber.yard
+$1900.00
+.
+on 11/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$207.50
+.
+on 11/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$4800.00
+.
+on 11/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Oak street clinic
+paid
+me
+$5400.00
+.
+on 11/10/26 8:00am Pacific
+to woodworks.checking
+for Reception desk final payment
+
+// November: VB recovers to $250. Marcus sells all 4 shares for $1,000, a gain of $40.
+
+I
+appraised
+brokerage.stocks
+$2790.00
+.
+on 11/10/26 9:00am Pacific
+for Market value before sale · AAPL $230, VTI $290, VB $250
+
+I
+transferred
+$1000.00
+.
+on 11/10/26 9:01am Pacific
+from brokerage.stocks
+to brokerage
+for Sold 4 shares of VB · gain $40.00 over $960.00 cost
+
+I
+transferred
+$1000.00
+.
+on 11/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+paid
+apprentice.wages
+$1100.00
+.
+on 11/14/26 8:00am Pacific
+from woodworks.checking
+for Apprentice wages · first half
+
+I
+transferred
+$3400.00
+.
+on 11/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+// Marcus sells an old personal workbench and keeps the proceeds separate from shop income.
+
+Furniture buyer
+paid
+me
+$220.00
+.
+on 11/15/26 8:01am Pacific
+to venmo
+for Sold personal old workbench
+
+I
+paid
+neighborhood.grocery
+$192.40
+.
+on 11/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$200.00
+.
+on 11/16/26 8:01am Pacific
+from venmo
+to personal.checking
+for Move workbench sale to personal checking
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 11/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$135.00
+.
+on 11/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+Winter market
+paid
+me
+$1800.00
+.
+on 11/20/26 8:00am Pacific
+to woodworks.checking
+for Holiday furniture orders
+
+I
+borrowed
+hardware.store
+$425.00
+.
+on 11/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+I
+paid
+neighborhood.grocery
+$154.75
+.
+on 11/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$500.00
+.
+on 11/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 11/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 11/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$2325.00
+.
+on 11/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$64.30
+.
+on 11/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$64.30
+.
+on 11/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+apprentice.wages
+$1100.00
+.
+on 11/28/26 8:01am Pacific
+from woodworks.checking
+for Apprentice wages · second half
+
+I
+paid
+industrial.park
+$1650.00
+.
+on 12/1/26 8:00am Pacific
+from woodworks.checking
+for Woodshop rent · December
+
+I
+paid
+apartment.rent
+$1450.00
+.
+on 12/2/26 8:00am Pacific
+from personal.checking
+for Home rent · December
+
+I
+paid
+business.insurance
+$240.00
+.
+on 12/3/26 8:00am Pacific
+from woodworks.checking
+for Business liability insurance
+
+I
+transferred
+$320.00
+.
+on 12/4/26 8:00am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Equipment loan principal
+
+I
+paid
+equipment.lender
+$48.00
+.
+on 12/4/26 8:01am Pacific
+from woodworks.checking
+for Equipment loan interest
+
+I
+paid
+health.insurance
+$385.00
+.
+on 12/5/26 8:00am Pacific
+from personal.checking
+for Health insurance
+
+I
+paid
+electric.utility
+$210.00
+.
+on 12/6/26 8:00am Pacific
+from woodworks.checking
+for Woodshop electricity
+
+I
+borrowed
+lumber.yard
+$1450.00
+.
+on 12/7/26 8:00am Pacific
+from woodworks.visa
+for Lumber for current jobs
+
+I
+paid
+fuel.station
+$185.50
+.
+on 12/8/26 8:00am Pacific
+from woodworks.checking
+for Work van fuel
+
+Neighborhood customers
+paid
+me
+$4800.00
+.
+on 12/9/26 8:00am Pacific
+to woodworks.checking
+for Small repairs and maintenance jobs
+
+Winter market
+paid
+me
+$3200.00
+.
+on 12/10/26 8:00am Pacific
+to woodworks.checking
+for Final holiday furniture orders
+
+// December: Marcus thanks his apprentice with a bonus and pays down the equipment loan.
+
+I
+paid
+apprentice.bonus
+$400.00
+.
+on 12/10/26 8:01am Pacific
+from woodworks.checking
+for Holiday bonus for apprentice
+
+I
+transferred
+$1000.00
+.
+on 12/12/26 8:00am Pacific
+from woodworks.checking
+to woodworks.taxsavings
+for Set aside business taxes
+
+I
+paid
+apprentice.wages
+$1100.00
+.
+on 12/14/26 8:00am Pacific
+from woodworks.checking
+for Apprentice wages · first half
+
+I
+transferred
+$3400.00
+.
+on 12/15/26 8:00am Pacific
+from woodworks.checking
+to personal.checking
+for Owner draw
+
+I
+paid
+neighborhood.grocery
+$168.40
+.
+on 12/16/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+transferred
+$1500.00
+.
+on 12/16/26 8:01am Pacific
+from woodworks.checking
+to woodworks.equipmentloan
+for Extra equipment loan payment
+
+// December: VTI pays a dividend. Marcus updates his remaining shares to their year-end prices,
+// AAPL at $240 and VTI at $300, and moves some brokerage cash back to personal savings.
+
+VTI
+paid
+me
+$7.80
+.
+on 12/16/26 9:00am Pacific
+to brokerage
+for Dividend · VTI
+
+I
+paid
+mobile.plan
+$70.00
+.
+on 12/17/26 8:00am Pacific
+from personal.checking
+for Phone plan
+
+I
+paid
+home.utilities
+$135.00
+.
+on 12/18/26 8:00am Pacific
+from personal.checking
+for Home electricity and internet
+
+I
+paid
+gift.shop
+$240.00
+.
+on 12/18/26 8:01am Pacific
+from personal.checking
+for Holiday gifts for family
+
+Cedar house
+paid
+me
+$2800.00
+.
+on 12/20/26 8:00am Pacific
+to woodworks.checking
+for Door and window trim
+
+I
+borrowed
+hardware.store
+$320.00
+.
+on 12/21/26 8:00am Pacific
+from woodworks.visa
+for Screws, glue and finishing supplies
+
+// Marcus finds he lost a $10 bill from his wallet earlier in the month and takes it out of his cash balance.
+
+I
+removed
+cash
+$10.00
+.
+on 12/21/26 9:00am Pacific
+from cash
+for Lost $10 bill
+
+I
+paid
+neighborhood.grocery
+$154.75
+.
+on 12/22/26 8:00am Pacific
+from personal.checking
+for Groceries
+
+I
+paid
+accountant
+$450.00
+.
+on 12/22/26 8:01am Pacific
+from woodworks.checking
+for Year-end bookkeeping review
+
+I
+transferred
+$500.00
+.
+on 12/23/26 8:00am Pacific
+from personal.checking
+to personal.savings
+for Personal savings
+
+I
+transferred
+$60.00
+.
+on 12/24/26 8:00am Pacific
+from personal.checking
+to cash
+for ATM withdrawal
+
+I
+paid
+lunch.counter
+$35.00
+.
+on 12/25/26 8:00am Pacific
+from cash
+for Lunches
+
+I
+transferred
+$1770.00
+.
+on 12/26/26 8:00am Pacific
+from woodworks.checking
+to woodworks.visa
+for Pay business credit card in full
+
+I
+borrowed
+local.restaurant
+$64.30
+.
+on 12/27/26 8:00am Pacific
+from personal.visa
+for Dinner with friends
+
+I
+transferred
+$64.30
+.
+on 12/28/26 8:00am Pacific
+from personal.checking
+to personal.visa
+for Pay personal credit card in full
+
+I
+paid
+apprentice.wages
+$1100.00
+.
+on 12/28/26 8:01am Pacific
+from woodworks.checking
+for Apprentice wages · second half
+
+I
+appraised
+brokerage.stocks
+$1860.00
+.
+on 12/30/26 9:00am Pacific
+for Year-end market value · AAPL $240, VTI $300
+
+I
+transferred
+$500.00
+.
+on 12/30/26 9:01am Pacific
+from brokerage
+to personal.savings
+for Move trading profits to personal savings
+
+// December 31: Marcus closes the shop for the holidays with separate, healthy business and personal
+// accounts, a smaller equipment loan, and a stock portfolio that finished the year ahead after a
+// mix of winning and losing trades.
+
+I
+transferred
+$50.00
+.
+on 12/31/26 6:00pm Pacific
+from cash
+to personal.checking
+for Deposit leftover cash before the new year
