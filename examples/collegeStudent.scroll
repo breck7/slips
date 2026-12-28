@@ -1,9 +1,9 @@
-// Narrative Accounting: Maya Ellison, 19, college student and crypto trader.
-// Maya studies biology at a state university in Ohio. She begins the year as an 18-year-old freshman
-// living in a dorm and turns 19 in July. After finishing her freshman year, she works at the campus
-// bookstore and lives with her aunt over the summer. In August she moves into a shared apartment
-// for her sophomore year. Alongside school and work, she actively trades small amounts of bitcoin
-// and ether on a crypto exchange and keeps some bitcoin in her own wallet. Her goal is to manage
+// Narrative Accounting: Ethan Ellison, 19, college student and crypto trader.
+// Ethan studies biology at a state university in Ohio. He begins the year as an 18-year-old freshman
+// living in a dorm and turns 19 in July. After finishing his freshman year, he works at the campus
+// bookstore and lives with his aunt over the summer. In August he moves into a shared apartment
+// for his sophomore year. Alongside school and work, he actively trades small amounts of bitcoin
+// and ether on a crypto exchange and keeps some bitcoin in his own wallet. His goal is to manage
 // college without carrying credit card debt.
 // This is a fictional story covering January through December 2026.
 //
@@ -16,14 +16,14 @@ updated
 slips
 .
 on 1/1/26 6:00am Eastern
-createFile maya
+createFile ethan
 
 I
 updated
 slips
 .
 on 1/1/26 6:01am Eastern
-setName Maya Ellison
+setName Ethan Ellison
 
 I
 updated
@@ -214,7 +214,7 @@ on 1/4/26 8:00am Eastern
 from student.visa
 for Student music subscription
 
-// January: Maya pays the part of her dorm and meal plan not covered by her scholarship in monthly
+// January: Ethan pays the part of his dorm and meal plan not covered by his scholarship in monthly
 // installments.
 
 I
@@ -226,7 +226,7 @@ on 1/5/26 8:00am Eastern
 from communitybank.checking
 for Monthly dorm and meal plan payment
 
-// January: Maya returns to campus for the spring semester of her freshman year.
+// January: Ethan returns to campus for the spring semester of his freshman year.
 
 I
 paid
@@ -246,7 +246,7 @@ on 1/6/26 8:00am Eastern
 from communitybank.checking
 for Snacks and groceries beyond meal plan
 
-// Her scholarship covers dorm housing and most tuition. A small grant refund covers books and other
+// His scholarship covers dorm housing and most tuition. A small grant refund covers books and other
 // school costs.
 
 University financial aid
@@ -312,9 +312,9 @@ on 1/18/26 8:00am Eastern
 from communitybank.checking
 for Snacks and groceries beyond meal plan
 
-// January: A classmate in Maya's statistics course trades crypto, and Maya decides to learn by
-// trading small amounts herself. She opens an account at a crypto exchange and keeps her
-// trading money separate from her college spending.
+// January: A classmate in Ethan's statistics course trades crypto, and Ethan decides to learn by
+// trading small amounts himself. He opens an account at a crypto exchange and keeps his
+// trading money separate from his college spending.
 
 I
 updated
@@ -397,10 +397,10 @@ on 1/20/26 9:10am Eastern
 updateAccount coinbase
 number 7781204
 
-// Maya keeps her bitcoin and ether in separate accounts, counted in coins rather than dollars.
-// When she buys, she pays the exchange in dollars and records the coins she gets back. When she
-// sells, she sends coins to the exchange and records the dollars she gets back. Comparing those
-// dollar amounts tells her whether the trade made or lost money.
+// Ethan keeps his bitcoin and ether in separate accounts, counted in coins rather than dollars.
+// When he buys, he pays the exchange in dollars and records the coins he gets back. When he
+// sells, he sends coins to the exchange and records the dollars he gets back. Comparing those
+// dollar amounts tells him whether the trade made or lost money.
 
 I
 transferred
@@ -411,7 +411,7 @@ from communitybank.savings
 to coinbase
 for Fund crypto exchange account
 
-// Maya makes her first trade, buying bitcoin at about $90,000 per coin.
+// Ethan makes his first trade, buying bitcoin at about $90,000 per coin.
 
 I
 paid
@@ -531,7 +531,7 @@ on 2/6/26 8:00am Eastern
 from communitybank.checking
 for Snacks and groceries beyond meal plan
 
-// February: Maya catches the flu and visits the campus clinic.
+// February: Ethan catches the flu and visits the campus clinic.
 
 I
 paid
@@ -551,7 +551,7 @@ on 2/10/26 8:00am Eastern
 to communitybank.checking
 for Paycheck · library shifts
 
-// February: Bitcoin rises to about $100,000, and Maya sells a quarter of her bitcoin for a small gain
+// February: Bitcoin rises to about $100,000, and Ethan sells a quarter of his bitcoin for a small gain
 // of $5.
 
 I
@@ -608,7 +608,7 @@ on 2/18/26 8:00am Eastern
 from communitybank.checking
 for Snacks and groceries beyond meal plan
 
-// Maya moves most of her remaining bitcoin to her own wallet for safekeeping.
+// Ethan moves most of his remaining bitcoin to his own wallet for safekeeping.
 
 I
 transferred
@@ -709,7 +709,7 @@ on 3/6/26 8:00am Eastern
 from communitybank.checking
 for Snacks and groceries beyond meal plan
 
-// March: Maya stakes her ether on the exchange and receives her first staking reward.
+// March: Ethan stakes his ether on the exchange and receives his first staking reward.
 
 Coinbase
 received
@@ -747,7 +747,7 @@ on 3/13/26 8:00am Eastern
 from cash
 for Produce
 
-// Ether dips to about $3,000, and Maya buys a little more.
+// Ether dips to about $3,000, and Ethan buys a little more.
 
 I
 paid
@@ -767,7 +767,7 @@ on 3/14/26 9:01am Eastern
 to coinbase.ethereum
 for Bought 0.015 ETH at $3,000
 
-// March: Maya and her friends take a budget spring-break trip to a nearby city.
+// March: Ethan and his friends take a budget spring-break trip to a nearby city.
 
 I
 transferred
@@ -886,7 +886,7 @@ on 4/6/26 8:00am Eastern
 from communitybank.checking
 for Snacks and groceries beyond meal plan
 
-// April: Ether falls to about $2,700. Maya sells part of her ether and takes a loss of about $3.
+// April: Ether falls to about $2,700. Ethan sells part of his ether and takes a loss of about $3.
 
 I
 paid
@@ -915,7 +915,7 @@ on 4/10/26 8:00am Eastern
 to communitybank.checking
 for Paycheck · library shifts
 
-// April: Maya applies for summer jobs and buys a few things for interviews.
+// April: Ethan applies for summer jobs and buys a few things for interviews.
 
 I
 paid
@@ -1061,7 +1061,7 @@ from communitybank.checking
 to cash
 for ATM withdrawal for market and laundry
 
-// May: Maya finishes her freshman year, sells her textbooks, and learns she received the bookstore
+// May: Ethan finishes his freshman year, sells his textbooks, and learns he received the bookstore
 // summer job.
 
 Campus bookstore
@@ -1082,7 +1082,7 @@ on 5/13/26 8:00am Eastern
 from cash
 for Produce
 
-// May: After selling her spring textbooks, Maya adds $100 to her exchange account and buys bitcoin
+// May: After selling his spring textbooks, Ethan adds $100 to his exchange account and buys bitcoin
 // at about $95,000.
 
 I
@@ -1193,7 +1193,7 @@ on 5/28/26 8:00am Eastern
 to communitybank.savings
 for Savings interest
 
-// June: Maya moves in with her aunt for the summer and contributes to household groceries.
+// June: Ethan moves in with his aunt for the summer and contributes to household groceries.
 
 I
 paid
@@ -1231,7 +1231,7 @@ on 6/6/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// June: Maya and her friend Nora sign a lease for an apartment near campus starting in August.
+// June: Ethan and his friend Nora sign a lease for an apartment near campus starting in August.
 
 I
 transferred
@@ -1269,7 +1269,7 @@ from communitybank.checking
 to cash
 for ATM withdrawal for market and laundry
 
-// June: Maya moves a little more bitcoin to her wallet and pays a tiny network fee in bitcoin.
+// June: Ethan moves a little more bitcoin to his wallet and pays a tiny network fee in bitcoin.
 
 I
 transferred
@@ -1370,7 +1370,7 @@ from communitybank.checking
 to communitybank.savings
 for Summer savings
 
-// July: Maya continues her summer job and saves as much of her pay as she can before classes begin.
+// July: Ethan continues his summer job and saves as much of his pay as he can before classes begin.
 
 Summer job
 paid
@@ -1381,7 +1381,7 @@ on 7/1/26 8:00am Eastern
 to communitybank.checking
 for Extra bookstore shift
 
-// Maya continues paying her aunt a small share of the household groceries while she stays there.
+// Ethan continues paying his aunt a small share of the household groceries while he stays there.
 
 I
 paid
@@ -1419,7 +1419,7 @@ on 7/6/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// Maya fixes her old bicycle so she can ride to campus instead of paying for rides.
+// Ethan fixes his old bicycle so he can ride to campus instead of paying for rides.
 
 I
 paid
@@ -1457,7 +1457,7 @@ on 7/13/26 8:00am Eastern
 from cash
 for Produce
 
-// Maya turns 19 in July. Her grandmother sends money and asks her to buy something fun.
+// Ethan turns 19 in July. His grandmother sends money and asks him to buy something fun.
 
 Grandmother
 paid
@@ -1495,7 +1495,7 @@ on 7/18/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// July: Bitcoin climbs to about $108,000. Maya sells bitcoin from the exchange for a gain of about
+// July: Bitcoin climbs to about $108,000. Ethan sells bitcoin from the exchange for a gain of about
 // $13.
 
 I
@@ -1606,7 +1606,7 @@ from communitybank.checking
 to cash
 for ATM withdrawal for market and laundry
 
-// August: Maya's scholarship and grant cover tuition. The remaining aid is refunded to her for books
+// August: Ethan's scholarship and grant cover tuition. The remaining aid is refunded to him for books
 // and living costs.
 
 University financial aid
@@ -1636,7 +1636,7 @@ on 8/14/26 8:00am Eastern
 from communitybank.checking
 for Used textbooks
 
-// August: Settling into her apartment, Maya buys ether at about $3,500.
+// August: Settling into his apartment, Ethan buys ether at about $3,500.
 
 I
 paid
@@ -1674,7 +1674,7 @@ on 8/18/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// Maya moves into the apartment and pays a combined partial rent and refundable deposit.
+// Ethan moves into the apartment and pays a combined partial rent and refundable deposit.
 
 I
 paid
@@ -1793,7 +1793,7 @@ on 9/6/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// September: Maya's roommate Nora is short on cash before her first paycheck. Maya lends her $60.
+// September: Ethan's roommate Nora is short on cash before her first paycheck. Ethan lends her $60.
 
 I
 transferred
@@ -1849,7 +1849,7 @@ on 9/18/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// September: Ether recovers to about $3,600, and Maya sells some for a small gain.
+// September: Ether recovers to about $3,600, and Ethan sells some for a small gain.
 
 I
 paid
@@ -1970,7 +1970,7 @@ on 10/6/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// October: Maya's laptop dies two days before a midterm paper. The repair goes on her student credit
+// October: Ethan's laptop dies two days before a midterm paper. The repair goes on his student credit
 // card.
 
 I
@@ -2018,7 +2018,7 @@ on 10/13/26 8:00am Eastern
 from cash
 for Produce
 
-// October: While her laptop repair is on her credit card, Maya keeps trading small and buys bitcoin
+// October: While his laptop repair is on his credit card, Ethan keeps trading small and buys bitcoin
 // at about $105,000.
 
 I
@@ -2075,7 +2075,7 @@ from communitybank.checking
 to communitybank.savings
 for Monthly savings
 
-// Maya cannot clear the whole card this month, so she takes extra tutoring shifts in November.
+// Ethan cannot clear the whole card this month, so he takes extra tutoring shifts in November.
 
 I
 transferred
@@ -2140,7 +2140,7 @@ on 11/6/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// November: Maya starts tutoring first-year students in chemistry and biology.
+// November: Ethan starts tutoring first-year students in chemistry and biology.
 
 Tutoring students
 paid
@@ -2178,8 +2178,8 @@ on 11/13/26 8:00am Eastern
 from cash
 for Produce
 
-// November: Maya moves more bitcoin to her wallet, then sells some bitcoin at about $96,000, a loss
-// of about $4 against what she paid in October.
+// November: Ethan moves more bitcoin to his wallet, then sells some bitcoin at about $96,000, a loss
+// of about $4 against what he paid in October.
 
 I
 transferred
@@ -2325,7 +2325,7 @@ on 12/4/26 8:00am Eastern
 from student.visa
 for Student music subscription
 
-// December: Maya tutors through finals, sells two textbooks, and heads home for winter break.
+// December: Ethan tutors through finals, sells two textbooks, and heads home for winter break.
 
 Tutoring students
 paid
@@ -2345,8 +2345,8 @@ on 12/5/26 8:00am Eastern
 from communitybank.checking
 for Share of electricity and internet
 
-// December: Maya lends her roommate Nora $25 for a rideshare home. She notes that Nora owes her
-// the money and records the cash leaving her checking account.
+// December: Ethan lends his roommate Nora $25 for a rideshare home. He notes that Nora owes him
+// the money and records the cash leaving his checking account.
 
 I
 lent
@@ -2392,7 +2392,7 @@ from communitybank.checking
 to cash
 for ATM withdrawal for market and laundry
 
-// Nora pays Maya back, and the repayment goes straight into Maya's checking account.
+// Nora pays Ethan back, and the repayment goes straight into Ethan's checking account.
 
 I
 transferred
@@ -2403,8 +2403,8 @@ from nora
 to communitybank.checking
 for Nora repaid rideshare loan
 
-// December: Maya sells the rest of her ether at about $3,400 and withdraws her exchange dollars back
-// to savings. She keeps the bitcoin in her wallet for next year.
+// December: Ethan sells the rest of his ether at about $3,400 and withdraws his exchange dollars back
+// to savings. He keeps the bitcoin in his wallet for next year.
 
 I
 paid
@@ -2496,7 +2496,7 @@ from coinbase
 to communitybank.savings
 for Withdraw exchange dollars to savings
 
-// Maya withdraws cash from an ATM for winter break spending.
+// Ethan withdraws cash from an ATM for winter break spending.
 
 I
 withdrew
@@ -2552,7 +2552,7 @@ from communitybank.checking
 to student.visa
 for Pay student credit card in full
 
-// Maya finishes the year with her credit card paid off and a plan for the spring semester.
+// Ethan finishes the year with his credit card paid off and a plan for the spring semester.
 
 I
 expect
@@ -2572,8 +2572,8 @@ on 12/28/26 8:00am Eastern
 to communitybank.savings
 for Savings interest
 
-// December 31: Maya reviews her first full year of slips. Her credit card is paid off, her student
-// loan remains deferred while she is enrolled, and she still holds bitcoin in her wallet after a year
+// December 31: Ethan reviews his first full year of slips. His credit card is paid off, his student
+// loan remains deferred while he is enrolled, and he still holds bitcoin in his wallet after a year
 // of small crypto trades with both gains and losses.
 
 I

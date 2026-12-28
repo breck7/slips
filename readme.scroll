@@ -1791,7 +1791,7 @@ script
   }
   // Starter slips come from the five examples in examples/, inlined as <script type="text/plain">.
   const DEMOS = [
-   { id: "collegeStudent", label: "College student", desc: "Maya, 19, a college student who also trades crypto." },
+   { id: "collegeStudent", label: "College student", desc: "Ethan, 19, a college student who also trades crypto." },
    { id: "youngProfessional", label: "Young professional", desc: "Daniel, 25, in his second year of his first career job." },
    { id: "carpenter", label: "Carpenter", desc: "Marcus, 35, runs his own carpentry shop and actively trades stocks." },
    { id: "singleMom", label: "Single mom", desc: "Denise, 50, a homeowner with a W-2 job and 2 kids." },
