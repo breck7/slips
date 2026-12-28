@@ -1,0 +1,894 @@
+// Narrative Accounting: Bank of Breck, a community bank's own books for 2026.
+// The bank holds cash reserves, an operating account, a small-business loan to Marcus Hale,
+// and one deposit liability account per customer (negative balances represent money owed back
+// to Ethan, Daniel, Marcus, Denise, and Owen). Every customer deposit, withdrawal, loan,
+// interest credit, fee, and internal customer-to-customer transfer reconciles with their files.
+
+// Bank of Breck opens its 2026 books. Founders capitalize the bank with $250,000 in cash reserves
+// and fund a $50,000 operating checking account for infrastructure, compliance, and overhead.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00pm UTC
+createFile bankofbreck
+
+I
+updated
+slips
+.
+on 1/1/26 12:01pm UTC
+setName Bank of Breck
+
+I
+updated
+slips
+.
+on 1/1/26 12:02pm UTC
+setState HI
+
+I
+updated
+slips
+.
+on 1/1/26 12:03pm UTC
+createAccount reserves.cash
+
+I
+updated
+slips
+.
+on 1/1/26 12:04pm UTC
+addTag reserves.cash reserve
+
+I
+updated
+slips
+.
+on 1/1/26 12:05pm UTC
+createAccount operating.checking
+
+I
+updated
+slips
+.
+on 1/1/26 12:06pm UTC
+addTag operating.checking business
+
+I
+updated
+slips
+.
+on 1/1/26 12:07pm UTC
+addLink reserves.cash operating.checking
+
+Founders
+paid
+me
+$250000
+.
+on 1/1/26 12:10pm UTC
+to reserves.cash
+for Initial paid-in bank capital
+
+I
+transferred
+$50000
+.
+on 1/1/26 12:15pm UTC
+from reserves.cash
+to operating.checking
+for Annual operating budget allocation
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 1/15/26 6:00pm UTC
+from operating.checking
+for January core ledger servers and compliance hosting
+
+// Owen Brooks opens a Bank of Breck checking account and funds it with $1500.
+
+I
+updated
+slips
+.
+on 1/18/26 4:00pm UTC
+createAccount deposits.owen
+
+I
+updated
+slips
+.
+on 1/18/26 4:01pm UTC
+addTag deposits.owen debt
+
+I
+updated
+slips
+.
+on 1/18/26 4:02pm UTC
+addTag deposits.owen customer
+
+Owen Brooks
+paid
+me
+$1500
+.
+on 1/18/26 4:05pm UTC
+to reserves.cash
+for Initial Bank of Breck checking deposit (Owen Brooks)
+
+I
+borrowed
+$1500
+.
+on 1/18/26 4:06pm UTC
+from deposits.owen
+for Initial Bank of Breck checking deposit (Owen Brooks)
+
+// Marcus Hale opens a Bank of Breck checking account and funds it with $500.
+
+I
+updated
+slips
+.
+on 1/22/26 4:00pm UTC
+createAccount deposits.marcus
+
+I
+updated
+slips
+.
+on 1/22/26 4:01pm UTC
+addTag deposits.marcus debt
+
+I
+updated
+slips
+.
+on 1/22/26 4:02pm UTC
+addTag deposits.marcus customer
+
+Marcus Hale
+paid
+me
+$500
+.
+on 1/22/26 4:05pm UTC
+to reserves.cash
+for Initial Bank of Breck checking deposit (Marcus Hale)
+
+I
+borrowed
+$500
+.
+on 1/22/26 4:06pm UTC
+from deposits.marcus
+for Initial Bank of Breck checking deposit (Marcus Hale)
+
+// Daniel Reyes opens a Bank of Breck checking account and funds it with $600.
+
+I
+updated
+slips
+.
+on 2/2/26 4:00pm UTC
+createAccount deposits.daniel
+
+I
+updated
+slips
+.
+on 2/2/26 4:01pm UTC
+addTag deposits.daniel debt
+
+I
+updated
+slips
+.
+on 2/2/26 4:02pm UTC
+addTag deposits.daniel customer
+
+Daniel Reyes
+paid
+me
+$600
+.
+on 2/2/26 4:05pm UTC
+to reserves.cash
+for Initial Bank of Breck checking deposit (Daniel Reyes)
+
+I
+borrowed
+$600
+.
+on 2/2/26 4:06pm UTC
+from deposits.daniel
+for Initial Bank of Breck checking deposit (Daniel Reyes)
+
+// Denise Carter opens a Bank of Breck checking account and funds it with $800.
+
+I
+updated
+slips
+.
+on 2/5/26 4:00pm UTC
+createAccount deposits.denise
+
+I
+updated
+slips
+.
+on 2/5/26 4:01pm UTC
+addTag deposits.denise debt
+
+I
+updated
+slips
+.
+on 2/5/26 4:02pm UTC
+addTag deposits.denise customer
+
+Denise Carter
+paid
+me
+$800
+.
+on 2/5/26 4:05pm UTC
+to reserves.cash
+for Initial Bank of Breck checking deposit (Denise Carter)
+
+I
+borrowed
+$800
+.
+on 2/5/26 4:06pm UTC
+from deposits.denise
+for Initial Bank of Breck checking deposit (Denise Carter)
+
+// Ethan Ellison opens a Bank of Breck checking account and funds it with $200.
+
+I
+updated
+slips
+.
+on 2/8/26 4:00pm UTC
+createAccount deposits.ethan
+
+I
+updated
+slips
+.
+on 2/8/26 4:01pm UTC
+addTag deposits.ethan debt
+
+I
+updated
+slips
+.
+on 2/8/26 4:02pm UTC
+addTag deposits.ethan customer
+
+Ethan Ellison
+paid
+me
+$200
+.
+on 2/8/26 4:05pm UTC
+to reserves.cash
+for Initial Bank of Breck checking deposit (Ethan Ellison)
+
+I
+borrowed
+$200
+.
+on 2/8/26 4:06pm UTC
+from deposits.ethan
+for Initial Bank of Breck checking deposit (Ethan Ellison)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 2/15/26 6:00pm UTC
+from operating.checking
+for February core ledger servers and compliance hosting
+
+// Bank of Breck originates a $3,000 small-business loan to Marcus Hale, crediting his checking account directly.
+
+I
+updated
+slips
+.
+on 3/5/26 5:00pm UTC
+createAccount loans.marcus
+
+I
+updated
+slips
+.
+on 3/5/26 5:01pm UTC
+addTag loans.marcus loan
+
+I
+lent
+loans.marcus
+$3000
+.
+on 3/5/26 5:05pm UTC
+for Bank of Breck small-business shop expansion loan (Marcus Hale)
+
+I
+borrowed
+$3000
+.
+on 3/5/26 5:06pm UTC
+from deposits.marcus
+for Bank of Breck small-business shop expansion loan proceeds (Marcus Hale)
+
+// Internal Bank of Breck transfer: Daniel Reyes pays Ethan Ellison $90 (Biology and stats tutoring for sister MCAT prep).
+
+I
+lent
+deposits.daniel
+$90
+.
+on 3/8/26 6:00pm UTC
+for Biology and stats tutoring for sister MCAT prep (debit Daniel Reyes)
+
+I
+borrowed
+$90
+.
+on 3/8/26 6:01pm UTC
+from deposits.ethan
+for Biology and stats tutoring for sister MCAT prep (credit Ethan Ellison)
+
+I
+paid
+cloud.infrastructure
+$3350
+.
+on 3/15/26 6:00pm UTC
+from operating.checking
+for March core ledger servers and audit tooling
+
+// Internal Bank of Breck transfer: Owen Brooks pays Marcus Hale $950 (Custom walnut conference table for Brightpath office).
+
+I
+lent
+deposits.owen
+$950
+.
+on 3/18/26 5:00pm UTC
+for Custom walnut conference table for Brightpath office (debit Owen Brooks)
+
+I
+borrowed
+$950
+.
+on 3/18/26 5:01pm UTC
+from deposits.marcus
+for Custom walnut conference table for Brightpath office (credit Marcus Hale)
+
+Owen Brooks
+paid
+me
+$15
+.
+on 3/18/26 5:05pm UTC
+to deposits.owen
+for Same-day Bank of Breck priority transfer fee (Owen Brooks)
+
+I
+transferred
+$300
+.
+on 4/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (4/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 4/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (4/2026) (Marcus Hale)
+
+// Internal Bank of Breck transfer: Denise Carter pays Marcus Hale $420 (Custom mudroom bench and coat rack from Hale Woodworks).
+
+I
+lent
+deposits.denise
+$420
+.
+on 4/14/26 5:00pm UTC
+for Custom mudroom bench and coat rack from Hale Woodworks (debit Denise Carter)
+
+I
+borrowed
+$420
+.
+on 4/14/26 5:01pm UTC
+from deposits.marcus
+for Custom mudroom bench and coat rack from Hale Woodworks (credit Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 4/15/26 6:00pm UTC
+from operating.checking
+for April core ledger servers and compliance hosting
+
+// Internal Bank of Breck transfer: Denise Carter pays Ethan Ellison $110 (Online biology tutoring sessions for Ava).
+
+I
+lent
+deposits.denise
+$110
+.
+on 4/26/26 6:00pm UTC
+for Online biology tutoring sessions for Ava (debit Denise Carter)
+
+I
+borrowed
+$110
+.
+on 4/26/26 6:01pm UTC
+from deposits.ethan
+for Online biology tutoring sessions for Ava (credit Ethan Ellison)
+
+I
+transferred
+$300
+.
+on 5/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (5/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 5/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (5/2026) (Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 5/15/26 6:00pm UTC
+from operating.checking
+for May core ledger servers and compliance hosting
+
+// Internal Bank of Breck transfer: Owen Brooks pays Daniel Reyes $350 (Freelance campaign analytics audit for Brightpath).
+
+I
+lent
+deposits.owen
+$350
+.
+on 5/28/26 6:00pm UTC
+for Freelance campaign analytics audit for Brightpath (debit Owen Brooks)
+
+I
+borrowed
+$350
+.
+on 5/28/26 6:01pm UTC
+from deposits.daniel
+for Freelance campaign analytics audit for Brightpath (credit Daniel Reyes)
+
+I
+transferred
+$300
+.
+on 6/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (6/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 6/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (6/2026) (Marcus Hale)
+
+// Owen Brooks deposits an additional $1,000 into his checking account.
+
+Owen Brooks
+paid
+me
+$1000
+.
+on 6/10/26 5:00pm UTC
+to reserves.cash
+for Midyear Bank of Breck checking top-up (Owen Brooks)
+
+I
+borrowed
+$1000
+.
+on 6/10/26 5:01pm UTC
+from deposits.owen
+for Midyear Bank of Breck checking top-up (Owen Brooks)
+
+I
+paid
+cloud.infrastructure
+$3400
+.
+on 6/15/26 6:00pm UTC
+from operating.checking
+for June core ledger servers and midyear security review
+
+// Internal Bank of Breck transfer: Owen Brooks pays Denise Carter $240 (User research interview and product feedback for Brightpath).
+
+I
+lent
+deposits.owen
+$240
+.
+on 6/16/26 5:00pm UTC
+for User research interview and product feedback for Brightpath (debit Owen Brooks)
+
+I
+borrowed
+$240
+.
+on 6/16/26 5:01pm UTC
+from deposits.denise
+for User research interview and product feedback for Brightpath (credit Denise Carter)
+
+// Internal Bank of Breck transfer: Daniel Reyes pays Marcus Hale $180 (Handcrafted walnut bookshelf for Denver apartment).
+
+I
+lent
+deposits.daniel
+$180
+.
+on 6/25/26 5:00pm UTC
+for Handcrafted walnut bookshelf for Denver apartment (debit Daniel Reyes)
+
+I
+borrowed
+$180
+.
+on 6/25/26 5:01pm UTC
+from deposits.marcus
+for Handcrafted walnut bookshelf for Denver apartment (credit Marcus Hale)
+
+I
+borrowed
+$4
+.
+on 6/30/26 9:00pm UTC
+from deposits.ethan
+for Midyear Bank of Breck checking interest (Ethan Ellison)
+
+I
+borrowed
+$6
+.
+on 6/30/26 9:01pm UTC
+from deposits.daniel
+for Midyear Bank of Breck checking interest (Daniel Reyes)
+
+I
+borrowed
+$12
+.
+on 6/30/26 9:02pm UTC
+from deposits.marcus
+for Midyear Bank of Breck checking interest (Marcus Hale)
+
+I
+borrowed
+$8
+.
+on 6/30/26 9:03pm UTC
+from deposits.denise
+for Midyear Bank of Breck checking interest (Denise Carter)
+
+I
+borrowed
+$18
+.
+on 6/30/26 9:04pm UTC
+from deposits.owen
+for Midyear Bank of Breck checking interest (Owen Brooks)
+
+I
+transferred
+$300
+.
+on 7/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (7/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 7/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (7/2026) (Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 7/15/26 6:00pm UTC
+from operating.checking
+for July core ledger servers and compliance hosting
+
+// Internal Bank of Breck transfer: Daniel Reyes pays Denise Carter $65 (Split cost of community photo book print run).
+
+I
+lent
+deposits.daniel
+$65
+.
+on 7/29/26 5:00pm UTC
+for Split cost of community photo book print run (debit Daniel Reyes)
+
+I
+borrowed
+$65
+.
+on 7/29/26 5:01pm UTC
+from deposits.denise
+for Split cost of community photo book print run (credit Denise Carter)
+
+I
+transferred
+$300
+.
+on 8/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (8/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 8/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (8/2026) (Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 8/15/26 6:00pm UTC
+from operating.checking
+for August core ledger servers and compliance hosting
+
+I
+transferred
+$300
+.
+on 9/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (9/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 9/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (9/2026) (Marcus Hale)
+
+// Marcus Hale withdraws $400 from his Bank of Breck checking account.
+
+I
+transferred
+$400
+.
+on 9/10/26 5:00pm UTC
+from reserves.cash
+to deposits.marcus
+for Transfer out from Bank of Breck to personal checking (Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3300
+.
+on 9/15/26 6:00pm UTC
+from operating.checking
+for September core ledger servers and regulatory filing
+
+I
+transferred
+$300
+.
+on 10/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (10/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 10/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (10/2026) (Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 10/15/26 6:00pm UTC
+from operating.checking
+for October core ledger servers and compliance hosting
+
+I
+transferred
+$300
+.
+on 11/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (11/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 11/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (11/2026) (Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3200
+.
+on 11/15/26 6:00pm UTC
+from operating.checking
+for November core ledger servers and compliance hosting
+
+// Internal Bank of Breck transfer: Ethan Ellison pays Owen Brooks $80 (Student ticket for Brightpath founder workshop).
+
+I
+lent
+deposits.ethan
+$80
+.
+on 11/15/26 6:00pm UTC
+for Student ticket for Brightpath founder workshop (debit Ethan Ellison)
+
+I
+borrowed
+$80
+.
+on 11/15/26 6:01pm UTC
+from deposits.owen
+for Student ticket for Brightpath founder workshop (credit Owen Brooks)
+
+I
+transferred
+$300
+.
+on 12/5/26 5:00pm UTC
+from loans.marcus
+to deposits.marcus
+for Bank of Breck shop loan principal payment (12/2026) (Marcus Hale)
+
+Marcus Hale
+paid
+me
+$15
+.
+on 12/5/26 5:01pm UTC
+to deposits.marcus
+for Bank of Breck shop loan interest (12/2026) (Marcus Hale)
+
+// Internal Bank of Breck transfer: Ethan Ellison pays Marcus Hale $85 (Custom walnut desk organizer for apartment).
+
+I
+lent
+deposits.ethan
+$85
+.
+on 12/14/26 6:00pm UTC
+for Custom walnut desk organizer for apartment (debit Ethan Ellison)
+
+I
+borrowed
+$85
+.
+on 12/14/26 6:01pm UTC
+from deposits.marcus
+for Custom walnut desk organizer for apartment (credit Marcus Hale)
+
+I
+paid
+cloud.infrastructure
+$3450
+.
+on 12/15/26 6:00pm UTC
+from operating.checking
+for December core ledger servers and year-end audit
+
+// Daniel Reyes withdraws $200 from his Bank of Breck checking account.
+
+I
+transferred
+$200
+.
+on 12/18/26 5:00pm UTC
+from reserves.cash
+to deposits.daniel
+for Year-end transfer from Bank of Breck to Citybank checking (Daniel Reyes)
+
+I
+borrowed
+$4
+.
+on 12/30/26 9:00pm UTC
+from deposits.ethan
+for Year-end Bank of Breck checking interest (Ethan Ellison)
+
+I
+borrowed
+$6
+.
+on 12/30/26 9:01pm UTC
+from deposits.daniel
+for Year-end Bank of Breck checking interest (Daniel Reyes)
+
+I
+borrowed
+$12
+.
+on 12/30/26 9:02pm UTC
+from deposits.marcus
+for Year-end Bank of Breck checking interest (Marcus Hale)
+
+I
+borrowed
+$8
+.
+on 12/30/26 9:03pm UTC
+from deposits.denise
+for Year-end Bank of Breck checking interest (Denise Carter)
+
+I
+borrowed
+$18
+.
+on 12/30/26 9:04pm UTC
+from deposits.owen
+for Year-end Bank of Breck checking interest (Owen Brooks)

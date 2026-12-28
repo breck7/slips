@@ -633,6 +633,66 @@ on 2/5/26 8:01am Central
 from homebank.checking
 for School lunch accounts for both children
 
+// Denise Carter opens a checking account at Bank of Breck so payments with friends and collaborators settle directly.
+
+I
+updated
+slips
+.
+on 2/5/26 4:00pm UTC
+createAccount bankofbreck.checking
+
+I
+updated
+slips
+.
+on 2/5/26 4:01pm UTC
+addLink homebank.checking bankofbreck.checking
+
+I
+transferred
+$800
+.
+on 2/5/26 4:05pm UTC
+from homebank.checking
+to bankofbreck.checking
+for Initial Bank of Breck checking deposit
+
+// Denise Carter sets up a Breckchain wallet and picks up 200 brecks at $1 per breck.
+
+I
+updated
+slips
+.
+on 2/5/26 4:30pm UTC
+createAccount breckchain.wallet
+currency BRECK
+
+I
+updated
+slips
+.
+on 2/5/26 4:31pm UTC
+addTag breckchain.wallet crypto
+
+I
+paid
+breckchain.treasury
+$200
+.
+on 2/5/26 4:35pm UTC
+from homebank.checking
+for Bought 200 brecks from Breckchain treasury ($1/breck)
+
+Breckchain
+paid
+me
+200
+.
+on 2/5/26 4:36pm UTC
+to breckchain.wallet
+for Bought 200 brecks from Breckchain treasury ($1/breck)
+
 I
 borrowed
 neighborhood.grocery
@@ -1252,6 +1312,17 @@ on 4/14/26 8:00am Central
 from family.visa
 for Leo orthodontic consultation and dental work
 
+// Denise orders a custom mudroom bench and coat rack from Marcus Hale and pays $420 via Bank of Breck.
+
+I
+paid
+marcus.bankofbreck
+$420
+.
+on 4/14/26 5:00pm UTC
+from bankofbreck.checking
+for Custom mudroom bench and coat rack from Hale Woodworks
+
 County medical office
 paid
 me
@@ -1368,6 +1439,17 @@ on 4/26/26 8:00am Central
 from homebank.checking
 to family.visa
 for Credit card payment
+
+// Denise hires Ethan Ellison to tutor Ava in biology and pays $110 via Bank of Breck.
+
+I
+paid
+ethan.bankofbreck
+$110
+.
+on 4/26/26 6:00pm UTC
+from bankofbreck.checking
+for Online biology tutoring sessions for Ava
 
 I
 paid
@@ -1842,6 +1924,17 @@ on 6/16/26 8:02am Central
 from homebank.checking
 for Summer reading books
 
+// Denise receives $240 via Bank of Breck from Owen Brooks for a paid user research interview.
+
+Owen Brooks
+paid
+me
+$240
+.
+on 6/16/26 5:00pm UTC
+to bankofbreck.checking
+for User research interview and product feedback for Brightpath
+
 I
 transferred
 $80.00
@@ -1970,6 +2063,15 @@ on 6/28/26 8:01am Central
 from homebank.checking
 to homebank.savings
 for Move monthly surplus to savings
+
+Bank of Breck
+paid
+me
+$8
+.
+on 6/30/26 9:03pm UTC
+to bankofbreck.checking
+for Midyear Bank of Breck checking interest
 
 // July: Denise continues to record her take-home pay after income taxes, health insurance, and
 // retirement contributions.
@@ -2229,6 +2331,17 @@ on 7/28/26 8:01am Central
 from homebank.checking
 to homebank.savings
 for Move monthly surplus to savings
+
+// Denise receives $65 via Bank of Breck from Daniel Reyes for splitting a photo book print run.
+
+Daniel Reyes
+paid
+me
+$65
+.
+on 7/29/26 5:00pm UTC
+to bankofbreck.checking
+for Split cost of community photo book print run
 
 County medical office
 paid
@@ -2686,6 +2799,26 @@ $60.00
 on 9/19/26 9:00am Central
 for Share of Mom's birthday gift
 
+// Denise pays Marcus Hale 65 brecks on Breckchain for two cedar planter boxes.
+
+I
+paid
+marcus.breckchain
+65
+.
+on 9/19/26 6:00pm UTC
+from breckchain.wallet
+for Cedar planter boxes for front porch
+
+I
+paid
+breckchain.validators
+0.1
+.
+on 9/19/26 6:01pm UTC
+from breckchain.wallet
+for Breckchain network fee
+
 I
 paid
 fuel.station
@@ -2903,6 +3036,26 @@ $180.00
 on 10/11/26 8:00am Central
 from homebank.checking
 for Leo after-school program
+
+// Denise sends Ethan Ellison 55 brecks on Breckchain for Ava's fall biology study sessions.
+
+I
+paid
+ethan.breckchain
+55
+.
+on 10/11/26 6:00pm UTC
+from breckchain.wallet
+for Fall midterm biology study sessions for Ava
+
+I
+paid
+breckchain.validators
+0.1
+.
+on 10/11/26 6:01pm UTC
+from breckchain.wallet
+for Breckchain network fee
 
 County medical office
 paid
@@ -3344,6 +3497,26 @@ from homebank.checking
 to homebank.savings
 for Rebuild emergency savings
 
+// Denise chips 35 brecks on Breckchain into Owen Brooks's charity toy drive match pool.
+
+I
+paid
+owen.breckchain
+35
+.
+on 11/28/26 6:00pm UTC
+from breckchain.wallet
+for Group charity toy drive match pool
+
+I
+paid
+breckchain.validators
+0.1
+.
+on 11/28/26 6:01pm UTC
+from breckchain.wallet
+for Breckchain network fee
+
 County medical office
 paid
 me
@@ -3435,6 +3608,26 @@ $54.80
 on 12/6/26 8:01am Central
 from homebank.checking
 for Leo birthday dinner
+
+// Denise sends Daniel Reyes 30 brecks on Breckchain to split a shared holiday gift basket.
+
+I
+paid
+daniel.breckchain
+30
+.
+on 12/6/26 6:00pm UTC
+from breckchain.wallet
+for Shared holiday gift basket split
+
+I
+paid
+breckchain.validators
+0.1
+.
+on 12/6/26 6:01pm UTC
+from breckchain.wallet
+for Breckchain network fee
 
 I
 paid
@@ -3653,6 +3846,15 @@ on 12/28/26 8:01am Central
 from homebank.checking
 to homebank.savings
 for Rebuild emergency savings
+
+Bank of Breck
+paid
+me
+$8
+.
+on 12/30/26 9:03pm UTC
+to bankofbreck.checking
+for Year-end Bank of Breck checking interest
 
 // December 31: Denise ends the year having handled major home repairs, paid off her credit card, and
 // continued saving for emergencies and college.

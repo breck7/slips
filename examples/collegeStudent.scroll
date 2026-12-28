@@ -542,6 +542,66 @@ on 2/8/26 8:00am Eastern
 from communitybank.checking
 for Clinic visit and prescription
 
+// Ethan Ellison opens a checking account at Bank of Breck so payments with friends and collaborators settle directly.
+
+I
+updated
+slips
+.
+on 2/8/26 4:00pm UTC
+createAccount bankofbreck.checking
+
+I
+updated
+slips
+.
+on 2/8/26 4:01pm UTC
+addLink communitybank.checking bankofbreck.checking
+
+I
+transferred
+$200
+.
+on 2/8/26 4:05pm UTC
+from communitybank.checking
+to bankofbreck.checking
+for Initial Bank of Breck checking deposit
+
+// Ethan Ellison sets up a Breckchain wallet and picks up 60 brecks at $1 per breck.
+
+I
+updated
+slips
+.
+on 2/8/26 4:30pm UTC
+createAccount breckchain.wallet
+currency BRECK
+
+I
+updated
+slips
+.
+on 2/8/26 4:31pm UTC
+addTag breckchain.wallet crypto
+
+I
+paid
+breckchain.treasury
+$60
+.
+on 2/8/26 4:35pm UTC
+from communitybank.checking
+for Bought 60 brecks from Breckchain treasury ($1/breck)
+
+Breckchain
+paid
+me
+60
+.
+on 2/8/26 4:36pm UTC
+to breckchain.wallet
+for Bought 60 brecks from Breckchain treasury ($1/breck)
+
 University library
 paid
 me
@@ -719,6 +779,17 @@ staking
 on 3/6/26 9:00am Eastern
 to coinbase.ethereum
 for ETH staking reward
+
+// Ethan receives $90 via Bank of Breck from Daniel Reyes for tutoring his sister.
+
+Daniel Reyes
+paid
+me
+$90
+.
+on 3/8/26 6:00pm UTC
+to bankofbreck.checking
+for Biology and stats tutoring for sister MCAT prep
 
 University library
 paid
@@ -989,6 +1060,17 @@ from communitybank.checking
 to communitybank.savings
 for Monthly savings
 
+// Ethan receives $110 via Bank of Breck from Denise Carter for tutoring Ava in biology.
+
+Denise Carter
+paid
+me
+$110
+.
+on 4/26/26 6:00pm UTC
+to bankofbreck.checking
+for Online biology tutoring sessions for Ava
+
 I
 transferred
 $58.00
@@ -1072,6 +1154,17 @@ $70.00
 on 5/12/26 8:00am Eastern
 to cash
 for Sold spring textbooks
+
+// Ethan receives 150 brecks on Breckchain from Owen Brooks as a micro-grant for his biology script.
+
+Owen Brooks
+paid
+me
+150
+.
+on 5/12/26 6:00pm UTC
+to breckchain.wallet
+for Micro-grant for open-source biology data script
 
 I
 paid
@@ -1370,6 +1463,15 @@ from communitybank.checking
 to communitybank.savings
 for Summer savings
 
+Bank of Breck
+paid
+me
+$4
+.
+on 6/30/26 9:00pm UTC
+to bankofbreck.checking
+for Midyear Bank of Breck checking interest
+
 // July: Ethan continues his summer job and saves as much of his pay as he can before classes begin.
 
 Summer job
@@ -1456,6 +1558,26 @@ $18.00
 on 7/13/26 8:00am Eastern
 from cash
 for Produce
+
+// Ethan sends Daniel Reyes 45 brecks on Breckchain for reviewing his resume and LinkedIn profile.
+
+I
+paid
+daniel.breckchain
+45
+.
+on 7/14/26 6:00pm UTC
+from breckchain.wallet
+for Resume and LinkedIn review for lab internship
+
+I
+paid
+breckchain.validators
+0.1
+.
+on 7/14/26 6:01pm UTC
+from breckchain.wallet
+for Breckchain network fee
 
 // Ethan turns 19 in July. His grandmother sends money and asks him to buy something fun.
 
@@ -1578,6 +1700,17 @@ $6.00
 on 8/4/26 8:00am Eastern
 from student.visa
 for Student music subscription
+
+// Ethan receives 80 brecks on Breckchain from Marcus Hale in a peer-to-peer breck trade.
+
+Marcus Hale
+paid
+me
+80
+.
+on 8/5/26 6:00pm UTC
+to breckchain.wallet
+for Peer-to-peer breck trade for crypto portfolio test
 
 I
 paid
@@ -2009,6 +2142,17 @@ from communitybank.checking
 to cash
 for ATM withdrawal for market and laundry
 
+// Ethan receives 55 brecks on Breckchain from Denise Carter for Ava's biology study sessions.
+
+Denise Carter
+paid
+me
+55
+.
+on 10/11/26 6:00pm UTC
+to breckchain.wallet
+for Fall midterm biology study sessions for Ava
+
 I
 paid
 farmersmarket
@@ -2190,6 +2334,17 @@ from coinbase.bitcoin
 to wallet.bitcoin
 for Move BTC to personal wallet
 
+// Ethan registers for Owen Brooks's virtual founder workshop, paying $80 via Bank of Breck.
+
+I
+paid
+owen.bankofbreck
+$80
+.
+on 11/15/26 6:00pm UTC
+from bankofbreck.checking
+for Student ticket for Brightpath founder workshop
+
 I
 paid
 neighborhood.grocery
@@ -2198,6 +2353,35 @@ $92.55
 on 11/18/26 8:00am Eastern
 from communitybank.checking
 for Groceries
+
+// Ethan cashes out 50 brecks to his checking account ahead of Thanksgiving travel.
+
+I
+paid
+breckchain.treasury
+50
+.
+on 11/20/26 6:00pm UTC
+from breckchain.wallet
+for Sold 50 brecks back to Breckchain treasury ($1/breck)
+
+I
+paid
+breckchain.validators
+0.1
+.
+on 11/20/26 6:01pm UTC
+from breckchain.wallet
+for Breckchain network fee
+
+Breckchain
+paid
+me
+$50
+.
+on 11/20/26 6:02pm UTC
+to communitybank.checking
+for Sold 50 brecks back to Breckchain treasury ($1/breck)
 
 I
 paid
@@ -2442,6 +2626,17 @@ on 12/14/26 8:00am Eastern
 to cash
 for Sold used textbooks
 
+// Ethan orders a custom walnut desk organizer from Marcus Hale for $85 via Bank of Breck.
+
+I
+paid
+marcus.bankofbreck
+$85
+.
+on 12/14/26 6:00pm UTC
+from bankofbreck.checking
+for Custom walnut desk organizer for apartment
+
 I
 transferred
 $80.00
@@ -2571,6 +2766,15 @@ $3.85
 on 12/28/26 8:00am Eastern
 to communitybank.savings
 for Savings interest
+
+Bank of Breck
+paid
+me
+$4
+.
+on 12/30/26 9:00pm UTC
+to bankofbreck.checking
+for Year-end Bank of Breck checking interest
 
 // December 31: Ethan reviews his first full year of slips. His credit card is paid off, his student
 // loan remains deferred while he is enrolled, and he still holds bitcoin in his wallet after a year

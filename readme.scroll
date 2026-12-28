@@ -15,7 +15,7 @@ importer.scroll
 
 // Account ids are arbitrary full names.
 // ===== Demo slips files =====
-// The demo banks are the five narrative examples in examples/ (plain slips files, same format
+// The demo banks are the seven narrative examples in examples/ (plain slips files, same format
 // as a downloaded slips.scroll). They are inlined below at build time. "Create from Demo"
 // opens a picker; the default demo (used until one is picked) is youngProfessional.
 inlineText examples/collegeStudent.scroll
@@ -23,6 +23,8 @@ inlineText examples/youngProfessional.scroll
 inlineText examples/carpenter.scroll
 inlineText examples/singleMom.scroll
 inlineText examples/startupFounder.scroll
+inlineText examples/bankOfBreck.scroll
+inlineText examples/breckchain.scroll
 inlineText geo.scroll
 
 css
@@ -1789,13 +1791,15 @@ script
    });
    return s;
   }
-  // Starter slips come from the five examples in examples/, inlined as <script type="text/plain">.
+  // Starter slips come from the seven examples in examples/, inlined as <script type="text/plain">.
   const DEMOS = [
    { id: "collegeStudent", label: "College student", desc: "Ethan, 19, a college student who also trades crypto." },
    { id: "youngProfessional", label: "Young professional", desc: "Daniel, 25, in his second year of his first career job." },
    { id: "carpenter", label: "Carpenter", desc: "Marcus, 35, runs his own carpentry shop and actively trades stocks." },
    { id: "singleMom", label: "Single mom", desc: "Denise, 50, a homeowner with a W-2 job and 2 kids." },
-   { id: "startupFounder", label: "Startup founder", desc: "Owen, 45, runs his startup and invests as an angel." }
+   { id: "startupFounder", label: "Startup founder", desc: "Owen, 45, runs his startup and invests as an angel." },
+   { id: "bankOfBreck", label: "Bank of Breck", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
+   { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." }
   ];
   const DEFAULT_DEMO = "youngProfessional";
   let demoId = DEFAULT_DEMO; // which demo the seed comes from

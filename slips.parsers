@@ -1,35 +1,330 @@
-// Slips: a microlanguage for accounting and bookkeeping.
-// Narrative slips are positional: actor, verb, receiver, amount, "."
-// then date (raw or "on <date>") and unlimited key/value fields.
+// Slips: a microlanguage for narrative accounting and bookkeeping.
+//
+// Each slip is a blank-line-separated block with a positional header above "."
+// and key/value fields below ".":
+//
+//   <actor>
+//   <verb>
+//   [receiver]
+//   [amount]
+//   .
+//   on <date>        (or a raw date on the first line below ".")
+//   [field value...]
+//
+// Admin slips use the header "I / updated / slips / ." followed by an admin command
+// below the dot (createFile, setName, setState, createAccount, updateAccount,
+// changeAccountOrder, closeAccount, addTag, removeTag, addLink, removeLink).
+
+// =========================================================================
+// Atom types (enums and validation patterns)
+// =========================================================================
+
+slipVerbAtom
+ description Allowed action verbs in a narrative slip header.
+ enum paid gave transferred withdrew destroyed removed appraised appraise lent borrowed owe owes owed expect expects expected requested request approved approve declined decline received updated update
+ paint keyword
+
+slipCurrencyAtom
+ description Supported account currency codes (fiat, crypto, and Breckchain native brecks).
+ enum USD EUR GBP CAD AUD JPY CHF BTC ETH USDC BRECK Cash
+ paint constant
+
+slipStateAtom
+ description Two-letter US state or DC code for setState.
+ enum AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC
+ paint constant
+
+slipAccountIdAtom
+ description Account ID or address: alphanumeric/underscore segments separated by dots (matches runtime ADDR_RE).
+ regex ^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*$
+ paint variable
+
+slipAmountAtom
+ description Monetary or unit amount, with optional leading sign, $, and thousands commas.
+ regex ^[-+]?\$?\d[\d,]*(?:\.\d+)?$
+ paint constant.numeric
+
+slipRequestIdAtom
+ description Sequential request identifier assigned during replay (r1, r2, ...).
+ regex ^r\d+$
+ paint constant
+
+slipTagAtom
+ description Single account tag token (e.g. checking, debt, crypto, business, emergencyFund).
+ regex ^[A-Za-z0-9_-]+$
+ paint constant
+
+// =========================================================================
+// Positional header measures (above the "." separator)
+// =========================================================================
 
 actorParser
+ description Who initiated the slip (default "I" for the file owner, or a counterparty name).
  extends abstractStringMeasureParser
+ boolean isMeasureRequired true
  int position 1
  float sortIndex 1
  string positionalSeparator .
+ example
+  I
 
 verbParser
- extends abstractStringMeasureParser
+ description The action performed. Must be one of the slipVerbAtom enum values (paid, gave, transferred, withdrew, destroyed, removed, appraised, lent, borrowed, owe, expect, requested, approved, declined, received, updated).
+ extends abstractEnumMeasureParser
+ atoms measureNameAtom slipVerbAtom
+ boolean isMeasureRequired true
  int position 2
  float sortIndex 2
+ example
+  paid
 
 receiverParser
+ description Counterparty, destination account, or "slips" for admin updates. Optional when omitted on two-account transfers.
  extends abstractStringMeasureParser
  int position 3
  float sortIndex 3
+ example
+  marcus.bankofbreck
 
 amountParser
+ description Positive amount of the transaction in the account's currency (optional on admin, approve, and decline slips).
  extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
  int position 4
  float sortIndex 4
  boolean isPositionalNumber true
+ example
+  $950
+
+// =========================================================================
+// Standard fields (below the "." separator)
+// =========================================================================
 
 dateParser
  cue on
  string measureName date
+ description Timestamp of the slip (e.g. "1/15/26 6:00pm UTC", "2026-12-27", or raw date on the first line below ".").
  extends abstractStringMeasureParser
  boolean isPositionalDefault true
+ boolean isMeasureRequired true
  float sortIndex 5
+ example
+  on 3/18/26 5:00pm UTC
+
+fromParser
+ cue from
+ description Source account ID for payments, transfers, withdrawals, borrowings, or bills due.
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 6
+ example
+  from bankofbreck.checking
+
+toParser
+ cue to
+ description Destination account ID for deposits, transfers, or expected income.
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 7
+ example
+  to breckchain.wallet
+
+accountParser
+ cue account
+ description Target account ID (alternate to "from" or "to" on deposits, appraisals, or request approvals).
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 8
+ example
+  account bankofbreck.checking
+
+memoParser
+ cue for
+ string measureName memo
+ description Human-readable memo describing why the transaction happened.
+ extends abstractStringMeasureParser
+ float sortIndex 9
+ example
+  for Custom walnut conference table for Brightpath office
+
+noteParser
+ cue note
+ description Alternate memo field (equivalent to "for").
+ extends abstractStringMeasureParser
+ float sortIndex 10
+ example
+  note Monthly shop loan principal payment
+
+currencyParser
+ cue currency
+ description Currency code for createAccount or updateAccount (defaults to USD). Must be a slipCurrencyAtom enum value.
+ extends abstractEnumMeasureParser
+ atoms measureNameAtom slipCurrencyAtom
+ float sortIndex 11
+ example
+  currency BRECK
+
+numberParser
+ cue number
+ description Optional account number or last-four digits attached to createAccount or updateAccount.
+ extends abstractStringMeasureParser
+ float sortIndex 12
+ example
+  number 4821
+
+iconParser
+ cue icon
+ description Optional custom icon name for createAccount or updateAccount.
+ extends abstractAtomMeasureParser
+ float sortIndex 13
+ example
+  icon bank
+
+urlParser
+ cue url
+ description Optional website URL for createAccount or updateAccount.
+ extends abstractUrlMeasureParser
+ float sortIndex 14
+ example
+  url https://bank.breck.lol
+
+accountTagsParser
+ cue accountTags
+ description Comma- or space-separated tags list for createAccount or updateAccount.
+ extends abstractStringMeasureParser
+ float sortIndex 15
+ example
+  accountTags checking business
+
+requestParser
+ cue request
+ description Request ID (r1, r2, ...) referenced by an approved or declined slip.
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipRequestIdAtom
+ float sortIndex 16
+ example
+  request r1
+
+transactionIdParser
+ cue transactionId
+ description External payment processor or blockchain transaction hash/ID.
+ extends abstractAtomMeasureParser
+ float sortIndex 17
+ example
+  transactionId 6PJ493067M886882M
+
+receiptParser
+ cue receipt
+ description Receipt or invoice reference number.
+ extends abstractAtomMeasureParser
+ float sortIndex 18
+ example
+  receipt INV-2026-042
+
+// =========================================================================
+// Admin command fields (used below "." on "I / updated / slips / ." blocks)
+// =========================================================================
+
+createFileParser
+ cue createFile
+ description Initialize a Slips file with its owner ID (alphanumeric/dot identifier).
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 20
+ example
+  createFile bankofbreck
+
+setNameParser
+ cue setName
+ description Set the display name of the person or organization owning the file.
+ extends abstractStringMeasureParser
+ float sortIndex 21
+ example
+  setName Bank of Breck
+
+setStateParser
+ cue setState
+ description Set the two-letter US state code for the file owner (slipStateAtom enum).
+ extends abstractEnumMeasureParser
+ atoms measureNameAtom slipStateAtom
+ float sortIndex 22
+ example
+  setState HI
+
+createAccountParser
+ cue createAccount
+ description Create a new account with the given dot-separated account ID (defaults to USD unless currency is set).
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 23
+ example
+  createAccount bankofbreck.checking
+
+updateAccountParser
+ cue updateAccount
+ description Update metadata (id, currency, number, icon, url, tags) on an existing account.
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 24
+ example
+  updateAccount communitybank.checking
+
+changeAccountOrderParser
+ cue changeAccountOrder
+ description Set the display order of accounts as a comma-separated list of account IDs.
+ extends abstractStringMeasureParser
+ float sortIndex 25
+ example
+  changeAccountOrder woodworks.checking,personal.checking,bankofbreck.checking
+
+closeAccountParser
+ cue closeAccount
+ description Close an account whose balance is at most 0.01.
+ extends abstractAtomMeasureParser
+ atoms measureNameAtom slipAccountIdAtom
+ float sortIndex 26
+ example
+  closeAccount angel.cedar
+
+addTagParser
+ cue addTag
+ description Add a tag to an account: "<accountId> <tag>".
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAccountIdAtom slipTagAtom
+ float sortIndex 27
+ example
+  addTag breckchain.wallet crypto
+
+removeTagParser
+ cue removeTag
+ description Remove a tag from an account: "<accountId> <tag>".
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAccountIdAtom slipTagAtom
+ float sortIndex 28
+ example
+  removeTag brokerage.margin debt
+
+addLinkParser
+ cue addLink
+ description Declare a transfer link between two accounts: "<fromAccountId> <toAccountId>".
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAccountIdAtom slipAccountIdAtom
+ float sortIndex 29
+ example
+  addLink family.checking bankofbreck.checking
+
+removeLinkParser
+ cue removeLink
+ description Remove an existing transfer link between two accounts: "<fromAccountId> <toAccountId>".
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAccountIdAtom slipAccountIdAtom
+ float sortIndex 30
+ example
+  removeLink personal.checking brokerage.margin
+
+// =========================================================================
+// Build helper used by readme.scroll
+// =========================================================================
 
 inlineTextParser
  cue inlineText

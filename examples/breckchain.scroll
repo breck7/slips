@@ -1,0 +1,426 @@
+// Narrative Accounting: Breckchain, a community blockchain ledger for 2026.
+// Its native coin is the breck (currency BRECK), pegged at $1 per breck so 5 brecks works like 5 bucks.
+// Genesis mints 10,000 brecks into genesis.treasury. Every transfer between Ethan, Daniel, Marcus,
+// Denise, and Owen moves brecks between wallets and sends a 0.1 breck fee to validators.pool.
+// Total supply stays conserved at 10,000 brecks, and every wallet reconciles with its owner's file.
+
+// Breckchain launches its 2026 ledger. The native coin is the breck (currency code BRECK),
+// pegged at $1 per breck so 5 brecks works like 5 bucks. Genesis mints 10,000 brecks into
+// the protocol treasury, and a validator pool collects 0.1 breck network fees on every transfer.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00pm UTC
+createFile breckchain
+
+I
+updated
+slips
+.
+on 1/1/26 12:01pm UTC
+setName Breckchain
+
+I
+updated
+slips
+.
+on 1/1/26 12:02pm UTC
+setState HI
+
+I
+updated
+slips
+.
+on 1/1/26 12:03pm UTC
+createAccount genesis.treasury
+currency BRECK
+
+I
+updated
+slips
+.
+on 1/1/26 12:04pm UTC
+addTag genesis.treasury treasury
+
+I
+updated
+slips
+.
+on 1/1/26 12:05pm UTC
+createAccount validators.pool
+currency BRECK
+
+I
+updated
+slips
+.
+on 1/1/26 12:06pm UTC
+addTag validators.pool validators
+
+I
+updated
+slips
+.
+on 1/1/26 12:07pm UTC
+addLink genesis.treasury validators.pool
+
+Genesis
+paid
+me
+10000
+.
+on 1/1/26 12:10pm UTC
+to genesis.treasury
+for Genesis mint of 10,000 brecks ($1/breck)
+
+// Owen Brooks registers wallet.owen on Breckchain and acquires 300 brecks from the treasury.
+
+I
+updated
+slips
+.
+on 1/18/26 4:30pm UTC
+createAccount wallet.owen
+currency BRECK
+
+I
+updated
+slips
+.
+on 1/18/26 4:31pm UTC
+addLink genesis.treasury wallet.owen
+
+I
+transferred
+300
+.
+on 1/18/26 4:36pm UTC
+from genesis.treasury
+to wallet.owen
+for Bought 300 brecks from Breckchain treasury ($1/breck) (Owen Brooks)
+
+// Marcus Hale registers wallet.marcus on Breckchain and acquires 120 brecks from the treasury.
+
+I
+updated
+slips
+.
+on 1/22/26 4:30pm UTC
+createAccount wallet.marcus
+currency BRECK
+
+I
+updated
+slips
+.
+on 1/22/26 4:31pm UTC
+addLink genesis.treasury wallet.marcus
+
+I
+transferred
+120
+.
+on 1/22/26 4:36pm UTC
+from genesis.treasury
+to wallet.marcus
+for Bought 120 brecks from Breckchain treasury ($1/breck) (Marcus Hale)
+
+// Daniel Reyes registers wallet.daniel on Breckchain and acquires 120 brecks from the treasury.
+
+I
+updated
+slips
+.
+on 2/2/26 4:30pm UTC
+createAccount wallet.daniel
+currency BRECK
+
+I
+updated
+slips
+.
+on 2/2/26 4:31pm UTC
+addLink genesis.treasury wallet.daniel
+
+I
+transferred
+120
+.
+on 2/2/26 4:36pm UTC
+from genesis.treasury
+to wallet.daniel
+for Bought 120 brecks from Breckchain treasury ($1/breck) (Daniel Reyes)
+
+// Denise Carter registers wallet.denise on Breckchain and acquires 200 brecks from the treasury.
+
+I
+updated
+slips
+.
+on 2/5/26 4:30pm UTC
+createAccount wallet.denise
+currency BRECK
+
+I
+updated
+slips
+.
+on 2/5/26 4:31pm UTC
+addLink genesis.treasury wallet.denise
+
+I
+transferred
+200
+.
+on 2/5/26 4:36pm UTC
+from genesis.treasury
+to wallet.denise
+for Bought 200 brecks from Breckchain treasury ($1/breck) (Denise Carter)
+
+// Ethan Ellison registers wallet.ethan on Breckchain and acquires 60 brecks from the treasury.
+
+I
+updated
+slips
+.
+on 2/8/26 4:30pm UTC
+createAccount wallet.ethan
+currency BRECK
+
+I
+updated
+slips
+.
+on 2/8/26 4:31pm UTC
+addLink genesis.treasury wallet.ethan
+
+I
+transferred
+60
+.
+on 2/8/26 4:36pm UTC
+from genesis.treasury
+to wallet.ethan
+for Bought 60 brecks from Breckchain treasury ($1/breck) (Ethan Ellison)
+
+// Owen Brooks sends 150 brecks to Ethan Ellison (Micro-grant for open-source biology data script).
+
+I
+transferred
+150
+.
+on 5/12/26 6:00pm UTC
+from wallet.owen
+to wallet.ethan
+for Micro-grant for open-source biology data script
+
+I
+transferred
+0.1
+.
+on 5/12/26 6:01pm UTC
+from wallet.owen
+to validators.pool
+for Breckchain network fee (Owen Brooks)
+
+// Ethan Ellison sends 45 brecks to Daniel Reyes (Resume and LinkedIn review for lab internship).
+
+I
+transferred
+45
+.
+on 7/14/26 6:00pm UTC
+from wallet.ethan
+to wallet.daniel
+for Resume and LinkedIn review for lab internship
+
+I
+transferred
+0.1
+.
+on 7/14/26 6:01pm UTC
+from wallet.ethan
+to validators.pool
+for Breckchain network fee (Ethan Ellison)
+
+// Marcus Hale sends 80 brecks to Ethan Ellison (Peer-to-peer breck trade for crypto portfolio test).
+
+I
+transferred
+80
+.
+on 8/5/26 6:00pm UTC
+from wallet.marcus
+to wallet.ethan
+for Peer-to-peer breck trade for crypto portfolio test
+
+I
+transferred
+0.1
+.
+on 8/5/26 6:01pm UTC
+from wallet.marcus
+to validators.pool
+for Breckchain network fee (Marcus Hale)
+
+// Owen Brooks sends 120 brecks to Marcus Hale (Standing desk riser and shelf build for home office).
+
+I
+transferred
+120
+.
+on 8/22/26 6:00pm UTC
+from wallet.owen
+to wallet.marcus
+for Standing desk riser and shelf build for home office
+
+I
+transferred
+0.1
+.
+on 8/22/26 6:01pm UTC
+from wallet.owen
+to validators.pool
+for Breckchain network fee (Owen Brooks)
+
+// Denise Carter sends 65 brecks to Marcus Hale (Cedar planter boxes for front porch).
+
+I
+transferred
+65
+.
+on 9/19/26 6:00pm UTC
+from wallet.denise
+to wallet.marcus
+for Cedar planter boxes for front porch
+
+I
+transferred
+0.1
+.
+on 9/19/26 6:01pm UTC
+from wallet.denise
+to validators.pool
+for Breckchain network fee (Denise Carter)
+
+// Denise Carter sends 55 brecks to Ethan Ellison (Fall midterm biology study sessions for Ava).
+
+I
+transferred
+55
+.
+on 10/11/26 6:00pm UTC
+from wallet.denise
+to wallet.ethan
+for Fall midterm biology study sessions for Ava
+
+I
+transferred
+0.1
+.
+on 10/11/26 6:01pm UTC
+from wallet.denise
+to validators.pool
+for Breckchain network fee (Denise Carter)
+
+// Daniel Reyes sends 40 brecks to Owen Brooks (Startup playbook and founder Q&A dinner split).
+
+I
+transferred
+40
+.
+on 10/24/26 6:00pm UTC
+from wallet.daniel
+to wallet.owen
+for Startup playbook and founder Q&A dinner split
+
+I
+transferred
+0.1
+.
+on 10/24/26 6:01pm UTC
+from wallet.daniel
+to validators.pool
+for Breckchain network fee (Daniel Reyes)
+
+// Marcus Hale sends 75 brecks to Daniel Reyes (Social media ad setup for Hale Woodworks holiday sale).
+
+I
+transferred
+75
+.
+on 11/8/26 6:00pm UTC
+from wallet.marcus
+to wallet.daniel
+for Social media ad setup for Hale Woodworks holiday sale
+
+I
+transferred
+0.1
+.
+on 11/8/26 6:01pm UTC
+from wallet.marcus
+to validators.pool
+for Breckchain network fee (Marcus Hale)
+
+// Ethan Ellison redeems 50 brecks back to the Breckchain treasury.
+
+I
+transferred
+50
+.
+on 11/20/26 6:00pm UTC
+from wallet.ethan
+to genesis.treasury
+for Sold 50 brecks back to Breckchain treasury ($1/breck) (Ethan Ellison)
+
+I
+transferred
+0.1
+.
+on 11/20/26 6:01pm UTC
+from wallet.ethan
+to validators.pool
+for Breckchain network fee (Ethan Ellison)
+
+// Denise Carter sends 35 brecks to Owen Brooks (Group charity toy drive match pool).
+
+I
+transferred
+35
+.
+on 11/28/26 6:00pm UTC
+from wallet.denise
+to wallet.owen
+for Group charity toy drive match pool
+
+I
+transferred
+0.1
+.
+on 11/28/26 6:01pm UTC
+from wallet.denise
+to validators.pool
+for Breckchain network fee (Denise Carter)
+
+// Denise Carter sends 30 brecks to Daniel Reyes (Shared holiday gift basket split).
+
+I
+transferred
+30
+.
+on 12/6/26 6:00pm UTC
+from wallet.denise
+to wallet.daniel
+for Shared holiday gift basket split
+
+I
+transferred
+0.1
+.
+on 12/6/26 6:01pm UTC
+from wallet.denise
+to validators.pool
+for Breckchain network fee (Denise Carter)

@@ -110,7 +110,7 @@ Every account has a currency. USD by default.
 
 Slips supports any type of financial transaction you can imagine using slips.
 
-See the five full-year stories in the examples folder (collegeStudent.scroll, youngProfessional.scroll, carpenter.scroll, singleMom.scroll, and startupFounder.scroll) for slips that represent the most common types of financial transactions.
+See the seven full-year stories in the examples folder (collegeStudent.scroll, youngProfessional.scroll, carpenter.scroll, singleMom.scroll, startupFounder.scroll, bankOfBreck.scroll, and breckchain.scroll) for slips that represent the most common types of financial transactions, including mirrored bank and blockchain ledgers.
 
 
 ...
@@ -241,14 +241,56 @@ Design requirements:
 - Enter them in any order.
 - Can always come back later and clean things up
 
+.......
 
+Slips Parser Reference (slips.parsers)
 
+Every slip has a positional header above a single '.' line and key/value fields below it.
 
+Positional header fields (above '.'):
+- actor (required, position 1): Who initiated the slip. Use 'I' for the file owner, or a counterparty name.
+- verb (required, position 2, slipVerbAtom enum): paid, gave, transferred, withdrew, destroyed, removed, appraised, appraise, lent, borrowed, owe, owes, owed, expect, expects, expected, requested, request, approved, approve, declined, decline, received, updated, update.
+- receiver (optional, position 3): Counterparty address (alphanumeric/dot/underscore), destination account ID, or 'slips' for admin updates. Omitted on two-account transfers that use 'from' and 'to'.
+- amount (optional, position 4, slipAmountAtom regex): Monetary or unit amount such as $950, 50, or 0.0005. Omitted on admin, approve, and decline slips.
 
+Standard fields (below '.'):
+- on <date> (required; also accepts a raw date on the first line below '.'): Timestamp such as '3/18/26 5:00pm UTC' or '2026-12-27'.
+- from <accountId>: Source account ID (alphanumeric/underscore segments separated by dots).
+- to <accountId>: Destination account ID.
+- account <accountId>: Target account ID (alternate to from/to on deposits, appraisals, or request approvals).
+- for <text> (or note <text>): Memo describing why the transaction happened.
+- currency <code (slipCurrencyAtom enum)>: USD, EUR, GBP, CAD, AUD, JPY, CHF, BTC, ETH, USDC, BRECK, Cash. Defaults to USD.
+- number <text>, icon <atom>, url <url>, accountTags <text>: Optional account metadata on createAccount/updateAccount.
+- request <rN>: Request ID (e.g. r1) for approved or declined slips.
+- transactionId <atom>, receipt <atom>: Optional external reference IDs.
 
+Admin commands (below '.' when header is 'I / updated / slips / .'):
+- createFile <ownerId>: Initialize the file owner ID.
+- setName <name>: Set the display name of the person or organization.
+- setState <US state enum>: Two-letter US state or DC code.
+- createAccount <accountId>: Create an account (optional currency, number, icon, url, tags).
+- updateAccount <accountId>: Update metadata or rename an existing account.
+- changeAccountOrder <id1,id2,...>: Set display order of accounts.
+- closeAccount <accountId>: Close an account with balance <= 0.01.
+- addTag <accountId> <tag> / removeTag <accountId> <tag>: Add or remove an account tag.
+- addLink <fromId> <toId> / removeLink <fromId> <toId>: Declare or remove a transfer link between two accounts.
 
+Canonical examples:
 
+I
+paid
+marcus.bankofbreck
+$950
+.
+on 3/18/26 5:00pm UTC
+from bankofbreck.checking
+for Custom walnut conference table for Brightpath office
 
-
-
-
+I
+transferred
+120
+.
+on 8/22/26 6:00pm UTC
+from wallet.owen
+to wallet.marcus
+for Standing desk riser and shelf build for home office
