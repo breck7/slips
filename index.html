@@ -7429,7 +7429,7 @@ const businesses = [
 // Parses bank exports (Navy Federal, Chase, Amex, Venmo, PayPal, Apple Card, Mint, custom),
 // maps columns, and turns every row into a valid Scroll slip (deposit / pay / transfer).
 function createMoneyImporter(app) {
-  const { $, $$, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, serializeTx, openModal, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText, handleDroppedFiles } = app;
+  const { $, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText } = app;
   const impClean = v => String(v == null ? "" : v).replace(/[\r\n\t\u00a0]+/g, " ").replace(/\s+/g, " ").trim();
   const impNorm = h => String(h == null ? "" : h).toLowerCase().replace(/[^a-z0-9]/g, "");
   const impSlugId = v => String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 24);
@@ -8098,16 +8098,6 @@ function createMoneyImporter(app) {
    const all = slips.concat(openings, body);
    return { slips: all, count: body.length, inN, outN, trN, dupN, openings: openings.length, targetId, targetAddr, isNew };
   }
-  function impSummaryHtml(b) {
-   const rows = impState.parsed.rows;
-   const rowCount = impState.parsed.txCount || rows.length;
-   const fmt = p => p.m + "/" + p.d + "/" + String(p.y).slice(-2);
-   const range = rows.length ? fmt(rows[0].date) + " – " + fmt(rows[rows.length - 1].date) : "—";
-   const stat = (v, label, cls) => '<div class="imp-stat' + (cls ? " " + cls : "") + '"><b>' + v + '</b><span>' + label + "</span></div>";
-   return stat(rowCount.toLocaleString("en-US"), "rows") + stat(esc(range), "dates") + stat(b.inN.toLocaleString("en-US"), "in", "in") + stat(b.outN.toLocaleString("en-US"), "out", "out") + stat(b.trN.toLocaleString("en-US"), "moves") + (b.accountIds ? stat(b.accountIds.length, "accounts") : "") + (b.dupN ? stat(b.dupN.toLocaleString("en-US"), "duplicates skipped", "dup") : "");
-  }
-  const impPasteHtml = () => '<textarea id="imp-paste" class="imp-paste" spellcheck="false" rows="1" placeholder="Or paste CSV, TSV, or JSON here"></textarea>';
-  const impFileHtml = label => '<button class="btn small" data-action="imp-file">' + label + '</button><input type="file" id="imp-file-input" multiple accept=".scroll,.csv,.tsv,.json,.ndjson,.jsonl,.txt,text/csv,text/tab-separated-values,application/json,text/plain" style="display:none">';
   function impInferFilenameAccount(name, parsed, own) {
    const rawBase = String(name || "").replace(/%20/g, " ").replace(/\.[A-Za-z0-9]{1,5}$/, "");
    const cleanBase = rawBase.replace(/[^A-Za-z0-9]+/g, " ").trim();
@@ -8155,63 +8145,6 @@ function createMoneyImporter(app) {
    }
    return { id: match ? match.id : id, baseId: base, providerId, providerLabel: provider ? provider.name : (parsed.providerLabel || ""), suffix, match };
   }
-  function impRender(keepFocus) {
-   const st = impState;
-   const body = $("#detail-body");
-   if (!st) return;
-   $("#modal-detail").classList.add("import-mode");
-   if (st.error) {
-    $("#detail-title").textContent = "Import slips";
-    body.innerHTML = '<div class="imp-wrap"><p class="imp-error">' + esc(st.error) + "</p>" + impPasteHtml() + '<div class="detail-actions imp-actions">' + impFileHtml("Choose file…") + '<button class="btn small" data-action="close">Close</button></div></div>';
-    impBind();
-    return;
-   }
-   const b = impBuildSlips();
-   st.built = b;
-   const multi = !!st.parsed.multiAccount;
-   const own = impOwnedList();
-   const opts = own.map(a => '<option value="' + esc(a.id) + '"' + (st.target === a.id ? " selected" : "") + ">" + esc(a.id) + "</option>").join("") + '<option value="__new__"' + (st.target === "__new__" ? " selected" : "") + ">New account…</option>";
-   const preview = b.slips.filter(t => t.command !== "createAccount").slice(0, 3).map(t => esc(serializeTx(t))).join("\n\n");
-   const acctField = multi
-    ? '<label class="imp-field"><span>Account prefix</span><input id="imp-new" type="text" maxlength="20" placeholder="e.g. coinbase" value="' + esc(st.newName) + '"></label><div class="imp-field"><span>Subaccounts</span><span class="imp-hint" id="imp-subaccounts">' + esc((b.accountIds || []).join(", ") || "—") + "</span></div>"
-    : '<label class="imp-field"><span>Target account</span><select id="imp-target">' + opts + "</select></label>" + (st.target === "__new__" ? '<label class="imp-field"><span>New account name</span><input id="imp-new" type="text" maxlength="32" placeholder="e.g. navyfed" value="' + esc(st.newName) + '"></label>' : "");
-   $("#detail-title").innerHTML = 'Import slips <span class="imp-badge">' + esc(st.parsed.format || "") + "</span>";
-   body.innerHTML = '<div class="imp-wrap">' +
-    '<div class="imp-summary">' + impSummaryHtml(b) + "</div>" +
-    '<div class="imp-controls">' + acctField +
-     '<div class="imp-field"><span>Mode</span><div class="imp-seg" role="group" aria-label="Import mode"><button type="button" data-imp-mode="append" class="' + (st.mode === "append" ? "on" : "") + '">Append</button><button type="button" data-imp-mode="replace" class="' + (st.mode === "replace" ? "on" : "") + '">Replace</button></div></div>' +
-    "</div>" +
-    '<pre class="imp-preview">' + (preview || "No new slips to import.") + "</pre>" +
-    (b.openings ? '<p class="imp-hint">Adds ' + b.openings + " opening-balance slip" + (b.openings === 1 ? "" : "s") + " so no imported outflow is skipped.</p>" : "") +
-    impPasteHtml() +
-    '<p class="imp-error" id="imp-error" style="display:none"></p>' +
-    '<div class="detail-actions imp-actions"><button class="btn primary" id="imp-go" data-action="imp-commit"' + (b.count && b.targetId ? "" : " disabled") + ">Import " + b.count.toLocaleString("en-US") + " slip" + (b.count === 1 ? "" : "s") + "</button>" + impFileHtml("Choose file…") + '<button class="btn small" data-action="close">Cancel</button></div>' +
-    "</div>";
-   impBind();
-   if (keepFocus) { const n = $("#imp-new"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
-  }
-  function impBind() {
-   const sel = $("#imp-target");
-   if (sel) sel.addEventListener("change", () => { impState.target = sel.value; impRender(sel.value === "__new__"); });
-   const nn = $("#imp-new");
-   if (nn) nn.addEventListener("input", () => {
-    impState.newName = nn.value;
-    const b = impBuildSlips(); impState.built = b;
-    const go = $("#imp-go"); if (go) { go.textContent = "Import " + b.count.toLocaleString("en-US") + " slip" + (b.count === 1 ? "" : "s"); go.disabled = !(b.count && b.targetId); }
-    const sm = $(".imp-summary"); if (sm) sm.innerHTML = impSummaryHtml(b);
-    const sub = $("#imp-subaccounts"); if (sub) sub.textContent = (b.accountIds || []).join(", ") || "—";
-    const pv = $(".imp-preview"); if (pv) pv.textContent = b.slips.filter(t => t.command !== "createAccount").slice(0, 3).map(serializeTx).join("\n\n") || "No new slips to import.";
-   });
-   $$("[data-imp-mode]").forEach(btn => btn.addEventListener("click", () => { impState.mode = btn.getAttribute("data-imp-mode"); impRender(); }));
-   const pa = $("#imp-paste");
-   if (pa) {
-    const take = () => { const v = pa.value; if (v && v.trim()) impLoadText(v, "pasted data"); };
-    pa.addEventListener("paste", () => setTimeout(take, 0));
-    pa.addEventListener("input", take);
-   }
-   const fi = $("#imp-file-input");
-   if (fi) fi.addEventListener("change", () => { const files = fi.files ? Array.from(fi.files) : []; fi.value = ""; if (files.length) handleDroppedFiles(files); });
-  }
   function impDefaultTarget() {
    const own = impOwnedList();
    const chk = own.find(a => a.id.toLowerCase() === "checking");
@@ -8223,48 +8156,51 @@ function createMoneyImporter(app) {
    while (own.some(a => a.id.toLowerCase() === id.toLowerCase())) id = base + (k++);
    return id;
   }
+  // Auto-import: no modal. Use exactly the defaults the import modal used to preselect
+  // (target account inferred from the file name / format, append when the file is the user's own, replace on the demo),
+  // and pull in every row right away.
   function impLoadText(text, name) {
    const parsed = impParseExport(text, name);
-   const prev = impState && !impState.error && impState.parsed && impState.parsed.rows.length ? impState : null;
-   if (parsed.error || !parsed.rows || !parsed.rows.length) impState = { error: parsed.error || "No transactions with a date and amount were found in " + (name || "this data") + ".", parsed: { format: parsed.format, rows: [] } };
-   else {
-    const own = impOwnedList();
-    const guess = impInferFilenameAccount(name, parsed, own);
-    parsed.providerLabel = parsed.providerLabel || guess.providerLabel || "";
-    if (!parsed.providerId && guess.providerId) parsed.providerId = guess.providerId;
-    let target = prev ? prev.target : impDefaultTarget();
-    let newName = prev ? prev.newName : "";
-    if (parsed.multiAccount) { target = "__new__"; newName = impUniqueAccountId(guess.baseId || guess.id || "imported", own); }
-    else if (guess.match) { target = guess.match.id; newName = ""; }
-    else if (guess.id) { target = "__new__"; newName = impUniqueAccountId(guess.id, own); }
-    impState = { parsed, name, target, newName, mode: prev ? prev.mode : (app.overrideSeed ? "append" : "replace"), inferred: guess };
+   if (parsed.error || !parsed.rows || !parsed.rows.length) {
+    impState = null;
+    console.warn("Slips import skipped " + (name || "this data") + ": " + (parsed.error || "no transactions with a date and amount were found."));
+    return;
    }
-   $("#detail-title").textContent = "Import slips";
-   openModal("detail", null, { path: "import", arg: "", key: "import" });
-   impRender();
+   const own = impOwnedList();
+   const guess = impInferFilenameAccount(name, parsed, own);
+   parsed.providerLabel = parsed.providerLabel || guess.providerLabel || "";
+   if (!parsed.providerId && guess.providerId) parsed.providerId = guess.providerId;
+   let target = impDefaultTarget();
+   let newName = "";
+   if (parsed.multiAccount) { target = "__new__"; newName = impUniqueAccountId(guess.baseId || guess.id || "imported", own); }
+   else if (guess.match) { target = guess.match.id; newName = ""; }
+   else if (guess.id) { target = "__new__"; newName = impUniqueAccountId(guess.id, own); }
+   impState = { parsed, name, target, newName, mode: app.overrideSeed ? "append" : "replace", inferred: guess };
+   impCommit();
   }
   function impLoadFile(file) {
    if (!file) return Promise.resolve();
-   return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = { error: "Could not read " + (file.name || "that file") + ".", parsed: { format: "", rows: [] } }; openModal("detail", null, { path: "import", arg: "", key: "import" }); impRender(); });
+   return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = null; console.warn("Slips import could not read " + (file.name || "that file") + "."); });
   }
   function impCommit() {
    const st = impState;
-   if (!st || !st.built) return;
+   if (!st) return;
    const b = impBuildSlips();
-   const err = $("#imp-error");
-   const fail = msg => { if (err) { err.textContent = msg; err.style.display = "block"; } };
-   if (!b.targetId) return fail("Type a name for the new account.");
-   if (!b.count) return fail("Every row is already in your slips.");
+   impState = null;
+   const label = st.name || "this file";
+   if (!b.targetId) { console.warn("Slips import skipped " + label + ": could not work out which account to import into."); return; }
+   if (!b.count) return;
    const prevLog = app.txLog, prevOverride = app.overrideSeed;
    // Keep the file identity (createFile / setName) so the owner stays the same and imported addresses still resolve.
    if (st.mode === "replace") { app.txLog = fullLog().filter(t => t.command === "createFile" || t.command === "setName").concat(b.slips); app.overrideSeed = true; }
    else { app.txLog = fullLog().concat(b.slips); app.overrideSeed = true; }
    try { refresh(); }
-   catch (e) { app.txLog = prevLog; app.overrideSeed = prevOverride; refresh(); return fail("Could not import: " + (e.message || e)); }
+   catch (e) { app.txLog = prevLog; app.overrideSeed = prevOverride; refresh(); console.warn("Slips import failed for " + label + ": " + (e.message || e)); return; }
    const rows = st.parsed.rows, last = rows[rows.length - 1];
    if (last) { app.calRange = "1mo"; app.calYear = last.date.y; app.calMonth = last.date.m - 1; }
-   impState = null;
-   closeAndClear();
+   // The old import modal replaced the welcome screen; keep that behavior so the imported slips are visible.
+   const welcome = $("#modal-welcome");
+   if (welcome && welcome.classList.contains("open")) closeAndClear();
    render();
   }
   const impIsTabularFile = file => /\.(csv|tsv|json|ndjson|jsonl)$/i.test(file.name || "") || /csv|tab-separated|json/i.test(file.type || "");
@@ -8274,65 +8210,65 @@ function createMoneyImporter(app) {
    if (BINARY_EXT_RE.test(file.name || "")) return importSlipsFile(file);
    return file.text().then(text => { if (impLooksTabular(text)) impLoadText(text, file.name); else importSlipsText(text, file.name); }).catch(() => importSlipsFile(file));
   }
- return { impHandleFile, impLooksTabular, impLoadText, impCommit };
+ return { impHandleFile, impLooksTabular, impLoadText };
 }</script>
-<script type="text/plain" id="demoSlipsFile">i
+<script type="text/plain" id="demoSlipsFile">I
 updated
 slips
 .
 on 1/1/26 5:00am Hawaii
 createFile john
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:02am Hawaii
 setName John
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:05am Hawaii
 createAccount bankofhawaii.checking
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:06am Hawaii
 createAccount bankofhawaii.savings
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:07am Hawaii
 createAccount fhb.business
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:08am Hawaii
 createAccount xmoney
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:09am Hawaii
 createAccount cash
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:10am Hawaii
 createAccount home
 
-i
+I
 updated
 slips
 .
@@ -8347,42 +8283,42 @@ $13.00
 on 1/1/26 5:16am Hawaii
 for Owed to Stephanie
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:17am Hawaii
 addTag john.fhb.business business
 
-i
+I
 appraised
 home
 $785000
 .
 on 1/1/26 5:18am Hawaii
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:20am Hawaii
 addLink john.fhb.business john.bankofhawaii.checking
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:21am Hawaii
 addLink john.bankofhawaii.checking john.bankofhawaii.savings
 
-i
+I
 updated
 slips
 .
 on 1/1/26 5:22am Hawaii
 addLink john.bankofhawaii.checking john.xmoney
 
-i
+I
 updated
 slips
 .
@@ -8434,7 +8370,7 @@ on 1/1/26 5:34am Hawaii
 to cash
 for Cash on hand
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -8443,7 +8379,7 @@ on 1/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -8461,7 +8397,7 @@ on 1/2/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $27.57
@@ -8479,7 +8415,7 @@ on 1/3/26 10:15am Hawaii
 to fhb.business
 for Deposit · 5 Koa doors · Nakamura ohana, Kailua front entry
 
-i
+I
 paid
 costco.waipio
 $294.32
@@ -8488,7 +8424,7 @@ on 1/3/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco · groceries, milk & keiki snacks
 
-i
+I
 paid
 hawaiihardwoods.sales
 $2500.00
@@ -8497,7 +8433,7 @@ on 1/5/26 9:40am Hawaii
 from fhb.business
 for Koa slabs for 5 doors · Kailua job
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -8506,7 +8442,7 @@ on 1/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 hulagirl.ukulele
 $80.00
@@ -8515,7 +8451,7 @@ on 1/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Ukulele lessons · 7-year-old
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -8524,7 +8460,7 @@ on 1/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 rockler.hardware
 $262.70
@@ -8533,7 +8469,7 @@ on 1/9/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Koa doors
 
-i
+I
 paid
 dominos.wahiawa
 $39.72
@@ -8542,7 +8478,7 @@ on 1/9/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Veggie & ham
 
-i
+I
 paid
 doug.cashapp
 $35.00
@@ -8551,7 +8487,7 @@ on 1/10/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Lunch split · Ono Steaks & Shrimp
 
-i
+I
 paid
 costco.gas
 $70.51
@@ -8560,7 +8496,7 @@ on 1/10/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 longsdrugs.wahiawa
 $58.82
@@ -8569,7 +8505,7 @@ on 1/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Longs Drugs · pharmacy & household
 
-i
+I
 paid
 hawaiianelectric.business
 $265.25
@@ -8578,7 +8514,7 @@ on 1/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 transferred
 $120.00
 .
@@ -8587,7 +8523,7 @@ from bankofhawaii.checking
 to cash
 for ATM withdrawal
 
-i
+I
 paid
 hawaiianelectric.billing
 $225.49
@@ -8596,7 +8532,7 @@ on 1/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 adobe.creativecloud
 $59.99
@@ -8614,7 +8550,7 @@ on 1/16/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $29.25
@@ -8623,7 +8559,7 @@ on 1/16/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 sawdustsupply.honolulu
 $108.61
@@ -8632,7 +8568,7 @@ on 1/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 costco.waipio
 $331.56
@@ -8641,7 +8577,7 @@ on 1/17/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 paid
 hbws.water
 $87.25
@@ -8650,7 +8586,7 @@ on 1/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 islandinsurance.business
 $612.50
@@ -8659,7 +8595,7 @@ on 1/19/26 9:15am Hawaii
 from fhb.business
 for Business & shop insurance · quarterly
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -8668,7 +8604,7 @@ on 1/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $447.64
@@ -8677,7 +8613,7 @@ on 1/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · December sales
 
-i
+I
 paid
 target.kapolei
 $102.97
@@ -8695,7 +8631,7 @@ on 1/22/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 5 Koa doors · Nakamura ohana, Kailua front entry
 
-i
+I
 paid
 dominos.wahiawa
 $35.70
@@ -8713,7 +8649,7 @@ on 1/24/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Max paid back · koa offcut split
 
-i
+I
 paid
 honolulubarber.shop
 $48.00
@@ -8722,7 +8658,7 @@ on 1/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 transferred
 $500.00
 .
@@ -8731,7 +8667,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -8749,7 +8685,7 @@ on 1/30/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $38.22
@@ -8758,7 +8694,7 @@ on 1/30/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 costco.waipio
 $357.77
@@ -8767,7 +8703,7 @@ on 1/31/26 10:15am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -8776,7 +8712,7 @@ on 2/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -8794,7 +8730,7 @@ on 2/3/26 10:15am Hawaii
 to fhb.business
 for Deposit · 6 Monkeypod doors · Tamashiro residence, Kahala
 
-i
+I
 paid
 hawaiihardwoods.sales
 $3240.00
@@ -8803,7 +8739,7 @@ on 2/5/26 9:40am Hawaii
 from fhb.business
 for Monkeypod slabs for 6 doors · Kahala job
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -8812,7 +8748,7 @@ on 2/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 wahiawapool.swim
 $65.00
@@ -8821,7 +8757,7 @@ on 2/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Swim lessons · 5-year-old
 
-i
+I
 paid
 dominos.wahiawa
 $28.32
@@ -8830,7 +8766,7 @@ on 2/6/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Hawaiian pizza
 
-i
+I
 paid
 ethan.venmo
 $42.00
@@ -8839,7 +8775,7 @@ on 2/7/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Poke bowl split · Haleiwa
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -8848,7 +8784,7 @@ on 2/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 rockler.hardware
 $163.70
@@ -8857,7 +8793,7 @@ on 2/9/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Monkeypod doors
 
-i
+I
 paid
 mililani.soccer
 $95.00
@@ -8866,7 +8802,7 @@ on 2/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Soccer league · kids
 
-i
+I
 paid
 hawaiihardwoods.sales
 $319.04
@@ -8875,7 +8811,7 @@ on 2/11/26 11:20am Hawaii
 from fhb.business
 for Extra monkeypod for frames & jambs
 
-i
+I
 paid
 costco.gas
 $83.87
@@ -8884,7 +8820,7 @@ on 2/11/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 hawaiianelectric.business
 $282.78
@@ -8902,7 +8838,7 @@ on 2/13/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $28.90
@@ -8911,7 +8847,7 @@ on 2/13/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 hawaiianelectric.billing
 $219.18
@@ -8920,7 +8856,7 @@ on 2/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 costco.waipio
 $269.55
@@ -8929,7 +8865,7 @@ on 2/14/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco · bulk snacks, fruit & paper goods
 
-i
+I
 paid
 shopsoftware.billing
 $29.00
@@ -8938,7 +8874,7 @@ on 2/15/26 12:45pm Hawaii
 from fhb.business
 for Shop bookkeeping software
 
-i
+I
 paid
 farmersmarket.wahiawa
 $29.16
@@ -8947,7 +8883,7 @@ on 2/15/26 2:00pm Hawaii
 from cash
 for Wahiawa farmers market · fruit & veggies
 
-i
+I
 paid
 sawdustsupply.honolulu
 $50.64
@@ -8965,7 +8901,7 @@ on 2/17/26 1:10pm Hawaii
 to fhb.business
 for Custom koa cabinet doors · Kailua
 
-i
+I
 paid
 hbws.water
 $71.39
@@ -8974,7 +8910,7 @@ on 2/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 honoluluproperty.tax
 $1684.20
@@ -8983,7 +8919,7 @@ on 2/20/26 9:00am Hawaii
 from bankofhawaii.checking
 for Property tax · 1st installment
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -8992,7 +8928,7 @@ on 2/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $471.20
@@ -9001,7 +8937,7 @@ on 2/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · January sales
 
-i
+I
 paid
 dominos.wahiawa
 $32.57
@@ -9010,7 +8946,7 @@ on 2/20/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · 2 large + bread bites
 
-i
+I
 paid
 max.venmo
 $25.00
@@ -9019,7 +8955,7 @@ on 2/21/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Borrowed clamps · paid for replacement pads
 
-i
+I
 paid
 target.kapolei
 $89.02
@@ -9037,7 +8973,7 @@ on 2/23/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 6 Monkeypod doors · Tamashiro residence, Kahala
 
-i
+I
 paid
 supercuts.mililani
 $36.00
@@ -9055,7 +8991,7 @@ on 2/27/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 transferred
 $500.00
 .
@@ -9064,7 +9000,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -9073,7 +9009,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 paid
 dominos.wahiawa
 $35.66
@@ -9082,7 +9018,7 @@ on 2/27/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 costco.waipio
 $192.22
@@ -9091,7 +9027,7 @@ on 2/28/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco · groceries, milk & keiki snacks
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -9100,7 +9036,7 @@ on 3/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -9118,7 +9054,7 @@ on 3/4/26 10:15am Hawaii
 to fhb.business
 for Deposit · 4 Mahogany doors · Kekoa Builders, Hawaii Kai remodel
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -9127,7 +9063,7 @@ on 3/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 citymill.lumber
 $2000.00
@@ -9136,7 +9072,7 @@ on 3/6/26 9:40am Hawaii
 from fhb.business
 for Mahogany lumber for 4 doors · Hawaii Kai job
 
-i
+I
 paid
 hulagirl.ukulele
 $80.00
@@ -9145,7 +9081,7 @@ on 3/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Ukulele lessons · 7-year-old
 
-i
+I
 paid
 dominos.wahiawa
 $37.07
@@ -9154,7 +9090,7 @@ on 3/6/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 partycity.pearlridge
 $112.40
@@ -9163,7 +9099,7 @@ on 3/7/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Birthday party supplies · 5-year-old turns 6
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -9172,7 +9108,7 @@ on 3/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 leonardsbakery.order
 $38.50
@@ -9181,7 +9117,7 @@ on 3/8/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Birthday cake · Leonard's Bakery
 
-i
+I
 paid
 costco.gas
 $78.46
@@ -9190,7 +9126,7 @@ on 3/9/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 rockler.hardware
 $230.60
@@ -9199,7 +9135,7 @@ on 3/10/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Mahogany doors
 
-i
+I
 paid
 mililani.soccer
 $95.00
@@ -9208,7 +9144,7 @@ on 3/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Soccer league · kids
 
-i
+I
 paid
 hawaiianelectric.business
 $296.57
@@ -9226,7 +9162,7 @@ on 3/13/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 transferred
 $120.00
 .
@@ -9235,7 +9171,7 @@ from bankofhawaii.checking
 to cash
 for ATM withdrawal
 
-i
+I
 paid
 dominos.wahiawa
 $32.87
@@ -9244,7 +9180,7 @@ on 3/13/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Hawaiian pizza
 
-i
+I
 paid
 hawaiianelectric.billing
 $230.75
@@ -9253,7 +9189,7 @@ on 3/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 costco.waipio
 $196.84
@@ -9271,7 +9207,7 @@ on 3/14/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Doug · lumber run split
 
-i
+I
 paid
 adobe.creativecloud
 $59.99
@@ -9280,7 +9216,7 @@ on 3/15/26 12:45pm Hawaii
 from fhb.business
 for Design software
 
-i
+I
 paid
 homedepot.iwilei
 $186.42
@@ -9289,7 +9225,7 @@ on 3/16/26 11:15am Hawaii
 from bankofhawaii.checking
 for Home Depot · fence repair lumber
 
-i
+I
 paid
 sawdustsupply.honolulu
 $92.42
@@ -9298,7 +9234,7 @@ on 3/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 hbws.water
 $102.65
@@ -9307,7 +9243,7 @@ on 3/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -9316,7 +9252,7 @@ on 3/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $633.76
@@ -9325,7 +9261,7 @@ on 3/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · February sales
 
-i
+I
 paid
 dominos.wahiawa
 $32.72
@@ -9334,7 +9270,7 @@ on 3/20/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 target.kapolei
 $111.68
@@ -9352,7 +9288,7 @@ on 3/23/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 4 Mahogany doors · Kekoa Builders, Hawaii Kai remodel
 
-i
+I
 paid
 honolulubarber.shop
 $48.00
@@ -9370,7 +9306,7 @@ on 3/27/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 transferred
 $500.00
 .
@@ -9379,7 +9315,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 paid
 dominos.wahiawa
 $34.98
@@ -9388,7 +9324,7 @@ on 3/27/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 costco.waipio
 $335.53
@@ -9397,7 +9333,7 @@ on 3/28/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco Waipio · family groceries
 
-i
+I
 paid
 doug.cashapp
 $150.00
@@ -9406,7 +9342,7 @@ on 3/28/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Doug · paid for door haul help
 
-i
+I
 transferred
 $6000.00
 .
@@ -9415,7 +9351,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 transferred
 $600.00
 .
@@ -9424,7 +9360,7 @@ from xmoney
 to bankofhawaii.checking
 for Move X payouts to checking
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -9433,7 +9369,7 @@ on 4/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -9442,7 +9378,7 @@ on 4/1/26 7:30am Hawaii
 from fhb.business
 for Woodshop rent · Kakaako
 
-i
+I
 paid
 dominos.wahiawa
 $34.86
@@ -9460,7 +9396,7 @@ on 4/5/26 10:15am Hawaii
 to fhb.business
 for Deposit · 8 Teak doors · Maui contractor via Oahu shop, Wailea villas
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -9469,7 +9405,7 @@ on 4/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 wahiawapool.swim
 $65.00
@@ -9478,7 +9414,7 @@ on 4/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Swim lessons · 5-year-old
 
-i
+I
 paid
 honsador.lumber
 $3360.00
@@ -9487,7 +9423,7 @@ on 4/7/26 9:40am Hawaii
 from fhb.business
 for Teak lumber for 8 doors · Wailea job
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -9505,7 +9441,7 @@ on 4/10/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 costco.gas
 $64.16
@@ -9514,7 +9450,7 @@ on 4/10/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 dominos.wahiawa
 $39.14
@@ -9523,7 +9459,7 @@ on 4/10/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Veggie & ham
 
-i
+I
 paid
 costco.waipio
 $338.78
@@ -9532,7 +9468,7 @@ on 4/11/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 paid
 mililani.soccer
 $95.00
@@ -9541,7 +9477,7 @@ on 4/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Soccer league · kids
 
-i
+I
 paid
 ethan.venmo
 $55.00
@@ -9550,7 +9486,7 @@ on 4/11/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Surf wax & leash split
 
-i
+I
 paid
 rockler.hardware
 $286.72
@@ -9559,7 +9495,7 @@ on 4/11/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Teak doors
 
-i
+I
 paid
 hawaiianelectric.business
 $218.26
@@ -9568,7 +9504,7 @@ on 4/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 hawaiihardwoods.sales
 $452.40
@@ -9577,7 +9513,7 @@ on 4/13/26 11:20am Hawaii
 from fhb.business
 for Extra teak for frames & jambs
 
-i
+I
 paid
 hawaiianelectric.billing
 $244.54
@@ -9586,7 +9522,7 @@ on 4/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 islandinsurance.home
 $1420.00
@@ -9595,7 +9531,7 @@ on 4/15/26 10:30am Hawaii
 from bankofhawaii.checking
 for Homeowner's insurance · annual
 
-i
+I
 paid
 shopsoftware.billing
 $29.00
@@ -9604,7 +9540,7 @@ on 4/15/26 12:45pm Hawaii
 from fhb.business
 for Shop bookkeeping software
 
-i
+I
 paid
 farmersmarket.wahiawa
 $49.10
@@ -9613,7 +9549,7 @@ on 4/15/26 2:00pm Hawaii
 from cash
 for Wahiawa farmers market · fruit & veggies
 
-i
+I
 paid
 sawdustsupply.honolulu
 $113.53
@@ -9622,7 +9558,7 @@ on 4/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 dominos.wahiawa
 $40.76
@@ -9631,7 +9567,7 @@ on 4/17/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Veggie & ham
 
-i
+I
 paid
 hbws.water
 $89.28
@@ -9640,7 +9576,7 @@ on 4/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 islandinsurance.business
 $612.50
@@ -9649,7 +9585,7 @@ on 4/19/26 9:15am Hawaii
 from fhb.business
 for Business & shop insurance · quarterly
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -9658,7 +9594,7 @@ on 4/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $376.96
@@ -9667,7 +9603,7 @@ on 4/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · March sales
 
-i
+I
 paid
 target.kapolei
 $56.41
@@ -9685,7 +9621,7 @@ on 4/24/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $31.69
@@ -9694,7 +9630,7 @@ on 4/24/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 costco.waipio
 $312.56
@@ -9721,7 +9657,7 @@ on 4/25/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Max · lunch split payback
 
-i
+I
 paid
 supercuts.mililani
 $36.00
@@ -9730,7 +9666,7 @@ on 4/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 transferred
 $500.00
 .
@@ -9739,7 +9675,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -9748,7 +9684,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -9757,7 +9693,7 @@ on 5/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -9766,7 +9702,7 @@ on 5/1/26 7:30am Hawaii
 from fhb.business
 for Woodshop rent · Kakaako
 
-i
+I
 paid
 dominos.wahiawa
 $29.41
@@ -9784,7 +9720,7 @@ on 5/5/26 10:15am Hawaii
 to fhb.business
 for Deposit · 7 Koa doors · Rodrigues ohana, Manoa valley
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -9793,7 +9729,7 @@ on 5/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 hulagirl.ukulele
 $80.00
@@ -9802,7 +9738,7 @@ on 5/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Ukulele lessons · 7-year-old
 
-i
+I
 paid
 hawaiihardwoods.sales
 $3080.00
@@ -9820,7 +9756,7 @@ on 5/8/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -9829,7 +9765,7 @@ on 5/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 dominos.wahiawa
 $40.48
@@ -9838,7 +9774,7 @@ on 5/8/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Veggie & ham
 
-i
+I
 paid
 costco.waipio
 $334.08
@@ -9847,7 +9783,7 @@ on 5/9/26 10:15am Hawaii
 from bankofhawaii.checking
 for Costco · bulk snacks, fruit & paper goods
 
-i
+I
 paid
 foodland.mililani
 $86.25
@@ -9856,7 +9792,7 @@ on 5/9/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Mother's Day brunch groceries
 
-i
+I
 paid
 longsdrugs.wahiawa
 $58.00
@@ -9865,7 +9801,7 @@ on 5/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Longs Drugs · pharmacy & household
 
-i
+I
 paid
 rockler.hardware
 $260.18
@@ -9874,7 +9810,7 @@ on 5/11/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Koa doors
 
-i
+I
 paid
 costco.gas
 $78.88
@@ -9883,7 +9819,7 @@ on 5/11/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 hawaiianelectric.business
 $325.98
@@ -9892,7 +9828,7 @@ on 5/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 hawaiihardwoods.sales
 $325.44
@@ -9901,7 +9837,7 @@ on 5/13/26 11:20am Hawaii
 from fhb.business
 for Extra koa for frames & jambs
 
-i
+I
 transferred
 $120.00
 .
@@ -9910,7 +9846,7 @@ from bankofhawaii.checking
 to cash
 for ATM withdrawal
 
-i
+I
 paid
 hawaiianelectric.billing
 $267.91
@@ -9919,7 +9855,7 @@ on 5/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 adobe.creativecloud
 $59.99
@@ -9928,7 +9864,7 @@ on 5/15/26 12:45pm Hawaii
 from fhb.business
 for Design software
 
-i
+I
 paid
 dominos.wahiawa
 $40.95
@@ -9937,7 +9873,7 @@ on 5/15/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 max.venmo
 $30.00
@@ -9946,7 +9882,7 @@ on 5/16/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Shave ice & plate lunch · North Shore
 
-i
+I
 paid
 sawdustsupply.honolulu
 $52.21
@@ -9964,7 +9900,7 @@ on 5/17/26 1:10pm Hawaii
 to fhb.business
 for Door repair & refinish · Aiea
 
-i
+I
 paid
 hbws.water
 $102.70
@@ -9973,7 +9909,7 @@ on 5/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -9982,7 +9918,7 @@ on 5/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $753.92
@@ -10000,7 +9936,7 @@ on 5/22/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 target.kapolei
 $85.79
@@ -10009,7 +9945,7 @@ on 5/22/26 1:25pm Hawaii
 from bankofhawaii.checking
 for Target · kids clothes & school supplies
 
-i
+I
 paid
 dominos.wahiawa
 $37.85
@@ -10018,7 +9954,7 @@ on 5/22/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 costco.waipio
 $200.92
@@ -10036,7 +9972,7 @@ on 5/25/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 7 Koa doors · Rodrigues ohana, Manoa valley
 
-i
+I
 paid
 honolulubarber.shop
 $48.00
@@ -10045,7 +9981,7 @@ on 5/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 transferred
 $500.00
 .
@@ -10054,7 +9990,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -10063,7 +9999,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 paid
 dominos.wahiawa
 $31.52
@@ -10072,7 +10008,7 @@ on 5/29/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 doug.cashapp
 $65.00
@@ -10081,7 +10017,7 @@ on 5/30/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Backyard BBQ chip-in · ribs & charcoal
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -10090,7 +10026,7 @@ on 6/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -10117,7 +10053,7 @@ on 6/5/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 citymill.lumber
 $2500.00
@@ -10126,7 +10062,7 @@ on 6/5/26 9:40am Hawaii
 from fhb.business
 for Cedar lumber for 5 doors · Kaimuki job
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -10135,7 +10071,7 @@ on 6/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 dominos.wahiawa
 $39.87
@@ -10144,7 +10080,7 @@ on 6/5/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 costco.waipio
 $297.84
@@ -10153,7 +10089,7 @@ on 6/6/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco · bulk snacks, fruit & paper goods
 
-i
+I
 paid
 wahiawapool.swim
 $65.00
@@ -10162,7 +10098,7 @@ on 6/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Swim lessons · 5-year-old
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -10171,7 +10107,7 @@ on 6/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 rockler.hardware
 $213.25
@@ -10180,7 +10116,7 @@ on 6/9/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Cedar doors
 
-i
+I
 paid
 costco.gas
 $66.71
@@ -10189,7 +10125,7 @@ on 6/9/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 longsdrugs.wahiawa
 $62.20
@@ -10198,7 +10134,7 @@ on 6/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Longs Drugs · pharmacy & household
 
-i
+I
 paid
 hawaiianelectric.business
 $283.14
@@ -10207,7 +10143,7 @@ on 6/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 dominos.wahiawa
 $41.51
@@ -10225,7 +10161,7 @@ on 6/13/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Ethan bought John's router table
 
-i
+I
 paid
 hawaiianelectric.billing
 $292.84
@@ -10234,7 +10170,7 @@ on 6/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 shopsoftware.billing
 $29.00
@@ -10243,7 +10179,7 @@ on 6/15/26 12:45pm Hawaii
 from fhb.business
 for Shop bookkeeping software
 
-i
+I
 paid
 farmersmarket.wahiawa
 $30.39
@@ -10252,7 +10188,7 @@ on 6/15/26 2:00pm Hawaii
 from cash
 for Wahiawa farmers market · fruit & veggies
 
-i
+I
 paid
 citymill.honolulu
 $74.18
@@ -10261,7 +10197,7 @@ on 6/16/26 11:15am Hawaii
 from bankofhawaii.checking
 for City Mill · irrigation parts
 
-i
+I
 paid
 sawdustsupply.honolulu
 $129.08
@@ -10270,7 +10206,7 @@ on 6/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 hbws.water
 $99.14
@@ -10288,7 +10224,7 @@ on 6/19/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $29.40
@@ -10297,7 +10233,7 @@ on 6/19/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · 2 large + bread bites
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -10306,7 +10242,7 @@ on 6/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 costco.waipio
 $201.12
@@ -10315,7 +10251,7 @@ on 6/20/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco Waipio · family groceries
 
-i
+I
 paid
 hawaiitax.get
 $691.72
@@ -10324,7 +10260,7 @@ on 6/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · May sales
 
-i
+I
 paid
 foodland.wahiawa
 $72.90
@@ -10333,7 +10269,7 @@ on 6/21/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Father's Day BBQ supplies
 
-i
+I
 paid
 target.kapolei
 $57.13
@@ -10351,7 +10287,7 @@ on 6/23/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 5 Cedar doors · Higa residence, Kaimuki
 
-i
+I
 paid
 supercuts.mililani
 $36.00
@@ -10360,7 +10296,7 @@ on 6/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 paid
 dominos.wahiawa
 $35.03
@@ -10369,7 +10305,7 @@ on 6/26/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Hawaiian pizza
 
-i
+I
 transferred
 $500.00
 .
@@ -10378,7 +10314,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 paid
 ethan.venmo
 $40.00
@@ -10387,7 +10323,7 @@ on 6/27/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Fishing gear split · tackle
 
-i
+I
 transferred
 $6000.00
 .
@@ -10396,7 +10332,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 transferred
 $600.00
 .
@@ -10405,7 +10341,7 @@ from xmoney
 to bankofhawaii.checking
 for Move X payouts to checking
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -10414,7 +10350,7 @@ on 7/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -10432,7 +10368,7 @@ on 7/3/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $30.16
@@ -10441,7 +10377,7 @@ on 7/3/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 costco.waipio
 $236.44
@@ -10459,7 +10395,7 @@ on 7/5/26 10:15am Hawaii
 to fhb.business
 for Deposit · 6 Ohia doors · Big Island ohana, ohia plank doors
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -10468,7 +10404,7 @@ on 7/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 hulagirl.ukulele
 $80.00
@@ -10477,7 +10413,7 @@ on 7/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Ukulele lessons · 7-year-old
 
-i
+I
 paid
 hawaiihardwoods.sales
 $3000.00
@@ -10486,7 +10422,7 @@ on 7/7/26 9:40am Hawaii
 from fhb.business
 for Ohia planks for 6 doors · Volcano job
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -10495,7 +10431,7 @@ on 7/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 costco.gas
 $84.01
@@ -10504,7 +10440,7 @@ on 7/10/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 dominos.wahiawa
 $38.16
@@ -10513,7 +10449,7 @@ on 7/10/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 longsdrugs.wahiawa
 $38.41
@@ -10522,7 +10458,7 @@ on 7/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Longs Drugs · pharmacy & household
 
-i
+I
 paid
 max.venmo
 $80.00
@@ -10531,7 +10467,7 @@ on 7/11/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Max helped deliver monkeypod doors
 
-i
+I
 paid
 rockler.hardware
 $243.62
@@ -10540,7 +10476,7 @@ on 7/11/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Ohia doors
 
-i
+I
 paid
 hawaiianelectric.business
 $303.44
@@ -10549,7 +10485,7 @@ on 7/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 hawaiihardwoods.sales
 $555.77
@@ -10558,7 +10494,7 @@ on 7/13/26 11:20am Hawaii
 from fhb.business
 for Extra ohia for frames & jambs
 
-i
+I
 transferred
 $120.00
 .
@@ -10567,7 +10503,7 @@ from bankofhawaii.checking
 to cash
 for ATM withdrawal
 
-i
+I
 paid
 hawaiianelectric.billing
 $297.08
@@ -10576,7 +10512,7 @@ on 7/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 adobe.creativecloud
 $59.99
@@ -10594,7 +10530,7 @@ on 7/17/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 sawdustsupply.honolulu
 $60.86
@@ -10612,7 +10548,7 @@ on 7/17/26 1:10pm Hawaii
 to fhb.business
 for Monkeypod coffee table · Etsy order
 
-i
+I
 paid
 dominos.wahiawa
 $27.80
@@ -10621,7 +10557,7 @@ on 7/17/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Hawaiian pizza
 
-i
+I
 paid
 hbws.water
 $71.79
@@ -10630,7 +10566,7 @@ on 7/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 costco.waipio
 $233.21
@@ -10639,7 +10575,7 @@ on 7/18/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco · groceries, milk & keiki snacks
 
-i
+I
 paid
 islandinsurance.business
 $612.50
@@ -10648,7 +10584,7 @@ on 7/19/26 9:15am Hawaii
 from fhb.business
 for Business & shop insurance · quarterly
 
-i
+I
 paid
 wetnwild.hawaii
 $214.00
@@ -10657,7 +10593,7 @@ on 7/19/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Birthday party · 7-year-old turns 8 · Wet'n'Wild tickets
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -10666,7 +10602,7 @@ on 7/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $471.20
@@ -10675,7 +10611,7 @@ on 7/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · June sales
 
-i
+I
 paid
 target.kapolei
 $97.35
@@ -10693,7 +10629,7 @@ on 7/22/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 6 Ohia doors · Big Island ohana, ohia plank doors
 
-i
+I
 paid
 dominos.wahiawa
 $37.70
@@ -10711,7 +10647,7 @@ on 7/25/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Doug · poke split payback
 
-i
+I
 paid
 honolulubarber.shop
 $48.00
@@ -10720,7 +10656,7 @@ on 7/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 transferred
 $500.00
 .
@@ -10729,7 +10665,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -10747,7 +10683,7 @@ on 7/31/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $35.64
@@ -10756,7 +10692,7 @@ on 7/31/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -10765,7 +10701,7 @@ on 8/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -10774,7 +10710,7 @@ on 8/1/26 7:30am Hawaii
 from fhb.business
 for Woodshop rent · Kakaako
 
-i
+I
 paid
 costco.waipio
 $216.17
@@ -10783,7 +10719,7 @@ on 8/1/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco Waipio · family groceries
 
-i
+I
 paid
 target.kapolei
 $143.82
@@ -10801,7 +10737,7 @@ on 8/5/26 10:15am Hawaii
 to fhb.business
 for Deposit · 4 Monkeypod doors · Chun residence, Lanikai
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -10810,7 +10746,7 @@ on 8/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 wahiawapool.swim
 $65.00
@@ -10819,7 +10755,7 @@ on 8/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Swim lessons · 5-year-old
 
-i
+I
 paid
 hawaiihardwoods.sales
 $2160.00
@@ -10828,7 +10764,7 @@ on 8/7/26 9:40am Hawaii
 from fhb.business
 for Monkeypod slabs for 4 doors · Lanikai job
 
-i
+I
 paid
 dominos.wahiawa
 $36.21
@@ -10837,7 +10773,7 @@ on 8/7/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -10846,7 +10782,7 @@ on 8/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 doug.cashapp
 $38.00
@@ -10855,7 +10791,7 @@ on 8/8/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Lunch split · Rainbow Drive-In
 
-i
+I
 paid
 mililani.soccer
 $95.00
@@ -10864,7 +10800,7 @@ on 8/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Soccer league · kids
 
-i
+I
 paid
 rockler.hardware
 $195.74
@@ -10873,7 +10809,7 @@ on 8/11/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Monkeypod doors
 
-i
+I
 paid
 costco.gas
 $76.02
@@ -10882,7 +10818,7 @@ on 8/11/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 hawaiianelectric.business
 $303.50
@@ -10900,7 +10836,7 @@ on 8/14/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 hawaiianelectric.billing
 $321.46
@@ -10909,7 +10845,7 @@ on 8/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 dominos.wahiawa
 $34.07
@@ -10918,7 +10854,7 @@ on 8/14/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · 2 large + bread bites
 
-i
+I
 paid
 costco.waipio
 $206.62
@@ -10927,7 +10863,7 @@ on 8/15/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco Waipio · family groceries
 
-i
+I
 paid
 shopsoftware.billing
 $29.00
@@ -10936,7 +10872,7 @@ on 8/15/26 12:45pm Hawaii
 from fhb.business
 for Shop bookkeeping software
 
-i
+I
 paid
 farmersmarket.wahiawa
 $26.28
@@ -10945,7 +10881,7 @@ on 8/15/26 2:00pm Hawaii
 from cash
 for Wahiawa farmers market · fruit & veggies
 
-i
+I
 paid
 homedepot.iwilei
 $243.67
@@ -10954,7 +10890,7 @@ on 8/16/26 11:15am Hawaii
 from bankofhawaii.checking
 for Home Depot · ceiling fan & paint
 
-i
+I
 paid
 sawdustsupply.honolulu
 $74.55
@@ -10963,7 +10899,7 @@ on 8/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 hbws.water
 $101.27
@@ -10972,7 +10908,7 @@ on 8/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 honoluluproperty.tax
 $1684.20
@@ -10981,7 +10917,7 @@ on 8/20/26 9:00am Hawaii
 from bankofhawaii.checking
 for Property tax · 2nd installment
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -10990,7 +10926,7 @@ on 8/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $608.79
@@ -10999,7 +10935,7 @@ on 8/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · July sales
 
-i
+I
 paid
 dominos.wahiawa
 $39.96
@@ -11008,7 +10944,7 @@ on 8/21/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Cheese & pepperoni
 
-i
+I
 paid
 ethan.venmo
 $50.00
@@ -11017,7 +10953,7 @@ on 8/22/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Borrowed track saw · lent Ethan cash for blades
 
-i
+I
 paid
 target.kapolei
 $62.76
@@ -11035,7 +10971,7 @@ on 8/23/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 4 Monkeypod doors · Chun residence, Lanikai
 
-i
+I
 paid
 supercuts.mililani
 $36.00
@@ -11044,7 +10980,7 @@ on 8/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 transferred
 $500.00
 .
@@ -11062,7 +10998,7 @@ on 8/28/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 transferred
 $6000.00
 .
@@ -11071,7 +11007,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 paid
 dominos.wahiawa
 $28.30
@@ -11080,7 +11016,7 @@ on 8/28/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · 2 large + bread bites
 
-i
+I
 paid
 costco.waipio
 $331.66
@@ -11089,7 +11025,7 @@ on 8/29/26 10:30am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -11098,7 +11034,7 @@ on 9/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -11116,7 +11052,7 @@ on 9/3/26 10:15am Hawaii
 to fhb.business
 for Deposit · 7 Mahogany doors · West Oahu Homes, Kapolei build
 
-i
+I
 paid
 dominos.wahiawa
 $30.24
@@ -11125,7 +11061,7 @@ on 9/4/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 citymill.lumber
 $3360.00
@@ -11134,7 +11070,7 @@ on 9/5/26 9:40am Hawaii
 from fhb.business
 for Mahogany lumber for 7 doors · Kapolei job
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -11152,7 +11088,7 @@ on 9/5/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Max · BBQ chip-in share
 
-i
+I
 paid
 hulagirl.ukulele
 $80.00
@@ -11161,7 +11097,7 @@ on 9/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Ukulele lessons · 7-year-old
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -11170,7 +11106,7 @@ on 9/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 rockler.hardware
 $284.21
@@ -11179,7 +11115,7 @@ on 9/9/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Mahogany doors
 
-i
+I
 paid
 costco.gas
 $84.11
@@ -11197,7 +11133,7 @@ on 9/11/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 mililani.soccer
 $95.00
@@ -11206,7 +11142,7 @@ on 9/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Soccer league · kids
 
-i
+I
 paid
 hawaiihardwoods.sales
 $409.44
@@ -11215,7 +11151,7 @@ on 9/11/26 11:20am Hawaii
 from fhb.business
 for Extra mahogany for frames & jambs
 
-i
+I
 paid
 dominos.wahiawa
 $29.92
@@ -11224,7 +11160,7 @@ on 9/11/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 hawaiianelectric.business
 $299.72
@@ -11233,7 +11169,7 @@ on 9/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 costco.waipio
 $360.47
@@ -11242,7 +11178,7 @@ on 9/12/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco · groceries, milk & keiki snacks
 
-i
+I
 transferred
 $120.00
 .
@@ -11251,7 +11187,7 @@ from bankofhawaii.checking
 to cash
 for ATM withdrawal
 
-i
+I
 paid
 hawaiianelectric.billing
 $307.46
@@ -11260,7 +11196,7 @@ on 9/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 adobe.creativecloud
 $59.99
@@ -11278,7 +11214,7 @@ on 9/15/26 1:10pm Hawaii
 to fhb.business
 for Cedar gate · Pearl City
 
-i
+I
 paid
 sawdustsupply.honolulu
 $147.81
@@ -11287,7 +11223,7 @@ on 9/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 hbws.water
 $100.06
@@ -11296,7 +11232,7 @@ on 9/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 dominos.wahiawa
 $32.18
@@ -11305,7 +11241,7 @@ on 9/18/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 max.venmo
 $45.00
@@ -11314,7 +11250,7 @@ on 9/19/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Poke & rice · Tamura's
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -11323,7 +11259,7 @@ on 9/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $376.96
@@ -11332,7 +11268,7 @@ on 9/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · August sales
 
-i
+I
 paid
 target.kapolei
 $64.94
@@ -11359,7 +11295,7 @@ on 9/25/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $33.33
@@ -11368,7 +11304,7 @@ on 9/25/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 honolulubarber.shop
 $48.00
@@ -11377,7 +11313,7 @@ on 9/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 paid
 costco.waipio
 $310.23
@@ -11386,7 +11322,7 @@ on 9/26/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 transferred
 $500.00
 .
@@ -11395,7 +11331,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -11404,7 +11340,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 transferred
 $600.00
 .
@@ -11413,7 +11349,7 @@ from xmoney
 to bankofhawaii.checking
 for Move X payouts to checking
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -11422,7 +11358,7 @@ on 10/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -11431,7 +11367,7 @@ on 10/1/26 7:30am Hawaii
 from fhb.business
 for Woodshop rent · Kakaako
 
-i
+I
 paid
 dominos.wahiawa
 $39.28
@@ -11440,7 +11376,7 @@ on 10/2/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Veggie & ham
 
-i
+I
 paid
 doug.cashapp
 $90.00
@@ -11458,7 +11394,7 @@ on 10/5/26 10:15am Hawaii
 to fhb.business
 for Deposit · 8 Koa doors · Aoki ohana, Nuuanu hale
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -11467,7 +11403,7 @@ on 10/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 wahiawapool.swim
 $65.00
@@ -11476,7 +11412,7 @@ on 10/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Swim lessons · 5-year-old
 
-i
+I
 paid
 hawaiihardwoods.sales
 $4000.00
@@ -11485,7 +11421,7 @@ on 10/7/26 9:40am Hawaii
 from fhb.business
 for Koa slabs for 8 doors · Nuuanu job
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -11503,7 +11439,7 @@ on 10/9/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $34.36
@@ -11512,7 +11448,7 @@ on 10/9/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 costco.waipio
 $228.77
@@ -11521,7 +11457,7 @@ on 10/10/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco · groceries, milk & keiki snacks
 
-i
+I
 paid
 costco.gas
 $71.53
@@ -11530,7 +11466,7 @@ on 10/10/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 mililani.soccer
 $95.00
@@ -11539,7 +11475,7 @@ on 10/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Soccer league · kids
 
-i
+I
 paid
 rockler.hardware
 $318.54
@@ -11548,7 +11484,7 @@ on 10/11/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Koa doors
 
-i
+I
 paid
 hawaiianelectric.business
 $239.00
@@ -11557,7 +11493,7 @@ on 10/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 hawaiihardwoods.sales
 $350.55
@@ -11566,7 +11502,7 @@ on 10/13/26 11:20am Hawaii
 from fhb.business
 for Extra koa for frames & jambs
 
-i
+I
 paid
 hawaiianelectric.billing
 $288.34
@@ -11575,7 +11511,7 @@ on 10/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 shopsoftware.billing
 $29.00
@@ -11584,7 +11520,7 @@ on 10/15/26 12:45pm Hawaii
 from fhb.business
 for Shop bookkeeping software
 
-i
+I
 paid
 farmersmarket.wahiawa
 $42.73
@@ -11593,7 +11529,7 @@ on 10/15/26 2:00pm Hawaii
 from cash
 for Wahiawa farmers market · fruit & veggies
 
-i
+I
 paid
 homedepot.iwilei
 $129.55
@@ -11602,7 +11538,7 @@ on 10/16/26 11:15am Hawaii
 from bankofhawaii.checking
 for Home Depot · gutter guards
 
-i
+I
 paid
 dominos.wahiawa
 $32.43
@@ -11611,7 +11547,7 @@ on 10/16/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Veggie & ham
 
-i
+I
 paid
 sawdustsupply.honolulu
 $51.26
@@ -11629,7 +11565,7 @@ on 10/17/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Ethan · shave ice run payback
 
-i
+I
 paid
 hbws.water
 $68.88
@@ -11638,7 +11574,7 @@ on 10/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 islandinsurance.business
 $612.50
@@ -11647,7 +11583,7 @@ on 10/19/26 9:15am Hawaii
 from fhb.business
 for Business & shop insurance · quarterly
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -11656,7 +11592,7 @@ on 10/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $711.51
@@ -11665,7 +11601,7 @@ on 10/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · September sales
 
-i
+I
 paid
 target.kapolei
 $107.52
@@ -11692,7 +11628,7 @@ on 10/23/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 dominos.wahiawa
 $31.22
@@ -11701,7 +11637,7 @@ on 10/23/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Cheese & pepperoni
 
-i
+I
 paid
 costco.waipio
 $309.29
@@ -11710,7 +11646,7 @@ on 10/24/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco · groceries, milk & keiki snacks
 
-i
+I
 paid
 supercuts.mililani
 $36.00
@@ -11719,7 +11655,7 @@ on 10/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 transferred
 $500.00
 .
@@ -11728,7 +11664,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -11737,7 +11673,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 paid
 dominos.wahiawa
 $38.99
@@ -11746,7 +11682,7 @@ on 10/30/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Cheese & pepperoni
 
-i
+I
 paid
 target.kapolei
 $67.44
@@ -11755,7 +11691,7 @@ on 10/31/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Halloween costumes & candy
 
-i
+I
 paid
 ethan.venmo
 $28.00
@@ -11764,7 +11700,7 @@ on 10/31/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Halloween candy run split
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -11773,7 +11709,7 @@ on 11/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -11791,7 +11727,7 @@ on 11/4/26 10:15am Hawaii
 to fhb.business
 for Deposit · 5 Teak doors · Silva residence, Kaneohe
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -11809,7 +11745,7 @@ on 11/6/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 honsador.lumber
 $2600.00
@@ -11818,7 +11754,7 @@ on 11/6/26 9:40am Hawaii
 from fhb.business
 for Teak lumber for 5 doors · Kaneohe job
 
-i
+I
 paid
 hulagirl.ukulele
 $80.00
@@ -11827,7 +11763,7 @@ on 11/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Ukulele lessons · 7-year-old
 
-i
+I
 paid
 dominos.wahiawa
 $36.14
@@ -11836,7 +11772,7 @@ on 11/6/26 6:42pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · 2 large + bread bites
 
-i
+I
 paid
 costco.waipio
 $308.49
@@ -11845,7 +11781,7 @@ on 11/7/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco · bulk snacks, fruit & paper goods
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -11854,7 +11790,7 @@ on 11/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 rockler.hardware
 $291.23
@@ -11863,7 +11799,7 @@ on 11/10/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Teak doors
 
-i
+I
 paid
 longsdrugs.wahiawa
 $51.36
@@ -11872,7 +11808,7 @@ on 11/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Longs Drugs · pharmacy & household
 
-i
+I
 paid
 costco.gas
 $77.57
@@ -11881,7 +11817,7 @@ on 11/11/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 hawaiianelectric.business
 $272.19
@@ -11890,7 +11826,7 @@ on 11/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 transferred
 $120.00
 .
@@ -11899,7 +11835,7 @@ from bankofhawaii.checking
 to cash
 for ATM withdrawal
 
-i
+I
 paid
 dominos.wahiawa
 $36.42
@@ -11908,7 +11844,7 @@ on 11/13/26 6:05pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 hawaiianelectric.billing
 $269.90
@@ -11917,7 +11853,7 @@ on 11/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 max.venmo
 $60.00
@@ -11926,7 +11862,7 @@ on 11/14/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Max · split cost of planer rental
 
-i
+I
 paid
 adobe.creativecloud
 $59.99
@@ -11944,7 +11880,7 @@ on 11/15/26 1:10pm Hawaii
 to fhb.business
 for Ohia serving boards · craft fair
 
-i
+I
 paid
 sawdustsupply.honolulu
 $80.75
@@ -11953,7 +11889,7 @@ on 11/17/26 10:00am Hawaii
 from fhb.business
 for Saw blades, sandpaper & shop supplies
 
-i
+I
 paid
 hbws.water
 $103.39
@@ -11971,7 +11907,7 @@ on 11/20/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -11980,7 +11916,7 @@ on 11/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $753.92
@@ -11989,7 +11925,7 @@ on 11/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · October sales
 
-i
+I
 paid
 dominos.wahiawa
 $40.63
@@ -11998,7 +11934,7 @@ on 11/20/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 costco.waipio
 $340.02
@@ -12007,7 +11943,7 @@ on 11/21/26 10:15am Hawaii
 from bankofhawaii.checking
 for Costco Waipio · family groceries
 
-i
+I
 paid
 target.kapolei
 $47.70
@@ -12025,7 +11961,7 @@ on 11/24/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 5 Teak doors · Silva residence, Kaneohe
 
-i
+I
 paid
 honolulubarber.shop
 $48.00
@@ -12034,7 +11970,7 @@ on 11/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 paid
 costco.waipio
 $186.33
@@ -12043,7 +11979,7 @@ on 11/26/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Thanksgiving groceries
 
-i
+I
 transferred
 $500.00
 .
@@ -12052,7 +11988,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 paid
 dominos.wahiawa
 $34.16
@@ -12061,7 +11997,7 @@ on 11/27/26 6:20pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 transferred
 $6000.00
 .
@@ -12079,7 +12015,7 @@ on 11/28/26 7:15pm Hawaii
 to bankofhawaii.checking
 for Doug · Thanksgiving BBQ chip-in
 
-i
+I
 paid
 bankofhawaii.mortgage
 $3185.42
@@ -12088,7 +12024,7 @@ on 12/1/26 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 paid
 kakaako.shoprent
 $1450.00
@@ -12115,7 +12051,7 @@ on 12/4/26 10:15am Hawaii
 to fhb.business
 for Deposit · 6 Monkeypod doors · North Shore Builders, Haleiwa
 
-i
+I
 paid
 dominos.wahiawa
 $34.48
@@ -12124,7 +12060,7 @@ on 12/4/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Pepperoni & pineapple
 
-i
+I
 paid
 costco.waipio
 $314.63
@@ -12133,7 +12069,7 @@ on 12/5/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 paid
 doug.cashapp
 $44.00
@@ -12142,7 +12078,7 @@ on 12/5/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Lunch split · Ted's Bakery
 
-i
+I
 paid
 wahiawaelem.lunch
 $126.00
@@ -12151,7 +12087,7 @@ on 12/5/26 3:00pm Hawaii
 from bankofhawaii.checking
 for School lunch account · kids
 
-i
+I
 paid
 hawaiihardwoods.sales
 $2640.00
@@ -12160,7 +12096,7 @@ on 12/6/26 9:40am Hawaii
 from fhb.business
 for Monkeypod slabs for 6 doors · Haleiwa job
 
-i
+I
 paid
 wahiawapool.swim
 $65.00
@@ -12169,7 +12105,7 @@ on 12/6/26 4:10pm Hawaii
 from bankofhawaii.checking
 for Swim lessons · 5-year-old
 
-i
+I
 paid
 tmobile.familyplan
 $172.38
@@ -12178,7 +12114,7 @@ on 12/8/26 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 paid
 costco.gas
 $62.06
@@ -12187,7 +12123,7 @@ on 12/9/26 4:20pm Hawaii
 from bankofhawaii.checking
 for Costco gas · truck fill-up
 
-i
+I
 paid
 rockler.hardware
 $254.17
@@ -12196,7 +12132,7 @@ on 12/10/26 2:05pm Hawaii
 from fhb.business
 for Hinges, pivots & pulls · Monkeypod doors
 
-i
+I
 paid
 longsdrugs.wahiawa
 $33.52
@@ -12205,7 +12141,7 @@ on 12/11/26 11:00am Hawaii
 from bankofhawaii.checking
 for Longs Drugs · pharmacy & household
 
-i
+I
 paid
 dominos.wahiawa
 $34.11
@@ -12214,7 +12150,7 @@ on 12/11/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Meat lovers
 
-i
+I
 paid
 hawaiianelectric.business
 $257.88
@@ -12223,7 +12159,7 @@ on 12/12/26 8:10am Hawaii
 from fhb.business
 for Shop electric · Hawaiian Electric
 
-i
+I
 paid
 hawaiihardwoods.sales
 $398.56
@@ -12232,7 +12168,7 @@ on 12/12/26 11:20am Hawaii
 from fhb.business
 for Extra monkeypod for frames & jambs
 
-i
+I
 paid
 kunia.treelot
 $85.00
@@ -12241,7 +12177,7 @@ on 12/12/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Christmas tree · local lot
 
-i
+I
 paid
 hawaiianelectric.billing
 $237.11
@@ -12250,7 +12186,7 @@ on 12/14/26 8:30am Hawaii
 from bankofhawaii.checking
 for Hawaiian Electric · home
 
-i
+I
 paid
 shopsoftware.billing
 $29.00
@@ -12259,7 +12195,7 @@ on 12/15/26 12:45pm Hawaii
 from fhb.business
 for Shop bookkeeping software
 
-i
+I
 paid
 farmersmarket.wahiawa
 $53.18
@@ -12268,7 +12204,7 @@ on 12/15/26 2:00pm Hawaii
 from cash
 for Wahiawa farmers market · fruit & veggies
 
-i
+I
 paid
 citymill.honolulu
 $58.30
@@ -12277,7 +12213,7 @@ on 12/16/26 11:15am Hawaii
 from bankofhawaii.checking
 for City Mill · holiday lights & outdoor bulbs
 
-i
+I
 paid
 sawdustsupply.honolulu
 $150.22
@@ -12295,7 +12231,7 @@ on 12/18/26 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 paid
 hbws.water
 $97.62
@@ -12304,7 +12240,7 @@ on 12/18/26 8:35am Hawaii
 from bankofhawaii.checking
 for Board of Water Supply
 
-i
+I
 paid
 dominos.wahiawa
 $39.62
@@ -12313,7 +12249,7 @@ on 12/18/26 6:12pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 paid
 costco.waipio
 $227.60
@@ -12322,7 +12258,7 @@ on 12/19/26 10:45am Hawaii
 from bankofhawaii.checking
 for Costco run · groceries & household
 
-i
+I
 paid
 target.kapolei
 $238.16
@@ -12331,7 +12267,7 @@ on 12/19/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Christmas gifts · kids
 
-i
+I
 paid
 spectrum.internet
 $84.99
@@ -12340,7 +12276,7 @@ on 12/20/26 9:05am Hawaii
 from bankofhawaii.checking
 for Spectrum internet
 
-i
+I
 paid
 hawaiitax.get
 $496.64
@@ -12349,7 +12285,7 @@ on 12/20/26 4:00pm Hawaii
 from fhb.business
 for Hawaii GET · November sales
 
-i
+I
 owe
 target.kapolei
 $53.81
@@ -12366,7 +12302,7 @@ $48.75
 on 12/23/26 9:00am Hawaii
 for Router bit set order
 
-i
+I
 owe
 costco.waipio
 $164.20
@@ -12375,7 +12311,7 @@ on 12/24/26 12:30pm Hawaii
 from bankofhawaii.checking
 for Christmas Eve dinner groceries
 
-i
+I
 expect
 North Shore Builders
 $6000.00
@@ -12384,7 +12320,7 @@ on 12/24/26 3:30pm Hawaii
 to fhb.business
 for Final payment · 6 Monkeypod doors · North Shore Builders, Haleiwa
 
-i
+I
 owe
 dominos.wahiawa
 $32.67
@@ -12393,7 +12329,7 @@ on 12/25/26 6:35pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 owe
 supercuts.mililani
 $36.00
@@ -12402,7 +12338,7 @@ on 12/26/26 10:40am Hawaii
 from bankofhawaii.checking
 for Haircuts · John & the kids
 
-i
+I
 owe
 ethan.venmo
 $35.00
@@ -12411,7 +12347,7 @@ on 12/26/26 12:40pm Hawaii
 from bankofhawaii.checking
 for Boxing Day poke split
 
-i
+I
 transferred
 $500.00
 .
@@ -12420,7 +12356,7 @@ from bankofhawaii.checking
 to bankofhawaii.savings
 for Monthly savings
 
-i
+I
 transferred
 $6000.00
 .
@@ -12429,7 +12365,7 @@ from fhb.business
 to bankofhawaii.checking
 for Owner draw · johns jigs
 
-i
+I
 transferred
 $600.00
 .
@@ -12438,7 +12374,7 @@ from xmoney
 to bankofhawaii.checking
 for Move X payouts to checking
 
-i
+I
 owe
 bankofhawaii.mortgage
 $3185.42
@@ -12447,7 +12383,7 @@ on 1/1/27 6:00am Hawaii
 from bankofhawaii.checking
 for Mortgage · Wahiawa house
 
-i
+I
 expect
 woodworking videos
 $100.00
@@ -12456,7 +12392,7 @@ on 1/1/27 6:05am Hawaii
 to xmoney
 for X creator payout · woodworking videos
 
-i
+I
 owe
 kakaako.shoprent
 $1450.00
@@ -12465,7 +12401,7 @@ on 1/1/27 7:30am Hawaii
 from fhb.business
 for Woodshop rent · Kakaako
 
-i
+I
 owe
 dominos.wahiawa
 $34.25
@@ -12474,7 +12410,7 @@ on 1/1/27 6:15pm Hawaii
 from bankofhawaii.checking
 for Friday pizza night · Domino's · Family pizza night
 
-i
+I
 expect
 Kailua Custom Homes
 $5000.00
@@ -12483,7 +12419,7 @@ on 1/4/27 10:00am Hawaii
 to fhb.business
 for Deposit · 5 Koa doors · Kailua Custom Homes
 
-i
+I
 owe
 tmobile.familyplan
 $172.38
@@ -12492,7 +12428,7 @@ on 1/8/27 7:45am Hawaii
 from bankofhawaii.checking
 for T-Mobile family plan
 
-i
+I
 expect
 woodworking videos
 $100.00
@@ -14152,6 +14088,10 @@ html[data-theme="glass"] .world-map .map-graticule path.map-equator{stroke:rgba(
 .hw-slip.hw-exp,.hw-under.hw-exp{border-style:dashed}
 /* ===== zoomed slip viewer paper matches the clicked pile slip color (same direction + amount shade) ===== */
 .hw-slip.hw-matched{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),var(--slip-paper);border-color:color-mix(in srgb,var(--slip-paper) 70%,#13221c)}
+/* One ink color per slip: every label, value, mark and divider on a viewer slip (top or stacked behind) uses that slip's single --slip-ink. */
+.hw-slip.hw-matched{color:var(--slip-ink,#14261b);border-color:color-mix(in srgb,currentColor 34%,transparent)}
+.hw-slip.hw-matched .hw-scroll-lines,.hw-slip.hw-matched .hw-scroll-lines *{color:inherit}
+.hw-slip.hw-matched .hw-check-row:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 40%,transparent)}
 .hw-nav-side{position:relative;display:flex;flex-direction:column;align-items:center;z-index:40}
 .slip-file-btn{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:999px;color:rgba(255,255,255,.48);cursor:pointer;z-index:40;pointer-events:auto;transition:color .12s,background .12s,scale .08s}
 .slip-file-btn:hover{color:rgba(255,255,255,.86);background:rgba(255,255,255,.10)}
@@ -14613,46 +14553,6 @@ html[data-theme="wood"] .drop-overlay{border-color:rgba(92,56,22,.75);background
 html[data-theme="wood"] .drop-overlay span{background:linear-gradient(160deg,#e6c795,#cfa869);border:1.5px solid rgba(108,68,32,.66);box-shadow:0 5px 0 #7a4c23,0 24px 40px -16px rgba(44,22,6,.6)}
 html[data-theme="glass"] .drop-overlay{border-color:rgba(40,120,112,.6);background:rgba(214,236,233,.72);color:#17302e}
 html[data-theme="glass"] .drop-overlay span{background:linear-gradient(155deg,rgba(255,255,255,.86),rgba(214,236,233,.66));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-#modal-detail.import-mode .modal-card{width:min(600px,100%);max-height:calc(100vh - 24px);overflow:hidden}
-#modal-detail.import-mode .modal-body{overflow:hidden}
-.imp-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--muted);margin-left:4px}
-.imp-badge:empty{display:none}
-.imp-wrap{display:grid;gap:10px;min-width:0}
-.imp-summary{display:flex;flex-wrap:wrap;gap:6px}
-.imp-stat{display:flex;flex-direction:column;gap:1px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);min-width:0}
-.imp-stat b{font-size:14px;font-weight:700;white-space:nowrap}
-.imp-stat span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
-.imp-stat.in b{color:#15803d}
-.imp-stat.out b{color:#b91c1c}
-.imp-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-.imp-field{display:grid;gap:4px;flex:1 1 150px;min-width:0}
-.imp-field>span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.imp-field select,.imp-field input{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);font-size:13px}
-.imp-seg{display:inline-flex;padding:3px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);gap:2px}
-.imp-seg button{padding:4px 12px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.imp-seg button.on{background:var(--ink);color:#fff}
-.imp-preview{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.4;white-space:pre;overflow:hidden;text-overflow:ellipsis;padding:9px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);max-height:190px}
-.imp-hint{font-size:12px;color:var(--muted)}
-.imp-paste{width:100%;resize:none;overflow:hidden;padding:7px 10px;border-radius:9px;border:1px dashed var(--line-2);background:var(--surface-2);font-family:var(--mono);font-size:12px;height:34px}
-.imp-error{color:var(--danger);font-size:12.5px;margin:0}
-.imp-actions{align-items:center}
-.imp-actions .btn.primary{padding:8px 16px}
-.imp-actions .btn[disabled]{opacity:.5;cursor:default}
-html[data-theme="wood"] #modal-detail.import-mode .imp-stat,html[data-theme="wood"] #modal-detail.import-mode .imp-preview,html[data-theme="wood"] #modal-detail.import-mode .imp-paste,html[data-theme="wood"] #modal-detail.import-mode .imp-field select,html[data-theme="wood"] #modal-detail.import-mode .imp-field input,html[data-theme="wood"] #modal-detail.import-mode .imp-seg,html[data-theme="wood"] #modal-detail.import-mode .imp-badge{color:#2b1d12;background:rgba(255,246,226,.5);border-color:rgba(108,68,32,.45);box-shadow:inset 0 2px 3px rgba(70,40,14,.18)}
-html[data-theme="wood"] #modal-detail.import-mode .imp-stat span,html[data-theme="wood"] #modal-detail.import-mode .imp-field>span,html[data-theme="wood"] #modal-detail.import-mode .imp-hint{color:#6b4a2a}
-html[data-theme="wood"] #modal-detail.import-mode .imp-seg button{color:#5a3c22}
-html[data-theme="wood"] #modal-detail.import-mode .imp-seg button.on{background:linear-gradient(180deg,#5c3a1d,#3a220f);color:#fbeed2}
-html[data-theme="wood"] #modal-detail.import-mode .imp-stat.in b{color:#1f6b2e}
-html[data-theme="wood"] #modal-detail.import-mode .imp-stat.out b{color:#9b2c1c}
-html[data-theme="glass"] #modal-detail.import-mode .imp-stat,html[data-theme="glass"] #modal-detail.import-mode .imp-preview,html[data-theme="glass"] #modal-detail.import-mode .imp-paste,html[data-theme="glass"] #modal-detail.import-mode .imp-field select,html[data-theme="glass"] #modal-detail.import-mode .imp-field input,html[data-theme="glass"] #modal-detail.import-mode .imp-seg,html[data-theme="glass"] #modal-detail.import-mode .imp-badge{color:#17302e;background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-html[data-theme="glass"] #modal-detail.import-mode .imp-seg button.on{background:#17302e;color:#eafaf7}
-@media (max-width:480px){
- #modal-detail.import-mode .modal-body{padding:10px 12px}
- .imp-wrap{gap:7px}
- .imp-stat{padding:4px 7px}
- .imp-stat b{font-size:12.5px}
- .imp-preview{font-size:10px;max-height:170px}
-}
 /* ===== subtle mousedown press feedback ===== */
 button:not(:disabled):active,a.btn:active,.ico-btn:active,.icon-btn:active,.rank-btn:active,.sec-pill:active,.picto-mini:active,.brand:active,.help-row:active,.icon-opt:active,.acct-home-btn:active,.slide-thumb:active,.today-peg[role="button"]:active,.hw-row[role="button"]:active{scale:.97}
 a.picto-box:active,.picto-box:active{scale:.985}
@@ -14667,7 +14567,7 @@ button.paper:active{scale:.96}</style>
 <section id="sec-chart" class="chart-card"><div id="chart-wrap" ></div></section></main>
 <div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New slip</h3>
 <form id="particle2" data-form="new-slip" ><div id="particle1" class="modal-body"><input id="slip-command" type="hidden" value="pay"  />
-<div id="particle2" data-slip-field="actor" class="field"><input id="slip-actor" type="text" value="i" autocomplete="off" spellcheck="false" placeholder="Who" aria-label="Who"  /></div>
+<div id="particle2" data-slip-field="actor" class="field"><input id="slip-actor" type="text" value="I" autocomplete="off" spellcheck="false" placeholder="Who" aria-label="Who"  /></div>
 <div id="particle3" data-slip-field="verb" class="field"><div id="particle2" role="group" aria-label="Verb" class="slip-verbs"><button id="particle3" type="button" data-slip-command="pay" class="on" class="on">paid</button>
 <button id="particle4" type="button" data-slip-command="deposit" >deposited</button>
 <button id="particle5" type="button" data-slip-command="transfer" >transferred</button>
@@ -15096,7 +14996,7 @@ button.paper:active{scale:.96}</style>
  }
  function serializeTx(t) {
   if (NARRATIVE_ADMIN_COMMANDS.has(t.command)) {
-   const body = ["i", "updated", "slips", "."];
+   const body = ["I", "updated", "slips", "."];
    if (t.time) body.push("on " + String(t.time));
    body.push(...narrativeMetaLines(t));
    return body.join("\n");
@@ -15110,7 +15010,7 @@ button.paper:active{scale:.96}</style>
    fields.filter(Boolean).forEach(f => body.push(f));
    return body.join("\n");
   };
-  const actorName = String(t.actor || "").trim() || "i";
+  const actorName = String(t.actor || "").trim() || "I";
   const extras = skip => Object.keys(t).filter(k => !skip.has(k) && !["command","amount","time","date","note","actor"].includes(k) && t[k] !== undefined && t[k] !== null && String(t[k]) !== "").map(k => narrativeFieldLine(k, txValue(t[k])));
   const noteLine = () => t.note ? narrativeFieldLine("for", txValue(t.note)) : "";
   const c = t.command;
@@ -15132,7 +15032,7 @@ button.paper:active{scale:.96}</style>
   }
   if (c === "borrow") {
    if (String(t.to || "").trim()) return linesFor(actorName, "borrowed", t.to, [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
-   return linesFor(String(t.actor || "").trim() || narrativeRef(t.from) || "i", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
+   return linesFor(String(t.actor || "").trim() || narrativeRef(t.from) || "I", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
   }
   if (c === "lend") return linesFor(actorName, "lent", narrativeRef(t.to || t.name || t.account || "external"), [noteLine(), ...extras(new Set(["from","to","name","account"]))]);
   if (c === "billDue") return linesFor(actorName, "owe", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
@@ -16315,10 +16215,20 @@ button.paper:active{scale:.96}</style>
   const m = txMeta(t), amt = Math.abs(Number(t.amount) || 0);
   return txShade(m.sign, amt) || "#fffefb";
  }
- // Paint a zoomed viewer slip with its pile color. Font colors stay the same on every slip.
+ // Paint a zoomed viewer slip with its pile color, and pick that slip's single readable ink color.
+ // Single ink color for a slip: dark ink on light shades / white, near-white ink on dark shades, whichever has more contrast.
+ const SLIP_INK_DARK = "#14261b", SLIP_INK_LIGHT = "#fffdf7";
+ function slipRelLum(hex) {
+  const h = String(hex || "").replace("#", "");
+  const c = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+ }
+ function slipContrast(a, b) { const x = slipRelLum(a), y = slipRelLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+ function slipInkColor(bg) { return slipContrast(bg, SLIP_INK_DARK) >= slipContrast(bg, SLIP_INK_LIGHT) ? SLIP_INK_DARK : SLIP_INK_LIGHT; }
  function applySlipPaper(el, t) {
   el.classList.add("hw-matched");
   el.style.setProperty("--slip-paper", slipPaperColor(t));
+  el.style.setProperty("--slip-ink", slipInkColor(slipPaperColor(t)));
  }
  function makeHwSlip(o) {
   const el = document.createElement("div");
@@ -16693,7 +16603,7 @@ button.paper:active{scale:.96}</style>
    }
    ["slip-actor", "slip-receiver", "slip-from"].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute("list", "slip-who-list"); });
    dl.innerHTML = my.map(a => '<option value="' + esc(accountAddr(a)) + '"></option>').join("");
-   setVal("slip-actor", opts.actor || opts.party || "i");
+   setVal("slip-actor", opts.actor || opts.party || "I");
    setVal("slip-from", opts.from);
    setVal("slip-receiver", opts.receiver || opts.to || opts.account);
    setVal("slip-amount", opts.amount); setVal("slip-note", opts.note);
@@ -16983,7 +16893,7 @@ button.paper:active{scale:.96}</style>
  }
  function openModal(name, opts, v) {
   closeModals();
-  $("#modal-detail").classList.remove("wide", "slip-mode", "rank-mode", "import-mode", "account-mode");
+  $("#modal-detail").classList.remove("wide", "slip-mode", "rank-mode", "account-mode");
   const el = document.getElementById("modal-" + name);
   if (!el) return;
   v = v || { path: name, arg: "", key: name };
@@ -18011,11 +17921,11 @@ button.paper:active{scale:.96}</style>
    const first = txs[0], last = txs[txs.length - 1];
    if (txs.length > 1 && (first.command === "transfer" || first.command === "pay")) {
     setVal("slip-command", first.command);
-    setVal("slip-actor", first.actor || "i");
+    setVal("slip-actor", first.actor || "I");
     setSlipSelect("slip-from", first.from); setSlipSelect("slip-receiver", last.to); setVal("slip-amount", first.amount); setVal("slip-note", first.note || "");
    } else {
     const cmd = NEW_SLIP_COMMANDS.includes(first.command) ? first.command : "pay";
-    setVal("slip-command", cmd); setVal("slip-actor", first.actor || (cmd === "request" ? (first.from || first.name || "i") : "i"));
+    setVal("slip-command", cmd); setVal("slip-actor", first.actor || (cmd === "request" ? (first.from || first.name || "I") : "I"));
     setVal("slip-amount", first.amount != null ? first.amount : ""); setVal("slip-note", first.note || "");
     if (cmd === "pay" || cmd === "transfer") { setSlipSelect("slip-from", first.from || ""); setSlipSelect("slip-receiver", first.to || ""); }
     else if (cmd === "deposit") setSlipSelect("slip-receiver", first.account || "");
@@ -18166,8 +18076,6 @@ button.paper:active{scale:.96}</style>
    if (action === "create-demo") { e.preventDefault(); return createFromDemo(); }
    if (action === "play-demo") { e.preventDefault(); return createFromDemo(true); }
    if (action === "download-log") { e.preventDefault(); return downloadLog(); }
-   if (action === "imp-commit") { e.preventDefault(); return impCommit(); }
-   if (action === "imp-file") { e.preventDefault(); const fi = $("#imp-file-input"); if (fi) fi.click(); return; }
    if (action === "run-cmd") { e.preventDefault(); return runShortcut(SHORTCUTS[Number(el.getAttribute("data-cmd"))]); }
    if (action === "close") { e.preventDefault(); if (accountModalOpen() && el.closest("#modal-detail")) return closeAccountAnimated(); return closeAndClear(); }
    if (action === "acct-rename") { e.preventDefault(); return startInlineEdit(el, "id"); }
@@ -18386,7 +18294,7 @@ button.paper:active{scale:.96}</style>
   get calYear() { return calYear; }, set calYear(v) { calYear = v; },
   get calMonth() { return calMonth; }, set calMonth(v) { calMonth = v; }
  });
- const { impHandleFile, impLooksTabular, impLoadText, impCommit } = importer;
+ const { impHandleFile, impLooksTabular, impLoadText } = importer;
  // ===== Boot: read the history file from the URL and replay it =====
  // ===== Live ID filtering: every id input declares data-id-pattern; bad characters are stripped as you type or paste =====
  const ID_BAD = { accountid: /[^A-Za-z0-9.]/g, alnum: /[^A-Za-z0-9]/g, addr: /[^A-Za-z0-9_@.\/-]/g, nospace: /\s/g };

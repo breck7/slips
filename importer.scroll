@@ -3,7 +3,7 @@ script
  // Parses bank exports (Navy Federal, Chase, Amex, Venmo, PayPal, Apple Card, Mint, custom),
  // maps columns, and turns every row into a valid Scroll slip (deposit / pay / transfer).
  function createMoneyImporter(app) {
-   const { $, $$, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, serializeTx, openModal, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText, handleDroppedFiles } = app;
+   const { $, esc, PROVIDER_KEYS, matchProvider, fullLog, accountAddr, cleanOwner, isFiat, closeAndClear, refresh, render, BINARY_EXT_RE, importSlipsFile, importSlipsText } = app;
    const impClean = v => String(v == null ? "" : v).replace(/[\r\n\t\u00a0]+/g, " ").replace(/\s+/g, " ").trim();
    const impNorm = h => String(h == null ? "" : h).toLowerCase().replace(/[^a-z0-9]/g, "");
    const impSlugId = v => String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 24);
@@ -672,16 +672,6 @@ script
     const all = slips.concat(openings, body);
     return { slips: all, count: body.length, inN, outN, trN, dupN, openings: openings.length, targetId, targetAddr, isNew };
    }
-   function impSummaryHtml(b) {
-    const rows = impState.parsed.rows;
-    const rowCount = impState.parsed.txCount || rows.length;
-    const fmt = p => p.m + "/" + p.d + "/" + String(p.y).slice(-2);
-    const range = rows.length ? fmt(rows[0].date) + " – " + fmt(rows[rows.length - 1].date) : "—";
-    const stat = (v, label, cls) => '<div class="imp-stat' + (cls ? " " + cls : "") + '"><b>' + v + '</b><span>' + label + "</span></div>";
-    return stat(rowCount.toLocaleString("en-US"), "rows") + stat(esc(range), "dates") + stat(b.inN.toLocaleString("en-US"), "in", "in") + stat(b.outN.toLocaleString("en-US"), "out", "out") + stat(b.trN.toLocaleString("en-US"), "moves") + (b.accountIds ? stat(b.accountIds.length, "accounts") : "") + (b.dupN ? stat(b.dupN.toLocaleString("en-US"), "duplicates skipped", "dup") : "");
-   }
-   const impPasteHtml = () => '<textarea id="imp-paste" class="imp-paste" spellcheck="false" rows="1" placeholder="Or paste CSV, TSV, or JSON here"></textarea>';
-   const impFileHtml = label => '<button class="btn small" data-action="imp-file">' + label + '</button><input type="file" id="imp-file-input" multiple accept=".scroll,.csv,.tsv,.json,.ndjson,.jsonl,.txt,text/csv,text/tab-separated-values,application/json,text/plain" style="display:none">';
    function impInferFilenameAccount(name, parsed, own) {
     const rawBase = String(name || "").replace(/%20/g, " ").replace(/\.[A-Za-z0-9]{1,5}$/, "");
     const cleanBase = rawBase.replace(/[^A-Za-z0-9]+/g, " ").trim();
@@ -729,63 +719,6 @@ script
     }
     return { id: match ? match.id : id, baseId: base, providerId, providerLabel: provider ? provider.name : (parsed.providerLabel || ""), suffix, match };
    }
-   function impRender(keepFocus) {
-    const st = impState;
-    const body = $("#detail-body");
-    if (!st) return;
-    $("#modal-detail").classList.add("import-mode");
-    if (st.error) {
-     $("#detail-title").textContent = "Import slips";
-     body.innerHTML = '<div class="imp-wrap"><p class="imp-error">' + esc(st.error) + "</p>" + impPasteHtml() + '<div class="detail-actions imp-actions">' + impFileHtml("Choose file…") + '<button class="btn small" data-action="close">Close</button></div></div>';
-     impBind();
-     return;
-    }
-    const b = impBuildSlips();
-    st.built = b;
-    const multi = !!st.parsed.multiAccount;
-    const own = impOwnedList();
-    const opts = own.map(a => '<option value="' + esc(a.id) + '"' + (st.target === a.id ? " selected" : "") + ">" + esc(a.id) + "</option>").join("") + '<option value="__new__"' + (st.target === "__new__" ? " selected" : "") + ">New account…</option>";
-    const preview = b.slips.filter(t => t.command !== "createAccount").slice(0, 3).map(t => esc(serializeTx(t))).join("\n\n");
-    const acctField = multi
-     ? '<label class="imp-field"><span>Account prefix</span><input id="imp-new" type="text" maxlength="20" placeholder="e.g. coinbase" value="' + esc(st.newName) + '"></label><div class="imp-field"><span>Subaccounts</span><span class="imp-hint" id="imp-subaccounts">' + esc((b.accountIds || []).join(", ") || "—") + "</span></div>"
-     : '<label class="imp-field"><span>Target account</span><select id="imp-target">' + opts + "</select></label>" + (st.target === "__new__" ? '<label class="imp-field"><span>New account name</span><input id="imp-new" type="text" maxlength="32" placeholder="e.g. navyfed" value="' + esc(st.newName) + '"></label>' : "");
-    $("#detail-title").innerHTML = 'Import slips <span class="imp-badge">' + esc(st.parsed.format || "") + "</span>";
-    body.innerHTML = '<div class="imp-wrap">' +
-     '<div class="imp-summary">' + impSummaryHtml(b) + "</div>" +
-     '<div class="imp-controls">' + acctField +
-      '<div class="imp-field"><span>Mode</span><div class="imp-seg" role="group" aria-label="Import mode"><button type="button" data-imp-mode="append" class="' + (st.mode === "append" ? "on" : "") + '">Append</button><button type="button" data-imp-mode="replace" class="' + (st.mode === "replace" ? "on" : "") + '">Replace</button></div></div>' +
-     "</div>" +
-     '<pre class="imp-preview">' + (preview || "No new slips to import.") + "</pre>" +
-     (b.openings ? '<p class="imp-hint">Adds ' + b.openings + " opening-balance slip" + (b.openings === 1 ? "" : "s") + " so no imported outflow is skipped.</p>" : "") +
-     impPasteHtml() +
-     '<p class="imp-error" id="imp-error" style="display:none"></p>' +
-     '<div class="detail-actions imp-actions"><button class="btn primary" id="imp-go" data-action="imp-commit"' + (b.count && b.targetId ? "" : " disabled") + ">Import " + b.count.toLocaleString("en-US") + " slip" + (b.count === 1 ? "" : "s") + "</button>" + impFileHtml("Choose file…") + '<button class="btn small" data-action="close">Cancel</button></div>' +
-     "</div>";
-    impBind();
-    if (keepFocus) { const n = $("#imp-new"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
-   }
-   function impBind() {
-    const sel = $("#imp-target");
-    if (sel) sel.addEventListener("change", () => { impState.target = sel.value; impRender(sel.value === "__new__"); });
-    const nn = $("#imp-new");
-    if (nn) nn.addEventListener("input", () => {
-     impState.newName = nn.value;
-     const b = impBuildSlips(); impState.built = b;
-     const go = $("#imp-go"); if (go) { go.textContent = "Import " + b.count.toLocaleString("en-US") + " slip" + (b.count === 1 ? "" : "s"); go.disabled = !(b.count && b.targetId); }
-     const sm = $(".imp-summary"); if (sm) sm.innerHTML = impSummaryHtml(b);
-     const sub = $("#imp-subaccounts"); if (sub) sub.textContent = (b.accountIds || []).join(", ") || "—";
-     const pv = $(".imp-preview"); if (pv) pv.textContent = b.slips.filter(t => t.command !== "createAccount").slice(0, 3).map(serializeTx).join("\n\n") || "No new slips to import.";
-    });
-    $$("[data-imp-mode]").forEach(btn => btn.addEventListener("click", () => { impState.mode = btn.getAttribute("data-imp-mode"); impRender(); }));
-    const pa = $("#imp-paste");
-    if (pa) {
-     const take = () => { const v = pa.value; if (v && v.trim()) impLoadText(v, "pasted data"); };
-     pa.addEventListener("paste", () => setTimeout(take, 0));
-     pa.addEventListener("input", take);
-    }
-    const fi = $("#imp-file-input");
-    if (fi) fi.addEventListener("change", () => { const files = fi.files ? Array.from(fi.files) : []; fi.value = ""; if (files.length) handleDroppedFiles(files); });
-   }
    function impDefaultTarget() {
     const own = impOwnedList();
     const chk = own.find(a => a.id.toLowerCase() === "checking");
@@ -797,48 +730,51 @@ script
     while (own.some(a => a.id.toLowerCase() === id.toLowerCase())) id = base + (k++);
     return id;
    }
+   // Auto-import: no modal. Use exactly the defaults the import modal used to preselect
+   // (target account inferred from the file name / format, append when the file is the user's own, replace on the demo),
+   // and pull in every row right away.
    function impLoadText(text, name) {
     const parsed = impParseExport(text, name);
-    const prev = impState && !impState.error && impState.parsed && impState.parsed.rows.length ? impState : null;
-    if (parsed.error || !parsed.rows || !parsed.rows.length) impState = { error: parsed.error || "No transactions with a date and amount were found in " + (name || "this data") + ".", parsed: { format: parsed.format, rows: [] } };
-    else {
-     const own = impOwnedList();
-     const guess = impInferFilenameAccount(name, parsed, own);
-     parsed.providerLabel = parsed.providerLabel || guess.providerLabel || "";
-     if (!parsed.providerId && guess.providerId) parsed.providerId = guess.providerId;
-     let target = prev ? prev.target : impDefaultTarget();
-     let newName = prev ? prev.newName : "";
-     if (parsed.multiAccount) { target = "__new__"; newName = impUniqueAccountId(guess.baseId || guess.id || "imported", own); }
-     else if (guess.match) { target = guess.match.id; newName = ""; }
-     else if (guess.id) { target = "__new__"; newName = impUniqueAccountId(guess.id, own); }
-     impState = { parsed, name, target, newName, mode: prev ? prev.mode : (app.overrideSeed ? "append" : "replace"), inferred: guess };
+    if (parsed.error || !parsed.rows || !parsed.rows.length) {
+     impState = null;
+     console.warn("Slips import skipped " + (name || "this data") + ": " + (parsed.error || "no transactions with a date and amount were found."));
+     return;
     }
-    $("#detail-title").textContent = "Import slips";
-    openModal("detail", null, { path: "import", arg: "", key: "import" });
-    impRender();
+    const own = impOwnedList();
+    const guess = impInferFilenameAccount(name, parsed, own);
+    parsed.providerLabel = parsed.providerLabel || guess.providerLabel || "";
+    if (!parsed.providerId && guess.providerId) parsed.providerId = guess.providerId;
+    let target = impDefaultTarget();
+    let newName = "";
+    if (parsed.multiAccount) { target = "__new__"; newName = impUniqueAccountId(guess.baseId || guess.id || "imported", own); }
+    else if (guess.match) { target = guess.match.id; newName = ""; }
+    else if (guess.id) { target = "__new__"; newName = impUniqueAccountId(guess.id, own); }
+    impState = { parsed, name, target, newName, mode: app.overrideSeed ? "append" : "replace", inferred: guess };
+    impCommit();
    }
    function impLoadFile(file) {
     if (!file) return Promise.resolve();
-    return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = { error: "Could not read " + (file.name || "that file") + ".", parsed: { format: "", rows: [] } }; openModal("detail", null, { path: "import", arg: "", key: "import" }); impRender(); });
+    return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = null; console.warn("Slips import could not read " + (file.name || "that file") + "."); });
    }
    function impCommit() {
     const st = impState;
-    if (!st || !st.built) return;
+    if (!st) return;
     const b = impBuildSlips();
-    const err = $("#imp-error");
-    const fail = msg => { if (err) { err.textContent = msg; err.style.display = "block"; } };
-    if (!b.targetId) return fail("Type a name for the new account.");
-    if (!b.count) return fail("Every row is already in your slips.");
+    impState = null;
+    const label = st.name || "this file";
+    if (!b.targetId) { console.warn("Slips import skipped " + label + ": could not work out which account to import into."); return; }
+    if (!b.count) return;
     const prevLog = app.txLog, prevOverride = app.overrideSeed;
     // Keep the file identity (createFile / setName) so the owner stays the same and imported addresses still resolve.
     if (st.mode === "replace") { app.txLog = fullLog().filter(t => t.command === "createFile" || t.command === "setName").concat(b.slips); app.overrideSeed = true; }
     else { app.txLog = fullLog().concat(b.slips); app.overrideSeed = true; }
     try { refresh(); }
-    catch (e) { app.txLog = prevLog; app.overrideSeed = prevOverride; refresh(); return fail("Could not import: " + (e.message || e)); }
+    catch (e) { app.txLog = prevLog; app.overrideSeed = prevOverride; refresh(); console.warn("Slips import failed for " + label + ": " + (e.message || e)); return; }
     const rows = st.parsed.rows, last = rows[rows.length - 1];
     if (last) { app.calRange = "1mo"; app.calYear = last.date.y; app.calMonth = last.date.m - 1; }
-    impState = null;
-    closeAndClear();
+    // The old import modal replaced the welcome screen; keep that behavior so the imported slips are visible.
+    const welcome = $("#modal-welcome");
+    if (welcome && welcome.classList.contains("open")) closeAndClear();
     render();
    }
    const impIsTabularFile = file => /\.(csv|tsv|json|ndjson|jsonl)$/i.test(file.name || "") || /csv|tab-separated|json/i.test(file.type || "");
@@ -848,5 +784,5 @@ script
     if (BINARY_EXT_RE.test(file.name || "")) return importSlipsFile(file);
     return file.text().then(text => { if (impLooksTabular(text)) impLoadText(text, file.name); else importSlipsText(text, file.name); }).catch(() => importSlipsFile(file));
    }
-  return { impHandleFile, impLooksTabular, impLoadText, impCommit };
+  return { impHandleFile, impLooksTabular, impLoadText };
  }

@@ -487,6 +487,10 @@ css
  .hw-slip.hw-exp,.hw-under.hw-exp{border-style:dashed}
  /* ===== zoomed slip viewer paper matches the clicked pile slip color (same direction + amount shade) ===== */
  .hw-slip.hw-matched{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='0.075'/%3E%3C/svg%3E"),var(--slip-paper);border-color:color-mix(in srgb,var(--slip-paper) 70%,#13221c)}
+ /* One ink color per slip: every label, value, mark and divider on a viewer slip (top or stacked behind) uses that slip's single --slip-ink. */
+ .hw-slip.hw-matched{color:var(--slip-ink,#14261b);border-color:color-mix(in srgb,currentColor 34%,transparent)}
+ .hw-slip.hw-matched .hw-scroll-lines,.hw-slip.hw-matched .hw-scroll-lines *{color:inherit}
+ .hw-slip.hw-matched .hw-check-row:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 40%,transparent)}
  .hw-nav-side{position:relative;display:flex;flex-direction:column;align-items:center;z-index:40}
  .slip-file-btn{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:999px;color:rgba(255,255,255,.48);cursor:pointer;z-index:40;pointer-events:auto;transition:color .12s,background .12s,scale .08s}
  .slip-file-btn:hover{color:rgba(255,255,255,.86);background:rgba(255,255,255,.10)}
@@ -950,46 +954,6 @@ css
  html[data-theme="wood"] .drop-overlay span{background:linear-gradient(160deg,#e6c795,#cfa869);border:1.5px solid rgba(108,68,32,.66);box-shadow:0 5px 0 #7a4c23,0 24px 40px -16px rgba(44,22,6,.6)}
  html[data-theme="glass"] .drop-overlay{border-color:rgba(40,120,112,.6);background:rgba(214,236,233,.72);color:#17302e}
  html[data-theme="glass"] .drop-overlay span{background:linear-gradient(155deg,rgba(255,255,255,.86),rgba(214,236,233,.66));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
- #modal-detail.import-mode .modal-card{width:min(600px,100%);max-height:calc(100vh - 24px);overflow:hidden}
- #modal-detail.import-mode .modal-body{overflow:hidden}
- .imp-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--muted);margin-left:4px}
- .imp-badge:empty{display:none}
- .imp-wrap{display:grid;gap:10px;min-width:0}
- .imp-summary{display:flex;flex-wrap:wrap;gap:6px}
- .imp-stat{display:flex;flex-direction:column;gap:1px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);min-width:0}
- .imp-stat b{font-size:14px;font-weight:700;white-space:nowrap}
- .imp-stat span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
- .imp-stat.in b{color:#15803d}
- .imp-stat.out b{color:#b91c1c}
- .imp-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
- .imp-field{display:grid;gap:4px;flex:1 1 150px;min-width:0}
- .imp-field>span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
- .imp-field select,.imp-field input{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);font-size:13px}
- .imp-seg{display:inline-flex;padding:3px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);gap:2px}
- .imp-seg button{padding:4px 12px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
- .imp-seg button.on{background:var(--ink);color:#fff}
- .imp-preview{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.4;white-space:pre;overflow:hidden;text-overflow:ellipsis;padding:9px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);max-height:190px}
- .imp-hint{font-size:12px;color:var(--muted)}
- .imp-paste{width:100%;resize:none;overflow:hidden;padding:7px 10px;border-radius:9px;border:1px dashed var(--line-2);background:var(--surface-2);font-family:var(--mono);font-size:12px;height:34px}
- .imp-error{color:var(--danger);font-size:12.5px;margin:0}
- .imp-actions{align-items:center}
- .imp-actions .btn.primary{padding:8px 16px}
- .imp-actions .btn[disabled]{opacity:.5;cursor:default}
- html[data-theme="wood"] #modal-detail.import-mode .imp-stat,html[data-theme="wood"] #modal-detail.import-mode .imp-preview,html[data-theme="wood"] #modal-detail.import-mode .imp-paste,html[data-theme="wood"] #modal-detail.import-mode .imp-field select,html[data-theme="wood"] #modal-detail.import-mode .imp-field input,html[data-theme="wood"] #modal-detail.import-mode .imp-seg,html[data-theme="wood"] #modal-detail.import-mode .imp-badge{color:#2b1d12;background:rgba(255,246,226,.5);border-color:rgba(108,68,32,.45);box-shadow:inset 0 2px 3px rgba(70,40,14,.18)}
- html[data-theme="wood"] #modal-detail.import-mode .imp-stat span,html[data-theme="wood"] #modal-detail.import-mode .imp-field>span,html[data-theme="wood"] #modal-detail.import-mode .imp-hint{color:#6b4a2a}
- html[data-theme="wood"] #modal-detail.import-mode .imp-seg button{color:#5a3c22}
- html[data-theme="wood"] #modal-detail.import-mode .imp-seg button.on{background:linear-gradient(180deg,#5c3a1d,#3a220f);color:#fbeed2}
- html[data-theme="wood"] #modal-detail.import-mode .imp-stat.in b{color:#1f6b2e}
- html[data-theme="wood"] #modal-detail.import-mode .imp-stat.out b{color:#9b2c1c}
- html[data-theme="glass"] #modal-detail.import-mode .imp-stat,html[data-theme="glass"] #modal-detail.import-mode .imp-preview,html[data-theme="glass"] #modal-detail.import-mode .imp-paste,html[data-theme="glass"] #modal-detail.import-mode .imp-field select,html[data-theme="glass"] #modal-detail.import-mode .imp-field input,html[data-theme="glass"] #modal-detail.import-mode .imp-seg,html[data-theme="glass"] #modal-detail.import-mode .imp-badge{color:#17302e;background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
- html[data-theme="glass"] #modal-detail.import-mode .imp-seg button.on{background:#17302e;color:#eafaf7}
- @media (max-width:480px){
-  #modal-detail.import-mode .modal-body{padding:10px 12px}
-  .imp-wrap{gap:7px}
-  .imp-stat{padding:4px 7px}
-  .imp-stat b{font-size:12.5px}
-  .imp-preview{font-size:10px;max-height:170px}
- }
  /* ===== subtle mousedown press feedback ===== */
  button:not(:disabled):active,a.btn:active,.ico-btn:active,.icon-btn:active,.rank-btn:active,.sec-pill:active,.picto-mini:active,.brand:active,.help-row:active,.icon-opt:active,.acct-home-btn:active,.slide-thumb:active,.today-peg[role="button"]:active,.hw-row[role="button"]:active{scale:.97}
  a.picto-box:active,.picto-box:active{scale:.985}
@@ -1067,7 +1031,7 @@ div
      input
       id slip-actor
       type text
-      value i
+      value I
       autocomplete off
       spellcheck false
       placeholder Who
@@ -1626,7 +1590,7 @@ script
   }
   function serializeTx(t) {
    if (NARRATIVE_ADMIN_COMMANDS.has(t.command)) {
-    const body = ["i", "updated", "slips", "."];
+    const body = ["I", "updated", "slips", "."];
     if (t.time) body.push("on " + String(t.time));
     body.push(...narrativeMetaLines(t));
     return body.join("\n");
@@ -1640,7 +1604,7 @@ script
     fields.filter(Boolean).forEach(f => body.push(f));
     return body.join("\n");
    };
-   const actorName = String(t.actor || "").trim() || "i";
+   const actorName = String(t.actor || "").trim() || "I";
    const extras = skip => Object.keys(t).filter(k => !skip.has(k) && !["command","amount","time","date","note","actor"].includes(k) && t[k] !== undefined && t[k] !== null && String(t[k]) !== "").map(k => narrativeFieldLine(k, txValue(t[k])));
    const noteLine = () => t.note ? narrativeFieldLine("for", txValue(t.note)) : "";
    const c = t.command;
@@ -1662,7 +1626,7 @@ script
    }
    if (c === "borrow") {
     if (String(t.to || "").trim()) return linesFor(actorName, "borrowed", t.to, [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
-    return linesFor(String(t.actor || "").trim() || narrativeRef(t.from) || "i", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
+    return linesFor(String(t.actor || "").trim() || narrativeRef(t.from) || "I", "lent", "me", [noteLine(), ...extras(new Set(["from","to"]))]);
    }
    if (c === "lend") return linesFor(actorName, "lent", narrativeRef(t.to || t.name || t.account || "external"), [noteLine(), ...extras(new Set(["from","to","name","account"]))]);
    if (c === "billDue") return linesFor(actorName, "owe", t.to || "", [t.from ? "from " + narrativeRef(t.from) : "", noteLine(), ...extras(new Set(["from","to"]))]);
@@ -2845,10 +2809,20 @@ script
    const m = txMeta(t), amt = Math.abs(Number(t.amount) || 0);
    return txShade(m.sign, amt) || "#fffefb";
   }
-  // Paint a zoomed viewer slip with its pile color. Font colors stay the same on every slip.
+  // Paint a zoomed viewer slip with its pile color, and pick that slip's single readable ink color.
+  // Single ink color for a slip: dark ink on light shades / white, near-white ink on dark shades, whichever has more contrast.
+  const SLIP_INK_DARK = "#14261b", SLIP_INK_LIGHT = "#fffdf7";
+  function slipRelLum(hex) {
+   const h = String(hex || "").replace("#", "");
+   const c = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function slipContrast(a, b) { const x = slipRelLum(a), y = slipRelLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function slipInkColor(bg) { return slipContrast(bg, SLIP_INK_DARK) >= slipContrast(bg, SLIP_INK_LIGHT) ? SLIP_INK_DARK : SLIP_INK_LIGHT; }
   function applySlipPaper(el, t) {
    el.classList.add("hw-matched");
    el.style.setProperty("--slip-paper", slipPaperColor(t));
+   el.style.setProperty("--slip-ink", slipInkColor(slipPaperColor(t)));
   }
   function makeHwSlip(o) {
    const el = document.createElement("div");
@@ -3223,7 +3197,7 @@ script
     }
     ["slip-actor", "slip-receiver", "slip-from"].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute("list", "slip-who-list"); });
     dl.innerHTML = my.map(a => '<option value="' + esc(accountAddr(a)) + '"></option>').join("");
-    setVal("slip-actor", opts.actor || opts.party || "i");
+    setVal("slip-actor", opts.actor || opts.party || "I");
     setVal("slip-from", opts.from);
     setVal("slip-receiver", opts.receiver || opts.to || opts.account);
     setVal("slip-amount", opts.amount); setVal("slip-note", opts.note);
@@ -3513,7 +3487,7 @@ script
   }
   function openModal(name, opts, v) {
    closeModals();
-   $("#modal-detail").classList.remove("wide", "slip-mode", "rank-mode", "import-mode", "account-mode");
+   $("#modal-detail").classList.remove("wide", "slip-mode", "rank-mode", "account-mode");
    const el = document.getElementById("modal-" + name);
    if (!el) return;
    v = v || { path: name, arg: "", key: name };
@@ -4541,11 +4515,11 @@ script
     const first = txs[0], last = txs[txs.length - 1];
     if (txs.length > 1 && (first.command === "transfer" || first.command === "pay")) {
      setVal("slip-command", first.command);
-     setVal("slip-actor", first.actor || "i");
+     setVal("slip-actor", first.actor || "I");
      setSlipSelect("slip-from", first.from); setSlipSelect("slip-receiver", last.to); setVal("slip-amount", first.amount); setVal("slip-note", first.note || "");
     } else {
      const cmd = NEW_SLIP_COMMANDS.includes(first.command) ? first.command : "pay";
-     setVal("slip-command", cmd); setVal("slip-actor", first.actor || (cmd === "request" ? (first.from || first.name || "i") : "i"));
+     setVal("slip-command", cmd); setVal("slip-actor", first.actor || (cmd === "request" ? (first.from || first.name || "I") : "I"));
      setVal("slip-amount", first.amount != null ? first.amount : ""); setVal("slip-note", first.note || "");
      if (cmd === "pay" || cmd === "transfer") { setSlipSelect("slip-from", first.from || ""); setSlipSelect("slip-receiver", first.to || ""); }
      else if (cmd === "deposit") setSlipSelect("slip-receiver", first.account || "");
@@ -4696,8 +4670,6 @@ script
     if (action === "create-demo") { e.preventDefault(); return createFromDemo(); }
     if (action === "play-demo") { e.preventDefault(); return createFromDemo(true); }
     if (action === "download-log") { e.preventDefault(); return downloadLog(); }
-    if (action === "imp-commit") { e.preventDefault(); return impCommit(); }
-    if (action === "imp-file") { e.preventDefault(); const fi = $("#imp-file-input"); if (fi) fi.click(); return; }
     if (action === "run-cmd") { e.preventDefault(); return runShortcut(SHORTCUTS[Number(el.getAttribute("data-cmd"))]); }
     if (action === "close") { e.preventDefault(); if (accountModalOpen() && el.closest("#modal-detail")) return closeAccountAnimated(); return closeAndClear(); }
     if (action === "acct-rename") { e.preventDefault(); return startInlineEdit(el, "id"); }
@@ -4916,7 +4888,7 @@ script
    get calYear() { return calYear; }, set calYear(v) { calYear = v; },
    get calMonth() { return calMonth; }, set calMonth(v) { calMonth = v; }
   });
-  const { impHandleFile, impLooksTabular, impLoadText, impCommit } = importer;
+  const { impHandleFile, impLooksTabular, impLoadText } = importer;
   // ===== Boot: read the history file from the URL and replay it =====
   // ===== Live ID filtering: every id input declares data-id-pattern; bad characters are stripped as you type or paste =====
   const ID_BAD = { accountid: /[^A-Za-z0-9.]/g, alnum: /[^A-Za-z0-9]/g, addr: /[^A-Za-z0-9_@.\/-]/g, nospace: /\s/g };

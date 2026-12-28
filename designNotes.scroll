@@ -167,13 +167,13 @@ why
 
 Examples:
 
-i
+I
 paid
 bizia
 $10
 .
 on 2026-12-27
-from i.cash
+from I.cash
 for coffee
 receipt 23123
 
@@ -189,7 +189,7 @@ for loan
 transactionId 6PJ493067M886882M
 
 
-i
+I
 gave
 redcross
 1000
@@ -199,7 +199,7 @@ from paypal
 for donation
 
 
-i
+I
 paid
 bizia
 10

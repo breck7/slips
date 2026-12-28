@@ -1,13 +1,13 @@
 buildConcepts examples.json examples.csv examples.tsv
 slips.parsers
 
-i
+I
 paid
 bizia
 $10
 .
 on 2026-12-27
-from i.cash
+from I.cash
 for coffee
 receipt 23123
 
@@ -21,7 +21,7 @@ via paypal
 for loan
 transactionId 6PJ493067M886882M
 
-i
+I
 gave
 redcross
 1000
@@ -30,7 +30,7 @@ on 11/20/2024
 from paypal
 for donation
 
-i
+I
 paid
 bizia
 10
@@ -54,28 +54,28 @@ me
 .
 for door
 
-i
+I
 updated
 slips
 .
 on 1/1/26 8:00am Hawaii
 createFile breck
 
-i
+I
 updated
 slips
 .
 on 1/1/26 11:00am Hawaii
 setName Breck Yunits
 
-i
+I
 updated
 slips
 .
 on 1/1/26 2:00pm Hawaii
 setState HI
 
-i
+I
 updated
 slips
 .
@@ -83,7 +83,7 @@ on 1/1/26 5:00pm Hawaii
 createAccount navyfed.checking
 number 1234567890
 
-i
+I
 updated
 slips
 .
@@ -91,14 +91,14 @@ on 1/1/26 8:00pm Hawaii
 createAccount navyfed.savings
 number 9876543210
 
-i
+I
 updated
 slips
 .
 on 1/1/26 11:00pm Hawaii
 createAccount cash
 
-i
+I
 updated
 slips
 .
@@ -106,14 +106,14 @@ on 1/2/26 2:00am Hawaii
 createAccount credit.visa
 number 4111111111111111
 
-i
+I
 updated
 slips
 .
 on 1/2/26 5:00am Hawaii
 createAccount vanguard.brokerage
 
-i
+I
 updated
 slips
 .
@@ -121,105 +121,105 @@ on 1/2/26 8:00am Hawaii
 createAccount coinbase.bitcoin
 currency BTC
 
-i
+I
 updated
 slips
 .
 on 1/2/26 11:00am Hawaii
 createAccount home
 
-i
+I
 updated
 slips
 .
 on 1/2/26 2:00pm Hawaii
 createAccount car
 
-i
+I
 updated
 slips
 .
 on 1/2/26 5:00pm Hawaii
 createAccount vanguard.ira
 
-i
+I
 updated
 slips
 .
 on 1/2/26 8:00pm Hawaii
 createAccount hsa
 
-i
+I
 appraised
 home
 650000.00
 .
 on 1/3/26 2:00am Hawaii
 
-i
+I
 appraised
 car
 28000.00
 .
 on 1/3/26 8:00am Hawaii
 
-i
+I
 updated
 slips
 .
 on 1/3/26 11:00am Hawaii
 addTag credit.visa credit
 
-i
+I
 updated
 slips
 .
 on 1/3/26 2:00pm Hawaii
 addTag navyfed.savings emergencyFund
 
-i
+I
 updated
 slips
 .
 on 1/3/26 5:00pm Hawaii
 addLink navyfed.checking navyfed.savings
 
-i
+I
 updated
 slips
 .
 on 1/3/26 8:00pm Hawaii
 addLink navyfed.checking cash
 
-i
+I
 updated
 slips
 .
 on 1/3/26 11:00pm Hawaii
 addLink navyfed.checking credit.visa
 
-i
+I
 updated
 slips
 .
 on 1/4/26 2:00am Hawaii
 addLink navyfed.savings vanguard.brokerage
 
-i
+I
 updated
 slips
 .
 on 1/4/26 5:00am Hawaii
 addLink navyfed.savings vanguard.ira
 
-i
+I
 updated
 slips
 .
 on 1/4/26 8:00am Hawaii
 addLink navyfed.checking hsa
 
-i
+I
 updated
 slips
 .
@@ -227,7 +227,7 @@ on 1/4/26 11:00am Hawaii
 updateAccount navyfed.checking
 number 1234567890
 
-i
+I
 updated
 slips
 .
@@ -235,14 +235,14 @@ on 1/4/26 2:00pm Hawaii
 updateAccount navyfed.savings
 number 9876543210
 
-i
+I
 updated
 slips
 .
 on 1/4/26 5:00pm Hawaii
 changeAccountOrder home,car,navyfed.checking,navyfed.savings,cash,credit.visa,vanguard.brokerage,coinbase.bitcoin,vanguard.ira,hsa
 
-i
+I
 updated
 slips
 .
@@ -258,7 +258,7 @@ on 1/4/26 11:00pm Hawaii
 to giftcard
 for Gift card balance
 
-i
+I
 transferred
 25.00
 .
@@ -267,21 +267,21 @@ from giftcard
 to cash
 for Redeem gift card
 
-i
+I
 updated
 slips
 .
 on 1/5/26 5:00am Hawaii
 closeAccount giftcard
 
-i
+I
 updated
 slips
 .
 on 1/5/26 8:00am Hawaii
 createAccount steph
 
-i
+I
 lent
 steph
 50.00
@@ -289,7 +289,7 @@ steph
 on 1/5/26 11:00am Hawaii
 for Loan for concert ticket
 
-i
+I
 transferred
 50.00
 .
@@ -352,7 +352,7 @@ on 1/6/26 8:00am Hawaii
 to coinbase.bitcoin
 for Transfer in · Coinbase
 
-i
+I
 withdrew
 cash
 $200
@@ -361,7 +361,7 @@ on 1/6/26 11:00am Hawaii
 from navyfed.checking
 for Cash from ATM
 
-i
+I
 destroyed
 cash
 $200
@@ -369,7 +369,7 @@ $200
 on 1/6/26 11:00am Hawaii
 from cash
 
-i
+I
 expect
 Next paycheck
 9000.00
@@ -378,7 +378,7 @@ on 1/6/26 2:00pm Hawaii
 to navyfed.checking
 for Next paycheck
 
-i
+I
 expect
 Freelance invoice #1042
 1250.00
@@ -387,7 +387,7 @@ on 1/6/26 5:00pm Hawaii
 to navyfed.checking
 for Freelance invoice #1042
 
-i
+I
 expect
 Quarterly dividend
 85.00
@@ -396,7 +396,7 @@ on 1/6/26 8:00pm Hawaii
 to vanguard.brokerage
 for Quarterly dividend
 
-i
+I
 owe
 landlord
 2450.00
@@ -405,7 +405,7 @@ on 1/6/26 11:00pm Hawaii
 from navyfed.checking
 for Monthly rent
 
-i
+I
 owe
 hawaiianelectric
 142.18
@@ -414,7 +414,7 @@ on 1/7/26 2:00am Hawaii
 from navyfed.checking
 for Electric bill
 
-i
+I
 owe
 hawaiiantelecom
 79.99
@@ -423,7 +423,7 @@ on 1/7/26 5:00am Hawaii
 from navyfed.checking
 for Internet
 
-i
+I
 owe
 tmobile
 85.00
@@ -432,7 +432,7 @@ on 1/7/26 8:00am Hawaii
 from navyfed.checking
 for Phone plan
 
-i
+I
 transferred
 1800.00
 .
@@ -441,7 +441,7 @@ from navyfed.checking
 to navyfed.savings
 for Automatic savings
 
-i
+I
 transferred
 100.00
 .
@@ -450,7 +450,7 @@ from navyfed.checking
 to cash
 for Cash withdrawal
 
-i
+I
 paid
 costco
 115.40
@@ -459,7 +459,7 @@ from credit.visa
 on 1/7/26 5:00pm Hawaii
 for Groceries on card
 
-i
+I
 paid
 shell
 48.20
@@ -468,7 +468,7 @@ from credit.visa
 on 1/7/26 8:00pm Hawaii
 for Gas on card
 
-i
+I
 paid
 netflix
 32.10
@@ -477,7 +477,7 @@ from credit.visa
 on 1/7/26 11:00pm Hawaii
 for Streaming on card
 
-i
+I
 transferred
 150.00
 .
@@ -486,7 +486,7 @@ from navyfed.checking
 to credit.visa
 for Credit card payment
 
-i
+I
 transferred
 1000.00
 .
@@ -495,7 +495,7 @@ from navyfed.savings
 to vanguard.brokerage
 for Monthly investment
 
-i
+I
 transferred
 200.00
 .
@@ -504,7 +504,7 @@ from navyfed.checking
 to hsa
 for HSA contribution
 
-i
+I
 transferred
 400.00
 .
@@ -513,7 +513,7 @@ from navyfed.checking
 to vanguard.ira
 for IRA contribution
 
-i
+I
 transferred
 750.00
 .
@@ -522,7 +522,7 @@ from navyfed.savings
 to navyfed.checking
 for Emergency car repair
 
-i
+I
 paid
 landlord
 2450.00
@@ -531,7 +531,7 @@ on 1/8/26 5:00pm Hawaii
 from navyfed.checking
 for Rent · November
 
-i
+I
 paid
 hawaiianelectric
 142.18
@@ -540,7 +540,7 @@ on 1/8/26 8:00pm Hawaii
 from navyfed.checking
 for Electric bill
 
-i
+I
 paid
 hawaiiantelecom
 79.99
@@ -549,7 +549,7 @@ on 1/8/26 11:00pm Hawaii
 from navyfed.checking
 for Internet
 
-i
+I
 paid
 tmobile
 85.00
@@ -558,7 +558,7 @@ on 1/9/26 2:00am Hawaii
 from navyfed.checking
 for Phone plan
 
-i
+I
 paid
 costco
 214.37
@@ -567,7 +567,7 @@ on 1/9/26 5:00am Hawaii
 from navyfed.checking
 for Groceries
 
-i
+I
 paid
 foodland
 86.12
@@ -576,7 +576,7 @@ on 1/9/26 8:00am Hawaii
 from navyfed.checking
 for Groceries
 
-i
+I
 paid
 safeway
 54.90
@@ -585,7 +585,7 @@ on 1/9/26 11:00am Hawaii
 from navyfed.checking
 for Groceries
 
-i
+I
 paid
 dominos
 28.75
@@ -594,7 +594,7 @@ on 1/9/26 2:00pm Hawaii
 from navyfed.checking
 for Pizza night
 
-i
+I
 paid
 starbucks
 6.45
@@ -603,7 +603,7 @@ on 1/9/26 5:00pm Hawaii
 from navyfed.checking
 for Coffee
 
-i
+I
 paid
 shell
 52.30
@@ -612,7 +612,7 @@ on 1/9/26 8:00pm Hawaii
 from navyfed.checking
 for Gas
 
-i
+I
 paid
 uber
 18.60
@@ -621,7 +621,7 @@ on 1/9/26 11:00pm Hawaii
 from navyfed.checking
 for Ride to airport
 
-i
+I
 paid
 target
 76.44
@@ -630,7 +630,7 @@ on 1/10/26 2:00am Hawaii
 from navyfed.checking
 for Household supplies
 
-i
+I
 paid
 amazon
 43.21
@@ -639,7 +639,7 @@ on 1/10/26 5:00am Hawaii
 from navyfed.checking
 for Books and office supplies
 
-i
+I
 paid
 walgreens
 22.15
@@ -648,7 +648,7 @@ on 1/10/26 8:00am Hawaii
 from navyfed.checking
 for Pharmacy
 
-i
+I
 paid
 dentist
 150.00
@@ -657,7 +657,7 @@ on 1/10/26 11:00am Hawaii
 from navyfed.checking
 for Dental cleaning
 
-i
+I
 paid
 kaiser
 35.00
@@ -666,7 +666,7 @@ on 1/10/26 2:00pm Hawaii
 from navyfed.checking
 for Office copay
 
-i
+I
 paid
 redcross
 25.00
@@ -675,7 +675,7 @@ on 1/10/26 5:00pm Hawaii
 from navyfed.checking
 for Donation
 
-i
+I
 paid
 steph.venmo
 35.00
@@ -684,7 +684,7 @@ on 1/10/26 8:00pm Hawaii
 from navyfed.checking
 for Lunch split
 
-i
+I
 paid
 school
 120.00
@@ -693,7 +693,7 @@ on 1/10/26 11:00pm Hawaii
 from navyfed.checking
 for Field trip
 
-i
+I
 paid
 university
 450.00
@@ -702,7 +702,7 @@ on 1/11/26 2:00am Hawaii
 from navyfed.checking
 for Tuition payment
 
-i
+I
 paid
 statefarm
 112.40
@@ -711,7 +711,7 @@ on 1/11/26 5:00am Hawaii
 from navyfed.checking
 for Auto insurance
 
-i
+I
 paid
 airbnb
 240.00
@@ -720,7 +720,7 @@ on 1/11/26 8:00am Hawaii
 from navyfed.checking
 for Weekend stay
 
-i
+I
 paid
 delta
 320.00
@@ -729,7 +729,7 @@ on 1/11/26 11:00am Hawaii
 from navyfed.checking
 for Flight to Maui
 
-i
+I
 paid
 hilton
 180.00
@@ -738,7 +738,7 @@ on 1/11/26 2:00pm Hawaii
 from navyfed.checking
 for Conference hotel
 
-i
+I
 paid
 irs
 500.00
@@ -747,7 +747,7 @@ on 1/11/26 5:00pm Hawaii
 from navyfed.checking
 for Estimated federal tax
 
-i
+I
 paid
 hawaiitax
 120.00
@@ -756,7 +756,7 @@ on 1/11/26 8:00pm Hawaii
 from navyfed.checking
 for State income tax
 
-i
+I
 paid
 citymill
 64.20
@@ -765,7 +765,7 @@ on 1/11/26 11:00pm Hawaii
 from navyfed.checking
 for Home repair supplies
 
-i
+I
 paid
 rockler
 89.99
@@ -774,7 +774,7 @@ on 1/12/26 2:00am Hawaii
 from navyfed.checking
 for Woodworking tools
 
-i
+I
 paid
 petsmart
 42.30
@@ -783,7 +783,7 @@ on 1/12/26 5:00am Hawaii
 from navyfed.checking
 for Dog food
 
-i
+I
 paid
 chewy
 67.89
@@ -792,7 +792,7 @@ on 1/12/26 8:00am Hawaii
 from navyfed.checking
 for Pet supplies
 
-i
+I
 paid
 spotify
 11.99
@@ -801,7 +801,7 @@ on 1/12/26 11:00am Hawaii
 from navyfed.checking
 for Music subscription
 
-i
+I
 paid
 github
 4.00
@@ -810,7 +810,7 @@ on 1/12/26 2:00pm Hawaii
 from navyfed.checking
 for Developer plan
 
-i
+I
 paid
 openai
 20.00
@@ -819,7 +819,7 @@ on 1/12/26 5:00pm Hawaii
 from navyfed.checking
 for AI subscription
 
-i
+I
 paid
 nytimes
 4.00
@@ -828,7 +828,7 @@ on 1/12/26 8:00pm Hawaii
 from navyfed.checking
 for News subscription
 
-i
+I
 paid
 contractor
 800.00
@@ -837,7 +837,7 @@ on 1/12/26 11:00pm Hawaii
 from navyfed.savings
 for Bathroom repair
 
-i
+I
 paid
 farmersmarket
 32.00
@@ -854,7 +854,7 @@ steph.venmo
 on 1/13/26 5:00am Hawaii
 for Dinner reimbursement
 
-i
+I
 declined
 r1
 0
@@ -870,7 +870,7 @@ acme
 on 1/13/26 11:00am Hawaii
 for Travel reimbursement
 
-i
+I
 approved
 r2
 0
