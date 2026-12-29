@@ -30329,11 +30329,10 @@ button.paper:active{scale:.96}</style>
  // Display caps (largest first via in-memory index); all balances/totals/reconcile still use all data.
  // Override via URL params ?maxAccounts=N&maxSlips=N&maxSlipsPerDay=N (or "all" for uncapped).
  const DEFAULT_MAX_ACCOUNTS = 100;
- const DEFAULT_MAX_SLIPS = 4000;
+ const DEFAULT_MAX_SLIPS = 1000;
  let maxAccounts = DEFAULT_MAX_ACCOUNTS;
  let maxSlips = DEFAULT_MAX_SLIPS;
- const DEFAULT_MAX_SLIPS_PER_DAY = 10; // calendar: most slips drawn in one day's pile (largest first); badges still show the real count
- let maxSlipsPerDay = DEFAULT_MAX_SLIPS_PER_DAY;
+ let maxSlipsPerDay = null; // optional explicit URL override; null means automatic. Badges always show the real count
  const SLIP_VIEW_WINDOW = 10; // zoomed slip stack: slips rendered at once; others are created/removed as the user flips
  const PERSIST_MAX_TXS = 8000;
  const $ = (sel, root) => (root || document).querySelector(sel);
@@ -31512,6 +31511,41 @@ button.paper:active{scale:.96}</style>
    setTimeout(() => { if (ghost.parentNode) ghost.remove(); }, 410);
   }
  }
+ // Choose how many slips each pile draws. Piles arrive largest-slip first; slips within each pile are largest first.
+ // Over maxSlips, scale every pile by one factor so the total fits, keeping at least one slip per pile when possible.
+ function trimPiles(piles, total) {
+  const want = piles.map(p => maxSlipsPerDay != null ? Math.min(p.length, maxSlipsPerDay) : p.length);
+  let sum = 0;
+  for (let i = 0; i < want.length; i++) sum += want[i];
+  let alloc = want;
+  if (sum > maxSlips) {
+   if (piles.length >= maxSlips) alloc = piles.map((p, i) => i < maxSlips ? 1 : 0);
+   else {
+    const scaled = (n, f) => Math.min(n, Math.max(1, n * f));
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 40; k++) {
+     const mid = (lo + hi) / 2;
+     let drawn = 0;
+     for (let i = 0; i < want.length; i++) drawn += scaled(want[i], mid);
+     if (drawn <= maxSlips) lo = mid; else hi = mid;
+    }
+    let used = 0;
+    const frac = [];
+    alloc = want.map((n, i) => {
+     const exact = scaled(n, lo), whole = Math.floor(exact);
+     used += whole;
+     frac.push({ i, f: exact - whole });
+     return whole;
+    });
+    frac.sort((a, b) => b.f - a.f || a.i - b.i);
+    for (let j = 0; used < maxSlips && j < frac.length; j++) {
+     const i = frac[j].i;
+     if (alloc[i] < want[i]) { alloc[i]++; used++; }
+    }
+   }
+  }
+  piles.forEach((p, i) => { if (p.length > alloc[i]) p.length = alloc[i]; });
+ }
  function collectCalSlips(winStart, winEnd) {
   const byDay = {};
   const tokens = calQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -31520,7 +31554,7 @@ button.paper:active{scale:.96}</style>
   const indexed = (state.index && state.index.slipsBySize) || state.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) }));
   const kept = [];
   const dayTotals = {}; // real matching slips per day (after filters/search, before caps), shown on the white badge
-  const dayDrawn = {};
+  const piles = new Map();
   let inTotal = 0, outTotal = 0, count = 0;
   for (let i = 0; i < indexed.length; i++) {
    const o = indexed[i];
@@ -31533,11 +31567,12 @@ button.paper:active{scale:.96}</style>
    count++;
    const dk = dayKey(o.t.ts);
    dayTotals[dk] = (dayTotals[dk] || 0) + 1;
-   // Per-day cap first (largest first), then the overall maxSlips budget, so one big day cannot crowd out other days.
-   if ((dayDrawn[dk] || 0) >= maxSlipsPerDay || kept.length >= maxSlips) continue;
-   dayDrawn[dk] = (dayDrawn[dk] || 0) + 1;
-   kept.push({ t: o.t, idx: o.idx, sign: m.sign, amt, desc: m.desc });
+   if (!piles.has(dk)) piles.set(dk, []);
+   piles.get(dk).push({ t: o.t, idx: o.idx, sign: m.sign, amt, desc: m.desc });
   }
+  const pileList = Array.from(piles.values());
+  trimPiles(pileList, count);
+  pileList.forEach(p => { for (let i = 0; i < p.length; i++) kept.push(p[i]); });
   kept.sort((a, b) => (a.t.ts - b.t.ts) || (b.idx - a.idx));
   for (let i = 0; i < kept.length; i++) {
    const e = kept[i];
@@ -31815,7 +31850,6 @@ button.paper:active{scale:.96}</style>
   const groups = new Map();
   const startMs = winStart.getTime(), endMs = winEnd.getTime();
   const indexed = (state.index && state.index.slipsBySize) || state.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) }));
-  let mapShown = 0;
   for (let i = 0; i < indexed.length; i++) {
    const o = indexed[i], t = o.t, idx = o.idx;
    if (t.ts < startMs || t.ts > endMs) continue;
@@ -31826,12 +31860,11 @@ button.paper:active{scale:.96}</style>
    if (!groups.has(key)) groups.set(key, { place, items: [], total: 0 });
    const g = groups.get(key);
    g.total++; // real matching slips at this place, shown on the badge
-   // Same per-pile cap as calendar days (largest first), applied before the overall maxSlips budget.
-   if (g.items.length >= maxSlipsPerDay || mapShown >= maxSlips) continue;
    g.items.push({ t, idx, sign: m.sign, amt, desc: m.desc });
-   mapShown++;
   }
-  const list = Array.from(groups.values()).filter(g => g.items.length);
+  const mapGroups = Array.from(groups.values());
+  trimPiles(mapGroups.map(g => g.items), mapGroups.reduce((n, g) => n + g.total, 0)); // same scaling per place as calendar days
+  const list = mapGroups.filter(g => g.items.length);
   list.forEach(g => g.items.sort((a, b) => (a.t.ts - b.t.ts) || (a.idx - b.idx)));
   const cityGroup = list.reduce((best, g) => !best || g.items.length > best.items.length ? g : best, null);
   let view = mapView(geo, cityGroup && cityGroup.place);
@@ -34309,7 +34342,7 @@ button.paper:active{scale:.96}</style>
  // ===== View URL state: visual settings live in the query string so refresh / shared links restore the same view =====
  // board=map (calendar is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
  // zoom=country|state|city (map zoom), hide=in,out,neu (hidden slip categories), q=search text,
- // maxAccounts=N|all (default 100), maxSlips=N|all (default 1000), maxSlipsPerDay=N|all (default 50).
+ // maxAccounts=N|all (default 100), maxSlips=N|all (default 1000), maxSlipsPerDay=N|all (optional fixed per-pile cap; default automatic).
  // Defaults are left out, so the default view keeps a clean URL. The slips log itself never goes in the URL.
  const VIEW_KEYS = ["board", "range", "month", "zoom", "hide", "q", "maxAccounts", "maxSlips", "maxSlipsPerDay"];
  const parseCapParam = (raw, fallback) => {
@@ -34346,7 +34379,7 @@ button.paper:active{scale:.96}</style>
   if (v.q != null) calQuery = String(v.q);
   if (v.maxAccounts != null) maxAccounts = parseCapParam(v.maxAccounts, DEFAULT_MAX_ACCOUNTS);
   if (v.maxSlips != null) maxSlips = parseCapParam(v.maxSlips, DEFAULT_MAX_SLIPS);
-  if (v.maxSlipsPerDay != null) maxSlipsPerDay = parseCapParam(v.maxSlipsPerDay, DEFAULT_MAX_SLIPS_PER_DAY);
+  if (v.maxSlipsPerDay != null) maxSlipsPerDay = parseCapParam(v.maxSlipsPerDay, null);
   try { localStorage.removeItem("slips.mapZoom"); } catch (e) {} // old view-only key, now kept in the URL
  }
  function viewQuery() {
@@ -34362,7 +34395,7 @@ button.paper:active{scale:.96}</style>
   if (calQuery) add("q", calQuery);
   if (maxAccounts !== DEFAULT_MAX_ACCOUNTS) add("maxAccounts", maxAccounts === Infinity ? "all" : String(maxAccounts));
   if (maxSlips !== DEFAULT_MAX_SLIPS) add("maxSlips", maxSlips === Infinity ? "all" : String(maxSlips));
-  if (maxSlipsPerDay !== DEFAULT_MAX_SLIPS_PER_DAY) add("maxSlipsPerDay", maxSlipsPerDay === Infinity ? "all" : String(maxSlipsPerDay));
+  if (maxSlipsPerDay != null) add("maxSlipsPerDay", maxSlipsPerDay === Infinity ? "all" : String(maxSlipsPerDay));
   return parts.length ? "?" + parts.join("&") : "";
  }
  let viewUrlReady = false; // don't touch the URL until boot has read the incoming log / deep link
