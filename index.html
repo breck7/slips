@@ -8182,7 +8182,13 @@ function createMoneyImporter(app) {
    if (!file) return Promise.resolve();
    return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = null; console.warn("Slips import could not read " + (file.name || "that file") + "."); });
   }
-  function impCommit() { return preservingImportView(impCommitSlips); }
+  function impCommit() {
+   if (app.cancelPendingDemoLoad) app.cancelPendingDemoLoad();
+   const wasEmpty = !app.state.slips.length;
+   const r = preservingImportView(impCommitSlips);
+   if (wasEmpty && app.jumpViewToDataIfEmpty && app.jumpViewToDataIfEmpty()) render();
+   return r;
+  }
   function impCommitSlips() {
    const st = impState;
    if (!st) return;
@@ -29708,6 +29714,14 @@ html[data-theme="glass"] .world-map .map-graticule path.map-equator{stroke:rgba(
 .map-stack .paper::after{display:none}
 .map-marker:hover .map-stack,.map-marker:focus-within .map-stack{transform:translateY(-3px) scale(1.55)}
 .map-marker:hover .paper,.map-marker:focus-within .paper{transform:translate3d(calc(var(--i) * 2.2px),calc(var(--i) * -5.2px - 2px),0) rotate(var(--r))}
+.cal-grid .cal-stack{--pile-w:36px;--pile-h:40px;--pile-x:1.6px;--pile-y:1.8px;--pile-z:3px}
+.cal-grid.rows-6 .cal-stack{--pile-w:31px;--pile-h:32px}
+.cal-quarter .cal-stack{--pile-w:27px;--pile-h:29px;--pile-x:1.2px;--pile-y:1.4px;--pile-z:2.2px}
+.cal-year .cal-stack{--pile-w:10px;--pile-h:13px;--pile-x:.8px;--pile-y:.8px;--pile-z:1.5px}
+@media(max-width:640px){.cal-grid .cal-stack,.cal-grid.rows-6 .cal-stack{--pile-w:27px;--pile-h:29px}.cal-quarter .cal-stack{--pile-w:25px;--pile-h:23px}.cal-year .cal-stack{--pile-w:8px;--pile-h:9px}}
+.cal-stack>.map-count{left:calc(var(--pile-w) + var(--top) * var(--pile-x) - 3px);bottom:calc(var(--pile-h) + var(--top) * var(--pile-y) - 5px);right:auto;z-index:2147483647;transform:translate3d(0,0,calc(var(--top) * var(--pile-z) + 1px));pointer-events:none}
+.cal-quarter .cal-stack>.map-count{scale:.85;transform-origin:0 100%}
+.cal-year .cal-stack>.map-count{scale:.62;transform-origin:0 100%}
 .map-count{position:absolute;left:8px;bottom:25px;min-width:12px;height:12px;padding:0 2px;border-radius:999px;background:#fffaf0;border:1px solid rgba(112,80,40,.38);box-shadow:0 1px 2px rgba(40,24,10,.26);font:700 7.5px/10px var(--mono);color:#4b3420;text-align:center;white-space:nowrap;pointer-events:none}
 .map-place-label{position:absolute;left:50%;top:6px;transform:translate(-50%,0);opacity:0;pointer-events:none;white-space:nowrap;z-index:6;font:600 9.5px/1.1 var(--sans);color:#3b2a18;background:rgba(255,250,236,.96);border:1px solid rgba(112,80,40,.36);border-radius:4px;padding:2px 5px;box-shadow:0 2px 5px rgba(40,24,10,.25);transition:opacity .14s,transform .14s}
 .map-marker:hover .map-place-label,.map-marker:focus-within .map-place-label{opacity:1;transform:translate(-50%,3px)}
@@ -29778,6 +29792,10 @@ html[data-theme="glass"] .world-map .map-graticule path.map-equator{stroke:rgba(
 .hw-slip.hw-matched .hw-scroll-lines,.hw-slip.hw-matched .hw-scroll-lines *{color:inherit}
 .hw-slip.hw-matched .hw-check-row:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,currentColor 40%,transparent)}
 .hw-nav-side{position:relative;display:flex;flex-direction:column;align-items:center;z-index:40}
+.hw-stack-head{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;z-index:45;pointer-events:none;white-space:nowrap}
+.hw-stack-count{font:600 13px/1 var(--sans);color:rgba(255,255,255,.72);letter-spacing:.02em;padding:0 2px}
+.hw-stack-head .slip-file-btn{position:static;transform:none}
+.hw-stack-head .slip-file-btn:active{scale:.88}
 .slip-file-btn{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:999px;color:rgba(255,255,255,.48);cursor:pointer;z-index:40;pointer-events:auto;transition:color .12s,background .12s,scale .08s}
 .slip-file-btn:hover{color:rgba(255,255,255,.86);background:rgba(255,255,255,.10)}
 .slip-file-btn svg{width:17px;height:17px;display:block}
@@ -30308,6 +30326,16 @@ button.paper:active{scale:.96}</style>
  // To add a backend later, sync the history file instead of the state.
  // ============================================================
  const DAY = 86400000;
+ // Display caps (largest first via in-memory index); all balances/totals/reconcile still use all data.
+ // Override via URL params ?maxAccounts=N&maxSlips=N&maxSlipsPerDay=N (or "all" for uncapped).
+ const DEFAULT_MAX_ACCOUNTS = 100;
+ const DEFAULT_MAX_SLIPS = 4000;
+ let maxAccounts = DEFAULT_MAX_ACCOUNTS;
+ let maxSlips = DEFAULT_MAX_SLIPS;
+ const DEFAULT_MAX_SLIPS_PER_DAY = 10; // calendar: most slips drawn in one day's pile (largest first); badges still show the real count
+ let maxSlipsPerDay = DEFAULT_MAX_SLIPS_PER_DAY;
+ const SLIP_VIEW_WINDOW = 10; // zoomed slip stack: slips rendered at once; others are created/removed as the user flips
+ const PERSIST_MAX_TXS = 8000;
  const $ = (sel, root) => (root || document).querySelector(sel);
  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
  const round2 = n => Math.round((Number(n) || 0) * 1e8) / 1e8; // 8 decimals so crypto amounts survive
@@ -30764,11 +30792,15 @@ button.paper:active{scale:.96}</style>
  const accountAddr = a => String(a && a.id || "");
  const sameNetwork = (a, b) => { if (!a || !b || a === b) return false; const ka = networkKeyOf(a), kb = networkKeyOf(b); return !!ka && ka === kb; };
  const linkMatch = (l, a, b) => { const al = a.toLowerCase(), bl = b.toLowerCase(), lf = l.from.toLowerCase(), lt = l.to.toLowerCase(); return (lf === al && lt === bl) || (lf === bl && lt === al); };
+ const ACCT_INDEX = new WeakMap();
  function findAccountIn(list, ref, h) {
   const raw = String(ref == null ? "" : ref).trim();
-  if (!raw) return null;
+  if (!raw || !list) return null;
   const r = raw.toLowerCase();
-  const lookup = key => list.find(a => String(a.id || "").toLowerCase() === key) || list.find(a => (a.aliases || []).some(al => String(al).toLowerCase() === key));
+  const map = ACCT_INDEX.get(list);
+  const lookup = map
+   ? (key => map.get(key) || null)
+   : (key => list.find(a => String(a.id || "").toLowerCase() === key) || list.find(a => (a.aliases || []).some(al => String(al).toLowerCase() === key)));
   const hit = lookup(r);
   if (hit) return hit;
   const fid = cleanOwner(h || (state && state.owner) || "breckyunits").toLowerCase();
@@ -30814,32 +30846,53 @@ button.paper:active{scale:.96}</style>
  // randomness is seeded from each slip, so replay is identical everywhere.
  // Invalid slips (e.g. overdrafts) are skipped.
  function replay(txs) {
-  const s = { version: 3, owner: "breckyunits", file: { id: "" }, holder: "", accounts: [], accountOrder: [], links: [], requests: [], slips: [], settings: {} };
+  const s = { version: 3, owner: "breckyunits", file: { id: "" }, holder: "", accounts: [], accountOrder: [], links: [], requests: [], slips: [], settings: {}, index: null };
+  const acctByKey = new Map();
+  ACCT_INDEX.set(s.accounts, acctByKey);
+  const orderSet = new Set();
+  let orderNeedsSync = false;
   const n = { r: 0 };
   const find = (list, id) => list.find(x => x.id === id);
   txs.forEach((t, i) => {
-   const r = rng(hashStr(i + "|" + t.command + "|" + (t.name || t.id || "")));
    const ts = parseTime(t.time, 0), amt = round2(t.amount);
    const log = o => {
     const slip = Object.assign({ id: "t" + (i + 1), ts }, o);
     if (t.tags != null) { const tags = slipTagList(t.tags); if (tags.length) slip.tags = tags; }
-    s.slips.unshift(slip);
+    s.slips.push(slip);
    };
-   const a = findAccountIn(s.accounts, t.account, s.owner), from = findAccountIn(s.accounts, t.from, s.owner);
+   const a = t.account ? findAccountIn(s.accounts, t.account, s.owner) : null;
+   const from = t.from ? findAccountIn(s.accounts, t.from, s.owner) : null;
    if (t.command === "createFile") { if (t.id) s.owner = cleanOwner(t.id); s.file = { id: s.owner }; }
    else if (t.command === "setName") s.holder = t.name || "";
    else if (t.command === "setState") s.settings.state = String(t.state || "").trim().toUpperCase();
    else if (t.command === "createAccount") {
     const currency = t.currency || "USD", id = String(t.id || "");
     const addr = id.toLowerCase();
-    if (ID_RE.test(id) && !s.accounts.some(x => x.id.toLowerCase() === addr)) {
-     s.accounts.push({ id, currency, number: t.number != null ? String(t.number).trim() : "", icon: t.icon != null ? String(t.icon).trim() : "", url: t.url != null ? String(t.url).trim() : "", balance: 0, tags: t.tags != null ? slipTagList(t.tags) : smartTagsForId(id), createdAt: ts });
-     const rank = x => { const i = s.accountOrder.indexOf(x); return i < 0 ? Infinity : i; };
-     const others = s.accounts.slice(0, -1).map((x, i) => ({ k: accountAddr(x, s.owner).toLowerCase(), i, r: rank(accountAddr(x, s.owner).toLowerCase()) })).sort((x, y) => x.r === y.r ? x.i - y.i : x.r - y.r).map(x => x.k);
-     s.accountOrder = others.filter(k => k !== addr).concat([addr]);
+    if (ID_RE.test(id) && !acctByKey.has(addr)) {
+     const acc = { id, currency, number: t.number != null ? String(t.number).trim() : "", icon: t.icon != null ? String(t.icon).trim() : "", url: t.url != null ? String(t.url).trim() : "", balance: 0, tags: t.tags != null ? slipTagList(t.tags) : smartTagsForId(id), createdAt: ts };
+     s.accounts.push(acc);
+     acctByKey.set(addr, acc);
+     if (orderNeedsSync) {
+      const rankMap = new Map();
+      s.accountOrder.forEach((k, idx) => rankMap.set(k, idx));
+      const others = s.accounts.slice(0, -1).map((x, idx) => { const k = accountAddr(x, s.owner).toLowerCase(); return { k, idx, r: rankMap.has(k) ? rankMap.get(k) : Infinity }; }).sort((x, y) => x.r === y.r ? x.idx - y.idx : x.r - y.r).map(x => x.k);
+      s.accountOrder = others.filter(k => k !== addr);
+      orderSet.clear();
+      s.accountOrder.forEach(k => orderSet.add(k));
+      orderNeedsSync = false;
+     } else if (orderSet.has(addr)) {
+      s.accountOrder = s.accountOrder.filter(k => k !== addr);
+     }
+     s.accountOrder.push(addr);
+     orderSet.add(addr);
     }
    }
-   else if (t.command === "changeAccountOrder") { s.accountOrder = parseAccountOrder(t.order); }
+   else if (t.command === "changeAccountOrder") {
+    s.accountOrder = parseAccountOrder(t.order);
+    orderSet.clear();
+    s.accountOrder.forEach(k => orderSet.add(k));
+    orderNeedsSync = true;
+   }
    else if (t.command === "updateAccount") { if (a) {
     if (t.number != null) a.number = String(t.number).trim();
     if (t.currency) a.currency = String(t.currency).trim().toUpperCase() || "USD";
@@ -30849,20 +30902,24 @@ button.paper:active{scale:.96}</style>
     const oldId = a.id;
     const nid = t.id != null ? String(t.id).trim() : a.id;
     const newAddr = accountAddr({ id: nid }, s.owner);
-    if (ID_RE.test(nid) && newAddr.toLowerCase() !== oldAddr.toLowerCase() && !s.accounts.some(x => x !== a && accountAddr(x, s.owner).toLowerCase() === newAddr.toLowerCase())) {
+    const newKey = newAddr.toLowerCase(), oldKey = oldAddr.toLowerCase();
+    const conflict = acctByKey.get(newKey);
+    if (ID_RE.test(nid) && newKey !== oldKey && (!conflict || conflict === a)) {
      a.aliases = (a.aliases || []).concat([oldAddr]);
      a.id = nid;
+     acctByKey.set(newKey, a);
      const oldSmart = smartTagsForId(oldId), newSmart = smartTagsForId(nid);
      const kept = (a.tags || []).filter(tg => !oldSmart.includes(tg.toLowerCase()) || newSmart.includes(tg.toLowerCase()));
      newSmart.forEach(tg => { if (!kept.some(x => x.toLowerCase() === tg)) kept.push(tg); });
      a.tags = kept;
-     s.accountOrder = s.accountOrder.map(x => x === oldAddr.toLowerCase() ? newAddr.toLowerCase() : x);
+     s.accountOrder = s.accountOrder.map(x => x === oldKey ? newKey : x);
+     if (orderSet.delete(oldKey)) orderSet.add(newKey);
      s.slips.forEach(x => ["from", "to", "note"].forEach(k => { if (typeof x[k] === "string" && x[k].includes(oldAddr)) x[k] = x[k].split(oldAddr).join(newAddr); }));
-     s.links.forEach(l => { if (l.from.toLowerCase() === oldAddr.toLowerCase()) l.from = newAddr; if (l.to.toLowerCase() === oldAddr.toLowerCase()) l.to = newAddr; });
+     s.links.forEach(l => { if (l.from.toLowerCase() === oldKey) l.from = newAddr; if (l.to.toLowerCase() === oldKey) l.to = newAddr; });
     }
     if (t.tags != null) a.tags = slipTagList(t.tags);
    } }
-   else if (t.command === "closeAccount") { if (a && a.balance <= 0.01) { const ad = accountAddr(a, s.owner).toLowerCase(); s.accounts.splice(s.accounts.indexOf(a), 1); s.accountOrder = s.accountOrder.filter(x => x !== ad); s.links = s.links.filter(l => l.from.toLowerCase() !== ad && l.to.toLowerCase() !== ad); } }
+   else if (t.command === "closeAccount") { if (a && a.balance <= 0.01) { const ad = accountAddr(a, s.owner).toLowerCase(); s.accounts.splice(s.accounts.indexOf(a), 1); acctByKey.delete(ad); (a.aliases || []).forEach(al => { const alk = String(al).toLowerCase(); if (acctByKey.get(alk) === a) acctByKey.delete(alk); }); s.accountOrder = s.accountOrder.filter(x => x !== ad); orderSet.delete(ad); s.links = s.links.filter(l => l.from.toLowerCase() !== ad && l.to.toLowerCase() !== ad); } }
    else if (t.command === "addLink") { const fa = findAccountIn(s.accounts, t.from, s.owner), fb = findAccountIn(s.accounts, t.to, s.owner); const ca = fa ? accountAddr(fa, s.owner) : String(t.from || "").trim(), cb = fb ? accountAddr(fb, s.owner) : String(t.to || "").trim(); if (ADDR_RE.test(ca) && ADDR_RE.test(cb) && ca.toLowerCase() !== cb.toLowerCase() && !s.links.some(l => linkMatch(l, ca, cb))) s.links.push({ from: ca, to: cb }); }
    else if (t.command === "removeLink") { const fa = findAccountIn(s.accounts, t.from, s.owner), fb = findAccountIn(s.accounts, t.to, s.owner); const ca = fa ? accountAddr(fa, s.owner) : String(t.from || "").trim(), cb = fb ? accountAddr(fb, s.owner) : String(t.to || "").trim(); s.links = s.links.filter(l => !linkMatch(l, ca, cb)); }
    else if (t.command === "addTag") { if (a) { const tag = String(t.tag || "").trim(); if (tag && !a.tags.some(x => x.toLowerCase() === tag.toLowerCase())) a.tags.push(tag); } }
@@ -30879,8 +30936,21 @@ button.paper:active{scale:.96}</style>
    else if (t.command === "request") { if (amt > 0) { const self = s.holder || s.owner || "You"; const fromParty = String(t.from || t.name || "Requester").trim() || "Requester"; const toParty = String(t.to || self).trim() || self; s.requests.push({ id: "r" + (++n.r), from: fromParty, to: toParty, amount: amt, note: t.note || "", status: "pending", createdAt: ts }); } }
    else if (t.command === "approveRequest") { const rq = find(s.requests, t.request); if (rq && rq.status === "pending") { if (requestWeReceive(rq, s)) { const acc = findAccountIn(s.accounts, t.account || t.to, s.owner); if (acc) { acc.balance = round2(acc.balance + rq.amount); rq.status = "paid"; log({ kind: "request", amount: rq.amount, to: accountAddr(acc, s.owner), name: rq.to, received: true, note: "Received from " + rq.to + (rq.note ? " · " + rq.note : "") }); } } else if (from && from.balance >= rq.amount) { from.balance = round2(from.balance - rq.amount); rq.status = "paid"; log({ kind: "request", amount: rq.amount, from: accountAddr(from, s.owner), name: rq.from, note: "Paid " + rq.from + (rq.note ? " · " + rq.note : "") }); } } }
    else if (t.command === "declineRequest") { const rq = find(s.requests, t.request); if (rq && rq.status === "pending") { rq.status = "declined"; const who = requestWeReceive(rq, s) ? rq.to : rq.from; log({ kind: "request", amount: 0, name: who, note: "Declined " + who }); } }
-   s.slips = s.slips.slice(0, 5000); // keep a full year of demo slips
   });
+  s.slips.reverse();
+  const slipCounts = new Map();
+  let minTs = null;
+  for (let i = 0; i < s.slips.length; i++) {
+   const sl = s.slips[i];
+   if (minTs === null || sl.ts < minTs) minTs = sl.ts;
+   const fk = sl.from ? String(sl.from).toLowerCase() : "";
+   const tk = sl.to ? String(sl.to).toLowerCase() : "";
+   if (fk) slipCounts.set(fk, (slipCounts.get(fk) || 0) + 1);
+   if (tk && tk !== fk) slipCounts.set(tk, (slipCounts.get(tk) || 0) + 1);
+  }
+  const accountsBySize = s.accounts.map((a, i) => ({ a, i, mag: Math.abs(Number(a.balance) || 0) })).sort((x, y) => (y.mag - x.mag) || (x.i - y.i)).map(x => x.a);
+  const slipsBySize = s.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) })).sort((a, b) => (b.amt - a.amt) || (b.t.ts - a.t.ts) || (a.idx - b.idx));
+  s.index = { accountsBySize, slipsBySize, slipCounts, minTs };
   return s;
  }
  // Starter slips come from the seven examples in examples/, inlined as <script type="text/plain">.
@@ -30891,17 +30961,51 @@ button.paper:active{scale:.96}</style>
   { id: "singleMom", label: "Single mom", desc: "Denise, 50, a homeowner with a W-2 job and 2 kids." },
   { id: "startupFounder", label: "Startup founder", desc: "Owen, 45, runs his startup and invests as an angel." },
   { id: "bankOfBreck", label: "Bank of Breck", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
-  { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." }
+  { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." },
+  { id: "bitcoin2009", label: "Bitcoin 2009", desc: "The first year of Bitcoin: all 32,490 mined blocks and the 219 transactions between people, from real chain data.", lazy: "examples/bitcoin2009.js" }
  ];
  const DEFAULT_DEMO = "youngProfessional";
  let demoId = DEFAULT_DEMO; // which demo the seed comes from
  const isDemoId = id => DEMOS.some(d => d.id === id);
+ // Lazy demos live in a separate JS file (generated from examples/<id>.scroll by buildLazyDemos.mjs) and load on demand via a <script src>, which works on file:// and http.
+ const lazyDemoTexts = {};
+ const lazyDemoLoads = {};
+ const lazyDemoOf = id => DEMOS.find(d => d.id === id && d.lazy);
+ let demoLoadSeq = 0; // bumps whenever the chosen demo/data changes, so a stale lazy load is ignored
+ function loadLazyDemo(d) {
+  if (lazyDemoTexts[d.id] != null) return Promise.resolve(lazyDemoTexts[d.id]);
+  if (lazyDemoLoads[d.id]) return lazyDemoLoads[d.id];
+  lazyDemoLoads[d.id] = new Promise((resolve, reject) => {
+   const el = document.createElement("script");
+   el.src = d.lazy;
+   el.async = true;
+   el.onload = () => {
+    const text = window.__SLIPS_LAZY_DEMOS && window.__SLIPS_LAZY_DEMOS[d.id];
+    if (typeof text === "string" && text) { lazyDemoTexts[d.id] = text; resolve(text); }
+    else { el.remove(); delete lazyDemoLoads[d.id]; reject(new Error(d.lazy + " did not contain the " + d.label + " demo.")); }
+   };
+   el.onerror = () => { el.remove(); delete lazyDemoLoads[d.id]; reject(new Error("Could not load " + d.lazy + ".")); };
+   document.head.appendChild(el);
+  });
+  return lazyDemoLoads[d.id];
+ }
  function seedTime(v, now) {
   return parseTime(v, now);
  }
+ // seedLog re-parses the whole demo text on every call, and fullLog() is called once per rendered slip in the
+ // zoomed stack, so cache the parsed seed (callers only read it; fullLog concatenates into a new array).
+ let seedLogCache = null;
  function seedLog(now) {
-  const demo = document.getElementById("examples/" + (isDemoId(demoId) ? demoId : DEFAULT_DEMO));
-  return normalizeSlips(parseLog(demo ? demo.textContent : "")).map(t => {
+  const id = isDemoId(demoId) ? demoId : DEFAULT_DEMO;
+  const demo = document.getElementById("examples/" + id);
+  const text = lazyDemoTexts[id] != null ? lazyDemoTexts[id] : (demo ? demo.textContent : "");
+  if (seedLogCache && seedLogCache.id === id && seedLogCache.text === text && seedLogCache.now === now) return seedLogCache.log;
+  const log = parseSeedLog(text, now);
+  seedLogCache = { id, text, now, log };
+  return log;
+ }
+ function parseSeedLog(text, now) {
+  return normalizeSlips(parseLog(text)).map(t => {
    const o = Object.assign({}, t);
    o.time = formatHumanTime(seedTime(t.time, now));
    return o;
@@ -31034,10 +31138,14 @@ button.paper:active{scale:.96}</style>
  const fullLog = () => overrideSeed ? txLog.slice() : seedLog(seedNow).concat(txLog);
  state = replay(fullLog());
  function persist() {
-  const body = txLog.length ? logToPatch(txLog) : "";
-  const qs = overrideSeed ? (body ? "fullHistory&" + body : "fullHistory") : body;
   // The full history lives in localStorage only; never write it into the URL.
   cleanUrl();
+  if (txLog.length > PERSIST_MAX_TXS) {
+   try { if (overrideSeed) localStorage.removeItem(DEMO_KEY); } catch (e) {}
+   return;
+  }
+  const body = txLog.length ? logToPatch(txLog) : "";
+  const qs = overrideSeed ? (body ? "fullHistory&" + body : "fullHistory") : body;
   try {
    if (qs) localStorage.setItem(LAST_KEY, qs); else localStorage.removeItem(LAST_KEY);
    if (overrideSeed) localStorage.removeItem(DEMO_KEY); else localStorage.setItem(DEMO_KEY, demoId);
@@ -31056,15 +31164,22 @@ button.paper:active{scale:.96}</style>
  // ===== Account order + sort mode: replayed from changeAccountOrder slips; new accounts go last =====
  let sortMode = false, sortDrag = null;
  function orderedAccounts() {
-  const order = (state.accountOrder || []).map(x => String(x).toLowerCase());
-  const rank = a => { const i = order.indexOf(accountAddr(a).toLowerCase()); return i < 0 ? Infinity : i; };
-  return state.accounts.map((a, i) => ({ a, i, r: rank(a) })).sort((x, y) => x.r === y.r ? x.i - y.i : x.r - y.r).map(x => x.a);
+  const rankMap = new Map();
+  (state.accountOrder || []).forEach((x, i) => rankMap.set(String(x).toLowerCase(), i));
+  return state.accounts.map((a, i) => { const k = accountAddr(a).toLowerCase(); return { a, i, r: rankMap.has(k) ? rankMap.get(k) : Infinity }; }).sort((x, y) => x.r === y.r ? x.i - y.i : x.r - y.r).map(x => x.a);
+ }
+ function displayAccounts() {
+  if (state.accounts.length <= maxAccounts) return orderedAccounts();
+  const bySize = state.index && state.index.accountsBySize ? state.index.accountsBySize : state.accounts;
+  return bySize.slice(0, maxAccounts);
  }
  function commitAccountOrder() {
   const list = sortTiles().map(t => t.dataset.dragId.toLowerCase());
   const cur = orderedAccounts().map(a => accountAddr(a).toLowerCase());
-  if (list.length === cur.length && list.every((x, i) => x === cur[i])) return;
-  txLog.push({ time: formatHumanTime(nowSec()), command: "changeAccountOrder", order: list.join(",") });
+  const shownSet = new Set(list);
+  const merged = list.concat(cur.filter(k => !shownSet.has(k)));
+  if (merged.length === cur.length && merged.every((x, i) => x === cur[i])) return;
+  txLog.push({ time: formatHumanTime(nowSec()), command: "changeAccountOrder", order: merged.join(",") });
   state = replay(fullLog());
   persist();
  }
@@ -31127,13 +31242,10 @@ button.paper:active{scale:.96}</style>
  function renderAccounts() {
   const grid = $("#accounts-grid");
   if (!grid) return;
-  const slipCounts = new Map();
-  state.slips.forEach(t => {
-   const refs = new Set([String(t.from || "").toLowerCase(), String(t.to || "").toLowerCase()].filter(Boolean));
-   refs.forEach(k => slipCounts.set(k, (slipCounts.get(k) || 0) + 1));
-  });
+  const slipCounts = (state.index && state.index.slipCounts) || new Map();
   const envelopeMoney = (amount, currency) => { const raw = String(currency || "USD").trim(), c = raw.toUpperCase(), n = Number(amount) || 0; return (isFiat(raw) || isFiat(c)) ? usdCompact.format(n) : formatMoney(Math.round(n), currency).replace(/\.\d+/, "").replace(/,/g, ""); };
-  const boxes = orderedAccounts().map(a => {
+  const shownAccts = displayAccounts();
+  const boxes = shownAccts.map(a => {
    const addr = accountAddr(a), ico = accountIcon(a);
    const tip = addr + " · " + a.currency;
    const count = slipCounts.get(addr.toLowerCase()) || 0;
@@ -31226,7 +31338,8 @@ button.paper:active{scale:.96}</style>
   const maxIdx = calMonthIdx(now.getFullYear(), now.getMonth() + 12);
   let firstIdx = null, firstYear = null;
   if (state && state.slips && state.slips.length) {
-   const firstTs = Math.min(...state.slips.map(t => t.ts));
+   let firstTs = state.index && state.index.minTs != null ? state.index.minTs : state.slips[0].ts;
+   if (!(state.index && state.index.minTs != null)) { for (let i = 1; i < state.slips.length; i++) if (state.slips[i].ts < firstTs) firstTs = state.slips[i].ts; }
    const d = new Date(firstTs);
    firstIdx = calMonthIdx(d.getFullYear(), d.getMonth());
    firstYear = d.getFullYear();
@@ -31402,19 +31515,36 @@ button.paper:active{scale:.96}</style>
  function collectCalSlips(winStart, winEnd) {
   const byDay = {};
   const tokens = calQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const startMs = new Date(winStart.getFullYear(), winStart.getMonth(), winStart.getDate(), 0, 0, 0, 0).getTime();
+  const endMs = new Date(winEnd.getFullYear(), winEnd.getMonth(), winEnd.getDate(), 23, 59, 59, 999).getTime();
+  const indexed = (state.index && state.index.slipsBySize) || state.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) }));
+  const kept = [];
+  const dayTotals = {}; // real matching slips per day (after filters/search, before caps), shown on the white badge
+  const dayDrawn = {};
   let inTotal = 0, outTotal = 0, count = 0;
-  state.slips.map((t, idx) => ({ t, idx })).sort((a, b) => a.t.ts - b.t.ts).forEach(o => {
-   const d = new Date(o.t.ts); d.setHours(0, 0, 0, 0);
-   if (d < winStart || d > winEnd) return;
-   const m = txMeta(o.t), amt = Math.abs(Number(o.t.amount) || 0), cat = slipCategory(m.sign);
-   if (!calFilter[cat]) return;
-   if (!slipMatchesQuery(o.t, m, tokens)) return;
+  for (let i = 0; i < indexed.length; i++) {
+   const o = indexed[i];
+   if (o.t.ts < startMs || o.t.ts > endMs) continue;
+   const m = txMeta(o.t), amt = o.amt, cat = slipCategory(m.sign);
+   if (!calFilter[cat]) continue;
+   if (tokens.length && !slipMatchesQuery(o.t, m, tokens)) continue;
    if (cat === "in") inTotal = round2(inTotal + amt);
    else if (cat === "out") outTotal = round2(outTotal + amt);
    count++;
-   (byDay[dayKey(d.getTime())] = byDay[dayKey(d.getTime())] || []).push({ t: o.t, idx: o.idx, sign: m.sign, amt, desc: m.desc });
-  });
-  return { byDay, inTotal, outTotal, count };
+   const dk = dayKey(o.t.ts);
+   dayTotals[dk] = (dayTotals[dk] || 0) + 1;
+   // Per-day cap first (largest first), then the overall maxSlips budget, so one big day cannot crowd out other days.
+   if ((dayDrawn[dk] || 0) >= maxSlipsPerDay || kept.length >= maxSlips) continue;
+   dayDrawn[dk] = (dayDrawn[dk] || 0) + 1;
+   kept.push({ t: o.t, idx: o.idx, sign: m.sign, amt, desc: m.desc });
+  }
+  kept.sort((a, b) => (a.t.ts - b.t.ts) || (b.idx - a.idx));
+  for (let i = 0; i < kept.length; i++) {
+   const e = kept[i];
+   const k = dayKey(e.t.ts);
+   (byDay[k] = byDay[k] || []).push(e);
+  }
+  return { byDay, dayTotals, inTotal, outTotal, count, shown: kept.length };
  }
  // Real handwritten info printed on the top slip of each calendar stack.
  const acctShort = a => { const acc = getAccount(a); return acc ? acc.id : String(a || ""); };
@@ -31436,6 +31566,8 @@ button.paper:active{scale:.96}</style>
  function paperInkHtml(e) {
   return '<span class="paper-ink" aria-hidden="true"><span class="paper-amt"><span class="amt-full">' + esc(paperAmtText(e, false)) + '</span><span class="amt-short">' + esc(paperAmtText(e, true)) + '</span></span><span class="paper-who">' + esc(paperWho(e.t)) + "</span></span>";
  }
+ // Same white count label as the map markers; like the map, it is shown for single-slip stacks too, and counts the slips drawn in the stack.
+ const stackCountHtml = (shown, total) => '<span class="map-count" aria-hidden="true" style="--top:' + (shown - 1) + '">' + total + "</span>";
  function slipFileBtnHtml(idx) {
   return '<button type="button" class="slip-file-btn" data-file-slip="' + idx + '" title="Open slip in slips file" aria-label="Open slip in slips file">' + svgIcon("pencil") + "</button>";
  }
@@ -31651,7 +31783,7 @@ button.paper:active{scale:.96}</style>
   const markers = groups.map(g => {
    const tx = ((g.place.lon + 180) - view.x) / view.w * 100;
    const ty = ((92 - g.place.lat) - view.y) / view.h * 100;
-   return { place: g.place, items: g.items, tx, ty, x: tx, y: ty };
+   return { place: g.place, items: g.items, total: g.total, tx, ty, x: tx, y: ty };
   }).sort((a, b) => b.items.length - a.items.length || a.place.name.localeCompare(b.place.name));
   const placed = [];
   const occupied = (x, y) => placed.some(o => Math.abs(o.x - x) < gapX * .96 && Math.abs(o.y - y) < gapY * .96);
@@ -31681,16 +31813,25 @@ button.paper:active{scale:.96}</style>
   const tokens = calQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const win = calVisibleWindow(), winStart = win[0], winEnd = win[1];
   const groups = new Map();
-  state.slips.forEach((t, idx) => {
-   if (t.ts < winStart.getTime() || t.ts > winEnd.getTime()) return;
-   const m = txMeta(t), amt = Math.abs(Number(t.amount) || 0), cat = slipCategory(m.sign);
-   if (!calFilter[cat] || !slipMatchesQuery(t, m, tokens)) return;
+  const startMs = winStart.getTime(), endMs = winEnd.getTime();
+  const indexed = (state.index && state.index.slipsBySize) || state.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) }));
+  let mapShown = 0;
+  for (let i = 0; i < indexed.length; i++) {
+   const o = indexed[i], t = o.t, idx = o.idx;
+   if (t.ts < startMs || t.ts > endMs) continue;
+   const m = txMeta(t), amt = o.amt, cat = slipCategory(m.sign);
+   if (!calFilter[cat] || (tokens.length && !slipMatchesQuery(t, m, tokens))) continue;
    const place = findSlipPlace(t, geo);
    const key = place.name;
-   if (!groups.has(key)) groups.set(key, { place, items: [] });
-   groups.get(key).items.push({ t, idx, sign: m.sign, amt, desc: m.desc });
-  });
-  const list = Array.from(groups.values());
+   if (!groups.has(key)) groups.set(key, { place, items: [], total: 0 });
+   const g = groups.get(key);
+   g.total++; // real matching slips at this place, shown on the badge
+   // Same per-pile cap as calendar days (largest first), applied before the overall maxSlips budget.
+   if (g.items.length >= maxSlipsPerDay || mapShown >= maxSlips) continue;
+   g.items.push({ t, idx, sign: m.sign, amt, desc: m.desc });
+   mapShown++;
+  }
+  const list = Array.from(groups.values()).filter(g => g.items.length);
   list.forEach(g => g.items.sort((a, b) => (a.t.ts - b.t.ts) || (a.idx - b.idx)));
   const cityGroup = list.reduce((best, g) => !best || g.items.length > best.items.length ? g : best, null);
   let view = mapView(geo, cityGroup && cityGroup.place);
@@ -31707,7 +31848,7 @@ button.paper:active{scale:.96}</style>
   const mapW = Math.max(720, (wrap.clientWidth || scene.clientWidth || 1000) - 34);
   const markers = mapMarkerLayout(visibleList, mapW, view);
   calPapers = [];
-  const markerHtml = markers.map(({ place, items, x, y }) => {
+  const markerHtml = markers.map(({ place, items, x, y, total }) => {
    const shown = items.slice(-5).sort((a, b) => stackRank(a) - stackRank(b));
    const papers = shown.map((e, i) => {
     const pi = calPapers.push(e) - 1, rot = ((hashStr(e.t.id + "|" + e.idx) % 61) / 10 - 3).toFixed(1);
@@ -31715,8 +31856,9 @@ button.paper:active{scale:.96}</style>
     const label = place.name + " · " + paperAmtText(e, false) + " · " + paperWho(e.t);
     return '<button type="button" class="paper' + (top ? " paper-top" : "") + (e.sign === 0 ? " neutral" : "") + (e.sign !== 0 && shadeIdx(e.amt) === 3 ? " dark-paper" : "") + (e.t.kind === "bill" || e.t.kind === "income" ? " expected" : "") + '" data-paper="' + pi + '" style="--i:' + i + ";--n:" + shown.length + ";--r:" + rot + "deg" + (shade ? ";background:" + shade : "") + '" aria-label="' + esc(label) + '">' + paperInkHtml(e) + "</button>";
    }).join("");
-   const placeLabel = place.name + " · " + items.length + " slip" + (items.length === 1 ? "" : "s");
-   return '<div class="map-marker" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" data-place="' + esc(place.name) + '" title="' + esc(placeLabel) + '"><div class="map-stack">' + papers + '</div><span class="map-count">' + items.length + '</span><span class="map-place-label">' + esc(placeLabel) + '</span><span class="map-anchor" aria-hidden="true"></span></div>';
+   const realCount = total != null ? total : items.length;
+   const placeLabel = place.name + " · " + realCount + " slip" + (realCount === 1 ? "" : "s");
+   return '<div class="map-marker" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" data-place="' + esc(place.name) + '" title="' + esc(placeLabel) + '"><div class="map-stack">' + papers + '</div><span class="map-count">' + realCount + '</span><span class="map-place-label">' + esc(placeLabel) + '</span><span class="map-anchor" aria-hidden="true"></span></div>';
   }).join("");
   const graticule = mapGraticule(view);
   const viewBox = [view.x, view.y, view.w, view.h].map(n => n.toFixed(2)).join(" ");
@@ -31746,7 +31888,7 @@ button.paper:active{scale:.96}</style>
   const rows = Math.round((Math.round((gridEnd - gridStart) / 86400000) + 1) / 7);
   const monthTitle = MONTHS[calMonth] + " " + calYear;
   calPapers = [];
-  const { byDay, inTotal, outTotal, count } = collectCalSlips(gridStart, gridEnd);
+  const { byDay, dayTotals, inTotal, outTotal, count } = collectCalSlips(gridStart, gridEnd);
   const GLYPH = {
    S: "M11.5 3.2 C9.5 1.6, 4.6 1.8, 4.2 4.8 C3.9 7.4, 10.8 7.2, 11.2 10.4 C11.6 13.6, 5.4 14.6, 3.4 12.4",
    u: "M4.2 5.6 C4 8.6, 3.8 11.2, 4.6 12.8 C5.6 14.6, 9.2 14.2, 10.4 11.6 L11 5.8 C10.8 8.8, 10.8 11.8, 11.8 13.4 C12.3 14.2, 13.2 14, 14.4 12.4",
@@ -31784,7 +31926,7 @@ button.paper:active{scale:.96}</style>
    const label = (d.getTime() === gridStart.getTime() || d.getDate() === 1) ? MONTHS[d.getMonth()] + " " + d.getDate() : String(d.getDate());
    const marker = '<svg class="marker" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + MARKERS[dayIdx++ % MARKERS.length] + '"/></svg>';
    const papers = renderPaperButtons(list);
-   cells.push('<div class="cal-day' + (isAdj ? " adj" : "") + (d.getTime() === today.getTime() ? " today" : "") + (list.length ? " has" : "") + pegCellClass(k) + '" data-day="' + k + '">' + marker + '<span class="cal-num">' + esc(label) + "</span>" + (papers ? '<div class="cal-stack">' + papers + "</div>" : "") + pegHtml(k, false) + "</div>");
+   cells.push('<div class="cal-day' + (isAdj ? " adj" : "") + (d.getTime() === today.getTime() ? " today" : "") + (list.length ? " has" : "") + pegCellClass(k) + '" data-day="' + k + '">' + marker + '<span class="cal-num">' + esc(label) + "</span>" + (papers ? '<div class="cal-stack">' + papers + stackCountHtml(list.length, dayTotals[dayKey(d.getTime())] != null ? dayTotals[dayKey(d.getTime())] : list.length) + "</div>" : "") + pegHtml(k, false) + "</div>");
   }
   updateCalBar(wrap);
   mountCalScene(scene, '<div class="cal-scene' + (calZoomAnim ? " " + calZoomAnim : "") + '" data-range="1mo" data-month="' + esc(monthTitle) + '"><div class="cal-board"><div class="cal-board-title">' + esc(monthTitle) + '</div><div class="cal-grid' + (rows >= 6 ? " rows-6" : "") + '">' + cells.join("") + "</div></div></div>");
@@ -31795,7 +31937,7 @@ button.paper:active{scale:.96}</style>
   const winStart = new Date(calYear, calMonth - 1, 1);
   const winEnd = new Date(calYear, calMonth + 2, 0);
   calPapers = [];
-  const { byDay, inTotal, outTotal, count } = collectCalSlips(winStart, winEnd);
+  const { byDay, dayTotals, inTotal, outTotal, count } = collectCalSlips(winStart, winEnd);
   const dowRow = '<div class="cal-dow-mini">' + ["S", "M", "T", "W", "T", "F", "S"].map(c => "<span>" + c + "</span>").join("") + "</div>";
   const months = [-1, 0, 1].map(offset => {
    const first = new Date(calYear, calMonth + offset, 1);
@@ -31806,7 +31948,7 @@ button.paper:active{scale:.96}</style>
    for (let dd = 1; dd <= days; dd++) {
     const d = new Date(yr, mo, dd), list = byDay[dayKey(d.getTime())] || [];
     const papers = renderPaperButtons(list);
-    cells.push('<div class="cal-day' + (d.getTime() === today.getTime() ? " today" : "") + (list.length ? " has" : "") + pegCellClass(dayKey(d.getTime())) + '" data-day="' + dayKey(d.getTime()) + '" title="' + name + " " + dd + '"><span class="cal-num">' + dd + "</span>" + (papers ? '<div class="cal-stack">' + papers + "</div>" : "") + pegHtml(dayKey(d.getTime()), false) + "</div>");
+    cells.push('<div class="cal-day' + (d.getTime() === today.getTime() ? " today" : "") + (list.length ? " has" : "") + pegCellClass(dayKey(d.getTime())) + '" data-day="' + dayKey(d.getTime()) + '" title="' + name + " " + dd + '"><span class="cal-num">' + dd + "</span>" + (papers ? '<div class="cal-stack">' + papers + stackCountHtml(list.length, dayTotals[dayKey(d.getTime())] != null ? dayTotals[dayKey(d.getTime())] : list.length) + "</div>" : "") + pegHtml(dayKey(d.getTime()), false) + "</div>");
    }
    return '<div class="cal-month" data-month="' + name + '"><div class="cal-month-name" role="button" tabindex="0" data-goto-month="' + yr + "-" + mo + '">' + name + "</div>" + dowRow + '<div class="cal-month-grid">' + cells.join("") + "</div></div>";
   });
@@ -31819,7 +31961,7 @@ button.paper:active{scale:.96}</style>
   const year = calYear;
   const winStart = new Date(year, 0, 1), winEnd = new Date(year, 11, 31);
   calPapers = [];
-  const { byDay, inTotal, outTotal, count } = collectCalSlips(winStart, winEnd);
+  const { byDay, dayTotals, inTotal, outTotal, count } = collectCalSlips(winStart, winEnd);
   const months = MONTHS.map((nm, mo) => {
    const first = new Date(year, mo, 1), days = new Date(year, mo + 1, 0).getDate();
    const name = nm + " " + first.getFullYear();
@@ -31828,7 +31970,7 @@ button.paper:active{scale:.96}</style>
    for (let dd = 1; dd <= days; dd++) {
     const d = new Date(year, mo, dd), list = byDay[dayKey(d.getTime())] || [];
     const papers = renderPaperButtons(list);
-    cells.push('<div class="cal-day' + (d.getTime() === today.getTime() ? " today" : "") + (list.length ? " has" : "") + pegCellClass(dayKey(d.getTime())) + '" data-day="' + dayKey(d.getTime()) + '" title="' + name + " " + dd + '"><span class="cal-num">' + dd + "</span>" + (papers ? '<div class="cal-stack">' + papers + "</div>" : "") + pegHtml(dayKey(d.getTime()), true) + "</div>");
+    cells.push('<div class="cal-day' + (d.getTime() === today.getTime() ? " today" : "") + (list.length ? " has" : "") + pegCellClass(dayKey(d.getTime())) + '" data-day="' + dayKey(d.getTime()) + '" title="' + name + " " + dd + '"><span class="cal-num">' + dd + "</span>" + (papers ? '<div class="cal-stack">' + papers + stackCountHtml(list.length, dayTotals[dayKey(d.getTime())] != null ? dayTotals[dayKey(d.getTime())] : list.length) + "</div>" : "") + pegHtml(dayKey(d.getTime()), true) + "</div>");
    }
    return '<div class="cal-month" data-month="' + name + '"><div class="cal-month-name" role="button" tabindex="0" data-goto-month="' + first.getFullYear() + "-" + mo + '">' + name + '</div><div class="cal-month-grid">' + cells.join("") + "</div></div>";
   });
@@ -31853,15 +31995,19 @@ button.paper:active{scale:.96}</style>
  }
  // Slips currently visible on the calendar: inside the view's date window, passing the type toggles and the search query.
  function visibleSlipOrdered() {
-  const win = calVisibleWindow(), winStart = win[0], winEnd = win[1];
+  const win = calVisibleWindow(), startMs = win[0].getTime(), endMs = win[1].getTime();
   const tokens = calQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return slipOrdered().filter(o => {
-   const d = new Date(o.t.ts);
-   if (d < winStart || d > winEnd) return false;
+  const indexed = (state.index && state.index.slipsBySize) || state.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) }));
+  const kept = [];
+  for (let i = 0; i < indexed.length; i++) { // uncapped: the zoomed stack renders lazily, so it can flip through every matching slip
+   const o = indexed[i];
+   if (o.t.ts < startMs || o.t.ts > endMs) continue;
    const m = txMeta(o.t);
-   if (!calFilter[slipCategory(m.sign)]) return false;
-   return slipMatchesQuery(o.t, m, tokens);
-  });
+   if (!calFilter[slipCategory(m.sign)]) continue;
+   if (tokens.length && !slipMatchesQuery(o.t, m, tokens)) continue;
+   kept.push({ t: o.t, idx: o.idx });
+  }
+  return kept.sort((a, b) => a.t.ts - b.t.ts || b.idx - a.idx);
  }
  // Front-slip stack order: only the visible slips. A direct #slip/<idx> link to a hidden slip falls back to all slips.
  // Day-only scope: clicking a day (or one of its slips) with no query filters zooms a stack of just that day's slips.
@@ -31872,7 +32018,9 @@ button.paper:active{scale:.96}</style>
   const days = [], byDay = {};
   list.forEach(o => { const k = dayKey(o.t.ts); if (!byDay[k]) { byDay[k] = []; days.push(k); } byDay[k].push(o); });
   const rank = o => { const sg = txMeta(o.t).sign; return sg > 0 ? 2 : sg < 0 ? 1 : 0; };
-  return days.reduce((acc, k) => acc.concat(byDay[k].map((o, i) => ({ o, i })).sort((a, b) => rank(b.o) - rank(a.o) || a.i - b.i).map(x => x.o)), []);
+  const out = []; // linear append (concat per day was quadratic on 30K-slip stacks)
+  days.forEach(k => { byDay[k].map((o, i) => ({ o, i })).sort((a, b) => rank(b.o) - rank(a.o) || a.i - b.i).forEach(x => out.push(x.o)); });
+  return out;
  }
  // Lifted slips: while a zoomed slip stack is open, its slips are hidden on the calendar board (layout preserved).
  let liftedSlipIdxs = null;
@@ -31882,6 +32030,10 @@ button.paper:active{scale:.96}</style>
    const on = !!(liftedSlipIdxs && e && liftedSlipIdxs.has(e.idx));
    if (on) { if (p.style.visibility !== "hidden") p.style.visibility = "hidden"; }
    else if (p.style.visibility === "hidden") p.style.visibility = "";
+  });
+  document.querySelectorAll(".cal-stack > .map-count").forEach(b => {
+   const top = b.parentElement.querySelector(".paper-top");
+   b.style.visibility = top && top.style.visibility === "hidden" ? "hidden" : "";
   });
  }
  function slipStackOrdered(idx) {
@@ -31901,11 +32053,15 @@ button.paper:active{scale:.96}</style>
   const top = papers.find(pp => pp.classList.contains("paper-top")) || papers[papers.length - 1];
   return calPapers[Number(top.dataset.paper)] || null;
  }
- function updateSlipNav(pos, len) {
+ function updateSlipNav(pos, len, idx) {
   const dis = len <= 1;
   const prev = $("#detail-body .hw-prev"), next = $("#detail-body .hw-next");
   if (prev) { prev.disabled = dis; prev.setAttribute("aria-disabled", String(dis)); }
   if (next) { next.disabled = dis; next.setAttribute("aria-disabled", String(dis)); }
+  const cnt = $("#detail-body .hw-stack-count");
+  if (cnt) cnt.textContent = (pos + 1) + " of " + len;
+  const fb = $("#detail-body .slip-file-btn");
+  if (fb && idx != null) fb.setAttribute("data-file-slip", String(idx));
  }
  function slipStock(t) {
   const m = txMeta(t), expected = t.kind === "bill" || t.kind === "income";
@@ -31995,10 +32151,10 @@ button.paper:active{scale:.96}</style>
   const ordered = slipStackOrdered(idx), pos = ordered.findIndex(o => o.idx === idx);
   const navDis = ordered.length <= 1 ? ' disabled aria-disabled="true"' : "";
   $("#detail-title").textContent = "Slip";
-  $("#detail-body").innerHTML = '<div class="hw-viewer"><button type="button" class="hw-nav-btn hw-prev" data-action="slip-prev" title="Previous slip (←)" aria-label="Previous slip"' + navDis + '>←</button><div class="hw-stack" data-slip="' + idx + '"></div><div class="hw-nav-side">' + slipFileBtnHtml(idx) + '<button type="button" class="hw-nav-btn hw-next" data-action="slip-next" title="Next slip (→)" aria-label="Next slip"' + navDis + '>→</button></div></div>';
+  $("#detail-body").innerHTML = '<div class="hw-viewer"><button type="button" class="hw-nav-btn hw-prev" data-action="slip-prev" title="Previous slip (←)" aria-label="Previous slip"' + navDis + '>←</button><div class="hw-stack" data-slip="' + idx + '"><div class="hw-stack-head"><span class="hw-stack-count" aria-live="polite">' + (pos + 1) + " of " + ordered.length + '</span>' + slipFileBtnHtml(idx) + '</div></div><div class="hw-nav-side"><button type="button" class="hw-nav-btn hw-next" data-action="slip-next" title="Next slip (→)" aria-label="Next slip"' + navDis + '>→</button></div></div>';
   const stack = $("#detail-body .hw-stack");
   hwStackEls = [];
-  const shown = Math.min(ordered.length, HW_SLOTS);
+  const shown = Math.min(ordered.length, Math.max(HW_SLOTS, SLIP_VIEW_WINDOW));
   for (let k = 0; k < shown; k++) {
    const o = ordered[(pos + k) % ordered.length];
    const el = makeHwSlip(o);
@@ -32058,12 +32214,12 @@ button.paper:active{scale:.96}</style>
   if (pos < 0 || n < 2) return;
   const nextPos = (pos + delta + n) % n;
   const nextIdx = ordered[nextPos].idx;
-  updateSlipNav(nextPos, n);
   view = { path: "slip", arg: String(nextIdx), key: "slip" };
+  updateSlipNav(nextPos, n, nextIdx);
   syncUrl();
   stack.dataset.slip = String(nextIdx);
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const m = hwStackEls.length, keepAll = n <= HW_SLOTS;
+  const m = hwStackEls.length, viewSlots = Math.max(HW_SLOTS, SLIP_VIEW_WINDOW), keepAll = n <= viewSlots;
   const stackW = stack.clientWidth || 340, cardH = (hwStackEls[0] && hwStackEls[0].offsetHeight) || 420;
   const fanRight = 28, midRot = 4;
   const rotOverhang = (stackW * Math.cos(midRot * Math.PI / 180) + cardH * Math.sin(midRot * Math.PI / 180) - stackW) / 2;
@@ -32077,14 +32233,14 @@ button.paper:active{scale:.96}</style>
    oldTop.classList.remove("hw-top");
    oldTop.style.pointerEvents = "none";
    hwStackEls.forEach((el, k) => hwPlace(el, k, parseInt(el.dataset.idx, 10)));
-   const backSlot = keepAll ? m - 1 : HW_SLOTS - 1;
+   const backSlot = keepAll ? m - 1 : viewSlots - 1;
    let added = null;
    if (keepAll) hwStackEls.push(oldTop);
    else {
-    const o = ordered[(pos + HW_SLOTS) % n];
+    const o = ordered[(pos + viewSlots) % n];
     added = makeHwSlip(o);
     added.classList.add("hw-notrans");
-    hwPlace(added, HW_SLOTS - 1, o.idx);
+    hwPlace(added, viewSlots - 1, o.idx);
     added.style.opacity = "0";
     stack.insertBefore(added, stack.firstChild);
     hwStackEls.push(added);
@@ -32132,7 +32288,7 @@ button.paper:active{scale:.96}</style>
     extra = hwStackEls.pop();
     prev = makeHwSlip(ordered[nextPos]);
     prev.classList.add("hw-notrans");
-    hwPlace(prev, HW_SLOTS - 1, nextIdx);
+    hwPlace(prev, viewSlots - 1, nextIdx);
     stack.appendChild(prev);
     if (extra) { extra.remove(); extra = null; }
    }
@@ -32155,7 +32311,7 @@ button.paper:active{scale:.96}</style>
    hwBusy = finish;
    if (reduce) { finish(); return; }
    prev.classList.add("hw-notrans");
-   const startSlot = keep ? m - 1 : HW_SLOTS - 1;
+   const startSlot = keep ? m - 1 : viewSlots - 1;
    anim = prev.animate([
     { transform: hwSlotTransform(startSlot, nextIdx) + " scale(1)", opacity: 1, easing: "cubic-bezier(0.8, 0, 0.7, 0.9)" },
     { transform: midBackT, opacity: 1, offset: 0.44, easing: "cubic-bezier(0.8, 0, 0.6, 1)" },
@@ -32885,6 +33041,7 @@ button.paper:active{scale:.96}</style>
  }
  function createNewFile() {
   if (!confirm("Create a new Slips file? This replaces the current file in your browser.")) return;
+  demoLoadSeq++;
   txLog = [{ command: "createFile", time: formatHumanTime(nowSec()), id: "noname" }];
   overrideSeed = true;
   refresh();
@@ -32907,13 +33064,27 @@ button.paper:active{scale:.96}</style>
   ).join("") + "</div>";
   openModal("detail", null, { path: "demos", arg: "", key: "demos" });
  }
- function loadDemo(id) {
-  if (!isDemoId(id)) return;
+ function applyDemo(id, jump) {
   demoId = id;
   txLog = [];
   overrideSeed = false;
   refresh();
   closeAndClear();
+  if (jump && jumpViewToDataIfEmpty()) render();
+ }
+ function loadDemo(id) {
+  if (!isDemoId(id)) return;
+  const seq = ++demoLoadSeq;
+  const lazy = lazyDemoOf(id);
+  if (!lazy || lazyDemoTexts[id] != null) return applyDemo(id, true);
+  closeAndClear();
+  loadLazyDemo(lazy).then(() => {
+   if (seq !== demoLoadSeq) return;
+   applyDemo(id, true);
+  }, err => {
+   if (seq !== demoLoadSeq) return;
+   showImportErrorModal("Couldn’t load the " + lazy.label + " demo.", err && err.message ? err.message : "", false);
+  });
  }
  function openWelcome() {
   openModal("welcome");
@@ -32938,6 +33109,7 @@ button.paper:active{scale:.96}</style>
   try { txs = normalizeSlips(parseLogStrict(text)); }
   catch (e) { const msg = e.message || "Could not parse this slips file"; showHistoryError(msg); return msg; }
   if (reversed) txs.reverse();
+  demoLoadSeq++;
   const prevLog = txLog, prevOverride = overrideSeed, prevState = state;
   txLog = txs;
   overrideSeed = true;
@@ -32957,7 +33129,7 @@ button.paper:active{scale:.96}</style>
  const VALID_COMMANDS = new Set(["createFile", "setName", "setState", "createAccount", "changeAccountOrder", "updateAccount", "closeAccount", "addLink", "removeLink", "addTag", "removeTag", "deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive", "approveRequest", "declineRequest", "appraise"]);
  const AMOUNT_COMMANDS = new Set(["deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive"]);
  const BINARY_EXT_RE = /\.(mp4|mov|m4v|mkv|avi|webm|wmv|flv|mp3|wav|m4a|flac|ogg|png|jpe?g|gif|webp|heic|svg|bmp|ico|pdf|zip|gz|tar|dmg|pkg|exe|app|docx?|xlsx?|pptx?)$/i;
- const MAX_TX_FILE_BYTES = 5 * 1024 * 1024;
+ const MAX_TX_FILE_BYTES = 50 * 1024 * 1024;
  function showImportErrorModal(message, detail, showExample) {
   $("#detail-title").textContent = "Couldn’t load slips file";
   $("#detail-body").innerHTML =
@@ -33007,38 +33179,59 @@ button.paper:active{scale:.96}</style>
  const slipTs = t => { const ts = parseTime(t.time, NaN); return typeof ts === "number" && isFinite(ts) ? ts : 0; };
  // Stable chronological sort; createFile stays first; a setup slip never lands after a later-written slip that depends on it.
  function sortSlipsChrono(list) {
-  const head = list.filter(t => t.command === "createFile").slice(0, 1);
-  const rest = list.filter(t => t.command !== "createFile").map((t, i) => ({ t, i }));
-  rest.sort((a, b) => (slipTs(a.t) - slipTs(b.t)) || (a.i - b.i));
-  const fid = cleanOwner((state && state.owner) || "breckyunits").toLowerCase();
-  const acctKey = t => String(t.id || "").trim().toLowerCase();
-  const refsAcct = (t, ca) => {
-   const id = String(ca.id || "").trim().toLowerCase();
-   if (!id) return false;
-   // Links may name accounts before those accounts are created, so they do not move account creation earlier.
-   if (t.command === "addLink" || t.command === "removeLink") return false;
-   return [t.account, t.from, t.to].some(ref => {
-    ref = String(ref || "").trim().toLowerCase();
-    return !!ref && (ref === id || ref === fid + "." + id);
-   });
-  };
-  // Pull a createAccount ahead of any earlier-sorted slip that uses that account, unless the account was already created before it.
-  for (let pass = 0; pass < rest.length; pass++) {
-   let moved = false;
-   for (let k = 1; k < rest.length; k++) {
-    const cur = rest[k];
-    if (cur.t.command !== "createAccount") continue;
-    const key = acctKey(cur.t);
-    let target = -1;
-    for (let q = 0; q < k; q++) {
-     if (rest[q].t.command === "createAccount" && acctKey(rest[q].t) === key) { target = -1; break; }
-     if (refsAcct(rest[q].t, cur.t)) { target = q; break; }
-    }
-    if (target >= 0) { rest.splice(k, 1); rest.splice(target, 0, cur); moved = true; }
-   }
-   if (!moved) break;
+  const head = [];
+  const rest = [];
+  for (let i = 0; i < list.length; i++) {
+   const t = list[i];
+   if (t.command === "createFile") { if (!head.length) head.push(t); }
+   else rest.push({ t, i, ts: slipTs(t) });
   }
-  return head.concat(rest.map(x => x.t));
+  rest.sort((a, b) => (a.ts - b.ts) || (a.i - b.i));
+  const fid = cleanOwner((state && state.owner) || "breckyunits").toLowerCase();
+  const fidPrefix = fid ? fid + "." : "";
+  const created = new Set();
+  const firstRef = new Map();
+  const insertBefore = new Map();
+  const moved = new Set();
+  const noteRef = (raw, q) => {
+   const ref = String(raw || "").trim().toLowerCase();
+   if (!ref) return;
+   if (!created.has(ref) && !firstRef.has(ref)) firstRef.set(ref, q);
+   if (fidPrefix && ref.startsWith(fidPrefix)) {
+    const short = ref.slice(fidPrefix.length);
+    if (short && !created.has(short) && !firstRef.has(short)) firstRef.set(short, q);
+   }
+  };
+  // Pull a createAccount ahead of any earlier-sorted slip that uses that account (excluding links), unless already created earlier.
+  for (let k = 0; k < rest.length; k++) {
+   const t = rest[k].t;
+   if (t.command === "createAccount") {
+    const key = String(t.id || "").trim().toLowerCase();
+    if (!key) continue;
+    if (!created.has(key)) {
+     const target = firstRef.get(key);
+     if (target != null && target < k) {
+      let bucket = insertBefore.get(target);
+      if (!bucket) { bucket = []; insertBefore.set(target, bucket); }
+      bucket.push(t);
+      moved.add(k);
+     }
+     created.add(key);
+    }
+   } else if (t.command !== "addLink" && t.command !== "removeLink") {
+    if (t.account) noteRef(t.account, k);
+    if (t.from) noteRef(t.from, k);
+    if (t.to) noteRef(t.to, k);
+   }
+  }
+  if (!moved.size) return head.concat(rest.map(x => x.t));
+  const out = head.slice();
+  for (let k = 0; k < rest.length; k++) {
+   const ins = insertBefore.get(k);
+   if (ins) for (let j = 0; j < ins.length; j++) out.push(ins[j]);
+   if (!moved.has(k)) out.push(rest[k].t);
+  }
+  return out;
  }
  function mergeSlips(incoming) {
   incoming = normalizeSlips(incoming);
@@ -33084,6 +33277,24 @@ button.paper:active{scale:.96}</style>
   }));
   return { merged: sortSlipsChrono(base.concat(synth, added)), added: synth.length + added.length };
  }
+ // Date jump: when data lands on a page that had no transaction slips (only setup slips, or the welcome screen),
+ // and none of the transactions fall in the shown period, move to the most recent month that has transactions.
+ // Board and range stay the same. Pages that already had transactions keep their view.
+ function jumpViewToDataIfEmpty() {
+  if (!state || !state.slips.length) return false;
+  const win = calVisibleWindow(), a = win[0].getTime(), b = win[1].getTime();
+  let latest = -Infinity;
+  for (let i = 0; i < state.slips.length; i++) {
+   const ts = state.slips[i].ts;
+   if (ts >= a && ts <= b) return false;
+   if (ts > latest) latest = ts;
+  }
+  const d = new Date(latest);
+  calYear = d.getFullYear();
+  calMonth = d.getMonth();
+  keptImportCal = "";
+  return true;
+ }
  // Importing only changes the data. Keep the current board, period, map area, and scroll positions.
  function preservingImportView(fn) {
   if (importView) return fn();
@@ -33115,8 +33326,14 @@ button.paper:active{scale:.96}</style>
    if (window.scrollX !== winX || window.scrollY !== winY) window.scrollTo(winX, winY);
   }
  }
- function importSlipsText(text, labelText) { return preservingImportView(() => mergeImportedSlipsText(text, labelText)); }
+ function importSlipsText(text, labelText) {
+  const wasEmpty = !state.slips.length;
+  const r = preservingImportView(() => mergeImportedSlipsText(text, labelText));
+  if (wasEmpty && jumpViewToDataIfEmpty()) render();
+  return r;
+ }
  function mergeImportedSlipsText(text, labelText) {
+  demoLoadSeq++;
   const res = validateSlipsText(text);
   if (res.error) { showImportErrorModal(res.error, res.detail, res.showExample); return; }
   const prevLog = txLog, prevOverride = overrideSeed;
@@ -33127,7 +33344,8 @@ button.paper:active{scale:.96}</style>
   catch (e) { txLog = prevLog; overrideSeed = prevOverride; refresh(); showImportErrorModal("Could not merge these slips.", e.message || String(e), false); return; }
   if (view && view.key === "import") closeAndClear();
   else if (view && view.key === "history") fillHistoryBody();
-  render();
+  const welcomeModal = $("#modal-welcome");
+  if (welcomeModal && welcomeModal.classList.contains("open")) closeAndClear(); // same as CSV imports: show the imported slips
  }
  function importSlipsFile(file) {
   if (!file) return;
@@ -34066,7 +34284,7 @@ button.paper:active{scale:.96}</style>
   get state() { return state; },
   get txLog() { return txLog; }, set txLog(v) { txLog = v; },
   get overrideSeed() { return overrideSeed; }, set overrideSeed(v) { overrideSeed = v; },
-  preservingImportView,
+  preservingImportView, jumpViewToDataIfEmpty, cancelPendingDemoLoad: () => { demoLoadSeq++; },
  });
  const { impHandleFile, impLooksTabular, impLoadText } = importer;
  // ===== Boot: read the history file from the URL and replay it =====
@@ -34090,9 +34308,17 @@ button.paper:active{scale:.96}</style>
  document.addEventListener("paste", e => { if (idBadRe(e.target)) setTimeout(() => cleanIdInput(e.target), 0); });
  // ===== View URL state: visual settings live in the query string so refresh / shared links restore the same view =====
  // board=map (calendar is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
- // zoom=country|state|city (map zoom), hide=in,out,neu (hidden slip categories), q=search text.
+ // zoom=country|state|city (map zoom), hide=in,out,neu (hidden slip categories), q=search text,
+ // maxAccounts=N|all (default 100), maxSlips=N|all (default 1000), maxSlipsPerDay=N|all (default 50).
  // Defaults are left out, so the default view keeps a clean URL. The slips log itself never goes in the URL.
- const VIEW_KEYS = ["board", "range", "month", "zoom", "hide", "q"];
+ const VIEW_KEYS = ["board", "range", "month", "zoom", "hide", "q", "maxAccounts", "maxSlips", "maxSlipsPerDay"];
+ const parseCapParam = (raw, fallback) => {
+  if (raw == null || raw === "") return fallback;
+  const s = String(raw).trim().toLowerCase();
+  if (s === "all" || s === "infinity") return Infinity;
+  const n = parseInt(s, 10);
+  return isFinite(n) && n >= 1 ? n : fallback;
+ };
  const ymParam = (y, m) => y + "-" + String(m + 1).padStart(2, "0");
  // An incoming ?... can be an old shared log (Patch rows like createFile=id=me), view settings, or both.
  // A part is a view setting only if its key is a view key followed by "=" and it is not a Patch row (which has more "=").
@@ -34118,6 +34344,9 @@ button.paper:active{scale:.96}</style>
   if (MAP_ZOOM_LEVELS.includes(v.zoom)) mapZoom = v.zoom;
   if (v.hide != null) { const hidden = String(v.hide).split(","); ["in", "out", "neu"].forEach(c => { calFilter[c] = !hidden.includes(c); }); }
   if (v.q != null) calQuery = String(v.q);
+  if (v.maxAccounts != null) maxAccounts = parseCapParam(v.maxAccounts, DEFAULT_MAX_ACCOUNTS);
+  if (v.maxSlips != null) maxSlips = parseCapParam(v.maxSlips, DEFAULT_MAX_SLIPS);
+  if (v.maxSlipsPerDay != null) maxSlipsPerDay = parseCapParam(v.maxSlipsPerDay, DEFAULT_MAX_SLIPS_PER_DAY);
   try { localStorage.removeItem("slips.mapZoom"); } catch (e) {} // old view-only key, now kept in the URL
  }
  function viewQuery() {
@@ -34131,6 +34360,9 @@ button.paper:active{scale:.96}</style>
   const hidden = ["in", "out", "neu"].filter(c => !calFilter[c]);
   if (hidden.length) add("hide", hidden.join(","));
   if (calQuery) add("q", calQuery);
+  if (maxAccounts !== DEFAULT_MAX_ACCOUNTS) add("maxAccounts", maxAccounts === Infinity ? "all" : String(maxAccounts));
+  if (maxSlips !== DEFAULT_MAX_SLIPS) add("maxSlips", maxSlips === Infinity ? "all" : String(maxSlips));
+  if (maxSlipsPerDay !== DEFAULT_MAX_SLIPS_PER_DAY) add("maxSlipsPerDay", maxSlipsPerDay === Infinity ? "all" : String(maxSlipsPerDay));
   return parts.length ? "?" + parts.join("&") : "";
  }
  let viewUrlReady = false; // don't touch the URL until boot has read the incoming log / deep link
@@ -34171,6 +34403,21 @@ button.paper:active{scale:.96}</style>
   state = replay(fullLog());
   render();
   persist();
+  const bootLazy = !overrideSeed && !qs ? lazyDemoOf(demoId) : null;
+  if (bootLazy) {
+   const seq = ++demoLoadSeq;
+   const hadMonth = incoming.view.month != null; // an explicit month in the URL is respected on reload
+   loadLazyDemo(bootLazy).then(() => {
+    if (seq !== demoLoadSeq || overrideSeed || demoId !== bootLazy.id) return;
+    state = replay(fullLog());
+    if (!hadMonth) jumpViewToDataIfEmpty();
+    render();
+    persist();
+   }, err => {
+    if (seq !== demoLoadSeq) return;
+    showImportErrorModal("Couldn’t load the " + bootLazy.label + " demo.", err && err.message ? err.message : "", false);
+   });
+  }
   // Load an incoming deep link once, then clear the hash (the view query stays).
   routeHash = incomingHash;
   route();

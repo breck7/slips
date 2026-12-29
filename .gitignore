@@ -1,6 +1,7 @@
 *.js
 !d3.min.js
 !plot.umd.min.js
+!examples/bitcoin2009.js
 *.csv
 *.tsv
 *.json

@@ -756,7 +756,13 @@ script
     if (!file) return Promise.resolve();
     return file.text().then(text => impLoadText(text, file.name || "file")).catch(() => { impState = null; console.warn("Slips import could not read " + (file.name || "that file") + "."); });
    }
-   function impCommit() { return preservingImportView(impCommitSlips); }
+   function impCommit() {
+    if (app.cancelPendingDemoLoad) app.cancelPendingDemoLoad();
+    const wasEmpty = !app.state.slips.length;
+    const r = preservingImportView(impCommitSlips);
+    if (wasEmpty && app.jumpViewToDataIfEmpty && app.jumpViewToDataIfEmpty()) render();
+    return r;
+   }
    function impCommitSlips() {
     const st = impState;
     if (!st) return;
