@@ -285,6 +285,8 @@ Admin commands (below '.' when header is 'I / updated / slips / .'):
 - closeAccount <accountId>: Close an account with balance <= 0.01.
 - addTag <accountId> <tag> / removeTag <accountId> <tag>: Add or remove an account tag.
 - addLink <fromId> <toId> / removeLink <fromId> <toId>: Declare or remove a transfer link between two accounts.
+- importSlips <path>: Import another Slips file into this ledger (merged read-only with provenance; resolves embedded demos, lazy demo bundles, or files dropped together over file://; cycles and missing files warn cleanly).
+- importStream <id>: Attach a slip stream (e.g. a deterministic virtual stream) configured with type (virtual), ratePerDay or ratePerSecond, seed, currency, from, to, start, end, avgAmount, minAmount, maxAmount, merchants, inflowShare, neutralShare, and tags. Streams generate slips lazily on demand and stay compact on export (only the authored importStream block is serialized).
 
 Canonical examples:
 

@@ -1,0 +1,74 @@
+// Narrative Accounting: Visa Inc. global payment network stream (FY2026 scale).
+// Visa processed ~281.3 billion transactions in FY2026 (~771 million per day, ~8,924 per second).
+// Rather than materializing hundreds of millions of slip blocks on disk, this file declares
+// Visa's network clearing account and attaches a deterministic virtual stream that generates
+// realistic card-network slips lazily on demand for any date window, calendar day, map hub,
+// or live glass bowl view.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00am UTC
+createFile visainc
+
+I
+updated
+slips
+.
+on 1/1/26 12:01am UTC
+setName Visa Inc.
+
+I
+updated
+slips
+.
+on 1/1/26 12:02am UTC
+setState CA
+
+I
+updated
+slips
+.
+on 1/1/26 12:03am UTC
+createAccount visa.network
+url https://usa.visa.com
+tags network payments clearing
+
+I
+updated
+slips
+.
+on 1/1/26 12:04am UTC
+createAccount visa.settlement
+url https://usa.visa.com
+tags settlement treasury
+
+I
+updated
+slips
+.
+on 1/1/26 12:05am UTC
+addLink visa.network visa.settlement
+
+I
+updated
+slips
+.
+on 1/1/26 12:06am UTC
+importStream visa-fy2026
+type virtual
+ratePerDay 771000000
+seed visa-2026
+currency USD
+from visa.network
+to visa.settlement
+start 2026-01-01
+end 2026-12-31
+avgAmount 54
+minAmount 1.25
+maxAmount 4500
+inflowShare 0.05
+neutralShare 0.03
+merchants Grocery:22, Dining & Coffee:18, Retail:16, Online Shopping:13, Fuel & Transit:11, Utilities & Bills:8, Travel & Hotels:5, Healthcare:4, Entertainment:3
+tags visa card-network

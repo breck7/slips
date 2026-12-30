@@ -30036,6 +30036,81 @@ from wallet.denise
 to validators.pool
 for Breckchain network fee (Denise Carter)
 </script>
+<script type="text/plain" id="examples/visa">// Narrative Accounting: Visa Inc. global payment network stream (FY2026 scale).
+// Visa processed ~281.3 billion transactions in FY2026 (~771 million per day, ~8,924 per second).
+// Rather than materializing hundreds of millions of slip blocks on disk, this file declares
+// Visa's network clearing account and attaches a deterministic virtual stream that generates
+// realistic card-network slips lazily on demand for any date window, calendar day, map hub,
+// or live glass bowl view.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00am UTC
+createFile visainc
+
+I
+updated
+slips
+.
+on 1/1/26 12:01am UTC
+setName Visa Inc.
+
+I
+updated
+slips
+.
+on 1/1/26 12:02am UTC
+setState CA
+
+I
+updated
+slips
+.
+on 1/1/26 12:03am UTC
+createAccount visa.network
+url https://usa.visa.com
+tags network payments clearing
+
+I
+updated
+slips
+.
+on 1/1/26 12:04am UTC
+createAccount visa.settlement
+url https://usa.visa.com
+tags settlement treasury
+
+I
+updated
+slips
+.
+on 1/1/26 12:05am UTC
+addLink visa.network visa.settlement
+
+I
+updated
+slips
+.
+on 1/1/26 12:06am UTC
+importStream visa-fy2026
+type virtual
+ratePerDay 771000000
+seed visa-2026
+currency USD
+from visa.network
+to visa.settlement
+start 2026-01-01
+end 2026-12-31
+avgAmount 54
+minAmount 1.25
+maxAmount 4500
+inflowShare 0.05
+neutralShare 0.03
+merchants Grocery:22, Dining & Coffee:18, Retail:16, Online Shopping:13, Fuel & Transit:11, Utilities & Bills:8, Travel & Hotels:5, Healthcare:4, Entertainment:3
+tags visa card-network
+</script>
 <script type="text/plain" id="geo">// Geography for the Slips map board.
 // Equirectangular projection: x = lon + 180, y = 92 - lat; viewBox 0 12 360 145.
 viewBox 0 12 360 145
@@ -31634,6 +31709,11 @@ html[data-theme="glass"] .world-map .map-graticule path.map-equator{stroke:rgba(
 .map-place-label{position:absolute;left:50%;top:6px;transform:translate(-50%,0);opacity:0;pointer-events:none;white-space:nowrap;z-index:6;font:600 9.5px/1.1 var(--sans);color:#3b2a18;background:rgba(255,250,236,.96);border:1px solid rgba(112,80,40,.36);border-radius:4px;padding:2px 5px;box-shadow:0 2px 5px rgba(40,24,10,.25);transition:opacity .14s,transform .14s}
 .map-marker:hover .map-place-label,.map-marker:focus-within .map-place-label{opacity:1;transform:translate(-50%,3px)}
 @media(max-width:640px){.map-board{padding:8px 9px 11px}.map-paper{min-width:720px}.map-zoom{top:7px;right:9px}}
+/* ===== glass bowl view (minimal: fishbowl and slips only) ===== */
+.bowl-scene{padding:0}
+.bowl-stage{position:relative;width:100%;height:clamp(400px,64vh,640px);overflow:hidden;background:transparent}
+.bowl-canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+@media(max-width:640px){.bowl-stage{height:clamp(320px,54vh,460px)}}
 /* ===== portrait receipt slip viewer ===== */
 #modal-detail.slip-mode .modal-card{width:min(470px,100%)}
 .hw-viewer{justify-content:center}
@@ -32174,13 +32254,13 @@ html[data-theme="glass"] .drop-overlay span{background:linear-gradient(155deg,rg
 button:not(:disabled):active,a.btn:active,.ico-btn:active,.icon-btn:active,.rank-btn:active,.sec-pill:active,.picto-mini:active,.brand:active,.help-row:active,.icon-opt:active,.acct-home-btn:active,.slide-thumb:active,.today-peg[role="button"]:active,.hw-row[role="button"]:active{scale:.97}
 a.picto-box:active,.picto-box:active{scale:.985}
 button.paper:active{scale:.96}</style>
-<header id="particle146" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
+<header id="particle181" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
 <a id="btn-new-slip" href="#new-slip" title="New slip (n)" aria-label="New slip" class="ico-btn"></a>
 <div id="particle3" class="top-actions"><div id="sec-strip" class="sec-strip"></div>
 <button class="btn small sort-done" id="sort-done" data-action="sort-done" class="btn small sort-done">Done</button>
 <a id="btn-history" href="#history" title="Slips file (f)" aria-label="Slips file" aria-label="Links" class="ico-btn"></a>
 <a id="btn-help" href="#shortcuts" title="Commands (?)" aria-label="Commands" class="ico-btn"></a></div></div></header>
-<main id="particle148" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
+<main id="particle183" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
 <section id="sec-chart" class="chart-card"><div id="chart-wrap" ></div></section></main>
 <div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New slip</h3>
 <form id="particle2" data-form="new-slip" ><div id="particle1" class="modal-body"><input id="slip-command" type="hidden" value="pay"  />
@@ -32212,7 +32292,8 @@ button.paper:active{scale:.96}</style>
 <button id="particle2" class="btn ghost" type="button" data-action="close" class="btn ghost">Start from scratch</button></div></div></div></div>
 <div id="modal-detail" data-modal="detail" class="modal"><div id="particle3" class="modal-card"><h3 id="detail-title" class="modal-title">Details</h3>
 <div id="detail-body" class="modal-body"></div></div></div>
-<script>(function () {
+<script>/* slipsApp.js */
+(function () {
  "use strict";
  const THEME_KEY = "slips.theme", THEMES = ["wood", "glass"];
  function applyTheme(name, save) {
@@ -32321,6 +32402,7 @@ button.paper:active{scale:.96}</style>
   pencil: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/>',
+  bowl: '<ellipse cx="12" cy="7" rx="7" ry="2.2"/><path d="M5 7c-1.8 3.2-1.2 8.2 2.4 11.2 1.2 1 2.8 1.5 4.6 1.5s3.4-.5 4.6-1.5C20.2 15.2 20.8 10.2 19 7"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
   report: '<path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5" rx=".6"/><rect x="12" y="9" width="3" height="8" rx=".6"/><rect x="17" y="6" width="3" height="11" rx=".6"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.5-2.3 2-2.3 3.2"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/>',
@@ -32381,7 +32463,7 @@ button.paper:active{scale:.96}</style>
  // ===== The history file: a ScrollSet of slips =====
  // One concept per slip, concepts separated by blank lines,
  // each line is "key value". All app state is derived by replaying it.
- const NARRATIVE_ADMIN_COMMANDS = new Set(["createFile","setName","setState","createAccount","changeAccountOrder","updateAccount","closeAccount","addLink","removeLink","addTag","removeTag"]);
+ const NARRATIVE_ADMIN_COMMANDS = new Set(["createFile","setName","setState","createAccount","changeAccountOrder","updateAccount","closeAccount","addLink","removeLink","addTag","removeTag","importSlips","importStream"]);
  const NARRATIVE_SELF = new Set(["i","me","self","you"]);
  const narrativeAmountValue = v => {
   const s = String(v == null ? "" : v).trim();
@@ -32449,6 +32531,8 @@ button.paper:active{scale:.96}</style>
    else if (cmdKey === "closeAccount") out.account = arg;
    else if (cmdKey === "addTag" || cmdKey === "removeTag") { const p = parts(); out.account = p[0] || fields.account || ""; out.tag = p.slice(1).join(" ") || fields.tag || ""; }
    else if (cmdKey === "addLink" || cmdKey === "removeLink") { const p = parts(); out.from = p[0] || fields.from || ""; out.to = p[1] || fields.to || ""; }
+   else if (cmdKey === "importSlips") { out.path = arg; copy(["as"]); }
+   else if (cmdKey === "importStream") { out.id = arg; copy(["type","ratePerDay","ratePerSecond","seed","currency","from","to","start","end","avgAmount","minAmount","maxAmount","merchants","inflowShare","neutralShare","tags"]); }
    Object.keys(fields).forEach(k => { if (k !== cmdKey && !baseSkip.has(k) && !(k in out)) out[k] = fields[k]; });
    if (time) out.time = time;
    return out;
@@ -32620,6 +32704,8 @@ button.paper:active{scale:.96}</style>
   else if (c === "closeAccount") lines.push("closeAccount " + (t.account || ""));
   else if (c === "addTag" || c === "removeTag") lines.push(c + " " + (t.account || "") + " " + (t.tag || ""));
   else if (c === "addLink" || c === "removeLink") lines.push(c + " " + (t.from || "") + " " + (t.to || ""));
+  else if (c === "importSlips") { lines.push("importSlips " + (t.path || "")); if (t.as) lines.push(narrativeFieldLine("as", txValue(t.as))); }
+  else if (c === "importStream") { lines.push("importStream " + (t.id || "")); ["type","ratePerDay","ratePerSecond","seed","currency","from","to","start","end","avgAmount","minAmount","maxAmount","merchants","inflowShare","neutralShare","tags"].forEach(k => { if (t[k] !== undefined && t[k] !== null && String(t[k]) !== "") lines.push(narrativeFieldLine(k, txValue(t[k]))); }); }
   return lines;
  }
  function serializeTx(t) {
@@ -32751,27 +32837,273 @@ button.paper:active{scale:.96}</style>
  const parseAccountOrder = v => Array.from(new Set(String(v || "").split(",").map(x => String(x).trim().toLowerCase()).filter(Boolean)));
  // Pure reducer: log in, state out. Account ids are user-chosen; request IDs are sequential (r1, r2, ...),
  // randomness is seeded from each slip, so replay is identical everywhere.
+ // ===== File imports (importSlips) & live/virtual slip streams (importStream) =====
+ const droppedFileTexts = new Map();
+ const fetchedImportTexts = new Map();
+ const pendingImportFetches = new Set();
+ const streamSlipCache = new Map();
+ function registerDroppedFileText(name, text) {
+  if (!name || typeof text !== "string") return;
+  const raw = String(name).replace(/\\/g, "/").replace(/^\.\//, "");
+  const base = raw.split("/").pop() || raw;
+  const stem = base.replace(/\.(scroll|slips|txt)$/i, "");
+  [raw, raw.toLowerCase(), base, base.toLowerCase(), stem, stem.toLowerCase(), "examples/" + base, "examples/" + stem].forEach(k => { if (k) droppedFileTexts.set(k, text); });
+ }
+ function normalizeImportPath(p) {
+  return String(p || "").trim().replace(/\\/g, "/").replace(/^\.\//, "");
+ }
+ function resolveImportSlips(rawPath) {
+  const norm = normalizeImportPath(rawPath);
+  if (!norm) return null;
+  const low = norm.toLowerCase();
+  const base = norm.split("/").pop() || norm;
+  const stem = base.replace(/\.(scroll|slips|txt)$/i, "");
+  const stemLow = stem.toLowerCase();
+  if (droppedFileTexts.has(norm)) return { text: droppedFileTexts.get(norm), resolvedPath: norm };
+  if (droppedFileTexts.has(low)) return { text: droppedFileTexts.get(low), resolvedPath: norm };
+  if (droppedFileTexts.has(base)) return { text: droppedFileTexts.get(base), resolvedPath: base };
+  if (droppedFileTexts.has(stem)) return { text: droppedFileTexts.get(stem), resolvedPath: base };
+  if (typeof document !== "undefined") {
+   const ids = [norm.replace(/\.(scroll|slips|txt)$/i, ""), "examples/" + stem, stem];
+   for (let i = 0; i < ids.length; i++) {
+    const el = document.getElementById(ids[i]);
+    if (el && el.tagName === "SCRIPT" && el.textContent) return { text: el.textContent, resolvedPath: ids[i] };
+   }
+  }
+  if (typeof DEMOS !== "undefined") {
+   const d = DEMOS.find(x => x.id.toLowerCase() === stemLow);
+   if (d) {
+    if (lazyDemoTexts[d.id] != null) return { text: lazyDemoTexts[d.id], resolvedPath: "examples/" + d.id + ".scroll" };
+    if (d.lazy) {
+     loadLazyDemo(d).then(() => { if (typeof refresh === "function") refresh(); }).catch(err => console.warn("[slips] Could not lazy-load importSlips:", rawPath, err));
+     return { pending: true, resolvedPath: d.lazy };
+    }
+   }
+  }
+  if (fetchedImportTexts.has(norm)) {
+   const hit = fetchedImportTexts.get(norm);
+   return hit != null ? { text: hit, resolvedPath: norm } : null;
+  }
+  if (typeof fetch === "function" && typeof location !== "undefined" && location.protocol !== "file:") {
+   if (!pendingImportFetches.has(norm)) {
+    pendingImportFetches.add(norm);
+    fetch(norm).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(txt => {
+     fetchedImportTexts.set(norm, txt);
+     pendingImportFetches.delete(norm);
+     if (typeof refresh === "function") refresh();
+    }).catch(() => {
+     fetchedImportTexts.set(norm, null);
+     pendingImportFetches.delete(norm);
+     console.warn("[slips] Could not resolve importSlips:", rawPath);
+    });
+   }
+   return { pending: true, resolvedPath: norm };
+  }
+  return null;
+ }
+ const STREAM_CATEGORY_MERCHANTS = {
+  grocery: ["Trader Joe's", "Whole Foods", "Kroger", "Safeway", "Costco", "Aldi", "Publix", "H-E-B"],
+  dining: ["Starbucks", "Chipotle", "Sweetgreen", "McDonald's", "Panera Bread", "Local Cafe", "Ramen House", "Chick-fil-A"],
+  retail: ["Target", "Walmart", "Home Depot", "IKEA", "Best Buy", "Nike", "Uniqlo", "Walgreens"],
+  online: ["Amazon", "Apple Store", "Shopify Merchant", "Etsy", "eBay", "Stripe Checkout", "Chewy"],
+  fuel: ["Shell", "Chevron", "Uber", "Lyft", "MTA Transit", "ExxonMobil", "BP Station"],
+  utilities: ["AT&T", "Verizon", "ConEd", "PG&E", "Comcast", "T-Mobile", "Spectrum"],
+  travel: ["Marriott", "Hilton", "Airbnb", "United Airlines", "Delta Air Lines", "Hertz", "Expedia"],
+  healthcare: ["CVS Pharmacy", "Walgreens Rx", "Quest Diagnostics", "Kaiser Clinic", "One Medical"],
+  entertainment: ["AMC Theatres", "Spotify", "Ticketmaster", "Netflix", "Steam", "Nintendo eShop"]
+ };
+ const STREAM_HUBS = [
+  { name: "New York", weight: 18 }, { name: "London", weight: 13 }, { name: "Tokyo", weight: 11 },
+  { name: "San Francisco", weight: 11 }, { name: "Chicago", weight: 9 }, { name: "Singapore", weight: 8 },
+  { name: "Paris", weight: 8 }, { name: "Sydney", weight: 7 }, { name: "Toronto", weight: 8 },
+  { name: "Honolulu", weight: 7 }
+ ];
+ function parseStreamMerchants(raw) {
+  const def = "Grocery:22, Dining & Coffee:18, Retail:16, Online Shopping:13, Fuel & Transit:11, Utilities & Bills:8, Travel & Hotels:5, Healthcare:4, Entertainment:3";
+  const items = String(raw || def).split(",").map(s => s.trim()).filter(Boolean).map(entry => {
+   const parts = entry.split(":");
+   const label = parts[0].trim();
+   const weight = Math.max(0.1, Number(parts[1]) || 1);
+   const low = label.toLowerCase();
+   let names = null;
+   if (/grocer|market|food/.test(low)) names = STREAM_CATEGORY_MERCHANTS.grocery;
+   else if (/din|coffee|restaur|cafe/.test(low)) names = STREAM_CATEGORY_MERCHANTS.dining;
+   else if (/retail|store|shop/.test(low) && !/online/.test(low)) names = STREAM_CATEGORY_MERCHANTS.retail;
+   else if (/online|ecom|web/.test(low)) names = STREAM_CATEGORY_MERCHANTS.online;
+   else if (/fuel|gas|transit|transport|uber/.test(low)) names = STREAM_CATEGORY_MERCHANTS.fuel;
+   else if (/util|bill|telecom/.test(low)) names = STREAM_CATEGORY_MERCHANTS.utilities;
+   else if (/travel|hotel|air|flight/.test(low)) names = STREAM_CATEGORY_MERCHANTS.travel;
+   else if (/health|med|pharm/.test(low)) names = STREAM_CATEGORY_MERCHANTS.healthcare;
+   else if (/entertain|media|stream|game/.test(low)) names = STREAM_CATEGORY_MERCHANTS.entertainment;
+   else names = [label];
+   return { label, weight, names };
+  });
+  const totalW = items.reduce((n, x) => n + x.weight, 0) || 1;
+  let acc = 0;
+  return items.map(x => { acc += x.weight / totalW; return Object.assign({}, x, { cdf: acc }); });
+ }
+ function createSlipStream(spec, fallbackTs) {
+  const id = String(spec.id || "stream").trim() || "stream";
+  const type = String(spec.type || "virtual").trim().toLowerCase();
+  const rSecIn = Number(String(spec.ratePerSecond || "").replace(/[,\s]/g, ""));
+  const rDayIn = Number(String(spec.ratePerDay || "").replace(/[,\s]/g, ""));
+  const ratePerDay = isFinite(rSecIn) && rSecIn > 0 ? rSecIn * 86400 : (isFinite(rDayIn) && rDayIn > 0 ? rDayIn : 1000);
+  const ratePerSecond = ratePerDay / 86400;
+  const seedStr = String(spec.seed != null && spec.seed !== "" ? spec.seed : id);
+  const seedHash = hashStr(seedStr) >>> 0;
+  const currency = String(spec.currency || "USD").trim() || "USD";
+  const fromAcct = String(spec.from || (id + ".clearing")).trim();
+  const toAcct = String(spec.to || "").trim();
+  const refYear = fallbackTs ? new Date(fallbackTs).getFullYear() : new Date().getFullYear();
+  const startMs = spec.start ? parseTime(spec.start, Date.UTC(refYear, 0, 1)) : Date.UTC(refYear, 0, 1);
+  const endRaw = spec.end ? parseTime(spec.end, Date.UTC(refYear, 11, 31, 23, 59, 59)) : Date.UTC(refYear, 11, 31, 23, 59, 59);
+  const endMs = endRaw <= startMs ? startMs + 365 * 86400000 : (spec.end && /^\d{4}-\d{2}-\d{2}$/.test(String(spec.end).trim()) ? endRaw + 86399999 : endRaw);
+  const avgAmount = Math.max(0.01, Number(String(spec.avgAmount || "").replace(/[$,\s]/g, "")) || 48.5);
+  const minAmount = Math.max(0.01, Number(String(spec.minAmount || "").replace(/[$,\s]/g, "")) || 1.25);
+  const maxAmount = Math.max(minAmount, Number(String(spec.maxAmount || "").replace(/[$,\s]/g, "")) || 2500);
+  const inflowShare = Math.max(0, Math.min(1, spec.inflowShare != null && spec.inflowShare !== "" ? Number(spec.inflowShare) : 0.06));
+  const neutralShare = Math.max(0, Math.min(1 - inflowShare, spec.neutralShare != null && spec.neutralShare !== "" ? Number(spec.neutralShare) : 0.04));
+  const outflowShare = Math.max(0, 1 - inflowShare - neutralShare);
+  const merchants = parseStreamMerchants(spec.merchants);
+  const baseTags = slipTagList(spec.tags);
+  function dayFactor(dayIdx) {
+   const r = rng((seedHash ^ Math.imul(dayIdx | 0, 2654435761)) >>> 0);
+   const dow = ((dayIdx % 7) + 7) % 7;
+   const wk = dow === 5 || dow === 6 ? 1.07 : dow === 0 ? 0.93 : 1.0;
+   return wk * (0.93 + r() * 0.14);
+  }
+  function dayCount(dayStartMs) {
+   const dayEndMs = dayStartMs + 86399999;
+   const ovStart = Math.max(dayStartMs, startMs), ovEnd = Math.min(dayEndMs, endMs);
+   if (ovEnd < ovStart) return 0;
+   const frac = (ovEnd - ovStart + 1) / 86400000;
+   const dayIdx = Math.floor(dayStartMs / 86400000);
+   return Math.max(0, Math.round(ratePerDay * frac * dayFactor(dayIdx)));
+  }
+  function countInRange(sMs, eMs) {
+   const a = Math.max(sMs, startMs), b = Math.min(eMs, endMs);
+   if (b < a) return 0;
+   const spanDays = (b - a + 1) / 86400000;
+   if (spanDays > 400) return Math.round(ratePerDay * spanDays);
+   const d0 = new Date(a); d0.setHours(0, 0, 0, 0);
+   let total = 0;
+   for (let ms = d0.getTime(); ms <= b; ms += 86400000) {
+    const dayEnd = ms + 86399999;
+    const ovA = Math.max(ms, a), ovB = Math.min(dayEnd, b);
+    if (ovB >= ovA) total += Math.round(ratePerDay * ((ovB - ovA + 1) / 86400000) * dayFactor(Math.floor(ms / 86400000)));
+   }
+   return total;
+  }
+  function totalsInRange(sMs, eMs, filter) {
+   const n = countInRange(sMs, eMs);
+   const f = filter || { in: true, out: true, neu: true };
+   const inN = f.in ? Math.round(n * inflowShare) : 0;
+   const outN = f.out ? Math.round(n * outflowShare) : 0;
+   const neuN = f.neu ? Math.max(0, n - Math.round(n * inflowShare) - Math.round(n * outflowShare)) : 0;
+   return { count: inN + outN + neuN, inTotal: round2(inN * avgAmount), outTotal: round2(outN * avgAmount) };
+  }
+  function slipAt(dayStartMs, ordinal) {
+   const dk = dayKey(dayStartMs);
+   const ord = Math.max(0, Math.floor(ordinal) || 0);
+   const key = "s:" + id + ":" + dk + ":" + ord;
+   const cached = streamSlipCache.get(key);
+   if (cached) return cached;
+   const r = rng((seedHash ^ hashStr(dk + ":" + ord)) >>> 0);
+   const uKind = r();
+   const isIn = uKind < inflowShare;
+   const isNeu = !isIn && uKind < inflowShare + neutralShare;
+   const uCat = r();
+   let cat = merchants[merchants.length - 1];
+   for (let i = 0; i < merchants.length; i++) { if (uCat <= merchants[i].cdf) { cat = merchants[i]; break; } }
+   const merchant = cat.names[Math.floor(r() * cat.names.length) % cat.names.length];
+   const hub = STREAM_HUBS[Math.floor(r() * STREAM_HUBS.length) % STREAM_HUBS.length].name;
+   const u1 = Math.max(1e-6, r()), u2 = r();
+   const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+   const rawAmt = avgAmount * Math.exp(z * 0.85 - 0.36);
+   const amount = round2(Math.max(minAmount, Math.min(maxAmount, rawAmt)));
+   const ts = Math.min(endMs, Math.max(startMs, dayStartMs + Math.floor(r() * 86399) * 1000));
+   const timeStr = formatHumanTime(ts);
+   const catTag = cat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+   const tags = baseTags.concat(catTag ? [catTag] : []);
+   let slip, rawTx;
+   if (isNeu) {
+    const dest = toAcct || fromAcct;
+    const note = "Settlement batch · " + hub + " (" + cat.label + ")";
+    rawTx = { command: "transfer", time: timeStr, from: fromAcct, to: dest, amount, note, tags: tags.join(" ") };
+    slip = { id: key, ts, kind: "transfer", from: fromAcct, to: dest, amount, note, currency, tags, streamId: id, _streamTx: rawTx };
+   } else if (isIn) {
+    const note = merchant + " credit · " + hub;
+    rawTx = { command: "deposit", time: timeStr, actor: merchant, account: fromAcct, amount, note, tags: tags.join(" ") };
+    slip = { id: key, ts, kind: "deposit", to: fromAcct, name: merchant, amount, note, currency, tags, streamId: id, _streamTx: rawTx };
+   } else {
+    const note = cat.label + " · " + hub;
+    rawTx = { command: "pay", time: timeStr, from: fromAcct, to: merchant, amount, note, tags: tags.join(" ") };
+    slip = { id: key, ts, kind: "pay", from: fromAcct, to: merchant, amount, note, currency, tags, streamId: id, _streamTx: rawTx };
+   }
+   if (streamSlipCache.size > 2400) streamSlipCache.clear();
+   streamSlipCache.set(key, slip);
+   return slip;
+  }
+  let running = false, startedAt = 0, elapsedBaseSec = 0;
+  return {
+   id, type, spec, ratePerDay, ratePerSecond, seed: seedStr, currency, from: fromAcct, to: toAcct,
+   startMs, endMs, avgAmount, minAmount, maxAmount, inflowShare, neutralShare, outflowShare, merchants, tags: baseTags,
+   dayCount, countInRange, totalsInRange, slipAt,
+   start(baseSec) { running = true; startedAt = performance.now(); if (baseSec != null) elapsedBaseSec = baseSec; },
+   stop() { if (running) { elapsedBaseSec += (performance.now() - startedAt) / 1000; running = false; } },
+   elapsedSec() { return elapsedBaseSec + (running ? (performance.now() - startedAt) / 1000 : 0); },
+   emittedCount() { return this.elapsedSec() * ratePerSecond; }
+  };
+ }
+ function formatBadgeCount(n) {
+  if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 1 : 2).replace(/\.0+$/, "") + "B";
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (n >= 1e4) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, "") + "K";
+  return String(Math.round(n));
+ }
  // Invalid slips (e.g. overdrafts) are skipped.
  function replay(txs) {
-  const s = { version: 3, owner: "breckyunits", file: { id: "" }, holder: "", accounts: [], accountOrder: [], links: [], requests: [], slips: [], settings: {}, index: null };
+  streamSlipCache.clear();
+  const s = { version: 3, owner: "breckyunits", file: { id: "" }, holder: "", accounts: [], accountOrder: [], links: [], requests: [], slips: [], streams: [], streamMap: new Map(), imports: [], settings: {}, index: null };
   const acctByKey = new Map();
   ACCT_INDEX.set(s.accounts, acctByKey);
   const orderSet = new Set();
   let orderNeedsSync = false;
   const n = { r: 0 };
   const find = (list, id) => list.find(x => x.id === id);
-  txs.forEach((t, i) => {
+  const visitedImports = new Set();
+  const applyTx = (t, i, importedFrom) => {
    const ts = parseTime(t.time, 0), amt = round2(t.amount);
    const log = o => {
-    const slip = Object.assign({ id: "t" + (i + 1), ts }, o);
+    const slip = Object.assign({ id: importedFrom ? "imp:" + s.slips.length : "t" + (i + 1), ts }, o);
+    if (importedFrom) { slip.importedFrom = importedFrom; slip._rawTx = t; }
     if (t.tags != null) { const tags = slipTagList(t.tags); if (tags.length) slip.tags = tags; }
     s.slips.push(slip);
    };
    const a = t.account ? findAccountIn(s.accounts, t.account, s.owner) : null;
    const from = t.from ? findAccountIn(s.accounts, t.from, s.owner) : null;
-   if (t.command === "createFile") { if (t.id) s.owner = cleanOwner(t.id); s.file = { id: s.owner }; }
-   else if (t.command === "setName") s.holder = t.name || "";
-   else if (t.command === "setState") s.settings.state = String(t.state || "").trim().toUpperCase();
+   if (t.command === "createFile") { if (!importedFrom || !s.file.id) { if (t.id) s.owner = cleanOwner(t.id); s.file = { id: s.owner }; } }
+   else if (t.command === "setName") { if (!importedFrom || !s.holder) s.holder = t.name || ""; }
+   else if (t.command === "setState") { if (!importedFrom || !s.settings.state) s.settings.state = String(t.state || "").trim().toUpperCase(); }
+   else if (t.command === "importSlips") {
+    const p = normalizeImportPath(t.path);
+    const key = p.toLowerCase();
+    if (!p) return;
+    if (visitedImports.has(key)) { console.warn("[slips] Circular importSlips skipped:", p); return; }
+    const res = resolveImportSlips(p);
+    if (!res) { console.warn("[slips] Could not resolve importSlips:", p); return; }
+    if (res.pending) return;
+    visitedImports.add(key);
+    s.imports.push(res.resolvedPath);
+    const childTxs = normalizeSlips(parseLog(res.text));
+    childTxs.forEach((ct, ci) => applyTx(ct, ci, res.resolvedPath));
+    visitedImports.delete(key);
+   }
+   else if (t.command === "importStream") {
+    const st = createSlipStream(t, ts);
+    s.streams.push(st);
+    s.streamMap.set(st.id, st);
+   }
    else if (t.command === "createAccount") {
     const currency = t.currency || "USD", id = String(t.id || "");
     const addr = id.toLowerCase();
@@ -32843,7 +33175,8 @@ button.paper:active{scale:.96}</style>
    else if (t.command === "request") { if (amt > 0) { const self = s.holder || s.owner || "You"; const fromParty = String(t.from || t.name || "Requester").trim() || "Requester"; const toParty = String(t.to || self).trim() || self; s.requests.push({ id: "r" + (++n.r), from: fromParty, to: toParty, amount: amt, note: t.note || "", status: "pending", createdAt: ts }); } }
    else if (t.command === "approveRequest") { const rq = find(s.requests, t.request); if (rq && rq.status === "pending") { if (requestWeReceive(rq, s)) { const acc = findAccountIn(s.accounts, t.account || t.to, s.owner); if (acc) { acc.balance = round2(acc.balance + rq.amount); rq.status = "paid"; log({ kind: "request", amount: rq.amount, to: accountAddr(acc, s.owner), name: rq.to, received: true, note: "Received from " + rq.to + (rq.note ? " · " + rq.note : "") }); } } else if (from && from.balance >= rq.amount) { from.balance = round2(from.balance - rq.amount); rq.status = "paid"; log({ kind: "request", amount: rq.amount, from: accountAddr(from, s.owner), name: rq.from, note: "Paid " + rq.from + (rq.note ? " · " + rq.note : "") }); } } }
    else if (t.command === "declineRequest") { const rq = find(s.requests, t.request); if (rq && rq.status === "pending") { rq.status = "declined"; const who = requestWeReceive(rq, s) ? rq.to : rq.from; log({ kind: "request", amount: 0, name: who, note: "Declined " + who }); } }
-  });
+  };
+  txs.forEach((t, i) => applyTx(t, i, null));
   s.slips.reverse();
   const slipCounts = new Map();
   let minTs = null;
@@ -32855,6 +33188,7 @@ button.paper:active{scale:.96}</style>
    if (fk) slipCounts.set(fk, (slipCounts.get(fk) || 0) + 1);
    if (tk && tk !== fk) slipCounts.set(tk, (slipCounts.get(tk) || 0) + 1);
   }
+  if (minTs === null && s.streams.length) { s.streams.forEach(st => { if (minTs === null || st.startMs < minTs) minTs = st.startMs; }); }
   const accountsBySize = s.accounts.map((a, i) => ({ a, i, mag: Math.abs(Number(a.balance) || 0) })).sort((x, y) => (y.mag - x.mag) || (x.i - y.i)).map(x => x.a);
   const slipsBySize = s.slips.map((t, idx) => ({ t, idx, amt: Math.abs(Number(t.amount) || 0) })).sort((a, b) => (b.amt - a.amt) || (b.t.ts - a.t.ts) || (a.idx - b.idx));
   s.index = { accountsBySize, slipsBySize, slipCounts, minTs };
@@ -32869,7 +33203,8 @@ button.paper:active{scale:.96}</style>
   { id: "startupFounder", label: "Startup founder", desc: "Owen, 45, runs his startup and invests as an angel." },
   { id: "bankOfBreck", label: "Bank of Breck", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
   { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." },
-  { id: "bitcoin2009", label: "Bitcoin 2009", desc: "The first year of Bitcoin: all 32,490 mined blocks and the 219 transactions between people, from real chain data.", lazy: "examples/bitcoin2009.js" }
+  { id: "bitcoin2009", label: "Bitcoin 2009", desc: "The first year of Bitcoin: all 32,490 mined blocks and the 219 transactions between people, from real chain data.", lazy: "examples/bitcoin2009.js" },
+  { id: "visa", label: "Visa (stream)", desc: "Visa global card network (~771M slips/day, ~8,924/sec), generated lazily from an importStream block." }
  ];
  const DEFAULT_DEMO = "youngProfessional";
  let demoId = DEFAULT_DEMO; // which demo the seed comes from
@@ -33244,7 +33579,7 @@ button.paper:active{scale:.96}</style>
   const now = new Date();
   const maxIdx = calMonthIdx(now.getFullYear(), now.getMonth() + 12);
   let firstIdx = null, firstYear = null;
-  if (state && state.slips && state.slips.length) {
+  if (state && ((state.slips && state.slips.length) || (state.streams && state.streams.length))) {
    let firstTs = state.index && state.index.minTs != null ? state.index.minTs : state.slips[0].ts;
    if (!(state.index && state.index.minTs != null)) { for (let i = 1; i < state.slips.length; i++) if (state.slips[i].ts < firstTs) firstTs = state.slips[i].ts; }
    const d = new Date(firstTs);
@@ -33295,11 +33630,14 @@ button.paper:active{scale:.96}</style>
   calSlideDir = 0;
   renderChart();
  }
+ const BOARD_MODES = ["calendar", "map", "bowl"];
  function setCalBoardMode(next) {
-  if ((next !== "calendar" && next !== "map") || calBoardMode === next) return;
+  if (!BOARD_MODES.includes(next) || calBoardMode === next) return;
+  const prevIdx = BOARD_MODES.indexOf(calBoardMode), nextIdx = BOARD_MODES.indexOf(next);
+  if (calBoardMode === "bowl" && next !== "bowl") stopBowlLoop();
   calBoardMode = next;
   calZoomAnim = "";
-  calSlideDir = next === "map" ? 1 : -1;
+  calSlideDir = nextIdx > prevIdx ? 1 : -1;
   renderChart();
  }
  function cycleCalRange() {
@@ -33378,7 +33716,7 @@ button.paper:active{scale:.96}</style>
   if (!bar || !scene) {
    const pills = CAL_RANGES.map(r => '<button type="button" class="' + (calRange === r ? "on" : "") + '" data-action="cal-range" data-range="' + r + '" aria-pressed="' + (calRange === r) + '">' + r + "</button>").join("");
    const viewBtn = (mode, icon, label) => '<button type="button" class="' + (calBoardMode === mode ? "on" : "") + '" data-action="cal-board-mode" data-mode="' + mode + '" aria-pressed="' + (calBoardMode === mode) + '" title="' + label + '" aria-label="' + label + '">' + svgIcon(icon) + "</button>";
-   const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + "</div>";
+   const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + viewBtn("bowl", "bowl", "Glass bowl") + "</div>";
    const fltBtn = (cat, cls) => { const label = calFilterLabel(cat); return '<button type="button" class="cal-flt ' + cls + (calFilter[cat] ? " on" : " off") + '" data-action="cal-filter" data-filter="' + cat + '" aria-pressed="' + calFilter[cat] + '" title="' + label + '" aria-label="' + label + '"><span class="flt-slip"></span></button>'; };
    const searchHtml = '<div class="cal-search-wrap"><svg class="cal-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="cal-search" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search slips" value="' + esc(calQuery) + '"><button type="button" id="cal-search-clear" class="cal-search-clear' + (calQuery ? " show" : "") + '" data-action="cal-search-clear" aria-label="Clear search" title="Clear">×</button></div>';
    wrap.innerHTML = '<div id="cal-bar-slot"><div class="cal-bar"><div class="cal-bar-right">' + searchHtml + '<div class="cal-filters" role="group" aria-label="Filter slips">' + fltBtn("in", "flt-in") + fltBtn("out", "flt-out") + fltBtn("neu", "flt-neu") + '</div><div class="range-pills" role="group" aria-label="Calendar range">' + pills + '</div>' + boardToggle + '</div></div></div><div id="cal-scene-slot"></div>';
@@ -33478,6 +33816,42 @@ button.paper:active{scale:.96}</style>
    if (!piles.has(dk)) piles.set(dk, []);
    piles.get(dk).push({ t: o.t, idx: o.idx, sign: m.sign, amt, desc: m.desc });
   }
+  if (state.streams && state.streams.length) {
+   const spanDays = Math.max(1, Math.round((endMs - startMs) / 86400000));
+   const perDaySample = spanDays > 120 ? 3 : spanDays > 45 ? 5 : 8;
+   for (let si = 0; si < state.streams.length; si++) {
+    const st = state.streams[si];
+    const ovA = Math.max(startMs, st.startMs), ovB = Math.min(endMs, st.endMs);
+    if (ovB < ovA) continue;
+    const d0 = new Date(ovA); d0.setHours(0, 0, 0, 0);
+    for (let dMs = d0.getTime(); dMs <= ovB; dMs += 86400000) {
+     const dc = st.dayCount(dMs);
+     if (dc <= 0) continue;
+     const dk = dayKey(dMs);
+     const tot = st.totalsInRange(dMs, Math.min(ovB, dMs + 86399999), calFilter);
+     if (tot.count <= 0) continue;
+     const samples = [];
+     const tries = Math.min(dc, tokens.length ? perDaySample * 6 : perDaySample * 2);
+     for (let k = 0; k < tries && samples.length < perDaySample; k++) {
+      const ord = Math.floor((k / Math.max(1, tries)) * dc);
+      const sl = st.slipAt(dMs, ord);
+      const m = txMeta(sl), cat = slipCategory(m.sign);
+      if (!calFilter[cat]) continue;
+      if (tokens.length && !slipMatchesQuery(sl, m, tokens)) continue;
+      samples.push({ t: sl, idx: sl.id, sign: m.sign, amt: Math.abs(Number(sl.amount) || 0), desc: m.desc });
+     }
+     if (tokens.length && !samples.length) continue;
+     const addCount = tokens.length ? Math.max(samples.length, Math.round(tot.count * (samples.length / Math.max(1, tries)))) : tot.count;
+     dayTotals[dk] = (dayTotals[dk] || 0) + addCount;
+     count += addCount;
+     inTotal = round2(inTotal + tot.inTotal);
+     outTotal = round2(outTotal + tot.outTotal);
+     if (!piles.has(dk)) piles.set(dk, []);
+     const arr = piles.get(dk);
+     samples.forEach(x => arr.push(x));
+    }
+   }
+  }
   const pileList = Array.from(piles.values());
   trimPiles(pileList, count);
   pileList.forEach(p => { for (let i = 0; i < p.length; i++) kept.push(p[i]); });
@@ -33510,7 +33884,7 @@ button.paper:active{scale:.96}</style>
   return '<span class="paper-ink" aria-hidden="true"><span class="paper-amt"><span class="amt-full">' + esc(paperAmtText(e, false)) + '</span><span class="amt-short">' + esc(paperAmtText(e, true)) + '</span></span><span class="paper-who">' + esc(paperWho(e.t)) + "</span></span>";
  }
  // Same white count label as the map markers; like the map, it is shown for single-slip stacks too, and counts the slips drawn in the stack.
- const stackCountHtml = (shown, total) => '<span class="map-count" aria-hidden="true" style="--top:' + (shown - 1) + '">' + total + "</span>";
+ const stackCountHtml = (shown, total) => '<span class="map-count" aria-hidden="true" style="--top:' + (shown - 1) + '">' + formatBadgeCount(total) + "</span>";
  function slipFileBtnHtml(idx) {
   return '<button type="button" class="slip-file-btn" data-file-slip="' + idx + '" title="Open slip in slips file" aria-label="Open slip in slips file">' + svgIcon("pencil") + "</button>";
  }
@@ -33770,6 +34144,33 @@ button.paper:active{scale:.96}</style>
    g.total++; // real matching slips at this place, shown on the badge
    g.items.push({ t, idx, sign: m.sign, amt, desc: m.desc });
   }
+  if (state.streams && state.streams.length) {
+   const totalHubW = STREAM_HUBS.reduce((n, h) => n + h.weight, 0);
+   for (let si = 0; si < state.streams.length; si++) {
+    const st = state.streams[si];
+    const tot = st.totalsInRange(startMs, endMs, calFilter);
+    if (tot.count <= 0) continue;
+    const refDay = new Date(Math.min(endMs, Math.max(startMs, st.startMs))); refDay.setHours(0, 0, 0, 0);
+    const refMs = refDay.getTime();
+    STREAM_HUBS.forEach((hub, hi) => {
+     const hubCount = Math.max(1, Math.round(tot.count * (hub.weight / totalHubW)));
+     const place = findSlipPlace({ note: hub.name }, geo);
+     const key = place.name;
+     if (!groups.has(key)) groups.set(key, { place, items: [], total: 0 });
+     const g = groups.get(key);
+     let added = 0;
+     for (let k = 0; k < 12 && added < 5; k++) {
+      const sl = st.slipAt(refMs, hi * 97 + k * 13);
+      const m = txMeta(sl), cat = slipCategory(m.sign);
+      if (!calFilter[cat]) continue;
+      if (tokens.length && !slipMatchesQuery(sl, m, tokens)) continue;
+      g.items.push({ t: sl, idx: sl.id, sign: m.sign, amt: Math.abs(Number(sl.amount) || 0), desc: m.desc });
+      added++;
+     }
+     if (!tokens.length || added > 0) g.total += tokens.length ? added : hubCount;
+    });
+   }
+  }
   const mapGroups = Array.from(groups.values());
   trimPiles(mapGroups.map(g => g.items), mapGroups.reduce((n, g) => n + g.total, 0)); // same scaling per place as calendar days
   const list = mapGroups.filter(g => g.items.length);
@@ -33799,7 +34200,7 @@ button.paper:active{scale:.96}</style>
    }).join("");
    const realCount = total != null ? total : items.length;
    const placeLabel = place.name + " · " + realCount + " slip" + (realCount === 1 ? "" : "s");
-   return '<div class="map-marker" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" data-place="' + esc(place.name) + '" title="' + esc(placeLabel) + '"><div class="map-stack">' + papers + '</div><span class="map-count">' + realCount + '</span><span class="map-place-label">' + esc(placeLabel) + '</span><span class="map-anchor" aria-hidden="true"></span></div>';
+   return '<div class="map-marker" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" data-place="' + esc(place.name) + '" title="' + esc(placeLabel) + '"><div class="map-stack">' + papers + '</div><span class="map-count">' + formatBadgeCount(realCount) + '</span><span class="map-place-label">' + esc(placeLabel) + '</span><span class="map-anchor" aria-hidden="true"></span></div>';
   }).join("");
   const graticule = mapGraticule(view);
   const viewBox = [view.x, view.y, view.w, view.h].map(n => n.toFixed(2)).join(" ");
@@ -33809,14 +34210,571 @@ button.paper:active{scale:.96}</style>
   updateCalBar(wrap);
   mountCalScene(scene, '<div class="cal-scene map-scene" data-view="map"><div class="cal-board map-board"><div class="map-scroll"><div class="map-paper">' + mapSvg + '<div class="map-marker-layer">' + markerHtml + "</div></div></div>" + zoomHtml + "</div></div>");
  }
+ // ===== Glass Bowl view: 6 ft cube (216 ft^3 = 6.12 m^3) open-top spherical fishbowl =====
+ // ===== Minimal glass bowl view (fishbowl + clickable auto-sized slips) =====
+ // Physical framing: open-top spherical glass fishbowl with flat base whose internal volume equals
+ // a 6 ft cube (216 ft^3 = 6.1164 m^3 = 6.1164e9 mm^3; 7.81 ft wide x 5.35 ft tall).
+ // Packing factor BOWL_PACKING = 0.95 (settled flat slips, 0.1 mm sheet thickness):
+ //   ~10.0M standard 3-in Post-its (76.2 mm); ~1.0B slips at 7.62 mm; ~22.7B at 1.6 mm microfiche (<= 1 px).
+ // Slip size is chosen automatically from the count to render: small personal files (~100-1,000 slips)
+ // render as crisp readable individual slips; Visa-scale streams (~771M-1B/day) scale down to ~1 px or less.
+ const BOWL_VOLUME_M3 = Math.pow(6 * 0.3048, 3);
+ const BOWL_VOLUME_MM3 = BOWL_VOLUME_M3 * 1e9;
+ const BOWL_B = 0.72;
+ const BOWL_T = 0.65;
+ const BOWL_ZONE_BASE = BOWL_B - Math.pow(BOWL_B, 3) / 3;
+ const BOWL_ZONE_TOP = BOWL_T - Math.pow(BOWL_T, 3) / 3;
+ const BOWL_ZONE_SUM = BOWL_ZONE_BASE + BOWL_ZONE_TOP;
+ const BOWL_RADIUS_M = Math.cbrt(BOWL_VOLUME_M3 / (Math.PI * BOWL_ZONE_SUM));
+ const BOWL_HEIGHT_M = (BOWL_B + BOWL_T) * BOWL_RADIUS_M;
+ const BOWL_PACKING = 0.95;
+ const BOWL_THICKNESS_MM = 0.1;
+ const BOWL_MAX_PARTICLES = 360;
+ const BOWL_MAX_INTERACTIVE = 1600;
+ const bowlSlipEffVolMm3 = mm => (mm * mm * BOWL_THICKNESS_MM) / BOWL_PACKING;
+ const bowlFillFraction = (count, mm) => (count * bowlSlipEffVolMm3(mm)) / BOWL_VOLUME_MM3;
+ function bowlFillNormY(frac) {
+  const f = Math.max(0, Math.min(1, frac));
+  if (f <= 0) return -BOWL_B;
+  if (f >= 1) return BOWL_T;
+  const target = f * BOWL_ZONE_SUM - BOWL_ZONE_BASE;
+  let lo = -BOWL_B, hi = BOWL_T;
+  for (let i = 0; i < 24; i++) {
+   const mid = (lo + hi) * 0.5;
+   if (mid - (mid * mid * mid) / 3 < target) lo = mid; else hi = mid;
+  }
+  return (lo + hi) * 0.5;
+ }
+ const bowlSim = {
+  raf: 0, ro: null, lastTs: 0, geom: null, viewKey: "",
+  mode: "static", // "static" | "stream"
+  slipMm: 7.6, slipW: 12, slipH: 8.6, totalCount: 0, liveCount: 0,
+  streamRate: 0, activeStreams: [], streamBaseDayMs: 0, streamEmitAcc: 0,
+  settled: [], hitItems: [], dropElapsed: 0, dropDone: false,
+  particles: [], pHead: 0, pCount: 0,
+  palette: ["#d7f0db", "#f6d4d6", "#f7f6f1"],
+  texCanvas: null, texKey: "", texPat: null
+ };
+ function bowlColorFor(sign, amt) {
+  return txShade(sign, amt) || (sign > 0 ? "#d7f0db" : sign < 0 ? "#f6d4d6" : "#f7f6f1");
+ }
+ function bowlInkFor(sign, amt) {
+  if (sign === 0) return "rgba(44,54,60,0.45)";
+  return shadeIdx(amt) === 3 ? "rgba(255,255,255,0.72)" : (sign > 0 ? "rgba(22,82,42,0.55)" : "rgba(128,28,36,0.55)");
+ }
+ function bowlActiveStreamsForWindow(startMs, endMs) {
+  if (!state || !state.streams || !state.streams.length) return [];
+  return state.streams.filter(st => st.endMs >= startMs && st.startMs <= endMs);
+ }
+ function bowlComputeGeometry(W, H) {
+  const padTop = Math.max(24, H * 0.10);
+  const padBot = Math.max(20, H * 0.06);
+  const availH = Math.max(120, H - padTop - padBot);
+  const availW = Math.max(180, W - 32);
+  const R = Math.min(availH / (BOWL_B + BOWL_T), availW * 0.46);
+  const cx = W * 0.5;
+  const cy = H - padBot - BOWL_B * R;
+  const baseY = cy + BOWL_B * R;
+  const topY = cy - BOWL_T * R;
+  const baseRx = R * Math.sqrt(1 - BOWL_B * BOWL_B);
+  const topRx = R * Math.sqrt(1 - BOWL_T * BOWL_T);
+  const pxPerMm = (R / BOWL_RADIUS_M) / 1000;
+  return { W, H, R, cx, cy, baseY, topY, baseRx, topRx, pxPerMm };
+ }
+ function bowlHalfWidthAtY(g, y) {
+  const ny = (g.cy - y) / g.R;
+  if (ny <= -BOWL_B) return g.baseRx;
+  if (ny >= BOWL_T) return g.topRx;
+  return g.R * Math.sqrt(Math.max(0.02, 1 - ny * ny));
+ }
+ function ensureBowlTexture(ctx, mm, pxPerMm, palette) {
+  const px = Math.max(0.7, mm * (pxPerMm || 0.22));
+  const key = Math.round(px * 10) + "|" + palette.slice(0, 6).join(",");
+  if (bowlSim.texKey === key && bowlSim.texPat) return bowlSim.texPat;
+  const sz = 128;
+  const oc = bowlSim.texCanvas || document.createElement("canvas");
+  oc.width = sz; oc.height = sz;
+  const o = oc.getContext("2d");
+  o.fillStyle = palette[0] || "#d7f0db";
+  o.fillRect(0, 0, sz, sz);
+  const r = rng(hashStr(key) ^ 0x51a7);
+  const w = Math.max(1.0, Math.min(18, px * 1.1));
+  const h = Math.max(0.8, Math.min(13, w * 0.72));
+  const n = Math.min(1800, Math.max(120, Math.round((sz * sz) / Math.max(1.2, w * h * 0.55))));
+  for (let i = 0; i < n; i++) {
+   const x = r() * sz, y = r() * sz;
+   o.save();
+   o.translate(x, y);
+   o.rotate((r() - 0.5) * 0.9);
+   o.fillStyle = palette[Math.floor(r() * palette.length) % palette.length];
+   o.fillRect(-w * 0.5, -h * 0.5, w, h);
+   if (w >= 2.2) { o.strokeStyle = "rgba(30,40,36,0.16)"; o.lineWidth = 0.5; o.strokeRect(-w * 0.5, -h * 0.5, w, h); }
+   o.restore();
+  }
+  bowlSim.texCanvas = oc;
+  bowlSim.texKey = key;
+  bowlSim.texPat = ctx.createPattern(oc, "repeat");
+  return bowlSim.texPat;
+ }
+ function initBowlParticles() {
+  if (bowlSim.particles.length === BOWL_MAX_PARTICLES) return;
+  bowlSim.particles = [];
+  for (let i = 0; i < BOWL_MAX_PARTICLES; i++) {
+   bowlSim.particles.push({ active: false, x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0, color: "#d7f0db", slipKey: "" });
+  }
+ }
+ function spawnBowlStreamParticle(g, st, dayMs, ord) {
+  initBowlParticles();
+  const p = bowlSim.particles[bowlSim.pHead];
+  bowlSim.pHead = (bowlSim.pHead + 1) % BOWL_MAX_PARTICLES;
+  const r = rng((hashStr(st.id) ^ Math.imul(ord, 2654435761)) >>> 0);
+  const spread = g.topRx * 0.78;
+  p.active = true;
+  p.x = g.cx + (r() * 2 - 1) * spread;
+  p.y = Math.max(4, g.topY - 22 - r() * 44);
+  p.vx = (r() - 0.5) * 18;
+  p.vy = 110 + r() * 140;
+  p.rot = (r() - 0.5) * 2.2;
+  p.vr = (r() - 0.5) * 5;
+  const u = r();
+  const sign = u < st.inflowShare ? 1 : u < st.inflowShare + st.neutralShare ? 0 : -1;
+  p.color = bowlColorFor(sign, st.avgAmount);
+  p.slipKey = "s:" + st.id + ":" + dayKey(dayMs) + ":" + ord;
+ }
+ function buildBowlView(g) {
+  const win = calVisibleWindow(), startMs = win[0].getTime(), endMs = win[1].getTime();
+  const streams = bowlActiveStreamsForWindow(startMs, endMs);
+  const vis = visibleSlipOrdered();
+  bowlSim.activeStreams = streams;
+  bowlSim.hitItems = [];
+  bowlSim.settled = [];
+  bowlSim.dropElapsed = 0;
+  bowlSim.dropDone = false;
+  bowlSim.pHead = 0;
+  bowlSim.streamEmitAcc = 0;
+  initBowlParticles();
+  for (let i = 0; i < BOWL_MAX_PARTICLES; i++) bowlSim.particles[i].active = false;
+  if (streams.length) {
+   bowlSim.mode = "stream";
+   const totalRate = streams.reduce((n, st) => n + st.ratePerSecond, 0);
+   const dayTarget = Math.max(1, streams.reduce((n, st) => n + st.ratePerDay, 0));
+   bowlSim.streamRate = totalRate;
+   bowlSim.totalCount = dayTarget;
+   // Auto-size slip physically from the 6 ft cube volume so 1 day of the stream fills ~58% of the bowl
+   const autoMm = Math.sqrt((BOWL_VOLUME_MM3 * 0.58 * BOWL_PACKING) / (dayTarget * BOWL_THICKNESS_MM));
+   bowlSim.slipMm = Math.max(0.8, Math.min(76.2, autoMm));
+   const physPx = bowlSim.slipMm * g.pxPerMm;
+   bowlSim.slipW = Math.max(1.0, Math.min(18, physPx));
+   bowlSim.slipH = Math.max(0.8, bowlSim.slipW * 0.72);
+   const now = Date.now();
+   const primary = streams[0];
+   const inNow = now >= primary.startMs && now <= primary.endMs;
+   const dRef = new Date(inNow ? now : Math.min(endMs, Math.max(startMs, primary.startMs)));
+   dRef.setHours(0, 0, 0, 0);
+   bowlSim.streamBaseDayMs = dRef.getTime();
+   const elapsedTodaySec = inNow ? Math.max(3600, (now - dRef.getTime()) / 1000) : 43200;
+   bowlSim.liveCount = Math.min(dayTarget * 0.85, elapsedTodaySec * totalRate);
+   const pal = [];
+   for (let i = 0; i < 48; i++) {
+    const sl = primary.slipAt(bowlSim.streamBaseDayMs, i * 17);
+    const m = txMeta(sl);
+    pal.push(bowlColorFor(m.sign, Math.abs(Number(sl.amount) || 0)));
+   }
+   bowlSim.palette = pal.length ? pal : ["#f6d4d6", "#d7f0db", "#f7f6f1"];
+   // Pre-seed falling particles so the stream is immediately visible
+   const seedN = Math.min(140, BOWL_MAX_PARTICLES);
+   for (let i = 0; i < seedN; i++) {
+    spawnBowlStreamParticle(g, primary, bowlSim.streamBaseDayMs, Math.floor(bowlSim.liveCount) + i);
+    const p = bowlSim.particles[(bowlSim.pHead - 1 + BOWL_MAX_PARTICLES) % BOWL_MAX_PARTICLES];
+    p.y = g.topY - 20 + (i / seedN) * (g.baseY - g.topY) * 0.65;
+   }
+   return;
+  }
+  bowlSim.mode = "static";
+  bowlSim.streamRate = 0;
+  const N = vis.length;
+  bowlSim.totalCount = N;
+  bowlSim.liveCount = N;
+  if (N === 0) { bowlSim.dropDone = true; return; }
+  // Auto-size slips from the count to render so the bowl fills nicely
+  const bowlAreaPx = Math.PI * g.R * g.R * 0.78;
+  const slipW = Math.max(2.2, Math.min(34, Math.sqrt((bowlAreaPx * 0.65) / N) * 1.15));
+  const slipH = slipW * 0.72;
+  bowlSim.slipW = slipW;
+  bowlSim.slipH = slipH;
+  bowlSim.slipMm = slipW / Math.max(0.05, g.pxPerMm);
+  const pal = [];
+  const stepPal = Math.max(1, Math.floor(N / 60));
+  for (let i = 0; i < N; i += stepPal) {
+   const m = txMeta(vis[i].t);
+   pal.push(bowlColorFor(m.sign, Math.abs(Number(vis[i].t.amount) || 0)));
+  }
+  bowlSim.palette = pal.length ? pal : ["#d7f0db", "#f6d4d6", "#f7f6f1"];
+  // Choose up to BOWL_MAX_INTERACTIVE slips to render individually (all slips for typical personal files)
+  const drawList = N <= BOWL_MAX_INTERACTIVE ? vis : vis.slice(N - BOWL_MAX_INTERACTIVE);
+  const fillFrac = N <= 25 ? Math.max(0.10, N / 60) : Math.min(0.76, 0.24 + 0.52 * Math.min(1, Math.log10(N) / 3.5));
+  const surfNormY = bowlFillNormY(fillFrac);
+  const surfY = g.cy - surfNormY * g.R;
+  const r = rng(hashStr("bowl|" + N + "|" + (vis[0] ? vis[0].t.id : "")));
+  const settled = [];
+  for (let i = 0; i < drawList.length; i++) {
+   const o = drawList[i], m = txMeta(o.t), amt = Math.abs(Number(o.t.amount) || 0);
+   const fracLayer = drawList.length > 1 ? i / (drawList.length - 1) : 0.5;
+   // Distribute bottom-up inside the bowl's curved walls
+   const yRange = Math.max(slipH, g.baseY - surfY - slipH * 0.55);
+   const y = g.baseY - slipH * 0.52 - Math.pow(fracLayer, 0.88) * yRange + (r() - 0.5) * Math.min(10, slipH * 0.5);
+   const clampedY = Math.max(surfY + slipH * 0.35, Math.min(g.baseY - slipH * 0.45, y));
+   const hw = Math.max(slipW * 0.6, bowlHalfWidthAtY(g, clampedY) - slipW * 0.62 - 3);
+   const x = g.cx + (r() * 2 - 1) * hw;
+   const rot = (r() - 0.5) * 0.56;
+   const delay = (i / Math.max(1, drawList.length)) * 0.55;
+   settled.push({
+    idx: o.idx, key: String(o.idx), x, y: clampedY, rot,
+    startX: g.cx + (r() * 2 - 1) * Math.min(hw, g.topRx * 0.72),
+    startY: g.topY - 26 - r() * 40,
+    delay, dur: 0.36 + r() * 0.22,
+    color: bowlColorFor(m.sign, amt), ink: bowlInkFor(m.sign, amt), sign: m.sign
+   });
+  }
+  bowlSim.settled = settled;
+  bowlSim.surfY = surfY;
+  bowlSim.fillFrac = fillFrac;
+ }
+ function clipBowlInterior(ctx, g) {
+  ctx.beginPath();
+  ctx.arc(g.cx, g.cy, g.R - 1.5, Math.PI * 0.5 - Math.acos(BOWL_B), Math.PI * 0.5 + Math.acos(BOWL_B), true);
+  ctx.closePath();
+  ctx.save();
+  ctx.beginPath();
+  const aBotR = Math.asin(BOWL_B), aTopR = -Math.asin(BOWL_T);
+  const aTopL = Math.PI + Math.asin(BOWL_T), aBotL = Math.PI - Math.asin(BOWL_B);
+  ctx.moveTo(g.cx - g.baseRx + 1.5, g.baseY - 1);
+  ctx.arc(g.cx, g.cy, g.R - 1.5, aBotL, aTopL, false);
+  ctx.lineTo(g.cx + g.topRx - 1.5, g.topY);
+  ctx.arc(g.cx, g.cy, g.R - 1.5, aTopR, aBotR, false);
+  ctx.closePath();
+  ctx.restore();
+ }
+ function drawGlassBowlBack(ctx, g) {
+  const aBotR = Math.asin(BOWL_B), aTopR = -Math.asin(BOWL_T);
+  const aTopL = Math.PI + Math.asin(BOWL_T), aBotL = Math.PI - Math.asin(BOWL_B);
+  // Soft shadow under the flat glass base
+  ctx.save();
+  const sh = ctx.createRadialGradient(g.cx, g.baseY + 4, g.baseRx * 0.15, g.cx, g.baseY + 6, g.baseRx * 1.32);
+  sh.addColorStop(0, "rgba(24,36,34,0.20)");
+  sh.addColorStop(0.65, "rgba(24,36,34,0.08)");
+  sh.addColorStop(1, "rgba(24,36,34,0)");
+  ctx.fillStyle = sh;
+  ctx.beginPath();
+  ctx.ellipse(g.cx, g.baseY + 5, g.baseRx * 1.32, Math.max(8, g.R * 0.09), 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Subtle glass interior tint
+  ctx.beginPath();
+  ctx.moveTo(g.cx - g.baseRx, g.baseY);
+  ctx.arc(g.cx, g.cy, g.R, aBotL, aTopL, false);
+  ctx.lineTo(g.cx + g.topRx, g.topY);
+  ctx.arc(g.cx, g.cy, g.R, aTopR, aBotR, false);
+  ctx.closePath();
+  const bg = ctx.createRadialGradient(g.cx - g.R * 0.25, g.cy - g.R * 0.22, g.R * 0.08, g.cx, g.cy, g.R * 1.05);
+  bg.addColorStop(0, "rgba(255,255,255,0.42)");
+  bg.addColorStop(0.65, "rgba(220,238,242,0.16)");
+  bg.addColorStop(1, "rgba(155,192,202,0.24)");
+  ctx.fillStyle = bg;
+  ctx.fill();
+  // Back rim of the open top
+  const rimRy = Math.max(6, g.topRx * 0.13);
+  ctx.beginPath();
+  ctx.ellipse(g.cx, g.topY, g.topRx, rimRy, 0, Math.PI, Math.PI * 2);
+  ctx.strokeStyle = "rgba(96,134,144,0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+ }
+ function drawGlassBowlFront(ctx, g) {
+  const aBotR = Math.asin(BOWL_B), aTopR = -Math.asin(BOWL_T);
+  const aTopL = Math.PI + Math.asin(BOWL_T), aBotL = Math.PI - Math.asin(BOWL_B);
+  const rimRy = Math.max(6, g.topRx * 0.13);
+  ctx.save();
+  // Glass wall stroke
+  ctx.beginPath();
+  ctx.arc(g.cx, g.cy, g.R, aBotL, aTopL, false);
+  ctx.strokeStyle = "rgba(76,118,128,0.48)";
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(g.cx, g.cy, g.R, aTopR, aBotR, false);
+  ctx.stroke();
+  // Flat base line
+  ctx.beginPath();
+  ctx.ellipse(g.cx, g.baseY, g.baseRx, Math.max(4, g.baseRx * 0.08), 0, 0, Math.PI);
+  ctx.strokeStyle = "rgba(76,118,128,0.46)";
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  // Front rim ellipse
+  ctx.beginPath();
+  ctx.ellipse(g.cx, g.topY, g.topRx, rimRy, 0, 0, Math.PI);
+  ctx.strokeStyle = "rgba(84,126,136,0.62)";
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+  // Specular glass highlight arc on left
+  ctx.beginPath();
+  ctx.arc(g.cx, g.cy, g.R * 0.90, Math.PI * 0.72, Math.PI * 1.12, false);
+  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  ctx.lineWidth = Math.max(3, g.R * 0.032);
+  ctx.lineCap = "round";
+  ctx.stroke();
+  // Secondary crisp reflection on right
+  ctx.beginPath();
+  ctx.arc(g.cx, g.cy, g.R * 0.91, -Math.PI * 0.14, Math.PI * 0.16, false);
+  ctx.strokeStyle = "rgba(255,255,255,0.30)";
+  ctx.lineWidth = Math.max(2, g.R * 0.016);
+  ctx.stroke();
+  ctx.restore();
+ }
+ function drawBowlSlipRect(ctx, x, y, w, h, rot, color, ink) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.fillStyle = color;
+  ctx.fillRect(-w * 0.5, -h * 0.5, w, h);
+  if (w >= 4.5) {
+   ctx.strokeStyle = "rgba(28,38,34,0.22)";
+   ctx.lineWidth = 0.7;
+   ctx.strokeRect(-w * 0.5, -h * 0.5, w, h);
+  }
+  if (w >= 11 && ink) {
+   ctx.fillStyle = ink;
+   ctx.fillRect(-w * 0.34, -h * 0.22, w * 0.52, Math.max(1, h * 0.10));
+   ctx.fillRect(-w * 0.34, h * 0.04, w * 0.36, Math.max(1, h * 0.09));
+  }
+  ctx.restore();
+ }
+ function drawBowlScene(ctx, g, dt) {
+  ctx.clearRect(0, 0, g.W, g.H);
+  drawGlassBowlBack(ctx, g);
+  const hitItems = [];
+  if (bowlSim.mode === "stream") {
+   const primary = bowlSim.activeStreams[0];
+   if (dt > 0 && primary) {
+    bowlSim.liveCount += bowlSim.streamRate * dt;
+    bowlSim.streamEmitAcc += Math.min(260, Math.max(18, Math.log10(Math.max(10, bowlSim.streamRate)) * 42)) * dt;
+    const spawnN = Math.min(18, Math.floor(bowlSim.streamEmitAcc));
+    bowlSim.streamEmitAcc -= spawnN;
+    const baseOrd = Math.floor(bowlSim.liveCount);
+    for (let i = 0; i < spawnN; i++) spawnBowlStreamParticle(g, primary, bowlSim.streamBaseDayMs, baseOrd + i);
+   }
+   const frac = Math.min(0.98, bowlFillFraction(bowlSim.liveCount, bowlSim.slipMm));
+   const surfNormY = bowlFillNormY(frac);
+   const surfY = g.cy - surfNormY * g.R;
+   bowlSim.surfY = surfY;
+   bowlSim.fillFrac = frac;
+   // Draw settled microfiche mass inside bowl
+   if (frac > 0.002) {
+    ctx.save();
+    const aBotR = Math.asin(BOWL_B), aTopR = -Math.asin(BOWL_T);
+    const aTopL = Math.PI + Math.asin(BOWL_T), aBotL = Math.PI - Math.asin(BOWL_B);
+    ctx.beginPath();
+    ctx.moveTo(g.cx - g.baseRx + 1.5, g.baseY - 1);
+    ctx.arc(g.cx, g.cy, g.R - 1.5, aBotL, aTopL, false);
+    ctx.lineTo(g.cx + g.topRx - 1.5, g.topY);
+    ctx.arc(g.cx, g.cy, g.R - 1.5, aTopR, aBotR, false);
+    ctx.closePath();
+    ctx.clip();
+    const surfRx = bowlHalfWidthAtY(g, surfY);
+    const surfRy = Math.max(4, surfRx * 0.11);
+    const pat = ensureBowlTexture(ctx, bowlSim.slipMm, g.pxPerMm, bowlSim.palette);
+    ctx.beginPath();
+    ctx.rect(g.cx - g.R - 4, surfY, g.R * 2 + 8, g.baseY - surfY + 6);
+    ctx.fillStyle = pat || "#f2dada";
+    ctx.fill();
+    const shade = ctx.createLinearGradient(g.cx - g.R, 0, g.cx + g.R, 0);
+    shade.addColorStop(0, "rgba(18,32,28,0.24)");
+    shade.addColorStop(0.24, "rgba(255,255,255,0.06)");
+    shade.addColorStop(0.58, "rgba(255,255,255,0)");
+    shade.addColorStop(1, "rgba(18,32,28,0.24)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(g.cx - g.R - 4, surfY, g.R * 2 + 8, g.baseY - surfY + 6);
+    ctx.beginPath();
+    ctx.ellipse(g.cx, surfY, surfRx, surfRy, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pat || "#f2dada";
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.fill();
+    ctx.restore();
+   }
+   // Advance & draw falling stream particles
+   const pw = Math.max(1.0, bowlSim.slipW), ph = Math.max(0.8, bowlSim.slipH);
+   for (let i = 0; i < BOWL_MAX_PARTICLES; i++) {
+    const p = bowlSim.particles[i];
+    if (!p.active) continue;
+    if (dt > 0) {
+     p.vy += 420 * dt;
+     p.x += p.vx * dt;
+     p.y += p.vy * dt;
+     p.rot += p.vr * dt;
+     if (p.y >= surfY) { p.active = false; continue; }
+    }
+    drawBowlSlipRect(ctx, p.x, p.y, pw, ph, p.rot, p.color, null);
+    hitItems.push({ x: p.x, y: p.y, w: Math.max(8, pw), h: Math.max(8, ph), rot: p.rot, key: p.slipKey });
+   }
+  } else if (bowlSim.totalCount > 0) {
+   if (dt > 0 && !bowlSim.dropDone) bowlSim.dropElapsed += dt;
+   // For very large static files (> BOWL_MAX_INTERACTIVE, e.g. Bitcoin 2009), draw the settled bulk layer behind individual slips
+   if (bowlSim.totalCount > BOWL_MAX_INTERACTIVE && bowlSim.surfY != null) {
+    const bulkProgress = Math.min(1, bowlSim.dropElapsed / 0.85);
+    const surfY = g.baseY - (g.baseY - bowlSim.surfY) * bulkProgress;
+    ctx.save();
+    const aBotR = Math.asin(BOWL_B), aTopR = -Math.asin(BOWL_T);
+    const aTopL = Math.PI + Math.asin(BOWL_T), aBotL = Math.PI - Math.asin(BOWL_B);
+    ctx.beginPath();
+    ctx.moveTo(g.cx - g.baseRx + 1.5, g.baseY - 1);
+    ctx.arc(g.cx, g.cy, g.R - 1.5, aBotL, aTopL, false);
+    ctx.lineTo(g.cx + g.topRx - 1.5, g.topY);
+    ctx.arc(g.cx, g.cy, g.R - 1.5, aTopR, aBotR, false);
+    ctx.closePath();
+    ctx.clip();
+    const pat = ensureBowlTexture(ctx, bowlSim.slipMm, g.pxPerMm, bowlSim.palette);
+    ctx.fillStyle = pat || "#d7f0db";
+    ctx.fillRect(g.cx - g.R - 4, surfY, g.R * 2 + 8, g.baseY - surfY + 6);
+    ctx.restore();
+   }
+   let allSettled = true;
+   const w = bowlSim.slipW, h = bowlSim.slipH;
+   for (let i = 0; i < bowlSim.settled.length; i++) {
+    const s = bowlSim.settled[i];
+    const t = Math.max(0, Math.min(1, (bowlSim.dropElapsed - s.delay) / s.dur));
+    if (t < 1) allSettled = false;
+    const ease = 1 - Math.pow(1 - t, 3);
+    const x = s.startX + (s.x - s.startX) * ease;
+    const y = s.startY + (s.y - s.startY) * ease;
+    const rot = s.rot * ease + (1 - ease) * 0.4;
+    drawBowlSlipRect(ctx, x, y, w, h, rot, s.color, s.ink);
+    hitItems.push({ x, y, w: Math.max(8, w), h: Math.max(8, h), rot, key: s.key });
+   }
+   if (allSettled) bowlSim.dropDone = true;
+  }
+  bowlSim.hitItems = hitItems;
+  drawGlassBowlFront(ctx, g);
+ }
+ function bowlHitTest(clientX, clientY) {
+  const canvas = $("#bowl-canvas");
+  const g = bowlSim.geom;
+  if (!canvas || !g) return null;
+  const rect = canvas.getBoundingClientRect();
+  const mx = clientX - rect.left, my = clientY - rect.top;
+  // Reverse order so topmost drawn slip wins
+  const items = bowlSim.hitItems;
+  let best = null, bestDist = 14;
+  for (let i = items.length - 1; i >= 0; i--) {
+   const it = items[i];
+   const dx = mx - it.x, dy = my - it.y;
+   const c = Math.cos(-it.rot), s = Math.sin(-it.rot);
+   const lx = dx * c - dy * s, ly = dx * s + dy * c;
+   if (Math.abs(lx) <= it.w * 0.55 && Math.abs(ly) <= it.h * 0.55) return it.key;
+   const dist = Math.hypot(dx, dy);
+   if (dist < bestDist) { bestDist = dist; best = it.key; }
+  }
+  if (best) return best;
+  // For stream mode (sub-pixel microfiche slips), clicking inside the filled glass pile picks a deterministic slip there
+  if (bowlSim.mode === "stream" && bowlSim.activeStreams.length && bowlSim.surfY != null) {
+   if (my >= bowlSim.surfY - 4 && my <= g.baseY) {
+    const hw = bowlHalfWidthAtY(g, my);
+    if (Math.abs(mx - g.cx) <= hw) {
+     const st = bowlSim.activeStreams[0];
+     const relX = Math.max(0, Math.min(1, (mx - (g.cx - hw)) / Math.max(1, hw * 2)));
+     const relY = Math.max(0, Math.min(1, (g.baseY - my) / Math.max(1, g.baseY - bowlSim.surfY)));
+     const ord = Math.max(0, Math.floor((relY * 0.7 + relX * 0.3) * Math.max(1, Math.floor(bowlSim.liveCount))));
+     const sl = st.slipAt(bowlSim.streamBaseDayMs, ord);
+     return sl.id;
+    }
+   }
+  }
+  return null;
+ }
+ function drawBowl(dt) {
+  const canvas = $("#bowl-canvas");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const W = Math.max(240, Math.round(rect.width)), H = Math.max(260, Math.round(rect.height));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
+  const g = bowlComputeGeometry(W, H);
+  const prevG = bowlSim.geom;
+  bowlSim.geom = g;
+  if (!prevG || Math.abs(prevG.W - W) > 4 || Math.abs(prevG.H - H) > 4) {
+   if (bowlSim.mode === "static" && bowlSim.totalCount > 0 && bowlSim.settled.length) buildBowlView(g);
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  drawBowlScene(ctx, g, dt || 0);
+  ctx.restore();
+ }
+ function stopBowlLoop() {
+  if (bowlSim.raf) { cancelAnimationFrame(bowlSim.raf); bowlSim.raf = 0; }
+  if (bowlSim.ro) { bowlSim.ro.disconnect(); bowlSim.ro = null; }
+  bowlSim.lastTs = 0;
+ }
+ function startBowlLoop() {
+  stopBowlLoop();
+  const canvas = $("#bowl-canvas");
+  if (!canvas) return;
+  if (typeof ResizeObserver !== "undefined") {
+   bowlSim.ro = new ResizeObserver(() => drawBowl(0));
+   bowlSim.ro.observe(canvas.parentElement || canvas);
+  }
+  const tick = ts => {
+   if (calBoardMode !== "bowl" || !$("#bowl-canvas")) { stopBowlLoop(); return; }
+   const dt = bowlSim.lastTs ? Math.min(0.05, Math.max(0, (ts - bowlSim.lastTs) / 1000)) : 0;
+   bowlSim.lastTs = ts;
+   if (!document.hidden) drawBowl(dt);
+   if (bowlSim.mode === "stream" || !bowlSim.dropDone) bowlSim.raf = requestAnimationFrame(tick);
+   else bowlSim.raf = 0;
+  };
+  bowlSim.lastTs = 0;
+  drawBowl(0);
+  if (bowlSim.mode === "stream" || !bowlSim.dropDone) bowlSim.raf = requestAnimationFrame(tick);
+ }
+ function renderBowlChart(wrap, scene) {
+  updateCalBar(wrap);
+  const key = [calRange, calYear, calMonth, calQuery, calFilter.in, calFilter.out, calFilter.neu, state.slips.length, state.streams.length, demoId].join("|");
+  const existing = $(".bowl-scene", scene);
+  if (!existing) {
+   mountCalScene(scene, '<div class="cal-scene bowl-scene" data-view="bowl"><div class="bowl-stage"><canvas id="bowl-canvas" class="bowl-canvas" aria-label="Glass bowl of slips"></canvas></div></div>');
+   const canvas = $("#bowl-canvas", scene);
+   if (canvas) {
+    canvas.addEventListener("click", e => {
+     const hit = bowlHitTest(e.clientX, e.clientY);
+     if (hit != null) { slipDayScope = ""; goHash("#slip/" + encodeURIComponent(hit)); }
+    });
+    canvas.addEventListener("mousemove", e => {
+     canvas.style.cursor = bowlHitTest(e.clientX, e.clientY) != null ? "pointer" : "default";
+    });
+   }
+  }
+  const canvas = $("#bowl-canvas", scene);
+  const rect = canvas ? canvas.getBoundingClientRect() : { width: 800, height: 480 };
+  const g = bowlComputeGeometry(Math.max(240, Math.round(rect.width || 800)), Math.max(260, Math.round(rect.height || 480)));
+  bowlSim.geom = g;
+  if (!existing || bowlSim.viewKey !== key) {
+   bowlSim.viewKey = key;
+   buildBowlView(g);
+  }
+  startBowlLoop();
+ }
  function renderChart() {
   const wrap = $("#chart-wrap");
   if (!wrap) return;
   clampCal();
   syncViewUrl();
   if (calBoardMode !== "map") { keptImportMap = null; renderedMap = null; }
+  if (calBoardMode !== "bowl") stopBowlLoop();
   const { scene } = ensureCalShell(wrap);
   if (calBoardMode === "map") return renderMapChart(wrap, scene);
+  if (calBoardMode === "bowl") return renderBowlChart(wrap, scene);
   if (calRange === "3mo") return renderQuarterChart(wrap, scene);
   if (calRange === "12mo") return renderYearChart(wrap, scene);
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -33977,7 +34935,34 @@ button.paper:active{scale:.96}</style>
    b.style.visibility = top && top.style.visibility === "hidden" ? "hidden" : "";
   });
  }
+ function resolveSlipRef(arg) {
+  const raw = decodeURIComponent(String(arg == null ? "" : arg));
+  if (raw.startsWith("s:")) {
+   const parts = raw.split(":");
+   const st = state && state.streamMap && state.streamMap.get(parts[1]);
+   if (!st) return null;
+   const dk = parts[2] || "", ord = parseInt(parts[3], 10) || 0;
+   const dp = dk.split("-").map(Number);
+   const dayMs = dp.length === 3 ? new Date(dp[0], dp[1] - 1, dp[2], 0, 0, 0, 0).getTime() : st.startMs;
+   return { t: st.slipAt(dayMs, ord), idx: raw, stream: st, dayMs, ord };
+  }
+  const n = parseInt(raw, 10);
+  if (isNaN(n) || !state.slips[n]) return null;
+  return { t: state.slips[n], idx: n, stream: null };
+ }
  function slipStackOrdered(idx) {
+  if (typeof idx === "string" && idx.startsWith("s:")) {
+   const ref = resolveSlipRef(idx);
+   if (!ref || !ref.stream) return [];
+   const st = ref.stream, total = Math.max(1, st.dayCount(ref.dayMs));
+   const win = [];
+   const startOrd = Math.max(0, ref.ord - 25);
+   const endOrd = Math.min(total - 1, startOrd + 49);
+   for (let o = startOrd; o <= endOrd; o++) { const sl = st.slipAt(ref.dayMs, o); win.push({ t: sl, idx: sl.id }); }
+   win.virtualTotal = total;
+   win.virtualOffset = startOrd;
+   return win;
+  }
   const vis = visibleSlipOrdered();
   const base = vis.some(o => o.idx === idx) ? vis : slipOrdered();
   if (!slipDayScope || calFiltersActive()) return boardStackOrder(base);
@@ -34000,7 +34985,7 @@ button.paper:active{scale:.96}</style>
   if (prev) { prev.disabled = dis; prev.setAttribute("aria-disabled", String(dis)); }
   if (next) { next.disabled = dis; next.setAttribute("aria-disabled", String(dis)); }
   const cnt = $("#detail-body .hw-stack-count");
-  if (cnt) cnt.textContent = (pos + 1) + " of " + len;
+  if (cnt) cnt.textContent = (pos + 1).toLocaleString("en-US") + " of " + len.toLocaleString("en-US");
   const fb = $("#detail-body .slip-file-btn");
   if (fb && idx != null) fb.setAttribute("data-file-slip", String(idx));
  }
@@ -34012,7 +34997,7 @@ button.paper:active{scale:.96}</style>
   const tags = slipTagList(t.tags);
   const tagRow = '<div class="hw-row hw-tags-row"><span class="hw-k">tags</span><span class="tag-list hw-tag-list">' + tags.map(tg => '<span class="tag-pill hw-tag-pill">' + esc(tg) + '</span>').join("") + '</span></div>';
   let tagsShown = false;
-  const src = fullLog()[Number(String(t.id || "").slice(1)) - 1];
+  const src = t._streamTx || t._rawTx || fullLog()[Number(String(t.id || "").slice(1)) - 1];
   const raw = src ? serializeTx(src) : "";
   const html = raw ? raw.split("\n").filter(Boolean).map((line, i) => {
    const sp = line.indexOf(" ");
@@ -34082,8 +35067,9 @@ button.paper:active{scale:.96}</style>
  let hwStackEls = [], hwBusy = null, hwThrownEls = [], slipClosing = null;
  function hwFinishPending() { if (hwBusy) { const f = hwBusy; hwBusy = null; f(); } }
  function openSlipDetail(arg) {
-  const idx = parseInt(arg, 10), t = state.slips[idx];
-  if (!t) return closeModals();
+  const ref = resolveSlipRef(arg);
+  if (!ref) return closeModals();
+  const idx = ref.idx, t = ref.t;
   slipFlipDir = 0;
   const quiet = slipNoAnim; slipNoAnim = false;
   const modal = $("#modal-detail");
@@ -34092,7 +35078,9 @@ button.paper:active{scale:.96}</style>
   const ordered = slipStackOrdered(idx), pos = ordered.findIndex(o => o.idx === idx);
   const navDis = ordered.length <= 1 ? ' disabled aria-disabled="true"' : "";
   $("#detail-title").textContent = "Slip";
-  $("#detail-body").innerHTML = '<div class="hw-viewer"><button type="button" class="hw-nav-btn hw-prev" data-action="slip-prev" title="Previous slip (←)" aria-label="Previous slip"' + navDis + '>←</button><div class="hw-stack" data-slip="' + idx + '"><div class="hw-stack-head"><span class="hw-stack-count" aria-live="polite">' + (pos + 1) + " of " + ordered.length + '</span>' + slipFileBtnHtml(idx) + '</div></div><div class="hw-nav-side"><button type="button" class="hw-nav-btn hw-next" data-action="slip-next" title="Next slip (→)" aria-label="Next slip"' + navDis + '>→</button></div></div>';
+  const dispPos = (ordered.virtualOffset || 0) + pos + 1, dispLen = ordered.virtualTotal || ordered.length;
+  const editBtn = typeof idx === "number" && !(t && t.importedFrom) ? slipFileBtnHtml(idx) : "";
+  $("#detail-body").innerHTML = '<div class="hw-viewer"><button type="button" class="hw-nav-btn hw-prev" data-action="slip-prev" title="Previous slip (←)" aria-label="Previous slip"' + navDis + '>←</button><div class="hw-stack" data-slip="' + esc(String(idx)) + '"><div class="hw-stack-head"><span class="hw-stack-count" aria-live="polite">' + dispPos.toLocaleString("en-US") + " of " + dispLen.toLocaleString("en-US") + '</span>' + editBtn + '</div></div><div class="hw-nav-side"><button type="button" class="hw-nav-btn hw-next" data-action="slip-next" title="Next slip (→)" aria-label="Next slip"' + navDis + '>→</button></div></div>';
   const stack = $("#detail-body .hw-stack");
   hwStackEls = [];
   const shown = Math.min(ordered.length, Math.max(HW_SLOTS, SLIP_VIEW_WINDOW));
@@ -34121,11 +35109,11 @@ button.paper:active{scale:.96}</style>
   hwFinishPending();
   const slot = hwStackEls.indexOf(targetEl);
   if (slot <= 0) return;
-  const curIdx = parseInt(view.arg, 10);
+  const curIdx = String(view.arg).startsWith("s:") ? view.arg : parseInt(view.arg, 10);
   const ordered = slipStackOrdered(curIdx);
   const n = ordered.length;
   const pos = ordered.findIndex(o => o.idx === curIdx);
-  const targetIdx = parseInt(targetEl.dataset.idx, 10);
+  const targetIdx = String(targetEl.dataset.idx || "").startsWith("s:") ? targetEl.dataset.idx : parseInt(targetEl.dataset.idx, 10);
   const tpos = ordered.findIndex(o => o.idx === targetIdx);
   if (pos < 0 || tpos < 0 || n < 2) return;
   const forward = (tpos - pos + n) % n, backward = (pos - tpos + n) % n;
@@ -34143,12 +35131,12 @@ button.paper:active{scale:.96}</style>
  }
  const STACK_WALK_STEP_MS = 75; // cadence between rapid arrow steps when walking to a clicked slip
  function stepSlip(delta) {
-  if (slipClosing || !view || view.key !== "slip" || !state.slips.length) return;
+  if (slipClosing || !view || view.key !== "slip" || (!state.slips.length && !(state.streams && state.streams.length))) return;
   if (!stackWalkInternal) cancelStackWalk();
   hwFinishPending();
   const stack = $("#detail-body .hw-stack");
   if (!stack || !hwStackEls.length) return;
-  const curIdx = parseInt(view.arg, 10);
+  const curIdx = String(view.arg).startsWith("s:") ? view.arg : parseInt(view.arg, 10);
   const ordered = slipStackOrdered(curIdx);
   const n = ordered.length;
   const pos = ordered.findIndex(o => o.idx === curIdx);
@@ -34156,7 +35144,7 @@ button.paper:active{scale:.96}</style>
   const nextPos = (pos + delta + n) % n;
   const nextIdx = ordered[nextPos].idx;
   view = { path: "slip", arg: String(nextIdx), key: "slip" };
-  updateSlipNav(nextPos, n, nextIdx);
+  updateSlipNav((ordered.virtualOffset || 0) + nextPos, ordered.virtualTotal || n, nextIdx);
   syncUrl();
   stack.dataset.slip = String(nextIdx);
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35067,7 +36055,7 @@ button.paper:active{scale:.96}</style>
    return msg;
   }
  }
- const VALID_COMMANDS = new Set(["createFile", "setName", "setState", "createAccount", "changeAccountOrder", "updateAccount", "closeAccount", "addLink", "removeLink", "addTag", "removeTag", "deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive", "approveRequest", "declineRequest", "appraise"]);
+ const VALID_COMMANDS = new Set(["createFile", "setName", "setState", "createAccount", "changeAccountOrder", "updateAccount", "closeAccount", "addLink", "removeLink", "addTag", "removeTag", "importSlips", "importStream", "deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive", "approveRequest", "declineRequest", "appraise"]);
  const AMOUNT_COMMANDS = new Set(["deposit", "transfer", "pay", "borrow", "lend", "billDue", "incomeExpected", "request", "receive"]);
  const BINARY_EXT_RE = /\.(mp4|mov|m4v|mkv|avi|webm|wmv|flv|mp3|wav|m4a|flac|ogg|png|jpe?g|gif|webp|heic|svg|bmp|ico|pdf|zip|gz|tar|dmg|pkg|exe|app|docx?|xlsx?|pptx?)$/i;
  const MAX_TX_FILE_BYTES = 50 * 1024 * 1024;
@@ -35317,8 +36305,10 @@ button.paper:active{scale:.96}</style>
   // Imports no longer open a modal, so keep going even if an account/detail modal is open.
   runDropQueue();
  }
- function handleDroppedFiles(files) {
-  dropQueue.push(...Array.from(files || []));
+ async function handleDroppedFiles(files) {
+  const list = Array.from(files || []);
+  await Promise.all(list.map(f => (f && f.name && /\.(scroll|slips|txt)$/i.test(f.name) && f.size <= MAX_TX_FILE_BYTES) ? f.text().then(txt => registerDroppedFileText(f.name, txt)).catch(() => {}) : Promise.resolve()));
+  dropQueue.push(...list);
   if (dropBusy) return;
   dropBusy = true;
   runDropQueue();
@@ -36277,7 +37267,7 @@ button.paper:active{scale:.96}</style>
   return { view, log: log.join("&") };
  }
  function applyViewParams(v) {
-  if (v.board === "map" || v.board === "calendar") calBoardMode = v.board;
+  if (v.board === "map" || v.board === "calendar" || v.board === "bowl") calBoardMode = v.board;
   if (CAL_RANGES.includes(v.range)) calRange = v.range;
   const m = /^(\d{4})-(\d{1,2})$/.exec(v.month || "");
   if (m && +m[2] >= 1 && +m[2] <= 12) { calYear = +m[1]; calMonth = +m[2] - 1; }
@@ -36368,6 +37358,7 @@ button.paper:active{scale:.96}</style>
  boot();
  // Expose a tiny API so a backend can be added later without touching the UI.
  window.Slips = { get state() { return state; }, get log() { return logToText(fullLog()); }, parseLog, replay, render };
-})();</script>
+})();
+</script>
 </body>
 </html>

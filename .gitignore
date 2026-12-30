@@ -8,3 +8,4 @@
 .*
 opencode.json
 ignore
+!slipsApp.js

@@ -54,6 +54,11 @@ slipTagAtom
  regex ^[A-Za-z0-9_-]+$
  paint constant
 
+slipStreamTypeAtom
+ description Supported stream generator types for importStream.
+ enum virtual
+ paint constant
+
 // =========================================================================
 // Positional header measures (above the "." separator)
 // =========================================================================
@@ -321,6 +326,130 @@ removeLinkParser
  float sortIndex 30
  example
   removeLink personal.checking brokerage.margin
+
+importSlipsParser
+ cue importSlips
+ description Import another Slips file into this ledger (merged read-only with provenance; cycles and missing files warn cleanly).
+ extends abstractStringMeasureParser
+ float sortIndex 31
+ example
+  importSlips examples/carpenter.scroll
+
+importStreamParser
+ cue importStream
+ description Import a live or virtual slip stream into this ledger, configured by stream fields below.
+ extends abstractStringMeasureParser
+ float sortIndex 32
+ example
+  importStream visa-fy2026
+
+// =========================================================================
+// Stream configuration fields (used below "." on importStream blocks)
+// =========================================================================
+
+streamTypeParser
+ cue type
+ description Stream generator type (defaults to "virtual").
+ extends abstractEnumMeasureParser
+ atoms measureNameAtom slipStreamTypeAtom
+ float sortIndex 33
+ example
+  type virtual
+
+ratePerDayParser
+ cue ratePerDay
+ description Average number of slips emitted per day by an imported stream.
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 34
+ example
+  ratePerDay 771000000
+
+ratePerSecondParser
+ cue ratePerSecond
+ description Average number of slips emitted per second by an imported stream (overrides ratePerDay if both are set).
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 35
+ example
+  ratePerSecond 8924
+
+seedParser
+ cue seed
+ description Deterministic seed for a virtual stream so the same file always generates the same slips.
+ extends abstractStringMeasureParser
+ float sortIndex 36
+ example
+  seed visa-2026
+
+streamStartParser
+ cue start
+ description Start date/time of a stream window (ISO date or human date).
+ extends abstractStringMeasureParser
+ float sortIndex 37
+ example
+  start 2026-01-01
+
+streamEndParser
+ cue end
+ description End date/time of a stream window (ISO date or human date).
+ extends abstractStringMeasureParser
+ float sortIndex 38
+ example
+  end 2026-12-31
+
+avgAmountParser
+ cue avgAmount
+ description Mean transaction amount for a virtual stream.
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 39
+ example
+  avgAmount 54
+
+minAmountParser
+ cue minAmount
+ description Minimum transaction amount for a virtual stream.
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 40
+ example
+  minAmount 1.25
+
+maxAmountParser
+ cue maxAmount
+ description Maximum transaction amount for a virtual stream.
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 41
+ example
+  maxAmount 4500
+
+merchantsParser
+ cue merchants
+ description Comma-separated merchant or category mix for a virtual stream, with optional ":weight" shares (e.g. "Grocery:22, Dining:18, Retail:16").
+ extends abstractStringMeasureParser
+ float sortIndex 42
+ example
+  merchants Grocery:22, Dining:18, Retail:16
+
+inflowShareParser
+ cue inflowShare
+ description Fraction (0 to 1) of generated stream slips that are inflows/credits.
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 43
+ example
+  inflowShare 0.05
+
+neutralShareParser
+ cue neutralShare
+ description Fraction (0 to 1) of generated stream slips that are neutral transfers/settlements.
+ extends abstractStringMeasureParser
+ atoms measureNameAtom slipAmountAtom
+ float sortIndex 44
+ example
+  neutralShare 0.03
 
 // =========================================================================
 // Build helper used by readme.scroll
