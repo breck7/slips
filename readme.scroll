@@ -2,7 +2,7 @@ import slips.parsers
 permalink index.html
 buildHtml
 title Slips - organized finances. Works offline.
-description Slips is an open source system for all your finances that doesn't require a computer.
+description Slips is a bookkeeping system that works the same online as offline.
 canonicalUrl https://slips.breck.lol/
 openGraphImage https://slips.breck.lol/og.png
 editUrl https://github.com/breck7/slips/blob/main/readme.scroll
