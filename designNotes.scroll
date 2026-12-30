@@ -259,7 +259,7 @@ Standard fields (below '.'):
 - to <accountId>: Destination account ID.
 - account <accountId>: Target account ID (alternate to from/to on deposits, appraisals, or request approvals).
 - for <text> (or note <text>): Memo describing why the transaction happened.
-- currency <code (slipCurrencyAtom enum)>: USD, EUR, GBP, CAD, AUD, JPY, CHF, BTC, ETH, USDC, BRECK, Cash. Defaults to USD.
+- currency <code (slipCurrencyAtom enum)>: USD, EUR, GBP, CAD, AUD, JPY, CHF, BTC, ETH, SOL, USDC, BRECK, Cash. Defaults to USD.
 - number <text>, icon <atom>, url <url>: Optional account metadata on createAccount/updateAccount.
 - tags <tag1> <tag2> ... (slipsTagsParser, cue 'tags'): Space-separated tags (commas also accepted). On createAccount/updateAccount it sets the account's tags; on an ordinary transaction slip (paid, deposit, transferred, ...) it labels that slip. The parser is named slipsTagsParser so it does not clash with Scroll's built-in scrollTagsParser, which also uses the cue 'tags'. Slip tags show on the slip in the viewer and are matched by the board search and the slips-file search. Example:
 

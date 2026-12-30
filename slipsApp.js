@@ -909,7 +909,8 @@
   { id: "bankOfBreck", label: "Bank of Breck", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
   { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." },
   { id: "bitcoin2009", label: "Bitcoin 2009", desc: "The first year of Bitcoin: all 32,490 mined blocks and the 219 transactions between people, from real chain data.", lazy: "examples/bitcoin2009.js" },
-  { id: "visa", label: "Visa (stream)", desc: "Visa global card network (~771M slips/day, ~8,924/sec), generated lazily from an importStream block." }
+  { id: "visa", label: "Visa (stream)", desc: "Visa global card network (~771M slips/day, ~8,924/sec), generated lazily from an importStream block." },
+  { id: "solana", label: "Solana (stream)", desc: "Solana blockchain (~168M slips/day, ~1,944/sec) in SOL, generated lazily from an importStream block." }
  ];
  const DEFAULT_DEMO = "youngProfessional";
  let demoId = DEFAULT_DEMO; // which demo the seed comes from
@@ -1173,17 +1174,53 @@
   const grid = $("#accounts-grid");
   if (!grid) return;
   const cs = getComputedStyle(grid);
-  const min = parseFloat(cs.getPropertyValue("--acct-min")) || 98;
-  const gap = parseFloat(cs.getPropertyValue("--acct-gap")) || 8;
+  const min = parseFloat(cs.getPropertyValue("--acct-min")) || 88;
+  const gap = parseFloat(cs.getPropertyValue("--acct-gap")) || 5;
   const inner = Math.max(0, grid.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
-  const cols = Math.max(1, Math.floor((inner + gap) / (min + gap)));
-  grid.style.setProperty("--acct-cols", cols);
-  const limit = cols * 2;
-  Array.from(grid.children).forEach((el, i) => el.classList.toggle("picto-sm", i >= limit));
+  const kids = Array.from(grid.children), n = kids.length;
+  const colsFor = w => Math.max(1, Math.floor((inner + gap) / (w + gap)));
+  // Give the accounts about 30% of the window, always enough for at least two full rows.
+  const budget = Math.max(120, Math.min(240, Math.round(window.innerHeight * 0.3)));
+  const levels = [
+   { w: min, h: 44 },
+   { w: Math.min(min, inner < 600 ? 58 : 72), h: 40 },
+   { w: Math.min(min, 52), h: 36 }
+  ];
+  const candidates = levels.map((l, i) => {
+   const cols = colsFor(l.w);
+   const maxRows = Math.max(2, Math.floor((budget - 4 + gap) / (l.h + gap)));
+   return { cols, h: l.h, rows: Math.max(2, Math.min(maxRows, Math.ceil(n / cols))), dense: i > 0, capacity: cols * maxRows };
+  });
+  // Prefer two rows, then three, while the envelopes stay readable. Beyond that, shrink further and cap.
+  const chosen = candidates.find(c => n <= c.cols * 2)
+   || candidates.find(c => n <= c.cols * 3)
+   || candidates.find(c => n <= c.capacity)
+   || candidates[candidates.length - 1];
+  // Spread fewer tiles across the width so their labels have more room, keeping the same number of rows.
+  const actualRows = Math.ceil(n / chosen.cols);
+  if (n <= chosen.capacity && actualRows >= 2) chosen.cols = Math.ceil(n / actualRows);
+  grid.style.setProperty("--acct-cols", chosen.cols);
+  grid.style.setProperty("--acct-h", chosen.h + "px");
+  const height = (chosen.rows * chosen.h + (chosen.rows - 1) * gap + 4) + "px";
+  grid.style.height = height;
+  grid.style.minHeight = height;
+  kids.forEach((el, i) => {
+   el.classList.remove("picto-sm");
+   el.classList.toggle("acct-dense", chosen.dense);
+   const hide = n > chosen.capacity && i >= chosen.capacity - 1 && !el.classList.contains("picto-add");
+   el.classList.toggle("acct-overflow", hide);
+  });
+  const add = kids.find(el => el.classList.contains("picto-add"));
+  if (add) {
+   const hidden = Math.max(0, n - chosen.capacity);
+   const label = hidden ? "Create account (a) · " + hidden + " more accounts not shown" : "Create account (a)";
+   add.title = label;
+   add.setAttribute("aria-label", label);
+  }
   if (!acctResizeObserved) {
    acctResizeObserved = true;
    if (window.ResizeObserver) new ResizeObserver(updateAccountSizes).observe(grid);
-   else window.addEventListener("resize", updateAccountSizes);
+   window.addEventListener("resize", updateAccountSizes);
   }
  }
  function renderAccounts() {
@@ -1197,9 +1234,8 @@
    const tip = addr + " · " + a.currency;
    const count = slipCounts.get(addr.toLowerCase()) || 0;
    return '<a class="picto-box" href="#account/' + addr + '" title="' + esc(tip) + '" data-icon="' + ico + '" draggable="false" data-drag-kind="account" data-drag-id="' + esc(addr) + '" data-drag-label="' + esc(a.id) + '">' +
-    '<span class="picto-ico">' + svgIcon(ico) + '</span>' +
     '<span class="picto-id">' + esc(a.id) + '</span>' +
-    '<span class="picto-bal-row"><span class="picto-bal">' + esc(envelopeMoney(a.balance, a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
+    '<span class="picto-bal-row"><span class="picto-ico">' + svgIcon(ico) + '</span><span class="picto-bal">' + esc(envelopeMoney(a.balance, a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
     "</a>";
   });
   boxes.push('<a class="picto-box picto-add" href="#new-account" title="Create account (a)" aria-label="Create account"><span class="picto-ico">' + svgIcon("plus") + '</span></a>');
@@ -1275,7 +1311,7 @@
  let calPapers = [];
  const CAL_RANGES = ["1mo", "3mo", "12mo"];
  const _nowInit = new Date();
- let calRange = "1mo", calBoardMode = "calendar", calYear = _nowInit.getFullYear(), calMonth = _nowInit.getMonth(), calZoomAnim = "", calSlideDir = 0, calQuery = "";
+ let calRange = "1mo", calBoardMode = "bowl", calYear = _nowInit.getFullYear(), calMonth = _nowInit.getMonth(), calZoomAnim = "", calSlideDir = 0, calQuery = "";
  const calFilter = { in: true, out: true, neu: true };
  const calFilterNames = { in: "Inslips", out: "Outslips", neu: "Neutral slips" };
  const calFilterLabel = cat => (calFilter[cat] ? "Hide " : "Show ") + calFilterNames[cat];
@@ -1335,7 +1371,7 @@
   calSlideDir = 0;
   renderChart();
  }
- const BOARD_MODES = ["calendar", "map", "bowl"];
+ const BOARD_MODES = ["bowl", "calendar", "map"];
  function setCalBoardMode(next) {
   if (!BOARD_MODES.includes(next) || calBoardMode === next) return;
   const prevIdx = BOARD_MODES.indexOf(calBoardMode), nextIdx = BOARD_MODES.indexOf(next);
@@ -1376,14 +1412,13 @@
   calSlideDir = 0;
   renderChart();
  }
- // "See slips" on an account: close the account modal, filter the calendar to that account, and zoom to fit all its slips.
+ // "See slips" on an account: close the account modal, filter the current board to that account, and zoom to fit all its slips.
  function showAccountSlips(addr) {
   const q = String(addr || "").trim();
   if (!q) return;
   closeAndClear();
   keptImportCal = "";
   keptImportMap = null;
-  calBoardMode = "calendar";
   calQuery = q;
   const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = state.slips.filter(t => { const m = txMeta(t); return calFilter[slipCategory(m.sign)] && slipMatchesQuery(t, m, tokens); });
@@ -1421,7 +1456,7 @@
   if (!bar || !scene) {
    const pills = CAL_RANGES.map(r => '<button type="button" class="' + (calRange === r ? "on" : "") + '" data-action="cal-range" data-range="' + r + '" aria-pressed="' + (calRange === r) + '">' + r + "</button>").join("");
    const viewBtn = (mode, icon, label) => '<button type="button" class="' + (calBoardMode === mode ? "on" : "") + '" data-action="cal-board-mode" data-mode="' + mode + '" aria-pressed="' + (calBoardMode === mode) + '" title="' + label + '" aria-label="' + label + '">' + svgIcon(icon) + "</button>";
-   const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + viewBtn("bowl", "bowl", "Glass bowl") + "</div>";
+   const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("bowl", "bowl", "Glass bowl") + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + "</div>";
    const fltBtn = (cat, cls) => { const label = calFilterLabel(cat); return '<button type="button" class="cal-flt ' + cls + (calFilter[cat] ? " on" : " off") + '" data-action="cal-filter" data-filter="' + cat + '" aria-pressed="' + calFilter[cat] + '" title="' + label + '" aria-label="' + label + '"><span class="flt-slip"></span></button>'; };
    const searchHtml = '<div class="cal-search-wrap"><svg class="cal-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="cal-search" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search slips" value="' + esc(calQuery) + '"><button type="button" id="cal-search-clear" class="cal-search-clear' + (calQuery ? " show" : "") + '" data-action="cal-search-clear" aria-label="Clear search" title="Clear">×</button></div>';
    wrap.innerHTML = '<div id="cal-bar-slot"><div class="cal-bar"><div class="cal-bar-right">' + searchHtml + '<div class="cal-filters" role="group" aria-label="Filter slips">' + fltBtn("in", "flt-in") + fltBtn("out", "flt-out") + fltBtn("neu", "flt-neu") + '</div><div class="range-pills" role="group" aria-label="Calendar range">' + pills + '</div>' + boardToggle + '</div></div></div><div id="cal-scene-slot"></div>';
@@ -4943,7 +4978,7 @@
  document.addEventListener("input", e => cleanIdInput(e.target));
  document.addEventListener("paste", e => { if (idBadRe(e.target)) setTimeout(() => cleanIdInput(e.target), 0); });
  // ===== View URL state: visual settings live in the query string so refresh / shared links restore the same view =====
- // board=map (calendar is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
+ // board=calendar|map (bowl is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
  // zoom=country|state|city (map zoom), hide=in,out,neu (hidden slip categories), q=search text,
  // maxAccounts=N|all (default 100), maxSlips=N|all (default 1000), maxSlipsPerDay=N|all (optional fixed per-pile cap; default automatic).
  // Defaults are left out, so the default view keeps a clean URL. The slips log itself never goes in the URL.
@@ -4988,7 +5023,7 @@
  function viewQuery() {
   const parts = [];
   const add = (k, val) => parts.push(k + "=" + encodeURIComponent(val));
-  if (calBoardMode !== "calendar") add("board", calBoardMode);
+  if (calBoardMode !== "bowl") add("board", calBoardMode);
   if (calRange !== "1mo") add("range", calRange);
   const now = new Date();
   if (calYear !== now.getFullYear() || calMonth !== now.getMonth()) add("month", ymParam(calYear, calMonth));

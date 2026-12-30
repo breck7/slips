@@ -26,7 +26,7 @@ slipVerbAtom
 
 slipCurrencyAtom
  description Supported account currency codes (fiat, crypto, and Breckchain native brecks).
- enum USD EUR GBP CAD AUD JPY CHF BTC ETH USDC BRECK Cash
+ enum USD EUR GBP CAD AUD JPY CHF BTC ETH SOL USDC BRECK Cash
  paint constant
 
 slipStateAtom

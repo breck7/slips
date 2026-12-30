@@ -30111,6 +30111,76 @@ neutralShare 0.03
 merchants Grocery:22, Dining & Coffee:18, Retail:16, Online Shopping:13, Fuel & Transit:11, Utilities & Bills:8, Travel & Hotels:5, Healthcare:4, Entertainment:3
 tags visa card-network
 </script>
+<script type="text/plain" id="examples/solana">// Narrative Accounting: Solana blockchain transaction stream (2026 scale).
+// Uses the Solana estimate in businesses.scroll: ~168 million slips per day (~1,944 per second),
+// ~200 million accounts and ~50 million holders.
+// Rather than materializing hundreds of millions of slip blocks on disk, this file declares
+// Solana's network and validator accounts and attaches a deterministic virtual stream that generates
+// illustrative SOL transactions lazily on demand. Amounts and category shares are illustrative.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00am UTC
+createFile solana
+
+I
+updated
+slips
+.
+on 1/1/26 12:01am UTC
+setName Solana
+
+I
+updated
+slips
+.
+on 1/1/26 12:02am UTC
+createAccount solana.network
+currency SOL
+url https://solana.com
+tags network blockchain crypto
+
+I
+updated
+slips
+.
+on 1/1/26 12:03am UTC
+createAccount solana.validators
+currency SOL
+url https://solana.com
+tags validators staking crypto
+
+I
+updated
+slips
+.
+on 1/1/26 12:04am UTC
+addLink solana.network solana.validators
+
+I
+updated
+slips
+.
+on 1/1/26 12:05am UTC
+importStream solana-2026
+type virtual
+ratePerDay 168000000
+seed solana-2026
+currency SOL
+from solana.network
+to solana.validators
+start 2026-01-01
+end 2026-12-31
+avgAmount 1.5
+minAmount 0.01
+maxAmount 500
+inflowShare 0.08
+neutralShare 0.20
+merchants Validator votes:40, DEX swaps:24, Token transfers:14, Memecoins:10, NFTs:5, Staking:4, Validator fees:3
+tags solana blockchain
+</script>
 <script type="text/plain" id="geo">// Geography for the Slips map board.
 // Equirectangular projection: x = lon + 180, y = 92 - lat; viewBox 0 12 360 145.
 viewBox 0 12 360 145
@@ -31337,7 +31407,7 @@ p{margin:0}
 /* ===== main above-the-fold stage ===== */
 main.stage{flex:1;min-height:0;display:grid;grid-template-rows:auto auto;align-content:start;gap:18px;padding:14px 0}
 /* ===== accounts pictograph grid ===== */
-.accounts-grid{--acct-min:98px;--acct-gap:8px;display:grid;grid-template-columns:repeat(calc(var(--acct-cols,4)*2),minmax(0,1fr));grid-auto-rows:37px;gap:var(--acct-gap);align-content:start;overflow:auto;min-height:calc(74px + var(--acct-gap));padding:2px}
+.accounts-grid{--acct-min:88px;--acct-gap:5px;--acct-h:48px;display:grid;grid-template-columns:repeat(var(--acct-cols,4),minmax(0,1fr));grid-auto-rows:var(--acct-h);gap:var(--acct-gap);align-content:start;overflow:hidden;min-height:calc(var(--acct-h)*2 + var(--acct-gap) + 4px);padding:2px}
 .picto-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px 8px;min-height:76px;grid-column:span 2;grid-row:span 2;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:border-color .14s,transform .12s}
 .picto-box:hover{border-color:var(--line-2);transform:translateY(-1px)}
 .picto-ico{width:24px;height:24px;display:grid;place-items:center;color:var(--icon)}
@@ -31545,6 +31615,21 @@ html[data-theme="wood"] .picto-box:not(.picto-add) .picto-id{color:#2b1c0e;text-
 html[data-theme="wood"] .picto-box:not(.picto-add) .picto-bal{color:#5b4026;text-shadow:0 1px 0 rgba(255,247,220,.25)}
 html[data-theme="wood"] .picto-box:not(.picto-add):hover{border-color:rgba(106,70,28,.82);box-shadow:inset 0 1px 0 rgba(255,251,236,.78),inset 1px 0 0 rgba(255,247,222,.38),inset 0 -1px 0 rgba(102,66,24,.25),inset -1px 0 0 rgba(102,66,24,.16),0 2px 2px rgba(56,34,10,.22),0 10px 16px -8px rgba(56,34,10,.48),0 16px 24px -16px rgba(56,34,10,.36)}
 html[data-theme="wood"] .picto-box.picto-sm:not(.picto-add){border-radius:2px;padding:4px 3px 1px}
+.accounts-grid a.picto-box,.sort-float.picto-box,.flip-front>.picto-box,.flip-back>.picto-box,.flip-back-face>.picto-box{grid-column:auto;grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:2px;padding:6px 4px 2px;min-height:0;text-align:center}
+#accounts-grid a.picto-box:not(.picto-add),.sort-float.picto-box,.flip-front>.picto-box,.flip-back>.picto-box{padding:6px 4px 2px}
+.accounts-grid .picto-ico,.sort-float .picto-ico,.flip-front>.picto-box .picto-ico,.flip-back>.picto-box .picto-ico{width:12px;height:12px;flex:none;align-self:center}
+.accounts-grid .picto-ico svg,.sort-float .picto-ico svg,.flip-front>.picto-box .picto-ico svg,.flip-back>.picto-box .picto-ico svg{width:12px;height:12px}
+.accounts-grid a.picto-box.picto-add{display:flex}
+.accounts-grid a.picto-box.picto-add .picto-ico{display:grid;width:16px;height:16px}
+.accounts-grid a.picto-box.picto-add .picto-ico svg{width:16px;height:16px}
+.accounts-grid .picto-id,.sort-float .picto-id,.flip-front>.picto-box .picto-id,.flip-back>.picto-box .picto-id{font-size:11px;line-height:1.15}
+.accounts-grid .picto-bal-row,.sort-float .picto-bal-row,.flip-front>.picto-box .picto-bal-row,.flip-back>.picto-box .picto-bal-row{gap:3px;overflow:hidden}
+.accounts-grid .picto-bal,.accounts-grid .picto-count,.sort-float .picto-bal,.sort-float .picto-count{font-size:10px;line-height:1.15}
+.accounts-grid .acct-dense .picto-id{font-size:10px}
+.accounts-grid .acct-dense .picto-bal,.accounts-grid .acct-dense .picto-count{font-size:9px}
+html[data-theme="wood"] .picto-box:not(.picto-add)::before{height:5px}
+html[data-theme="wood"] .picto-box.acct-dense:not(.picto-add)::before{height:3px}
+#accounts-grid a.picto-box.acct-overflow{display:none}
 html[data-theme="wood"] .picto-add{border:1px dashed rgba(138,96,54,.5);background:rgba(247,236,216,.34);box-shadow:none}
 html[data-theme="wood"] .picto-add:hover{background:rgba(243,226,196,.68);border-color:rgba(110,72,36,.68)}
 html[data-theme="wood"] .cal-board{background:repeating-linear-gradient(1.5deg,rgba(76,40,14,.065) 0 2px,rgba(255,235,200,.04) 2px 6px,rgba(58,30,10,.05) 6px 12px,rgba(255,240,210,.03) 12px 17px),linear-gradient(160deg,#deb984 0%,#cfa166 48%,#bc894d 100%);border:1.5px solid rgba(108,68,32,.62);border-bottom:6px solid #7d4e24;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,244,218,.52),inset 0 -2px 0 rgba(78,44,16,.28),0 24px 36px -16px rgba(44,22,6,.52),0 8px 14px -8px rgba(44,22,6,.32)}
@@ -31920,7 +32005,7 @@ button.slip-file-btn:active{scale:.88}
 .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .help-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;font-weight:500;text-align:left;transition:border-color .12s,background .12s}
 .help-row:hover{border-color:var(--line-2);background:var(--surface)}
-.demo-list{display:grid;grid-template-columns:1fr;gap:6px}
+.demo-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .demo-row{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px}
 .demo-label{font-size:13.5px;font-weight:650}
 .demo-desc{font-size:12px;font-weight:400;color:var(--muted)}
@@ -32063,12 +32148,12 @@ html,body{max-width:100%;overflow-x:hidden}
 main.stage,.chart-card,.topbar-inner{min-width:0;max-width:100%}
 .modal-card,.modal-card *{max-width:100%}
 .modal-card pre,.raw-tx{overflow-wrap:anywhere}
-@media(max-width:640px){.help-grid{grid-template-columns:1fr}.picto-mini{width:auto;height:30px}
+@media(max-width:640px){.help-grid,.demo-list{grid-template-columns:1fr}.picto-mini{width:auto;height:30px}
 .wrap{width:calc(100% - 20px)}
 .topbar-inner{gap:8px}
 .holder-btn{white-space:nowrap}
 .top-total{white-space:nowrap}
-.accounts-grid{--acct-min:82px;--acct-gap:6px}
+.accounts-grid{--acct-min:70px;--acct-gap:4px}
 .chart-head{flex-wrap:wrap;gap:6px}
 .range-pills{max-width:100%;flex-wrap:wrap}
 .range-pills button{padding:2px 7px}
@@ -32086,7 +32171,7 @@ main.stage,.chart-card,.topbar-inner{min-width:0;max-width:100%}
 .rank-table th:nth-child(3),.rank-table td:nth-child(3){width:19%}
 .rank-table .lvl{width:17px;height:17px;border-radius:5px}
  #modal-detail.wide .modal-body{padding:12px 10px}}
-@media(max-width:360px){.holder-btn{display:none}.topbar-inner{gap:6px}.holder-btn{padding:4px 2px}.accounts-grid{--acct-min:84px}.top-total{font-size:13px}.range-pills button{padding:2px 5px;font-size:11px}}
+@media(max-width:360px){.holder-btn{display:none}.topbar-inner{gap:6px}.holder-btn{padding:4px 2px}.accounts-grid{--acct-min:66px}.top-total{font-size:13px}.range-pills button{padding:2px 5px;font-size:11px}}
 /* ===== rank modal styled per theme (wood plaque / frosted sea glass) ===== */
 #modal-detail.rank-mode .modal-card{position:relative;border-radius:18px;overflow:auto;max-height:96vh}
 #modal-detail.rank-mode .modal-title{padding:14px 20px 12px;background:transparent}
@@ -32254,13 +32339,13 @@ html[data-theme="glass"] .drop-overlay span{background:linear-gradient(155deg,rg
 button:not(:disabled):active,a.btn:active,.ico-btn:active,.icon-btn:active,.rank-btn:active,.sec-pill:active,.picto-mini:active,.brand:active,.help-row:active,.icon-opt:active,.acct-home-btn:active,.slide-thumb:active,.today-peg[role="button"]:active,.hw-row[role="button"]:active{scale:.97}
 a.picto-box:active,.picto-box:active{scale:.985}
 button.paper:active{scale:.96}</style>
-<header id="particle181" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
+<header id="particle182" class="topbar"><div id="particle1" class="topbar-inner wrap" class="topbar-inner wrap"><a id="particle1" href="#about" title="About" class="brand"><span id="particle3" class="brand-mark">S</span></a>
 <a id="btn-new-slip" href="#new-slip" title="New slip (n)" aria-label="New slip" class="ico-btn"></a>
 <div id="particle3" class="top-actions"><div id="sec-strip" class="sec-strip"></div>
 <button class="btn small sort-done" id="sort-done" data-action="sort-done" class="btn small sort-done">Done</button>
 <a id="btn-history" href="#history" title="Slips file (f)" aria-label="Slips file" aria-label="Links" class="ico-btn"></a>
 <a id="btn-help" href="#shortcuts" title="Commands (?)" aria-label="Commands" class="ico-btn"></a></div></div></header>
-<main id="particle183" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
+<main id="particle184" class="stage wrap" class="stage wrap"><div id="accounts-grid" class="accounts-grid"></div>
 <section id="sec-chart" class="chart-card"><div id="chart-wrap" ></div></section></main>
 <div id="modal-new-slip" data-modal="new-slip" class="modal"><div id="particle3" class="modal-card"><h3 id="particle1" class="modal-title">New slip</h3>
 <form id="particle2" data-form="new-slip" ><div id="particle1" class="modal-body"><input id="slip-command" type="hidden" value="pay"  />
@@ -33204,7 +33289,8 @@ button.paper:active{scale:.96}</style>
   { id: "bankOfBreck", label: "Bank of Breck", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
   { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." },
   { id: "bitcoin2009", label: "Bitcoin 2009", desc: "The first year of Bitcoin: all 32,490 mined blocks and the 219 transactions between people, from real chain data.", lazy: "examples/bitcoin2009.js" },
-  { id: "visa", label: "Visa (stream)", desc: "Visa global card network (~771M slips/day, ~8,924/sec), generated lazily from an importStream block." }
+  { id: "visa", label: "Visa (stream)", desc: "Visa global card network (~771M slips/day, ~8,924/sec), generated lazily from an importStream block." },
+  { id: "solana", label: "Solana (stream)", desc: "Solana blockchain (~168M slips/day, ~1,944/sec) in SOL, generated lazily from an importStream block." }
  ];
  const DEFAULT_DEMO = "youngProfessional";
  let demoId = DEFAULT_DEMO; // which demo the seed comes from
@@ -33468,17 +33554,53 @@ button.paper:active{scale:.96}</style>
   const grid = $("#accounts-grid");
   if (!grid) return;
   const cs = getComputedStyle(grid);
-  const min = parseFloat(cs.getPropertyValue("--acct-min")) || 98;
-  const gap = parseFloat(cs.getPropertyValue("--acct-gap")) || 8;
+  const min = parseFloat(cs.getPropertyValue("--acct-min")) || 88;
+  const gap = parseFloat(cs.getPropertyValue("--acct-gap")) || 5;
   const inner = Math.max(0, grid.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
-  const cols = Math.max(1, Math.floor((inner + gap) / (min + gap)));
-  grid.style.setProperty("--acct-cols", cols);
-  const limit = cols * 2;
-  Array.from(grid.children).forEach((el, i) => el.classList.toggle("picto-sm", i >= limit));
+  const kids = Array.from(grid.children), n = kids.length;
+  const colsFor = w => Math.max(1, Math.floor((inner + gap) / (w + gap)));
+  // Give the accounts about 30% of the window, always enough for at least two full rows.
+  const budget = Math.max(120, Math.min(240, Math.round(window.innerHeight * 0.3)));
+  const levels = [
+   { w: min, h: 44 },
+   { w: Math.min(min, inner < 600 ? 58 : 72), h: 40 },
+   { w: Math.min(min, 52), h: 36 }
+  ];
+  const candidates = levels.map((l, i) => {
+   const cols = colsFor(l.w);
+   const maxRows = Math.max(2, Math.floor((budget - 4 + gap) / (l.h + gap)));
+   return { cols, h: l.h, rows: Math.max(2, Math.min(maxRows, Math.ceil(n / cols))), dense: i > 0, capacity: cols * maxRows };
+  });
+  // Prefer two rows, then three, while the envelopes stay readable. Beyond that, shrink further and cap.
+  const chosen = candidates.find(c => n <= c.cols * 2)
+   || candidates.find(c => n <= c.cols * 3)
+   || candidates.find(c => n <= c.capacity)
+   || candidates[candidates.length - 1];
+  // Spread fewer tiles across the width so their labels have more room, keeping the same number of rows.
+  const actualRows = Math.ceil(n / chosen.cols);
+  if (n <= chosen.capacity && actualRows >= 2) chosen.cols = Math.ceil(n / actualRows);
+  grid.style.setProperty("--acct-cols", chosen.cols);
+  grid.style.setProperty("--acct-h", chosen.h + "px");
+  const height = (chosen.rows * chosen.h + (chosen.rows - 1) * gap + 4) + "px";
+  grid.style.height = height;
+  grid.style.minHeight = height;
+  kids.forEach((el, i) => {
+   el.classList.remove("picto-sm");
+   el.classList.toggle("acct-dense", chosen.dense);
+   const hide = n > chosen.capacity && i >= chosen.capacity - 1 && !el.classList.contains("picto-add");
+   el.classList.toggle("acct-overflow", hide);
+  });
+  const add = kids.find(el => el.classList.contains("picto-add"));
+  if (add) {
+   const hidden = Math.max(0, n - chosen.capacity);
+   const label = hidden ? "Create account (a) · " + hidden + " more accounts not shown" : "Create account (a)";
+   add.title = label;
+   add.setAttribute("aria-label", label);
+  }
   if (!acctResizeObserved) {
    acctResizeObserved = true;
    if (window.ResizeObserver) new ResizeObserver(updateAccountSizes).observe(grid);
-   else window.addEventListener("resize", updateAccountSizes);
+   window.addEventListener("resize", updateAccountSizes);
   }
  }
  function renderAccounts() {
@@ -33492,9 +33614,8 @@ button.paper:active{scale:.96}</style>
    const tip = addr + " · " + a.currency;
    const count = slipCounts.get(addr.toLowerCase()) || 0;
    return '<a class="picto-box" href="#account/' + addr + '" title="' + esc(tip) + '" data-icon="' + ico + '" draggable="false" data-drag-kind="account" data-drag-id="' + esc(addr) + '" data-drag-label="' + esc(a.id) + '">' +
-    '<span class="picto-ico">' + svgIcon(ico) + '</span>' +
     '<span class="picto-id">' + esc(a.id) + '</span>' +
-    '<span class="picto-bal-row"><span class="picto-bal">' + esc(envelopeMoney(a.balance, a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
+    '<span class="picto-bal-row"><span class="picto-ico">' + svgIcon(ico) + '</span><span class="picto-bal">' + esc(envelopeMoney(a.balance, a.currency)) + '</span><span class="picto-count" title="' + count + ' slips">' + count + '</span></span>' +
     "</a>";
   });
   boxes.push('<a class="picto-box picto-add" href="#new-account" title="Create account (a)" aria-label="Create account"><span class="picto-ico">' + svgIcon("plus") + '</span></a>');
@@ -33570,7 +33691,7 @@ button.paper:active{scale:.96}</style>
  let calPapers = [];
  const CAL_RANGES = ["1mo", "3mo", "12mo"];
  const _nowInit = new Date();
- let calRange = "1mo", calBoardMode = "calendar", calYear = _nowInit.getFullYear(), calMonth = _nowInit.getMonth(), calZoomAnim = "", calSlideDir = 0, calQuery = "";
+ let calRange = "1mo", calBoardMode = "bowl", calYear = _nowInit.getFullYear(), calMonth = _nowInit.getMonth(), calZoomAnim = "", calSlideDir = 0, calQuery = "";
  const calFilter = { in: true, out: true, neu: true };
  const calFilterNames = { in: "Inslips", out: "Outslips", neu: "Neutral slips" };
  const calFilterLabel = cat => (calFilter[cat] ? "Hide " : "Show ") + calFilterNames[cat];
@@ -33630,7 +33751,7 @@ button.paper:active{scale:.96}</style>
   calSlideDir = 0;
   renderChart();
  }
- const BOARD_MODES = ["calendar", "map", "bowl"];
+ const BOARD_MODES = ["bowl", "calendar", "map"];
  function setCalBoardMode(next) {
   if (!BOARD_MODES.includes(next) || calBoardMode === next) return;
   const prevIdx = BOARD_MODES.indexOf(calBoardMode), nextIdx = BOARD_MODES.indexOf(next);
@@ -33671,14 +33792,13 @@ button.paper:active{scale:.96}</style>
   calSlideDir = 0;
   renderChart();
  }
- // "See slips" on an account: close the account modal, filter the calendar to that account, and zoom to fit all its slips.
+ // "See slips" on an account: close the account modal, filter the current board to that account, and zoom to fit all its slips.
  function showAccountSlips(addr) {
   const q = String(addr || "").trim();
   if (!q) return;
   closeAndClear();
   keptImportCal = "";
   keptImportMap = null;
-  calBoardMode = "calendar";
   calQuery = q;
   const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = state.slips.filter(t => { const m = txMeta(t); return calFilter[slipCategory(m.sign)] && slipMatchesQuery(t, m, tokens); });
@@ -33716,7 +33836,7 @@ button.paper:active{scale:.96}</style>
   if (!bar || !scene) {
    const pills = CAL_RANGES.map(r => '<button type="button" class="' + (calRange === r ? "on" : "") + '" data-action="cal-range" data-range="' + r + '" aria-pressed="' + (calRange === r) + '">' + r + "</button>").join("");
    const viewBtn = (mode, icon, label) => '<button type="button" class="' + (calBoardMode === mode ? "on" : "") + '" data-action="cal-board-mode" data-mode="' + mode + '" aria-pressed="' + (calBoardMode === mode) + '" title="' + label + '" aria-label="' + label + '">' + svgIcon(icon) + "</button>";
-   const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + viewBtn("bowl", "bowl", "Glass bowl") + "</div>";
+   const boardToggle = '<div class="range-pills cal-view-pills" role="group" aria-label="Board view">' + viewBtn("bowl", "bowl", "Glass bowl") + viewBtn("calendar", "calendar", "Calendar board") + viewBtn("map", "map", "Map board") + "</div>";
    const fltBtn = (cat, cls) => { const label = calFilterLabel(cat); return '<button type="button" class="cal-flt ' + cls + (calFilter[cat] ? " on" : " off") + '" data-action="cal-filter" data-filter="' + cat + '" aria-pressed="' + calFilter[cat] + '" title="' + label + '" aria-label="' + label + '"><span class="flt-slip"></span></button>'; };
    const searchHtml = '<div class="cal-search-wrap"><svg class="cal-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg><input id="cal-search" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search slips" value="' + esc(calQuery) + '"><button type="button" id="cal-search-clear" class="cal-search-clear' + (calQuery ? " show" : "") + '" data-action="cal-search-clear" aria-label="Clear search" title="Clear">×</button></div>';
    wrap.innerHTML = '<div id="cal-bar-slot"><div class="cal-bar"><div class="cal-bar-right">' + searchHtml + '<div class="cal-filters" role="group" aria-label="Filter slips">' + fltBtn("in", "flt-in") + fltBtn("out", "flt-out") + fltBtn("neu", "flt-neu") + '</div><div class="range-pills" role="group" aria-label="Calendar range">' + pills + '</div>' + boardToggle + '</div></div></div><div id="cal-scene-slot"></div>';
@@ -37238,7 +37358,7 @@ button.paper:active{scale:.96}</style>
  document.addEventListener("input", e => cleanIdInput(e.target));
  document.addEventListener("paste", e => { if (idBadRe(e.target)) setTimeout(() => cleanIdInput(e.target), 0); });
  // ===== View URL state: visual settings live in the query string so refresh / shared links restore the same view =====
- // board=map (calendar is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
+ // board=calendar|map (bowl is the default), range=3mo|12mo, month=YYYY-MM (the shown month, or year for 12mo),
  // zoom=country|state|city (map zoom), hide=in,out,neu (hidden slip categories), q=search text,
  // maxAccounts=N|all (default 100), maxSlips=N|all (default 1000), maxSlipsPerDay=N|all (optional fixed per-pile cap; default automatic).
  // Defaults are left out, so the default view keeps a clean URL. The slips log itself never goes in the URL.
@@ -37283,7 +37403,7 @@ button.paper:active{scale:.96}</style>
  function viewQuery() {
   const parts = [];
   const add = (k, val) => parts.push(k + "=" + encodeURIComponent(val));
-  if (calBoardMode !== "calendar") add("board", calBoardMode);
+  if (calBoardMode !== "bowl") add("board", calBoardMode);
   if (calRange !== "1mo") add("range", calRange);
   const now = new Date();
   if (calYear !== now.getFullYear() || calMonth !== now.getMonth()) add("month", ymParam(calYear, calMonth));
