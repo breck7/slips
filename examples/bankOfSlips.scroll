@@ -1,10 +1,10 @@
-// Narrative Accounting: Bank of Breck, a community bank's own books for 2026.
+// Narrative Accounting: Bank of Slips, a community bank's own books for 2026.
 // The bank holds cash reserves, an operating account, a small-business loan to Marcus Hale,
 // and one deposit liability account per customer (negative balances represent money owed back
 // to Ethan, Daniel, Marcus, Denise, and Owen). Every customer deposit, withdrawal, loan,
 // interest credit, fee, and internal customer-to-customer transfer reconciles with their files.
 
-// Bank of Breck opens its 2026 books. Founders capitalize the bank with $250,000 in cash reserves
+// Bank of Slips opens its 2026 books. Founders capitalize the bank with $250,000 in cash reserves
 // and fund a $50,000 operating checking account for infrastructure, compliance, and overhead.
 
 I
@@ -12,14 +12,14 @@ updated
 slips
 .
 on 1/1/26 12:00pm UTC
-createFile bankofbreck
+createFile bankofslips
 
 I
 updated
 slips
 .
 on 1/1/26 12:01pm UTC
-setName Bank of Breck
+setName Bank of Slips
 
 I
 updated
@@ -93,7 +93,7 @@ from operating.checking
 for January core ledger servers and compliance hosting
 tags business tax-deductible
 
-// Owen Brooks opens a Bank of Breck checking account and funds it with $1500.
+// Owen Brooks opens a Bank of Slips checking account and funds it with $1500.
 
 I
 updated
@@ -123,7 +123,7 @@ $1500
 .
 on 1/18/26 4:05pm UTC
 to reserves.cash
-for Initial Bank of Breck checking deposit (Owen Brooks)
+for Initial Bank of Slips checking deposit (Owen Brooks)
 
 I
 borrowed
@@ -131,9 +131,9 @@ $1500
 .
 on 1/18/26 4:06pm UTC
 from deposits.owen
-for Initial Bank of Breck checking deposit (Owen Brooks)
+for Initial Bank of Slips checking deposit (Owen Brooks)
 
-// Marcus Hale opens a Bank of Breck checking account and funds it with $500.
+// Marcus Hale opens a Bank of Slips checking account and funds it with $500.
 
 I
 updated
@@ -163,7 +163,7 @@ $500
 .
 on 1/22/26 4:05pm UTC
 to reserves.cash
-for Initial Bank of Breck checking deposit (Marcus Hale)
+for Initial Bank of Slips checking deposit (Marcus Hale)
 
 I
 borrowed
@@ -171,9 +171,9 @@ $500
 .
 on 1/22/26 4:06pm UTC
 from deposits.marcus
-for Initial Bank of Breck checking deposit (Marcus Hale)
+for Initial Bank of Slips checking deposit (Marcus Hale)
 
-// Daniel Reyes opens a Bank of Breck checking account and funds it with $600.
+// Daniel Reyes opens a Bank of Slips checking account and funds it with $600.
 
 I
 updated
@@ -203,7 +203,7 @@ $600
 .
 on 2/2/26 4:05pm UTC
 to reserves.cash
-for Initial Bank of Breck checking deposit (Daniel Reyes)
+for Initial Bank of Slips checking deposit (Daniel Reyes)
 
 I
 borrowed
@@ -211,9 +211,9 @@ $600
 .
 on 2/2/26 4:06pm UTC
 from deposits.daniel
-for Initial Bank of Breck checking deposit (Daniel Reyes)
+for Initial Bank of Slips checking deposit (Daniel Reyes)
 
-// Denise Carter opens a Bank of Breck checking account and funds it with $800.
+// Denise Carter opens a Bank of Slips checking account and funds it with $800.
 
 I
 updated
@@ -243,7 +243,7 @@ $800
 .
 on 2/5/26 4:05pm UTC
 to reserves.cash
-for Initial Bank of Breck checking deposit (Denise Carter)
+for Initial Bank of Slips checking deposit (Denise Carter)
 
 I
 borrowed
@@ -251,9 +251,9 @@ $800
 .
 on 2/5/26 4:06pm UTC
 from deposits.denise
-for Initial Bank of Breck checking deposit (Denise Carter)
+for Initial Bank of Slips checking deposit (Denise Carter)
 
-// Ethan Ellison opens a Bank of Breck checking account and funds it with $200.
+// Ethan Ellison opens a Bank of Slips checking account and funds it with $200.
 
 I
 updated
@@ -283,7 +283,7 @@ $200
 .
 on 2/8/26 4:05pm UTC
 to reserves.cash
-for Initial Bank of Breck checking deposit (Ethan Ellison)
+for Initial Bank of Slips checking deposit (Ethan Ellison)
 
 I
 borrowed
@@ -291,7 +291,7 @@ $200
 .
 on 2/8/26 4:06pm UTC
 from deposits.ethan
-for Initial Bank of Breck checking deposit (Ethan Ellison)
+for Initial Bank of Slips checking deposit (Ethan Ellison)
 
 I
 paid
@@ -303,7 +303,7 @@ from operating.checking
 for February core ledger servers and compliance hosting
 tags business tax-deductible
 
-// Bank of Breck originates a $3,000 small-business loan to Marcus Hale, crediting his checking account directly.
+// Bank of Slips originates a $3,000 small-business loan to Marcus Hale, crediting his checking account directly.
 
 I
 updated
@@ -325,7 +325,7 @@ loans.marcus
 $3000
 .
 on 3/5/26 5:05pm UTC
-for Bank of Breck small-business shop expansion loan (Marcus Hale)
+for Bank of Slips small-business shop expansion loan (Marcus Hale)
 tags business loan
 
 I
@@ -334,10 +334,10 @@ $3000
 .
 on 3/5/26 5:06pm UTC
 from deposits.marcus
-for Bank of Breck small-business shop expansion loan proceeds (Marcus Hale)
+for Bank of Slips small-business shop expansion loan proceeds (Marcus Hale)
 tags business loan
 
-// Internal Bank of Breck transfer: Daniel Reyes pays Ethan Ellison $90 (Biology and stats tutoring for sister MCAT prep).
+// Internal Bank of Slips transfer: Daniel Reyes pays Ethan Ellison $90 (Biology and stats tutoring for sister MCAT prep).
 
 I
 lent
@@ -367,7 +367,7 @@ from operating.checking
 for March core ledger servers and audit tooling
 tags business tax-deductible
 
-// Internal Bank of Breck transfer: Owen Brooks pays Marcus Hale $950 (Custom walnut conference table for Brightpath office).
+// Internal Bank of Slips transfer: Owen Brooks pays Marcus Hale $950 (Custom walnut conference table for Brightpath office).
 
 I
 lent
@@ -394,7 +394,7 @@ $15
 .
 on 3/18/26 5:05pm UTC
 to deposits.owen
-for Same-day Bank of Breck priority transfer fee (Owen Brooks)
+for Same-day Bank of Slips priority transfer fee (Owen Brooks)
 tags business
 
 I
@@ -404,7 +404,7 @@ $300
 on 4/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (4/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (4/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -413,10 +413,10 @@ $15
 .
 on 4/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (4/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (4/2026) (Marcus Hale)
 tags business tax-deductible
 
-// Internal Bank of Breck transfer: Denise Carter pays Marcus Hale $420 (Custom mudroom bench and coat rack from Hale Woodworks).
+// Internal Bank of Slips transfer: Denise Carter pays Marcus Hale $420 (Custom mudroom bench and coat rack from Hale Woodworks).
 
 I
 lent
@@ -446,7 +446,7 @@ from operating.checking
 for April core ledger servers and compliance hosting
 tags business tax-deductible
 
-// Internal Bank of Breck transfer: Denise Carter pays Ethan Ellison $110 (Online biology tutoring sessions for Ava).
+// Internal Bank of Slips transfer: Denise Carter pays Ethan Ellison $110 (Online biology tutoring sessions for Ava).
 
 I
 lent
@@ -473,7 +473,7 @@ $300
 on 5/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (5/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (5/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -482,7 +482,7 @@ $15
 .
 on 5/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (5/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (5/2026) (Marcus Hale)
 tags business tax-deductible
 
 I
@@ -494,7 +494,7 @@ on 5/15/26 6:00pm UTC
 from operating.checking
 for May core ledger servers and compliance hosting
 
-// Internal Bank of Breck transfer: Owen Brooks pays Daniel Reyes $350 (Freelance campaign analytics audit for Brightpath).
+// Internal Bank of Slips transfer: Owen Brooks pays Daniel Reyes $350 (Freelance campaign analytics audit for Brightpath).
 
 I
 lent
@@ -521,7 +521,7 @@ $300
 on 6/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (6/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (6/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -530,7 +530,7 @@ $15
 .
 on 6/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (6/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (6/2026) (Marcus Hale)
 tags business tax-deductible
 
 // Owen Brooks deposits an additional $1,000 into his checking account.
@@ -542,7 +542,7 @@ $1000
 .
 on 6/10/26 5:00pm UTC
 to reserves.cash
-for Midyear Bank of Breck checking top-up (Owen Brooks)
+for Midyear Bank of Slips checking top-up (Owen Brooks)
 
 I
 borrowed
@@ -550,7 +550,7 @@ $1000
 .
 on 6/10/26 5:01pm UTC
 from deposits.owen
-for Midyear Bank of Breck checking top-up (Owen Brooks)
+for Midyear Bank of Slips checking top-up (Owen Brooks)
 
 I
 paid
@@ -561,7 +561,7 @@ on 6/15/26 6:00pm UTC
 from operating.checking
 for June core ledger servers and midyear security review
 
-// Internal Bank of Breck transfer: Owen Brooks pays Denise Carter $240 (User research interview and product feedback for Brightpath).
+// Internal Bank of Slips transfer: Owen Brooks pays Denise Carter $240 (User research interview and product feedback for Brightpath).
 
 I
 lent
@@ -581,7 +581,7 @@ from deposits.denise
 for User research interview and product feedback for Brightpath (credit Denise Carter)
 tags business
 
-// Internal Bank of Breck transfer: Daniel Reyes pays Marcus Hale $180 (Handcrafted walnut bookshelf for Denver apartment).
+// Internal Bank of Slips transfer: Daniel Reyes pays Marcus Hale $180 (Handcrafted walnut bookshelf for Denver apartment).
 
 I
 lent
@@ -605,7 +605,7 @@ $4
 .
 on 6/30/26 9:00pm UTC
 from deposits.ethan
-for Midyear Bank of Breck checking interest (Ethan Ellison)
+for Midyear Bank of Slips checking interest (Ethan Ellison)
 
 I
 borrowed
@@ -613,7 +613,7 @@ $6
 .
 on 6/30/26 9:01pm UTC
 from deposits.daniel
-for Midyear Bank of Breck checking interest (Daniel Reyes)
+for Midyear Bank of Slips checking interest (Daniel Reyes)
 
 I
 borrowed
@@ -621,7 +621,7 @@ $12
 .
 on 6/30/26 9:02pm UTC
 from deposits.marcus
-for Midyear Bank of Breck checking interest (Marcus Hale)
+for Midyear Bank of Slips checking interest (Marcus Hale)
 
 I
 borrowed
@@ -629,7 +629,7 @@ $8
 .
 on 6/30/26 9:03pm UTC
 from deposits.denise
-for Midyear Bank of Breck checking interest (Denise Carter)
+for Midyear Bank of Slips checking interest (Denise Carter)
 
 I
 borrowed
@@ -637,7 +637,7 @@ $18
 .
 on 6/30/26 9:04pm UTC
 from deposits.owen
-for Midyear Bank of Breck checking interest (Owen Brooks)
+for Midyear Bank of Slips checking interest (Owen Brooks)
 
 I
 transferred
@@ -646,7 +646,7 @@ $300
 on 7/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (7/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (7/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -655,7 +655,7 @@ $15
 .
 on 7/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (7/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (7/2026) (Marcus Hale)
 tags business tax-deductible
 
 I
@@ -667,7 +667,7 @@ on 7/15/26 6:00pm UTC
 from operating.checking
 for July core ledger servers and compliance hosting
 
-// Internal Bank of Breck transfer: Daniel Reyes pays Denise Carter $65 (Split cost of community photo book print run).
+// Internal Bank of Slips transfer: Daniel Reyes pays Denise Carter $65 (Split cost of community photo book print run).
 
 I
 lent
@@ -694,7 +694,7 @@ $300
 on 8/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (8/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (8/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -703,7 +703,7 @@ $15
 .
 on 8/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (8/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (8/2026) (Marcus Hale)
 tags business tax-deductible
 
 I
@@ -722,7 +722,7 @@ $300
 on 9/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (9/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (9/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -731,10 +731,10 @@ $15
 .
 on 9/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (9/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (9/2026) (Marcus Hale)
 tags business tax-deductible
 
-// Marcus Hale withdraws $400 from his Bank of Breck checking account.
+// Marcus Hale withdraws $400 from his Bank of Slips checking account.
 
 I
 transferred
@@ -743,7 +743,7 @@ $400
 on 9/10/26 5:00pm UTC
 from reserves.cash
 to deposits.marcus
-for Transfer out from Bank of Breck to personal checking (Marcus Hale)
+for Transfer out from Bank of Slips to personal checking (Marcus Hale)
 
 I
 paid
@@ -761,7 +761,7 @@ $300
 on 10/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (10/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (10/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -770,7 +770,7 @@ $15
 .
 on 10/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (10/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (10/2026) (Marcus Hale)
 tags business tax-deductible
 
 I
@@ -789,7 +789,7 @@ $300
 on 11/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (11/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (11/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -798,7 +798,7 @@ $15
 .
 on 11/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (11/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (11/2026) (Marcus Hale)
 tags business tax-deductible
 
 I
@@ -810,7 +810,7 @@ on 11/15/26 6:00pm UTC
 from operating.checking
 for November core ledger servers and compliance hosting
 
-// Internal Bank of Breck transfer: Ethan Ellison pays Owen Brooks $80 (Student ticket for Brightpath founder workshop).
+// Internal Bank of Slips transfer: Ethan Ellison pays Owen Brooks $80 (Student ticket for Brightpath founder workshop).
 
 I
 lent
@@ -837,7 +837,7 @@ $300
 on 12/5/26 5:00pm UTC
 from loans.marcus
 to deposits.marcus
-for Bank of Breck shop loan principal payment (12/2026) (Marcus Hale)
+for Bank of Slips shop loan principal payment (12/2026) (Marcus Hale)
 
 Marcus Hale
 paid
@@ -846,10 +846,10 @@ $15
 .
 on 12/5/26 5:01pm UTC
 to deposits.marcus
-for Bank of Breck shop loan interest (12/2026) (Marcus Hale)
+for Bank of Slips shop loan interest (12/2026) (Marcus Hale)
 tags business tax-deductible
 
-// Internal Bank of Breck transfer: Ethan Ellison pays Marcus Hale $85 (Custom walnut desk organizer for apartment).
+// Internal Bank of Slips transfer: Ethan Ellison pays Marcus Hale $85 (Custom walnut desk organizer for apartment).
 
 I
 lent
@@ -876,7 +876,7 @@ on 12/15/26 6:00pm UTC
 from operating.checking
 for December core ledger servers and year-end audit
 
-// Daniel Reyes withdraws $200 from his Bank of Breck checking account.
+// Daniel Reyes withdraws $200 from his Bank of Slips checking account.
 
 I
 transferred
@@ -885,7 +885,7 @@ $200
 on 12/18/26 5:00pm UTC
 from reserves.cash
 to deposits.daniel
-for Year-end transfer from Bank of Breck to Citybank checking (Daniel Reyes)
+for Year-end transfer from Bank of Slips to Citybank checking (Daniel Reyes)
 
 I
 borrowed
@@ -893,7 +893,7 @@ $4
 .
 on 12/30/26 9:00pm UTC
 from deposits.ethan
-for Year-end Bank of Breck checking interest (Ethan Ellison)
+for Year-end Bank of Slips checking interest (Ethan Ellison)
 
 I
 borrowed
@@ -901,7 +901,7 @@ $6
 .
 on 12/30/26 9:01pm UTC
 from deposits.daniel
-for Year-end Bank of Breck checking interest (Daniel Reyes)
+for Year-end Bank of Slips checking interest (Daniel Reyes)
 
 I
 borrowed
@@ -909,7 +909,7 @@ $12
 .
 on 12/30/26 9:02pm UTC
 from deposits.marcus
-for Year-end Bank of Breck checking interest (Marcus Hale)
+for Year-end Bank of Slips checking interest (Marcus Hale)
 
 I
 borrowed
@@ -917,7 +917,7 @@ $8
 .
 on 12/30/26 9:03pm UTC
 from deposits.denise
-for Year-end Bank of Breck checking interest (Denise Carter)
+for Year-end Bank of Slips checking interest (Denise Carter)
 
 I
 borrowed
@@ -925,4 +925,4 @@ $18
 .
 on 12/30/26 9:04pm UTC
 from deposits.owen
-for Year-end Bank of Breck checking interest (Owen Brooks)
+for Year-end Bank of Slips checking interest (Owen Brooks)

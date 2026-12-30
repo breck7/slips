@@ -511,21 +511,21 @@ on 1/22/26 8:00am Pacific
 from personal.checking
 for Groceries
 
-// Marcus Hale opens a checking account at Bank of Breck so payments with friends and collaborators settle directly.
+// Marcus Hale opens a checking account at Bank of Slips so payments with friends and collaborators settle directly.
 
 I
 updated
 slips
 .
 on 1/22/26 4:00pm UTC
-createAccount bankofbreck.checking
+createAccount bankofslips.checking
 
 I
 updated
 slips
 .
 on 1/22/26 4:01pm UTC
-addLink personal.checking bankofbreck.checking
+addLink personal.checking bankofslips.checking
 
 I
 transferred
@@ -533,44 +533,44 @@ $500
 .
 on 1/22/26 4:05pm UTC
 from personal.checking
-to bankofbreck.checking
-for Initial Bank of Breck checking deposit
+to bankofslips.checking
+for Initial Bank of Slips checking deposit
 
-// Marcus Hale sets up a Breckchain wallet and picks up 120 brecks at $1 per breck.
+// Marcus Hale sets up a Slip Chain wallet and picks up 120 slips at $1 per slip.
 
 I
 updated
 slips
 .
 on 1/22/26 4:30pm UTC
-createAccount breckchain.wallet
-currency BRECK
+createAccount slipchain.wallet
+currency SLIP
 
 I
 updated
 slips
 .
 on 1/22/26 4:31pm UTC
-addTag breckchain.wallet crypto
+addTag slipchain.wallet crypto
 
 I
 paid
-breckchain.treasury
+slipchain.treasury
 $120
 .
 on 1/22/26 4:35pm UTC
 from personal.checking
-for Bought 120 brecks from Breckchain treasury ($1/breck)
+for Bought 120 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
-Breckchain
+Slip Chain
 paid
 me
 120
 .
 on 1/22/26 4:36pm UTC
-to breckchain.wallet
-for Bought 120 brecks from Breckchain treasury ($1/breck)
+to slipchain.wallet
+for Bought 120 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
 I
@@ -1029,46 +1029,46 @@ on 3/5/26 8:00am Pacific
 from personal.checking
 for Health insurance
 
-// Marcus takes a $3,000 small-business shop loan from Bank of Breck to stock walnut lumber for spring orders.
+// Marcus takes a $3,000 small-business shop loan from Bank of Slips to stock walnut lumber for spring orders.
 
 I
 updated
 slips
 .
 on 3/5/26 5:00pm UTC
-createAccount bankofbreck.loan
+createAccount bankofslips.loan
 
 I
 updated
 slips
 .
 on 3/5/26 5:01pm UTC
-addTag bankofbreck.loan debt
+addTag bankofslips.loan debt
 
 I
 updated
 slips
 .
 on 3/5/26 5:02pm UTC
-addTag bankofbreck.loan business
+addTag bankofslips.loan business
 
 I
 borrowed
 $3000
 .
 on 3/5/26 5:05pm UTC
-from bankofbreck.loan
-for Bank of Breck small-business shop expansion loan
+from bankofslips.loan
+for Bank of Slips small-business shop expansion loan
 tags business loan
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $3000
 .
 on 3/5/26 5:06pm UTC
-to bankofbreck.checking
-for Bank of Breck small-business shop expansion loan proceeds
+to bankofslips.checking
+for Bank of Slips small-business shop expansion loan proceeds
 tags business loan
 
 I
@@ -1185,7 +1185,7 @@ on 3/18/26 8:00am Pacific
 from personal.checking
 for Home electricity and internet
 
-// Marcus receives $950 via Bank of Breck from Owen Brooks for a custom walnut conference table.
+// Marcus receives $950 via Bank of Slips from Owen Brooks for a custom walnut conference table.
 
 Owen Brooks
 paid
@@ -1193,7 +1193,7 @@ me
 $950
 .
 on 3/18/26 5:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Custom walnut conference table for Brightpath office
 tags business tax-deductible
 
@@ -1354,18 +1354,18 @@ transferred
 $300
 .
 on 4/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (4/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (4/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 4/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (4/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (4/2026)
 tags business tax-deductible
 
 I
@@ -1422,7 +1422,7 @@ from woodworks.checking
 to woodworks.taxsavings
 for Set aside business taxes
 
-// Marcus receives $420 via Bank of Breck from Denise Carter for a custom mudroom bench and coat rack.
+// Marcus receives $420 via Bank of Slips from Denise Carter for a custom mudroom bench and coat rack.
 
 Denise Carter
 paid
@@ -1430,7 +1430,7 @@ me
 $420
 .
 on 4/14/26 5:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Custom mudroom bench and coat rack from Hale Woodworks
 tags home
 
@@ -1658,18 +1658,18 @@ transferred
 $300
 .
 on 5/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (5/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (5/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 5/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (5/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (5/2026)
 tags business tax-deductible
 
 I
@@ -1933,18 +1933,18 @@ transferred
 $300
 .
 on 6/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (6/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (6/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 6/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (6/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (6/2026)
 tags business tax-deductible
 
 I
@@ -2116,7 +2116,7 @@ on 6/25/26 8:00am Pacific
 from cash
 for Lunches
 
-// Marcus receives $180 via Bank of Breck from Daniel Reyes for a handcrafted walnut bookshelf.
+// Marcus receives $180 via Bank of Slips from Daniel Reyes for a handcrafted walnut bookshelf.
 
 Daniel Reyes
 paid
@@ -2124,7 +2124,7 @@ me
 $180
 .
 on 6/25/26 5:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Handcrafted walnut bookshelf for Denver apartment
 
 I
@@ -2180,14 +2180,14 @@ $2522.00
 on 6/30/26 9:00am Pacific
 for Quarter-end market value · AAPL $218, VTI $280, MSFT $405
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $12
 .
 on 6/30/26 9:02pm UTC
-to bankofbreck.checking
-for Midyear Bank of Breck checking interest
+to bankofslips.checking
+for Midyear Bank of Slips checking interest
 
 I
 paid
@@ -2268,18 +2268,18 @@ transferred
 $300
 .
 on 7/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (7/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (7/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 7/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (7/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (7/2026)
 tags business tax-deductible
 
 I
@@ -2552,40 +2552,40 @@ transferred
 $300
 .
 on 8/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (8/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (8/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 8/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (8/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (8/2026)
 tags business tax-deductible
 
-// Marcus sends Ethan Ellison 80 brecks on Breckchain in a peer-to-peer breck trade.
+// Marcus sends Ethan Ellison 80 slips on Slip Chain in a peer-to-peer slip trade.
 
 I
 paid
-ethan.breckchain
+ethan.slipchain
 80
 .
 on 8/5/26 6:00pm UTC
-from breckchain.wallet
-for Peer-to-peer breck trade for crypto portfolio test
+from slipchain.wallet
+for Peer-to-peer slip trade for crypto portfolio test
 tags crypto
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 8/5/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 tags crypto network-fee
 
 I
@@ -2757,7 +2757,7 @@ on 8/22/26 8:00am Pacific
 from personal.checking
 for Groceries
 
-// Marcus receives 120 brecks on Breckchain from Owen Brooks for a standing desk riser and shelf.
+// Marcus receives 120 slips on Slip Chain from Owen Brooks for a standing desk riser and shelf.
 
 Owen Brooks
 paid
@@ -2765,7 +2765,7 @@ me
 120
 .
 on 8/22/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Standing desk riser and shelf build for home office
 tags crypto business tax-deductible
 
@@ -2882,18 +2882,18 @@ transferred
 $300
 .
 on 9/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (9/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (9/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 9/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (9/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (9/2026)
 tags business tax-deductible
 
 I
@@ -2941,16 +2941,16 @@ on 9/10/26 8:00am Pacific
 to woodworks.checking
 for Additional cafe tables
 
-// Marcus moves $400 from his Bank of Breck account back to his personal checking.
+// Marcus moves $400 from his Bank of Slips account back to his personal checking.
 
 I
 transferred
 $400
 .
 on 9/10/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 to personal.checking
-for Transfer out from Bank of Breck to personal checking
+for Transfer out from Bank of Slips to personal checking
 
 I
 transferred
@@ -3028,7 +3028,7 @@ on 9/18/26 8:00am Pacific
 from personal.checking
 for Home electricity and internet
 
-// Marcus receives 65 brecks on Breckchain from Denise Carter for cedar planter boxes.
+// Marcus receives 65 slips on Slip Chain from Denise Carter for cedar planter boxes.
 
 Denise Carter
 paid
@@ -3036,7 +3036,7 @@ me
 65
 .
 on 9/19/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Cedar planter boxes for front porch
 tags crypto home
 
@@ -3211,18 +3211,18 @@ transferred
 $300
 .
 on 10/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (10/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (10/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 10/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (10/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (10/2026)
 tags business tax-deductible
 
 I
@@ -3495,18 +3495,18 @@ transferred
 $300
 .
 on 11/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (11/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (11/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 11/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (11/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (11/2026)
 tags business tax-deductible
 
 I
@@ -3547,26 +3547,26 @@ on 11/8/26 8:00am Pacific
 from woodworks.checking
 for Work van fuel
 
-// Marcus pays Daniel Reyes 75 brecks on Breckchain to set up holiday ads for Hale Woodworks.
+// Marcus pays Daniel Reyes 75 slips on Slip Chain to set up holiday ads for Hale Woodworks.
 
 I
 paid
-daniel.breckchain
+daniel.slipchain
 75
 .
 on 11/8/26 6:00pm UTC
-from breckchain.wallet
+from slipchain.wallet
 for Social media ad setup for Hale Woodworks holiday sale
 tags crypto business tax-deductible
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 11/8/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 
 Neighborhood customers
 paid
@@ -3829,18 +3829,18 @@ transferred
 $300
 .
 on 12/5/26 5:00pm UTC
-from bankofbreck.checking
-to bankofbreck.loan
-for Bank of Breck shop loan principal payment (12/2026)
+from bankofslips.checking
+to bankofslips.loan
+for Bank of Slips shop loan principal payment (12/2026)
 
 I
 paid
-bankofbreck.interest
+bankofslips.interest
 $15
 .
 on 12/5/26 5:01pm UTC
-from bankofbreck.checking
-for Bank of Breck shop loan interest (12/2026)
+from bankofslips.checking
+for Bank of Slips shop loan interest (12/2026)
 tags business tax-deductible
 
 I
@@ -3918,7 +3918,7 @@ on 12/14/26 8:00am Pacific
 from woodworks.checking
 for Apprentice wages · first half
 
-// Marcus receives $85 via Bank of Breck from Ethan Ellison for a custom walnut desk organizer.
+// Marcus receives $85 via Bank of Slips from Ethan Ellison for a custom walnut desk organizer.
 
 Ethan Ellison
 paid
@@ -3926,7 +3926,7 @@ me
 $85
 .
 on 12/14/26 6:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Custom walnut desk organizer for apartment
 
 I
@@ -4123,14 +4123,14 @@ from brokerage
 to personal.savings
 for Move trading profits to personal savings
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $12
 .
 on 12/30/26 9:02pm UTC
-to bankofbreck.checking
-for Year-end Bank of Breck checking interest
+to bankofslips.checking
+for Year-end Bank of Slips checking interest
 
 // December 31: Marcus closes the shop for the holidays with separate, healthy business and personal
 // accounts, a smaller equipment loan, and a stock portfolio that finished the year ahead after a

@@ -1,0 +1,66 @@
+// Narrative Accounting: US Treasury transaction stream (2026 estimate).
+// Uses the US Treasury estimate in businesses.scroll: ~3,700,000 slips per day (~42.82 per second).
+// Tax receipts are inflows; benefits, salaries, vendor payments and refunds are outflows.
+// Each category weight is its illustrative percentage; :in, :out and :neutral set the direction.
+// A deterministic virtual stream generates these slips lazily. Amounts and category shares are illustrative.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00am UTC
+createFile treasury
+
+I
+updated
+slips
+.
+on 1/1/26 12:01am UTC
+setName US Treasury
+
+I
+updated
+slips
+.
+on 1/1/26 12:02am UTC
+createAccount ustreasury.general
+url https://fiscal.treasury.gov
+tags treasury federal government
+
+I
+updated
+slips
+.
+on 1/1/26 12:03am UTC
+createAccount ustreasury.payments
+url https://fiscal.treasury.gov
+tags payments federal government
+
+I
+updated
+slips
+.
+on 1/1/26 12:04am UTC
+addLink ustreasury.general ustreasury.payments
+
+I
+updated
+slips
+.
+on 1/1/26 12:05am UTC
+importStream us-treasury-2026
+type virtual
+ratePerDay 3700000
+seed us-treasury-2026
+currency USD
+from ustreasury.general
+to ustreasury.payments
+start 2026-01-01
+end 2026-12-31
+avgAmount 1800
+minAmount 5
+maxAmount 500000000
+inflowShare 0.32
+neutralShare 0.03
+merchants Income tax receipts:18:in, Payroll tax receipts:12:in, Customs and other receipts:2:in, Social Security:25:out, Medicare benefits:12:out, Federal salaries:7:out, Government vendors:12:out, Veterans benefits:4:out, Tax refunds:3:out, Treasury interest:2:out, Internal transfers:3:neutral
+tags us-treasury federal government

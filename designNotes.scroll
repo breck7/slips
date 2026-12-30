@@ -110,7 +110,7 @@ Every account has a currency. USD by default.
 
 Slips supports any type of financial transaction you can imagine using slips.
 
-See the seven full-year stories in the examples folder (collegeStudent.scroll, youngProfessional.scroll, carpenter.scroll, singleMom.scroll, startupFounder.scroll, bankOfBreck.scroll, and breckchain.scroll) for slips that represent the most common types of financial transactions, including mirrored bank and blockchain ledgers.
+See the seven full-year stories in the examples folder (collegeStudent.scroll, youngProfessional.scroll, carpenter.scroll, singleMom.scroll, startupFounder.scroll, bankOfSlips.scroll, and slipchain.scroll) for slips that represent the most common types of financial transactions, including mirrored bank and blockchain ledgers.
 
 
 ...
@@ -259,7 +259,7 @@ Standard fields (below '.'):
 - to <accountId>: Destination account ID.
 - account <accountId>: Target account ID (alternate to from/to on deposits, appraisals, or request approvals).
 - for <text> (or note <text>): Memo describing why the transaction happened.
-- currency <code (slipCurrencyAtom enum)>: USD, EUR, GBP, CAD, AUD, JPY, CHF, BTC, ETH, SOL, USDC, BRECK, Cash. Defaults to USD.
+- currency <code (slipCurrencyAtom enum)>: USD, EUR, GBP, CAD, AUD, JPY, CHF, BTC, ETH, SOL, USDC, SLIP, Cash. Defaults to USD.
 - number <text>, icon <atom>, url <url>: Optional account metadata on createAccount/updateAccount.
 - tags <tag1> <tag2> ... (slipsTagsParser, cue 'tags'): Space-separated tags (commas also accepted). On createAccount/updateAccount it sets the account's tags; on an ordinary transaction slip (paid, deposit, transferred, ...) it labels that slip. The parser is named slipsTagsParser so it does not clash with Scroll's built-in scrollTagsParser, which also uses the cue 'tags'. Slip tags show on the slip in the viewer and are matched by the board search and the slips-file search. Example:
 
@@ -286,17 +286,17 @@ Admin commands (below '.' when header is 'I / updated / slips / .'):
 - addTag <accountId> <tag> / removeTag <accountId> <tag>: Add or remove an account tag.
 - addLink <fromId> <toId> / removeLink <fromId> <toId>: Declare or remove a transfer link between two accounts.
 - importSlips <path>: Import another Slips file into this ledger (merged read-only with provenance; resolves embedded demos, lazy demo bundles, or files dropped together over file://; cycles and missing files warn cleanly).
-- importStream <id>: Attach a slip stream (e.g. a deterministic virtual stream) configured with type (virtual), ratePerDay or ratePerSecond, seed, currency, from, to, start, end, avgAmount, minAmount, maxAmount, merchants, inflowShare, neutralShare, and tags. Streams generate slips lazily on demand and stay compact on export (only the authored importStream block is serialized).
+- importStream <id>: Attach a slip stream (e.g. a deterministic virtual stream) configured with type (virtual), ratePerDay or ratePerSecond, seed, currency, from, to, start, end, avgAmount, minAmount, maxAmount, merchants, inflowShare, neutralShare, and tags. Merchants entries may add :in, :out or :neutral after the weight (e.g. Income tax receipts:18:in) to fix their direction; use this on every category in the stream. Streams generate slips lazily on demand and stay compact on export (only the authored importStream block is serialized).
 
 Canonical examples:
 
 I
 paid
-marcus.bankofbreck
+marcus.bankofslips
 $950
 .
 on 3/18/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Custom walnut conference table for Brightpath office
 
 I

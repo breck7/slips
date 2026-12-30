@@ -641,6 +641,9 @@
    else if (/health|med|pharm/.test(low)) names = STREAM_CATEGORY_MERCHANTS.healthcare;
    else if (/entertain|media|stream|game/.test(low)) names = STREAM_CATEGORY_MERCHANTS.entertainment;
    else names = [label];
+   // Optional third field fixes the direction of a category: "Label:weight:in|out|neutral".
+   const direction = (parts[2] || "").trim().toLowerCase();
+   if (direction === "in" || direction === "out" || direction === "neutral") return { label, weight, names: [label], direction };
    return { label, weight, names };
   });
   const totalW = items.reduce((n, x) => n + x.weight, 0) || 1;
@@ -670,6 +673,7 @@
   const neutralShare = Math.max(0, Math.min(1 - inflowShare, spec.neutralShare != null && spec.neutralShare !== "" ? Number(spec.neutralShare) : 0.04));
   const outflowShare = Math.max(0, 1 - inflowShare - neutralShare);
   const merchants = parseStreamMerchants(spec.merchants);
+  const directional = merchants.filter(c => c.direction);
   const baseTags = slipTagList(spec.tags);
   function dayFactor(dayIdx) {
    const r = rng((seedHash ^ Math.imul(dayIdx | 0, 2654435761)) >>> 0);
@@ -720,6 +724,15 @@
    const uCat = r();
    let cat = merchants[merchants.length - 1];
    for (let i = 0; i < merchants.length; i++) { if (uCat <= merchants[i].cdf) { cat = merchants[i]; break; } }
+   if (directional.length === merchants.length) {
+    const direction = isIn ? "in" : isNeu ? "neutral" : "out";
+    const choices = directional.filter(c => c.direction === direction);
+    if (choices.length) {
+     let pick = uCat * choices.reduce((n, c) => n + c.weight, 0);
+     cat = choices[choices.length - 1];
+     for (const c of choices) { pick -= c.weight; if (pick < 0) { cat = c; break; } }
+    }
+   }
    const merchant = cat.names[Math.floor(r() * cat.names.length) % cat.names.length];
    const hub = STREAM_HUBS[Math.floor(r() * STREAM_HUBS.length) % STREAM_HUBS.length].name;
    const u1 = Math.max(1e-6, r()), u2 = r();
@@ -737,7 +750,7 @@
     rawTx = { command: "transfer", time: timeStr, from: fromAcct, to: dest, amount, note, tags: tags.join(" ") };
     slip = { id: key, ts, kind: "transfer", from: fromAcct, to: dest, amount, note, currency, tags, streamId: id, _streamTx: rawTx };
    } else if (isIn) {
-    const note = merchant + " credit · " + hub;
+    const note = (cat.direction ? merchant : merchant + " credit") + " · " + hub;
     rawTx = { command: "deposit", time: timeStr, actor: merchant, account: fromAcct, amount, note, tags: tags.join(" ") };
     slip = { id: key, ts, kind: "deposit", to: fromAcct, name: merchant, amount, note, currency, tags, streamId: id, _streamTx: rawTx };
    } else {
@@ -906,11 +919,14 @@
   { id: "carpenter", label: "Carpenter", desc: "Marcus, 35, runs his own carpentry shop and actively trades stocks." },
   { id: "singleMom", label: "Single mom", desc: "Denise, 50, a homeowner with a W-2 job and 2 kids." },
   { id: "startupFounder", label: "Startup founder", desc: "Owen, 45, runs his startup and invests as an angel." },
-  { id: "bankOfBreck", label: "Bank of Breck", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
-  { id: "breckchain", label: "Breckchain", desc: "A blockchain ledger for brecks (BRECK, $1 each) with all five users' wallets and validator fees." },
+  { id: "bankOfSlips", label: "Bank of Slips", desc: "A community bank's own books holding all five customers' deposits and a shop loan." },
+  { id: "slipchain", label: "Slip Chain", desc: "A blockchain ledger for slips (SLIP, $1 each) with all five users' wallets and validator fees." },
   { id: "bitcoin2009", label: "Bitcoin 2009", desc: "The first year of Bitcoin: all 32,490 mined blocks and the 219 transactions between people, from real chain data.", lazy: "examples/bitcoin2009.js" },
   { id: "visa", label: "Visa (stream)", desc: "Visa global card network (~771M slips/day, ~8,924/sec), generated lazily from an importStream block." },
-  { id: "solana", label: "Solana (stream)", desc: "Solana blockchain (~168M slips/day, ~1,944/sec) in SOL, generated lazily from an importStream block." }
+  { id: "solana", label: "Solana (stream)", desc: "Solana blockchain (~168M slips/day, ~1,944/sec) in SOL, generated lazily from an importStream block." },
+  { id: "federalReserve", label: "Federal Reserve (stream)", desc: "Federal Reserve payments and bank reserves (~130M slips/day), generated lazily from an importStream block." },
+  { id: "usTreasury", label: "US Treasury (stream)", desc: "US Treasury tax receipts and federal payments (~3.7M slips/day), generated lazily from an importStream block." },
+  { id: "hawaii", label: "State of Hawaii (stream)", desc: "State of Hawaii tax receipts and public spending (~150K slips/day), generated lazily from an importStream block." }
  ];
  const DEFAULT_DEMO = "youngProfessional";
  let demoId = DEFAULT_DEMO; // which demo the seed comes from

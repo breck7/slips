@@ -548,21 +548,21 @@ on 2/8/26 8:00am Eastern
 from communitybank.checking
 for Clinic visit and prescription
 
-// Ethan Ellison opens a checking account at Bank of Breck so payments with friends and collaborators settle directly.
+// Ethan Ellison opens a checking account at Bank of Slips so payments with friends and collaborators settle directly.
 
 I
 updated
 slips
 .
 on 2/8/26 4:00pm UTC
-createAccount bankofbreck.checking
+createAccount bankofslips.checking
 
 I
 updated
 slips
 .
 on 2/8/26 4:01pm UTC
-addLink communitybank.checking bankofbreck.checking
+addLink communitybank.checking bankofslips.checking
 
 I
 transferred
@@ -570,44 +570,44 @@ $200
 .
 on 2/8/26 4:05pm UTC
 from communitybank.checking
-to bankofbreck.checking
-for Initial Bank of Breck checking deposit
+to bankofslips.checking
+for Initial Bank of Slips checking deposit
 
-// Ethan Ellison sets up a Breckchain wallet and picks up 60 brecks at $1 per breck.
+// Ethan Ellison sets up a Slip Chain wallet and picks up 60 slips at $1 per slip.
 
 I
 updated
 slips
 .
 on 2/8/26 4:30pm UTC
-createAccount breckchain.wallet
-currency BRECK
+createAccount slipchain.wallet
+currency SLIP
 
 I
 updated
 slips
 .
 on 2/8/26 4:31pm UTC
-addTag breckchain.wallet crypto
+addTag slipchain.wallet crypto
 
 I
 paid
-breckchain.treasury
+slipchain.treasury
 $60
 .
 on 2/8/26 4:35pm UTC
 from communitybank.checking
-for Bought 60 brecks from Breckchain treasury ($1/breck)
+for Bought 60 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
-Breckchain
+Slip Chain
 paid
 me
 60
 .
 on 2/8/26 4:36pm UTC
-to breckchain.wallet
-for Bought 60 brecks from Breckchain treasury ($1/breck)
+to slipchain.wallet
+for Bought 60 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
 University library
@@ -793,7 +793,7 @@ to coinbase.ethereum
 for ETH staking reward
 tags crypto
 
-// Ethan receives $90 via Bank of Breck from Daniel Reyes for tutoring his sister.
+// Ethan receives $90 via Bank of Slips from Daniel Reyes for tutoring his sister.
 
 Daniel Reyes
 paid
@@ -801,7 +801,7 @@ me
 $90
 .
 on 3/8/26 6:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Biology and stats tutoring for sister MCAT prep
 tags education
 
@@ -1076,7 +1076,7 @@ from communitybank.checking
 to communitybank.savings
 for Monthly savings
 
-// Ethan receives $110 via Bank of Breck from Denise Carter for tutoring Ava in biology.
+// Ethan receives $110 via Bank of Slips from Denise Carter for tutoring Ava in biology.
 
 Denise Carter
 paid
@@ -1084,7 +1084,7 @@ me
 $110
 .
 on 4/26/26 6:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Online biology tutoring sessions for Ava
 tags kids education
 
@@ -1172,7 +1172,7 @@ on 5/12/26 8:00am Eastern
 to cash
 for Sold spring textbooks
 
-// Ethan receives 150 brecks on Breckchain from Owen Brooks as a micro-grant for his biology script.
+// Ethan receives 150 slips on Slip Chain from Owen Brooks as a micro-grant for his biology script.
 
 Owen Brooks
 paid
@@ -1180,7 +1180,7 @@ me
 150
 .
 on 5/12/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Micro-grant for open-source biology data script
 tags crypto business
 
@@ -1481,14 +1481,14 @@ from communitybank.checking
 to communitybank.savings
 for Summer savings
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $4
 .
 on 6/30/26 9:00pm UTC
-to bankofbreck.checking
-for Midyear Bank of Breck checking interest
+to bankofslips.checking
+for Midyear Bank of Slips checking interest
 
 // July: Ethan continues his summer job and saves as much of his pay as he can before classes begin.
 
@@ -1577,26 +1577,26 @@ on 7/13/26 8:00am Eastern
 from cash
 for Produce
 
-// Ethan sends Daniel Reyes 45 brecks on Breckchain for reviewing his resume and LinkedIn profile.
+// Ethan sends Daniel Reyes 45 slips on Slip Chain for reviewing his resume and LinkedIn profile.
 
 I
 paid
-daniel.breckchain
+daniel.slipchain
 45
 .
 on 7/14/26 6:00pm UTC
-from breckchain.wallet
+from slipchain.wallet
 for Resume and LinkedIn review for lab internship
 tags crypto career
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 7/14/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 tags crypto network-fee
 
 // Ethan turns 19 in July. His grandmother sends money and asks him to buy something fun.
@@ -1722,7 +1722,7 @@ on 8/4/26 8:00am Eastern
 from student.visa
 for Student music subscription
 
-// Ethan receives 80 brecks on Breckchain from Marcus Hale in a peer-to-peer breck trade.
+// Ethan receives 80 slips on Slip Chain from Marcus Hale in a peer-to-peer slip trade.
 
 Marcus Hale
 paid
@@ -1730,8 +1730,8 @@ me
 80
 .
 on 8/5/26 6:00pm UTC
-to breckchain.wallet
-for Peer-to-peer breck trade for crypto portfolio test
+to slipchain.wallet
+for Peer-to-peer slip trade for crypto portfolio test
 tags crypto
 
 I
@@ -2168,7 +2168,7 @@ from communitybank.checking
 to cash
 for ATM withdrawal for market and laundry
 
-// Ethan receives 55 brecks on Breckchain from Denise Carter for Ava's biology study sessions.
+// Ethan receives 55 slips on Slip Chain from Denise Carter for Ava's biology study sessions.
 
 Denise Carter
 paid
@@ -2176,7 +2176,7 @@ me
 55
 .
 on 10/11/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Fall midterm biology study sessions for Ava
 tags crypto kids education
 
@@ -2361,15 +2361,15 @@ from coinbase.bitcoin
 to wallet.bitcoin
 for Move BTC to personal wallet
 
-// Ethan registers for Owen Brooks's virtual founder workshop, paying $80 via Bank of Breck.
+// Ethan registers for Owen Brooks's virtual founder workshop, paying $80 via Bank of Slips.
 
 I
 paid
-owen.bankofbreck
+owen.bankofslips
 $80
 .
 on 11/15/26 6:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Student ticket for Brightpath founder workshop
 tags education
 
@@ -2382,35 +2382,35 @@ on 11/18/26 8:00am Eastern
 from communitybank.checking
 for Groceries
 
-// Ethan cashes out 50 brecks to his checking account ahead of Thanksgiving travel.
+// Ethan cashes out 50 slips to his checking account ahead of Thanksgiving travel.
 
 I
 paid
-breckchain.treasury
+slipchain.treasury
 50
 .
 on 11/20/26 6:00pm UTC
-from breckchain.wallet
-for Sold 50 brecks back to Breckchain treasury ($1/breck)
+from slipchain.wallet
+for Sold 50 slips back to Slip Chain treasury ($1/slip)
 tags crypto
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 11/20/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 
-Breckchain
+Slip Chain
 paid
 me
 $50
 .
 on 11/20/26 6:02pm UTC
 to communitybank.checking
-for Sold 50 brecks back to Breckchain treasury ($1/breck)
+for Sold 50 slips back to Slip Chain treasury ($1/slip)
 tags crypto
 
 I
@@ -2656,15 +2656,15 @@ on 12/14/26 8:00am Eastern
 to cash
 for Sold used textbooks
 
-// Ethan orders a custom walnut desk organizer from Marcus Hale for $85 via Bank of Breck.
+// Ethan orders a custom walnut desk organizer from Marcus Hale for $85 via Bank of Slips.
 
 I
 paid
-marcus.bankofbreck
+marcus.bankofslips
 $85
 .
 on 12/14/26 6:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Custom walnut desk organizer for apartment
 
 I
@@ -2798,14 +2798,14 @@ on 12/28/26 8:00am Eastern
 to communitybank.savings
 for Savings interest
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $4
 .
 on 12/30/26 9:00pm UTC
-to bankofbreck.checking
-for Year-end Bank of Breck checking interest
+to bankofslips.checking
+for Year-end Bank of Slips checking interest
 
 // December 31: Ethan reviews his first full year of slips. His credit card is paid off, his student
 // loan remains deferred while he is enrolled, and he still holds bitcoin in his wallet after a year

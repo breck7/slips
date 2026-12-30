@@ -553,21 +553,21 @@ on 2/2/26 8:00am Mountain
 from citybank.checking
 for Rent · February
 
-// Daniel Reyes opens a checking account at Bank of Breck so payments with friends and collaborators settle directly.
+// Daniel Reyes opens a checking account at Bank of Slips so payments with friends and collaborators settle directly.
 
 I
 updated
 slips
 .
 on 2/2/26 4:00pm UTC
-createAccount bankofbreck.checking
+createAccount bankofslips.checking
 
 I
 updated
 slips
 .
 on 2/2/26 4:01pm UTC
-addLink citybank.checking bankofbreck.checking
+addLink citybank.checking bankofslips.checking
 
 I
 transferred
@@ -575,44 +575,44 @@ $600
 .
 on 2/2/26 4:05pm UTC
 from citybank.checking
-to bankofbreck.checking
-for Initial Bank of Breck checking deposit
+to bankofslips.checking
+for Initial Bank of Slips checking deposit
 
-// Daniel Reyes sets up a Breckchain wallet and picks up 120 brecks at $1 per breck.
+// Daniel Reyes sets up a Slip Chain wallet and picks up 120 slips at $1 per slip.
 
 I
 updated
 slips
 .
 on 2/2/26 4:30pm UTC
-createAccount breckchain.wallet
-currency BRECK
+createAccount slipchain.wallet
+currency SLIP
 
 I
 updated
 slips
 .
 on 2/2/26 4:31pm UTC
-addTag breckchain.wallet crypto
+addTag slipchain.wallet crypto
 
 I
 paid
-breckchain.treasury
+slipchain.treasury
 $120
 .
 on 2/2/26 4:35pm UTC
 from citybank.checking
-for Bought 120 brecks from Breckchain treasury ($1/breck)
+for Bought 120 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
-Breckchain
+Slip Chain
 paid
 me
 120
 .
 on 2/2/26 4:36pm UTC
-to breckchain.wallet
-for Bought 120 brecks from Breckchain treasury ($1/breck)
+to slipchain.wallet
+for Bought 120 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
 I
@@ -927,15 +927,15 @@ on 3/8/26 8:00am Mountain
 from rewards.visa
 for Groceries
 
-// Daniel pays Ethan $90 via Bank of Breck for tutoring his sister on biology and stats.
+// Daniel pays Ethan $90 via Bank of Slips for tutoring his sister on biology and stats.
 
 I
 paid
-ethan.bankofbreck
+ethan.bankofslips
 $90
 .
 on 3/8/26 6:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Biology and stats tutoring for sister MCAT prep
 tags education
 
@@ -1576,7 +1576,7 @@ on 5/28/26 8:00am Mountain
 to citybank.savings
 for Savings interest
 
-// Daniel receives $350 via Bank of Breck from Owen Brooks for a freelance marketing analytics audit.
+// Daniel receives $350 via Bank of Slips from Owen Brooks for a freelance marketing analytics audit.
 
 Owen Brooks
 paid
@@ -1584,7 +1584,7 @@ me
 $350
 .
 on 5/28/26 6:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Freelance campaign analytics audit for Brightpath
 tags business
 
@@ -1806,15 +1806,15 @@ on 6/24/26 8:00am Mountain
 from citybank.checking
 for Monthly payment on moving loan
 
-// Daniel buys a handcrafted walnut bookshelf from Marcus Hale for $180 via Bank of Breck.
+// Daniel buys a handcrafted walnut bookshelf from Marcus Hale for $180 via Bank of Slips.
 
 I
 paid
-marcus.bankofbreck
+marcus.bankofslips
 $180
 .
 on 6/25/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Handcrafted walnut bookshelf for Denver apartment
 
 I
@@ -1844,14 +1844,14 @@ from citybank.checking
 to citybank.savings
 for Midyear savings
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $6
 .
 on 6/30/26 9:01pm UTC
-to bankofbreck.checking
-for Midyear Bank of Breck checking interest
+to bankofslips.checking
+for Midyear Bank of Slips checking interest
 
 // July: Daniel's annual raise takes effect, and his moving loan is now fully repaid.
 // His salary is recorded after taxes and retirement withholding.
@@ -1976,7 +1976,7 @@ from paypal
 for Data visualization course
 tags career education
 
-// Daniel receives 45 brecks on Breckchain from Ethan Ellison for a resume and LinkedIn review.
+// Daniel receives 45 slips on Slip Chain from Ethan Ellison for a resume and LinkedIn review.
 
 Ethan Ellison
 paid
@@ -1984,7 +1984,7 @@ me
 45
 .
 on 7/14/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Resume and LinkedIn review for lab internship
 tags crypto career
 
@@ -2100,15 +2100,15 @@ on 7/29/26 8:00am Mountain
 from citybank.checking
 for Car repair · brakes
 
-// Daniel splits the cost of a photo book print run with Denise Carter for $65 via Bank of Breck.
+// Daniel splits the cost of a photo book print run with Denise Carter for $65 via Bank of Slips.
 
 I
 paid
-denise.bankofbreck
+denise.bankofslips
 $65
 .
 on 7/29/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Split cost of community photo book print run
 tags community
 
@@ -2866,26 +2866,26 @@ on 10/23/26 8:00am Mountain
 from cash
 for Farmers market
 
-// Daniel sends Owen Brooks 40 brecks on Breckchain for a signed startup playbook and dinner split.
+// Daniel sends Owen Brooks 40 slips on Slip Chain for a signed startup playbook and dinner split.
 
 I
 paid
-owen.breckchain
+owen.slipchain
 40
 .
 on 10/24/26 6:00pm UTC
-from breckchain.wallet
+from slipchain.wallet
 for Startup playbook and founder Q&A dinner split
 tags crypto business
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 10/24/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 
 I
 transferred
@@ -2995,7 +2995,7 @@ on 11/8/26 8:00am Mountain
 from rewards.visa
 for Groceries
 
-// Daniel receives 75 brecks on Breckchain from Marcus Hale for holiday ad setup.
+// Daniel receives 75 slips on Slip Chain from Marcus Hale for holiday ad setup.
 
 Marcus Hale
 paid
@@ -3003,7 +3003,7 @@ me
 75
 .
 on 11/8/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Social media ad setup for Hale Woodworks holiday sale
 tags crypto business tax-deductible
 
@@ -3243,7 +3243,7 @@ on 12/6/26 8:01am Mountain
 from citybank.checking
 for Student loan interest
 
-// Daniel receives 30 brecks on Breckchain from Denise Carter to split a holiday gift basket.
+// Daniel receives 30 slips on Slip Chain from Denise Carter to split a holiday gift basket.
 
 Denise Carter
 paid
@@ -3251,7 +3251,7 @@ me
 30
 .
 on 12/6/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Shared holiday gift basket split
 tags crypto gift
 
@@ -3357,16 +3357,16 @@ from citybank.checking
 to studentloan
 for Year-end extra student loan payment
 
-// Daniel pulls $200 from his Bank of Breck checking account back to Citybank for holiday travel.
+// Daniel pulls $200 from his Bank of Slips checking account back to Citybank for holiday travel.
 
 I
 transferred
 $200
 .
 on 12/18/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 to citybank.checking
-for Year-end transfer from Bank of Breck to Citybank checking
+for Year-end transfer from Bank of Slips to Citybank checking
 
 I
 borrowed
@@ -3460,14 +3460,14 @@ on 12/28/26 8:00am Mountain
 to citybank.savings
 for Savings interest
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $6
 .
 on 12/30/26 9:01pm UTC
-to bankofbreck.checking
-for Year-end Bank of Breck checking interest
+to bankofslips.checking
+for Year-end Bank of Slips checking interest
 
 // December 31: Daniel closes out the year promoted, free of credit card debt, and further ahead on his
 // student loan.

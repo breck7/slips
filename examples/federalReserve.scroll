@@ -1,0 +1,65 @@
+// Narrative Accounting: Federal Reserve transaction stream (2026 estimate).
+// Uses the Federal Reserve estimate in businesses.scroll: ~130,000,000 slips per day (~1,504.63 per second).
+// The mix is mostly ACH, FedNow and Fedwire payments, plus reserve transfers and securities.
+// A deterministic virtual stream generates these slips lazily. Amounts and category shares are illustrative.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00am UTC
+createFile federalreserve
+
+I
+updated
+slips
+.
+on 1/1/26 12:01am UTC
+setName Federal Reserve
+
+I
+updated
+slips
+.
+on 1/1/26 12:02am UTC
+createAccount federalreserve.reserves
+url https://www.federalreserve.gov
+tags reserves banking central-bank
+
+I
+updated
+slips
+.
+on 1/1/26 12:03am UTC
+createAccount federalreserve.settlement
+url https://www.federalreserve.gov
+tags settlement payments
+
+I
+updated
+slips
+.
+on 1/1/26 12:04am UTC
+addLink federalreserve.reserves federalreserve.settlement
+
+I
+updated
+slips
+.
+on 1/1/26 12:05am UTC
+importStream federalreserve-2026
+type virtual
+ratePerDay 130000000
+seed federalreserve-2026
+currency USD
+from federalreserve.reserves
+to federalreserve.settlement
+start 2026-01-01
+end 2026-12-31
+avgAmount 35000
+minAmount 10
+maxAmount 100000000
+inflowShare 0.3
+neutralShare 0.15
+merchants ACH payments:70, FedNow payments:14, Fedwire transfers:9, Reserve account transfers:4, Treasury securities:3
+tags federal-reserve banking

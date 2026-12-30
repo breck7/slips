@@ -1,0 +1,73 @@
+// Narrative Accounting: State of Hawaii transaction stream (2026 estimate).
+// Uses the State of Hawaii estimate in businesses.scroll: ~150,000 slips per day (~1.74 per second).
+// General excise and income taxes are inflows; payroll, assistance, education and vendor payments are outflows.
+// Each category weight is its illustrative percentage; :in, :out and :neutral set the direction.
+// A deterministic virtual stream generates these slips lazily. Amounts and category shares are illustrative.
+
+I
+updated
+slips
+.
+on 1/1/26 12:00am UTC
+createFile hawaii
+
+I
+updated
+slips
+.
+on 1/1/26 12:01am UTC
+setName State of Hawaii
+
+I
+updated
+slips
+.
+on 1/1/26 12:02am UTC
+setState HI
+
+I
+updated
+slips
+.
+on 1/1/26 12:03am UTC
+createAccount hawaii.general
+url https://www.hawaii.gov
+tags state government taxes
+
+I
+updated
+slips
+.
+on 1/1/26 12:04am UTC
+createAccount hawaii.spending
+url https://www.hawaii.gov
+tags state government payments
+
+I
+updated
+slips
+.
+on 1/1/26 12:05am UTC
+addLink hawaii.general hawaii.spending
+
+I
+updated
+slips
+.
+on 1/1/26 12:06am UTC
+importStream hawaii-2026
+type virtual
+ratePerDay 150000
+seed hawaii-2026
+currency USD
+from hawaii.general
+to hawaii.spending
+start 2026-01-01
+end 2026-12-31
+avgAmount 320
+minAmount 1
+maxAmount 20000000
+inflowShare 0.4
+neutralShare 0.03
+merchants General excise tax receipts:28:in, Income tax receipts:12:in, State payroll:12:out, Medicaid:14:out, Education:12:out, State vendors:16:out, Highway projects:3:out, Internal transfers:3:neutral
+tags hawaii state government

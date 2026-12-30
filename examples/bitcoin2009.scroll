@@ -19,7 +19,7 @@
 // Change that went back to the sender's own wallet is left out, because it never left that wallet. Multi-input
 // transactions, such as a miner consolidating many 50 BTC rewards, become one slip because the inputs belong to one wallet.
 // Fees: a fee is its own slip from the sender wallet to the miner wallet of the block, tagged fee, like the fee slips
-// in breckchain. 10 transactions paid fees, 2.87 BTC in all. One of them, in block 20770, was sent by the same wallet
+// in slipchain. 10 transactions paid fees, 2.87 BTC in all. One of them, in block 20770, was sent by the same wallet
 // that mined the block, so the fee came back to the sender and no slip is needed. That leaves 9 fee slips.
 // Self-transfers: 9 transactions only moved coins between addresses of the same wallet and paid no fee. They change
 // no wallet balance, so each is recorded as a // comment instead of a slip.

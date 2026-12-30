@@ -25,8 +25,8 @@ slipVerbAtom
  paint keyword
 
 slipCurrencyAtom
- description Supported account currency codes (fiat, crypto, and Breckchain native brecks).
- enum USD EUR GBP CAD AUD JPY CHF BTC ETH SOL USDC BRECK Cash
+ description Supported account currency codes (fiat, crypto, and Slip Chain native slips).
+ enum USD EUR GBP CAD AUD JPY CHF BTC ETH SOL USDC SLIP Cash
  paint constant
 
 slipStateAtom
@@ -89,7 +89,7 @@ receiverParser
  int position 3
  float sortIndex 3
  example
-  marcus.bankofbreck
+  marcus.bankofslips
 
 amountParser
  description Positive amount of the transaction in the account's currency (optional on admin, approve, and decline slips).
@@ -123,7 +123,7 @@ fromParser
  atoms measureNameAtom slipAccountIdAtom
  float sortIndex 6
  example
-  from bankofbreck.checking
+  from bankofslips.checking
 
 toParser
  cue to
@@ -132,7 +132,7 @@ toParser
  atoms measureNameAtom slipAccountIdAtom
  float sortIndex 7
  example
-  to breckchain.wallet
+  to slipchain.wallet
 
 accountParser
  cue account
@@ -141,7 +141,7 @@ accountParser
  atoms measureNameAtom slipAccountIdAtom
  float sortIndex 8
  example
-  account bankofbreck.checking
+  account bankofslips.checking
 
 memoParser
  cue for
@@ -167,7 +167,7 @@ currencyParser
  atoms measureNameAtom slipCurrencyAtom
  float sortIndex 11
  example
-  currency BRECK
+  currency SLIP
 
 numberParser
  cue number
@@ -237,7 +237,7 @@ createFileParser
  atoms measureNameAtom slipAccountIdAtom
  float sortIndex 20
  example
-  createFile bankofbreck
+  createFile bankofslips
 
 setNameParser
  cue setName
@@ -245,7 +245,7 @@ setNameParser
  extends abstractStringMeasureParser
  float sortIndex 21
  example
-  setName Bank of Breck
+  setName Bank of Slips
 
 setStateParser
  cue setState
@@ -263,7 +263,7 @@ createAccountParser
  atoms measureNameAtom slipAccountIdAtom
  float sortIndex 23
  example
-  createAccount bankofbreck.checking
+  createAccount bankofslips.checking
 
 updateAccountParser
  cue updateAccount
@@ -280,7 +280,7 @@ changeAccountOrderParser
  extends abstractStringMeasureParser
  float sortIndex 25
  example
-  changeAccountOrder woodworks.checking,personal.checking,bankofbreck.checking
+  changeAccountOrder woodworks.checking,personal.checking,bankofslips.checking
 
 closeAccountParser
  cue closeAccount
@@ -298,7 +298,7 @@ addTagParser
  atoms measureNameAtom slipAccountIdAtom slipTagAtom
  float sortIndex 27
  example
-  addTag breckchain.wallet crypto
+  addTag slipchain.wallet crypto
 
 removeTagParser
  cue removeTag
@@ -316,7 +316,7 @@ addLinkParser
  atoms measureNameAtom slipAccountIdAtom slipAccountIdAtom
  float sortIndex 29
  example
-  addLink family.checking bankofbreck.checking
+  addLink family.checking bankofslips.checking
 
 removeLinkParser
  cue removeLink
@@ -427,7 +427,7 @@ maxAmountParser
 
 merchantsParser
  cue merchants
- description Comma-separated merchant or category mix for a virtual stream, with optional ":weight" shares (e.g. "Grocery:22, Dining:18, Retail:16").
+ description Comma-separated merchant or category mix for a virtual stream, with optional ":weight" shares (e.g. "Grocery:22, Dining:18, Retail:16"). Optional third field fixes a category to inflows, outflows or neutral transfers (":in", ":out", ":neutral"); with it, the category is used literally. Use this suffix on every category in the stream.
  extends abstractStringMeasureParser
  float sortIndex 42
  example

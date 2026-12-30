@@ -535,14 +535,14 @@ from family.checking
 to family.savings
 for Family emergency savings
 
-// Owen Brooks opens a checking account at Bank of Breck so payments with friends and collaborators settle directly.
+// Owen Brooks opens a checking account at Bank of Slips so payments with friends and collaborators settle directly.
 
 I
 updated
 slips
 .
 on 1/18/26 4:00pm UTC
-createAccount bankofbreck.checking
+createAccount bankofslips.checking
 
 I
 paid
@@ -559,7 +559,7 @@ updated
 slips
 .
 on 1/18/26 4:01pm UTC
-addLink family.checking bankofbreck.checking
+addLink family.checking bankofslips.checking
 
 I
 transferred
@@ -576,44 +576,44 @@ $1500
 .
 on 1/18/26 4:05pm UTC
 from family.checking
-to bankofbreck.checking
-for Initial Bank of Breck checking deposit
+to bankofslips.checking
+for Initial Bank of Slips checking deposit
 
-// Owen Brooks sets up a Breckchain wallet and picks up 300 brecks at $1 per breck.
+// Owen Brooks sets up a Slip Chain wallet and picks up 300 slips at $1 per slip.
 
 I
 updated
 slips
 .
 on 1/18/26 4:30pm UTC
-createAccount breckchain.wallet
-currency BRECK
+createAccount slipchain.wallet
+currency SLIP
 
 I
 updated
 slips
 .
 on 1/18/26 4:31pm UTC
-addTag breckchain.wallet crypto
+addTag slipchain.wallet crypto
 
 I
 paid
-breckchain.treasury
+slipchain.treasury
 $300
 .
 on 1/18/26 4:35pm UTC
 from family.checking
-for Bought 300 brecks from Breckchain treasury ($1/breck)
+for Bought 300 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
-Breckchain
+Slip Chain
 paid
 me
 300
 .
 on 1/18/26 4:36pm UTC
-to breckchain.wallet
-for Bought 300 brecks from Breckchain treasury ($1/breck)
+to slipchain.wallet
+for Bought 300 slips from Slip Chain treasury ($1/slip)
 tags crypto
 
 I
@@ -1189,26 +1189,26 @@ from family.checking
 to family.brokerage
 for Family long-term investments
 
-// Owen hires Marcus Hale's carpentry shop to build a walnut conference table for Brightpath, paying $950 via Bank of Breck.
+// Owen hires Marcus Hale's carpentry shop to build a walnut conference table for Brightpath, paying $950 via Bank of Slips.
 
 I
 paid
-marcus.bankofbreck
+marcus.bankofslips
 $950
 .
 on 3/18/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Custom walnut conference table for Brightpath office
 tags business tax-deductible
 
 I
 paid
-bankofbreck.fees
+bankofslips.fees
 $15
 .
 on 3/18/26 5:05pm UTC
-from bankofbreck.checking
-for Same-day Bank of Breck priority transfer fee
+from bankofslips.checking
+for Same-day Bank of Slips priority transfer fee
 tags business
 
 I
@@ -1701,26 +1701,26 @@ on 5/12/26 8:00am Pacific
 from family.checking
 for Family auto insurance
 
-// Owen sends Ethan Ellison 150 brecks on Breckchain as a micro-grant for his open-source biology script.
+// Owen sends Ethan Ellison 150 slips on Slip Chain as a micro-grant for his open-source biology script.
 
 I
 paid
-ethan.breckchain
+ethan.slipchain
 150
 .
 on 5/12/26 6:00pm UTC
-from breckchain.wallet
+from slipchain.wallet
 for Micro-grant for open-source biology data script
 tags crypto business
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 5/12/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 tags crypto network-fee
 
 // May: Owen invests $8,000 in Harbor Health, a clinic scheduling startup, through a convertible note.
@@ -1921,15 +1921,15 @@ from family.checking
 to family.visa
 for Pay family credit card in full
 
-// Owen hires Daniel Reyes for a weekend marketing analytics audit and pays $350 via Bank of Breck.
+// Owen hires Daniel Reyes for a weekend marketing analytics audit and pays $350 via Bank of Slips.
 
 I
 paid
-daniel.bankofbreck
+daniel.bankofslips
 $350
 .
 on 5/28/26 6:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for Freelance campaign analytics audit for Brightpath
 tags business
 
@@ -2054,7 +2054,7 @@ from brightpath.checking
 for Travel to investor meeting
 tags business reimbursable
 
-// Owen moves another $1,000 into his Bank of Breck checking account ahead of summer projects.
+// Owen moves another $1,000 into his Bank of Slips checking account ahead of summer projects.
 
 I
 transferred
@@ -2062,8 +2062,8 @@ $1000
 .
 on 6/10/26 5:00pm UTC
 from family.checking
-to bankofbreck.checking
-for Midyear Bank of Breck checking top-up
+to bankofslips.checking
+for Midyear Bank of Slips checking top-up
 
 I
 paid
@@ -2092,15 +2092,15 @@ on 6/15/26 8:01am Pacific
 from brightpath.checking
 for Payroll taxes
 
-// Owen pays Denise Carter $240 via Bank of Breck for a paid Brightpath user research study.
+// Owen pays Denise Carter $240 via Bank of Slips for a paid Brightpath user research study.
 
 I
 paid
-denise.bankofbreck
+denise.bankofslips
 $240
 .
 on 6/16/26 5:00pm UTC
-from bankofbreck.checking
+from bankofslips.checking
 for User research interview and product feedback for Brightpath
 tags business
 
@@ -2239,14 +2239,14 @@ from family.checking
 to family.savings
 for Midyear family savings
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $18
 .
 on 6/30/26 9:04pm UTC
-to bankofbreck.checking
-for Midyear Bank of Breck checking interest
+to bankofslips.checking
+for Midyear Bank of Slips checking interest
 
 Brightpath customers
 paid
@@ -2806,26 +2806,26 @@ on 8/22/26 8:00am Pacific
 from cash
 for Community market
 
-// Owen pays Marcus Hale 120 brecks on Breckchain for a custom standing desk riser and shelf.
+// Owen pays Marcus Hale 120 slips on Slip Chain for a custom standing desk riser and shelf.
 
 I
 paid
-marcus.breckchain
+marcus.slipchain
 120
 .
 on 8/22/26 6:00pm UTC
-from breckchain.wallet
+from slipchain.wallet
 for Standing desk riser and shelf build for home office
 tags crypto business tax-deductible
 
 I
 paid
-breckchain.validators
+slipchain.validators
 0.1
 .
 on 8/22/26 6:01pm UTC
-from breckchain.wallet
-for Breckchain network fee
+from slipchain.wallet
+for Slip Chain network fee
 
 // Owen takes a weekend off and goes camping with his family.
 
@@ -3438,7 +3438,7 @@ from brightpath.reserve
 to brightpath.checking
 for Move reserve funds to operating account
 
-// Owen receives 40 brecks on Breckchain from Daniel Reyes for a startup playbook and dinner split.
+// Owen receives 40 slips on Slip Chain from Daniel Reyes for a startup playbook and dinner split.
 
 Daniel Reyes
 paid
@@ -3446,7 +3446,7 @@ me
 40
 .
 on 10/24/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Startup playbook and founder Q&A dinner split
 tags crypto business
 
@@ -3623,7 +3623,7 @@ on 11/15/26 8:01am Pacific
 from brightpath.checking
 for Payroll taxes
 
-// Owen receives $80 via Bank of Breck from Ethan Ellison for a Brightpath founder workshop ticket.
+// Owen receives $80 via Bank of Slips from Ethan Ellison for a Brightpath founder workshop ticket.
 
 Ethan Ellison
 paid
@@ -3631,7 +3631,7 @@ me
 $80
 .
 on 11/15/26 6:00pm UTC
-to bankofbreck.checking
+to bankofslips.checking
 for Student ticket for Brightpath founder workshop
 tags education
 
@@ -3812,7 +3812,7 @@ from family.checking
 to family.visa
 for Pay family credit card in full
 
-// Owen receives 35 brecks on Breckchain from Denise Carter for the charity toy drive match pool.
+// Owen receives 35 slips on Slip Chain from Denise Carter for the charity toy drive match pool.
 
 Denise Carter
 paid
@@ -3820,7 +3820,7 @@ me
 35
 .
 on 11/28/26 6:00pm UTC
-to breckchain.wallet
+to slipchain.wallet
 for Group charity toy drive match pool
 tags crypto tax-deductible donation
 
@@ -4167,14 +4167,14 @@ on 12/27/26 8:01am Pacific
 to brightpath.checking
 for January subscription revenue
 
-Bank of Breck
+Bank of Slips
 paid
 me
 $18
 .
 on 12/30/26 9:04pm UTC
-to bankofbreck.checking
-for Year-end Bank of Breck checking interest
+to bankofslips.checking
+for Year-end Bank of Slips checking interest
 
 // December 31: Owen ends the year with the credit line repaid, a larger company reserve than at
 // midyear, and his personal and business finances kept separate.
